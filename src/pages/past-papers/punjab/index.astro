@@ -1,0 +1,906 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FAQSection from '../../../components/FAQSection.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/past-papers/punjab/`;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const localUrl = (path) => `${base}${path.replace(/^\/+/, '')}`;
+
+const classes = [
+  {
+    number: '09',
+    level: '9',
+    name: '9th Class',
+    alternative: 'Matric Part 1',
+    exam: 'SSC Part I',
+    streams: 'Science & Arts Groups',
+    description: 'Browse Class 9 objective MCQs and subjective question papers across all 9 Punjab BISE boards.'
+  },
+  {
+    number: '10',
+    level: '10',
+    name: '10th Class',
+    alternative: 'Matric Part 2',
+    exam: 'SSC Part II',
+    streams: 'Science & Arts Groups',
+    description: 'Practise Class 10 Matric Part II board examination papers by subject, board, and session.'
+  },
+  {
+    number: '11',
+    level: '11',
+    name: '1st Year',
+    alternative: 'Class 11',
+    exam: 'HSSC Part I',
+    streams: 'FSc, ICS, ICom & FA',
+    description: 'Explore Intermediate Part I papers for Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities.'
+  },
+  {
+    number: '12',
+    level: '12',
+    name: '2nd Year',
+    alternative: 'Class 12',
+    exam: 'HSSC Part II',
+    streams: 'FSc, ICS, ICom & FA',
+    description: 'Prepare for final Intermediate Part II examinations using previous Punjab board question papers.'
+  }
+];
+
+const boards = [
+  {
+    name: 'BISE Lahore',
+    city: 'Lahore',
+    abbreviation: 'LAH',
+    districts: 'Lahore, Kasur, Sheikhupura, Nankana Sahib',
+    description: 'Conducts Matric (SSC) and Intermediate (HSSC) exams for Lahore Division districts.'
+  },
+  {
+    name: 'BISE Gujranwala',
+    city: 'Gujranwala',
+    abbreviation: 'GRW',
+    districts: 'Gujranwala, Gujrat, Hafizabad, Mandi Bahauddin, Narowal, Sialkot',
+    description: 'Covers schools and colleges across Gujranwala and Gujrat region districts.'
+  },
+  {
+    name: 'BISE Rawalpindi',
+    city: 'Rawalpindi',
+    abbreviation: 'RWP',
+    districts: 'Rawalpindi, Attock, Chakwal, Jhelum',
+    description: 'Administers SSC and HSSC board examinations in the northern Potohar districts.'
+  },
+  {
+    name: 'BISE Faisalabad',
+    city: 'Faisalabad',
+    abbreviation: 'FSD',
+    districts: 'Faisalabad, Chiniot, Jhang, Toba Tek Singh',
+    description: 'Examining authority for Matric and Intermediate students in Faisalabad Division.'
+  },
+  {
+    name: 'BISE Multan',
+    city: 'Multan',
+    abbreviation: 'MUL',
+    districts: 'Multan, Khanewal, Lodhran, Vehari',
+    description: 'Conducts annual and second annual board examinations across Multan Division.'
+  },
+  {
+    name: 'BISE Sargodha',
+    city: 'Sargodha',
+    abbreviation: 'SGD',
+    districts: 'Sargodha, Bhakkar, Khushab, Mianwali',
+    description: 'Oversees SSC and HSSC board examinations in Sargodha Division.'
+  },
+  {
+    name: 'BISE Bahawalpur',
+    city: 'Bahawalpur',
+    abbreviation: 'BWP',
+    districts: 'Bahawalpur, Bahawalnagar, Rahim Yar Khan',
+    description: 'Serves Matric and Intermediate candidates across Bahawalpur Division.'
+  },
+  {
+    name: 'BISE Dera Ghazi Khan',
+    city: 'Dera Ghazi Khan',
+    abbreviation: 'DGK',
+    districts: 'Dera Ghazi Khan, Layyah, Muzaffargarh, Rajanpur',
+    description: 'Administers board examinations for schools and colleges in D.G. Khan Division.'
+  },
+  {
+    name: 'BISE Sahiwal',
+    city: 'Sahiwal',
+    abbreviation: 'SWL',
+    districts: 'Sahiwal, Okara, Pakpattan',
+    description: 'Conducts SSC and HSSC board assessments across Sahiwal Division districts.'
+  }
+];
+
+const subjects = [
+  {
+    title: 'Science subjects',
+    accent: 'bg-blue-50 text-blue-700 border-blue-200',
+    items: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science']
+  },
+  {
+    title: 'Languages',
+    accent: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    items: ['English', 'Urdu', 'Arabic', 'Persian', 'Punjabi']
+  },
+  {
+    title: 'Compulsory subjects',
+    accent: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    items: ['Islamic Studies', 'Pakistan Studies', 'Tarjuma-tul-Quran']
+  },
+  {
+    title: 'Elective subjects',
+    accent: 'bg-amber-50 text-amber-700 border-amber-200',
+    items: ['Statistics', 'Economics', 'Accounting', 'Commerce', 'Psychology', 'Sociology']
+  }
+];
+
+const paperTypes = [
+  {
+    badge: 'Regular Session',
+    title: 'Annual Papers',
+    description: 'Original question papers from the primary annual board examination session (typically held in spring/summer). Best for checking real exam difficulty and question distribution.'
+  },
+  {
+    badge: 'Supplementary / 2nd Session',
+    title: 'Second Annual Papers',
+    description: 'Question papers from the second annual examination session (held later in the year for re-appearing or improvement candidates). Always confirm the session label.'
+  },
+  {
+    badge: 'Reference Format',
+    title: 'Model Papers',
+    description: 'Sample papers released to illustrate an updated paper pattern, marking scheme, or SLO-based question format rather than an already held exam.'
+  }
+];
+
+const guidanceSteps = [
+  {
+    title: 'Start with your assigned board and exact class',
+    description: 'Your BISE board is determined by your school or college district. Always verify both the class (9th, 10th, 1st Year, or 2nd Year) and the board name printed at the top of the paper.'
+  },
+  {
+    title: 'Compare older papers with the current syllabus',
+    description: 'Textbooks, Student Learning Outcomes (SLOs), and chapter weightage can change over time. Cross-check older past papers against your current prescribed textbook and pairing scheme.'
+  },
+  {
+    title: 'Attempt both Objective (MCQs) and Subjective sections under timed conditions',
+    description: 'Punjab board papers split time strictly between the objective bubble-sheet section and the subjective short/long-question section. Practise within the printed time limit.'
+  },
+  {
+    title: 'Mark weak topics and revise from the textbook',
+    description: 'Identify questions you missed or left incomplete, review the relevant textbook chapters and definitions, and solve parallel questions from another year.'
+  },
+  {
+    title: 'Cross-practise across multiple years and boards',
+    description: 'Comparing papers across 5+ years—and across other Punjab BISE boards following the same provincial textbook—exposes you to more question variations without relying on rote memorization.'
+  }
+];
+
+const verificationChecks = [
+  'Board name printed on the header (e.g., BISE Lahore, BISE Multan)',
+  'Exact class level (SSC Part I/II or HSSC Part I/II)',
+  'Subject title and Group (Morning / Evening / Science / Arts)',
+  'Examination year and session (Annual or Second Annual)',
+  'Objective (Part I) vs Subjective (Part II) completeness',
+  'Question paper vs solved-paper label'
+];
+
+const faqs = [
+  {
+    q: 'Where can I find Punjab Board past papers?',
+    a: 'Use the class directory at the top of this page to choose 9th Class, 10th Class, 1st Year, or 2nd Year. Each class hub organizes available past papers by subject, Punjab BISE board, and examination year.'
+  },
+  {
+    q: 'How many BISE boards are there in Punjab?',
+    a: 'Punjab has nine Boards of Intermediate and Secondary Education (BISE): Lahore, Gujranwala, Rawalpindi, Faisalabad, Multan, Sargodha, Bahawalpur, Dera Ghazi Khan, and Sahiwal.'
+  },
+  {
+    q: 'Which Punjab board covers my district?',
+    a: 'Your board is based on your school or college district—for example, Sialkot and Gujrat fall under BISE Gujranwala, Kasur and Sheikhupura under BISE Lahore, Okara and Pakpattan under BISE Sahiwal, and Rahim Yar Khan under BISE Bahawalpur. Use the district lookup tool on this page to check all 9 boards.'
+  },
+  {
+    q: 'Are Punjab Board past papers the same for all nine boards?',
+    a: 'No. Even though the nine Punjab boards generally follow common provincial textbooks and paper patterns, each board conducts and prints its own separate question papers, often in Morning (Group I) and Evening (Group II) shifts.'
+  },
+  {
+    q: 'Can I use Lahore Board past papers for Multan, Gujranwala, or Faisalabad Board?',
+    a: 'Yes, for extra practice. When two Punjab boards share the same textbook and syllabus, another board\'s paper is helpful for testing yourself on different question wording—just do not mistake it for your own board\'s past paper.'
+  },
+  {
+    q: 'Do Punjab Board past papers include both Objective (MCQs) and Subjective sections?',
+    a: 'Most complete Punjab BISE question papers consist of an Objective part (multiple-choice questions) and a Subjective part (short questions and long/essay questions). Always check the paper header to confirm both sections are included.'
+  },
+  {
+    q: 'Are 1st Year and Class 11 past papers the same?',
+    a: 'Yes. 1st Year, Class 11, Intermediate Part I, and HSSC Part I all refer to the same examination level. Similarly, 2nd Year, Class 12, Intermediate Part II, and HSSC Part II refer to the same level.'
+  },
+  {
+    q: 'Should I practise both Annual and Second Annual papers?',
+    a: 'Yes. Both Annual and Second Annual (formerly supplementary) papers are conducted by the board under standard exam conditions and give you extra practice on current question styles.'
+  },
+  {
+    q: 'Do past papers guarantee repeated questions in the next board exam?',
+    a: 'No. Past papers help you understand paper structure, time management, and frequently tested concepts, but boards do not guarantee that exact past questions will repeat.'
+  },
+  {
+    q: 'Are TaleemMarkaz past papers official board documents?',
+    a: 'TaleemMarkaz is an independent educational resource platform and is not affiliated with or operated by the Punjab Higher Education Department or any BISE board. Always confirm official dates, rules, and notices directly with your board.'
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Punjab Board Past Papers – Class 9, 10, 1st Year and 2nd Year',
+      description: 'Directory of Punjab Board Matric (9th, 10th) and Intermediate (11th, 12th) past papers covering all nine Punjab BISE boards and their districts.',
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      about: [
+        { '@type': 'Thing', name: 'Punjab Board Past Papers' },
+        { '@type': 'Thing', name: 'Secondary School Certificate (SSC)' },
+        { '@type': 'Thing', name: 'Higher Secondary School Certificate (HSSC)' }
+      ]
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#classes`,
+      name: 'Punjab Board Past Papers by Class',
+      numberOfItems: classes.length,
+      itemListElement: classes.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: `${item.name} (${item.exam}) Past Papers`,
+        url: `${siteUrl}/past-papers/punjab/class-${item.level}/`
+      }))
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#boards`,
+      name: 'Nine Punjab Boards of Intermediate and Secondary Education',
+      numberOfItems: boards.length,
+      itemListElement: boards.map((board, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: board.name,
+        description: `Covers districts: ${board.districts}.`
+      }))
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Punjab Board Past Papers (9th, 10th, 1st Year & 2nd Year) – All 9 BISE | TaleemMarkaz"
+  description="Browse Punjab Board past papers for Class 9, 10, 1st Year & 2nd Year across all 9 BISE boards (Lahore, Gujranwala, Rawalpindi, Faisalabad, Multan, Sargodha, Bahawalpur, DG Khan & Sahiwal)."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Punjab Board Past Papers', url: '/past-papers/punjab/' }
+  ]} />
+
+  <!-- ============================
+       HERO
+       ============================ -->
+  <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-white">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgb(148_163_184_/_0.25)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-800 shadow-sm shadow-blue-950/5">
+          <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+          Punjab BISE Directory • Matric &amp; Intermediate
+        </div>
+
+        <h1 class="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-950 md:text-5xl">
+          Punjab Board Past Papers
+          <span class="mt-2 block bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 bg-clip-text text-transparent">
+            Class 9, 10, 1st Year &amp; 2nd Year
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg md:leading-8">
+          Access Matric (SSC) and Intermediate (HSSC) past papers across all
+          <strong>nine Boards of Intermediate and Secondary Education (BISE) in Punjab</strong>.
+          Pick your class to browse objective and subjective papers by subject, board, and year.
+        </p>
+
+        <!-- Primary CTAs + Quick Jump -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#classes"
+            class="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800"
+          >
+            Choose Your Class
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a
+            href="#boards"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-800"
+          >
+            Find Your District Board
+          </a>
+        </div>
+
+        <!-- Scannable Quick-Jump Anchor Nav -->
+        <nav aria-label="On this page" class="mt-7 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-5 text-xs font-semibold text-slate-600">
+          <span class="mr-1 uppercase tracking-wider text-slate-400">Jump to:</span>
+          <a href="#classes" class="rounded-lg bg-slate-100 px-2.5 py-1.5 transition-colors hover:bg-blue-50 hover:text-blue-700">Classes (9th–12th)</a>
+          <a href="#boards" class="rounded-lg bg-slate-100 px-2.5 py-1.5 transition-colors hover:bg-blue-50 hover:text-blue-700">All 9 BISE Boards</a>
+          <a href="#subjects" class="rounded-lg bg-slate-100 px-2.5 py-1.5 transition-colors hover:bg-blue-50 hover:text-blue-700">Subjects</a>
+          <a href="#paper-types" class="rounded-lg bg-slate-100 px-2.5 py-1.5 transition-colors hover:bg-blue-50 hover:text-blue-700">Paper Types</a>
+          <a href="#how-to-use" class="rounded-lg bg-slate-100 px-2.5 py-1.5 transition-colors hover:bg-blue-50 hover:text-blue-700">Study Method</a>
+          <a href="#faq" class="rounded-lg bg-slate-100 px-2.5 py-1.5 transition-colors hover:bg-blue-50 hover:text-blue-700">FAQs</a>
+        </nav>
+      </div>
+
+      <!-- At-a-Glance Fact Strip (Great for Users & AI Extraction) -->
+      <dl class="mt-10 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02]">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Regional Coverage</dt>
+          <dd class="mt-1 text-lg font-extrabold text-slate-950">All 9 Punjab BISE Boards</dd>
+          <p class="mt-0.5 text-xs text-slate-600">Lahore, Gujranwala, Rawalpindi, Faisalabad, Multan, Sargodha, Bahawalpur, DG Khan &amp; Sahiwal.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02]">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Exam Levels Covered</dt>
+          <dd class="mt-1 text-lg font-extrabold text-slate-950">SSC (9th–10th) &amp; HSSC (11th–12th)</dd>
+          <p class="mt-0.5 text-xs text-slate-600">Covers Science, Arts, FSc, ICS, ICom, FA, and compulsory subjects.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02]">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Paper Formats</dt>
+          <dd class="mt-1 text-lg font-extrabold text-slate-950">Annual, 2nd Annual &amp; Model</dd>
+          <p class="mt-0.5 text-xs text-slate-600">Includes Objective (MCQs) &amp; Subjective papers with Group I / II context.</p>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================
+       CLASS DIRECTORY
+       ============================ -->
+  <section id="classes" class="mx-auto max-w-6xl px-4 py-14">
+    <div class="mb-8 max-w-3xl border-b border-slate-200 pb-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+        Step 1 — Choose your examination level
+      </p>
+      <h2 class="mt-2 text-2xl font-extrabold text-slate-950 md:text-3xl">
+        Punjab Board Past Papers by Class
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        Select your class to browse Punjab Board question papers. Class 9 and
+        Class 10 make up <strong>Matric (SSC)</strong>, while 1st Year and 2nd Year
+        make up <strong>Intermediate (HSSC)</strong>.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {classes.map((item) => (
+        <a
+          href={localUrl(`past-papers/punjab/class-${item.level}/`)}
+          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/30 hover:shadow-md hover:shadow-blue-950/5"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+                  {item.exam}
+                </p>
+                <h3 class="mt-1 text-xl font-extrabold leading-tight text-slate-950 transition-colors group-hover:text-blue-700">
+                  {item.name}
+                </h3>
+                <p class="mt-0.5 text-xs font-medium text-slate-500">
+                  {item.alternative}
+                </p>
+              </div>
+
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-extrabold text-blue-700 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+                {item.number}
+              </span>
+            </div>
+
+            <div class="mt-3 inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+              {item.streams}
+            </div>
+
+            <p class="mt-3 text-sm leading-6 text-slate-600">
+              {item.description}
+            </p>
+          </div>
+
+          <div class="mt-5 border-t border-slate-100 pt-3">
+            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">
+              Open {item.name} papers
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Clean Semantic Summary Table (Boosts Featured Snippets & AI Mode Parsing) -->
+    <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div class="border-b border-slate-200 bg-slate-50 px-5 py-3.5">
+        <h3 class="text-sm font-bold text-slate-900">
+          Quick Class &amp; Exam Level Comparison (Punjab BISE)
+        </h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-slate-200 bg-slate-50/70 text-xs font-bold uppercase tracking-wider text-slate-600">
+            <tr>
+              <th scope="col" class="px-5 py-3">Class</th>
+              <th scope="col" class="px-5 py-3">Official Exam</th>
+              <th scope="col" class="px-5 py-3">Common Name</th>
+              <th scope="col" class="px-5 py-3">Study Groups</th>
+              <th scope="col" class="px-5 py-3">Directory Link</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            {classes.map((item) => (
+              <tr class="hover:bg-slate-50/80">
+                <td class="px-5 py-3 font-bold text-slate-900">{item.name}</td>
+                <td class="px-5 py-3">{item.exam}</td>
+                <td class="px-5 py-3">{item.alternative}</td>
+                <td class="px-5 py-3">{item.streams}</td>
+                <td class="px-5 py-3">
+                  <a
+                    href={localUrl(`past-papers/punjab/class-${item.level}/`)}
+                    class="font-bold text-blue-700 hover:underline"
+                  >
+                    View Papers →
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       QUICK FINDER
+       ============================ -->
+  <section class="mx-auto max-w-6xl px-4 pb-14">
+    <div class="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white shadow-lg md:p-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-300">
+          Fast class jump
+        </p>
+        <h2 class="mt-2 text-2xl font-extrabold text-white">
+          Go directly to your Punjab Board papers
+        </h2>
+        <p class="mt-2 text-sm leading-6 text-slate-300">
+          Tap a class below or use the selector to open that class collection immediately.
+        </p>
+      </div>
+
+      <!-- 1-Tap Quick Pills (No JS Required) -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        {classes.map((item) => (
+          <a
+            href={localUrl(`past-papers/punjab/class-${item.level}/`)}
+            class="rounded-xl border border-slate-700 bg-slate-800/90 px-4 py-2 text-xs font-bold text-slate-100 transition-colors hover:border-blue-400 hover:bg-blue-600 hover:text-white"
+          >
+            {item.name} ({item.exam})
+          </a>
+        ))}
+      </div>
+
+      <form id="punjab-paper-finder" data-base={base} class="mt-6 grid max-w-2xl gap-3 sm:grid-cols-[1fr_auto]">
+        <div>
+          <label for="punjab-class" class="mb-2 block text-sm font-semibold text-slate-200">
+            Or select from list
+          </label>
+          <select
+            id="punjab-class"
+            required
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition-colors hover:border-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/30"
+          >
+            <option value="">Choose Class 9, 10, 11 or 12</option>
+            {classes.map((item) => (
+              <option value={item.level}>{item.name} — {item.exam}</option>
+            ))}
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition-colors hover:bg-blue-500 sm:w-auto"
+          >
+            Find Papers
+          </button>
+        </div>
+      </form>
+
+      <p id="punjab-finder-error" role="alert" class="mt-3 hidden text-sm font-semibold text-amber-300">
+        Please select your class first.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================
+       ALL NINE BOARDS + DISTRICT LOOKUP
+       ============================ -->
+  <section id="boards" class="border-y border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="mb-8 flex flex-col justify-between gap-5 border-b border-slate-200 pb-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+            Step 2 — Check your BISE &amp; District
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold text-slate-950 md:text-3xl">
+            All 9 Punjab Boards &amp; Covered Districts
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Your Punjab BISE board depends on your school or college district.
+            Type your city or district name (for example, <em>Sialkot</em>, <em>Kasur</em>, or <em>Okara</em>) to locate your board instantly.
+          </p>
+        </div>
+
+        <!-- Progressive-Enhancement District Filter -->
+        <div class="w-full lg:w-80">
+          <label for="board-district-filter" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+            Filter by board or district
+          </label>
+          <input
+            id="board-district-filter"
+            type="search"
+            placeholder="e.g. Sialkot, Kasur, Jhang..."
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
+          />
+        </div>
+      </div>
+
+      <div id="boards-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {boards.map((board) => (
+          <article
+            data-board-card
+            data-search={`${board.name} ${board.city} ${board.abbreviation} ${board.districts}`.toLowerCase()}
+            class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02]"
+          >
+            <div>
+              <div class="flex items-start gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xs font-extrabold tracking-wider text-blue-700 ring-1 ring-blue-100">
+                  {board.abbreviation}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-bold leading-snug text-slate-950">
+                    {board.name}
+                  </h3>
+                  <p class="mt-0.5 text-xs font-medium text-slate-500">
+                    {board.city}, Punjab
+                  </p>
+                </div>
+              </div>
+
+              <p class="mt-3.5 text-sm leading-6 text-slate-600">
+                {board.description}
+              </p>
+            </div>
+
+            <div class="mt-4 border-t border-slate-100 pt-3">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Districts Covered
+              </p>
+              <p class="mt-1 text-xs font-semibold leading-5 text-slate-700">
+                {board.districts}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="boards-empty" class="mt-6 hidden rounded-xl border border-slate-200 bg-white p-5 text-center text-sm font-medium text-slate-600">
+        No Punjab BISE board matched that district name. Try checking the spelling or clearing the filter.
+      </p>
+
+      <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 class="font-bold text-slate-900">
+          Official confirmation of Punjab boards
+        </h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          The Punjab Higher Education Department lists these nine Boards of
+          Intermediate and Secondary Education under its provincial network.
+          Check the department's official portal for board-level notifications.
+        </p>
+        <a
+          href="https://hed.punjab.gov.pk/boards"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-3 inline-flex items-center gap-1.5 rounded-lg text-sm font-bold text-blue-700 transition-colors hover:text-blue-900 hover:underline"
+        >
+          Punjab Higher Education Department — Official Boards Directory
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       SUBJECT DIRECTORY
+       ============================ -->
+  <section id="subjects" class="mx-auto max-w-6xl px-4 py-14">
+    <div class="mb-8 max-w-3xl border-b border-slate-200 pb-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+        Subject-wise preparation
+      </p>
+      <h2 class="mt-2 text-2xl font-extrabold text-slate-950 md:text-3xl">
+        Punjab Board Subject-Wise Past Papers
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        Find past papers across science, language, compulsory, and elective
+        subjects. Available subjects vary by class, study group (Science, Arts,
+        FSc, ICS, ICom, FA), and your board's active syllabus.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {subjects.map((group) => (
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02]">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-950">
+              {group.title}
+            </h3>
+            <span class={`rounded-full border px-2 py-0.5 text-[11px] font-bold ${group.accent}`}>
+              {group.items.length}
+            </span>
+          </div>
+          <ul class="mt-4 space-y-2.5">
+            {group.items.map((subject) => (
+              <li class="flex items-start gap-2 text-sm text-slate-700">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" aria-hidden="true"></span>
+                <span>{subject}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-5 text-xs leading-5 text-slate-500">
+      Note: Subject availability depends on the specific class level and Punjab BISE board collection.
+    </p>
+  </section>
+
+  <!-- ============================
+       PAPER TYPES
+       ============================ -->
+  <section id="paper-types" class="border-y border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="mb-8 max-w-3xl border-b border-slate-200 pb-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+          Know what you are downloading
+        </p>
+        <h2 class="mt-2 text-2xl font-extrabold text-slate-950 md:text-3xl">
+          Types of Punjab Board Examination Papers
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+          Always check the session and document type before using a paper for
+          exam practice so you match your preparation to the right format.
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        {paperTypes.map((paper) => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02]">
+            <span class="inline-block rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700">
+              {paper.badge}
+            </span>
+            <h3 class="mt-3 text-lg font-bold text-slate-950">
+              {paper.title}
+            </h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">
+              {paper.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       UNIQUE STUDY GUIDANCE
+       ============================ -->
+  <section id="how-to-use" class="mx-auto max-w-6xl px-4 py-14">
+    <div class="mb-8 max-w-3xl border-b border-slate-200 pb-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+        Practical examination guidance
+      </p>
+      <h2 class="mt-2 text-2xl font-extrabold text-slate-950 md:text-3xl">
+        How to Use Punjab Board Past Papers Effectively
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        Solving previous papers works best with timed practice rather than
+        memorizing old answers. Follow these five steps to turn past papers
+        into measurable exam readiness.
+      </p>
+    </div>
+
+    <div class="grid gap-3">
+      {guidanceSteps.map((step, index) => (
+        <article class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-extrabold text-blue-700 ring-1 ring-blue-100">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div class="min-w-0">
+            <h3 class="font-bold leading-snug text-slate-950">
+              {step.title}
+            </h3>
+            <p class="mt-1 text-sm leading-6 text-slate-600">
+              {step.description}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================
+       ACCURACY / TRANSPARENCY
+       ============================ -->
+  <section class="border-y border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="mb-8 max-w-3xl border-b border-slate-200 pb-5">
+        <h2 class="text-2xl font-extrabold text-slate-950">
+          How to Verify a Punjab Board Past Paper
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+          Before relying on any question paper, confirm these six details on the document:
+        </p>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2">
+        {verificationChecks.map((item) => (
+          <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+              </svg>
+            </span>
+            <span class="text-sm font-semibold text-slate-700">{item}</span>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-6 max-w-3xl rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+        <strong>Independent Platform Notice:</strong> TaleemMarkaz is an
+        independent educational resource platform and is not affiliated with or
+        operated by the Punjab Higher Education Department or any BISE board.
+        Always verify official exam dates, fees, and policy updates directly
+        with your relevant board.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================
+       RELATED RESOURCES
+       ============================ -->
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <div class="mb-8 max-w-3xl border-b border-slate-200 pb-5">
+      <h2 class="text-2xl font-extrabold text-slate-950">
+        More Punjab Board Study Resources
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        Pair your past-paper practice with chapter weightage schemes and class-wise study notes.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <a
+        href={localUrl('pairing-schemes/')}
+        class="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-blue-400 hover:bg-blue-50/30 hover:shadow-sm"
+      >
+        <h3 class="font-bold text-slate-950 transition-colors group-hover:text-blue-700">
+          Punjab Board Pairing Schemes
+        </h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          Explore subject-wise chapter pairing and MCQ/short/long question distribution guides.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">
+          Explore pairing schemes
+          <span aria-hidden="true">→</span>
+        </span>
+      </a>
+
+      <a
+        href={localUrl('board/punjab/')}
+        class="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-blue-400 hover:bg-blue-50/30 hover:shadow-sm"
+      >
+        <h3 class="font-bold text-slate-950 transition-colors group-hover:text-blue-700">
+          Punjab Board Study Resources
+        </h3>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          Visit the wider Punjab education hub for notes, date sheets, and exam resources.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">
+          Explore Punjab resources
+          <span aria-hidden="true">→</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <div id="faq">
+    <FAQSection
+      title="Punjab Board Past Papers – Frequently Asked Questions"
+      subtitle="Clear answers about Punjab BISE boards, districts, Matric, Intermediate, and exam sessions."
+      faqs={faqs}
+    />
+  </div>
+
+  <script>
+    function initPunjabPage() {
+      const finder = document.getElementById('punjab-paper-finder');
+      const select = document.getElementById('punjab-class');
+      const error = document.getElementById('punjab-finder-error');
+
+      if (finder && select instanceof HTMLSelectElement) {
+        finder.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const selectedClass = select.value;
+
+          if (!selectedClass) {
+            error?.classList.remove('hidden');
+            select.focus();
+            return;
+          }
+
+          error?.classList.add('hidden');
+          const base = finder.dataset.base || '/';
+          window.location.href = `${base}past-papers/punjab/class-${selectedClass}/`;
+        });
+      }
+
+      const filterInput = document.getElementById('board-district-filter');
+      const boardCards = document.querySelectorAll('[data-board-card]');
+      const emptyState = document.getElementById('boards-empty');
+
+      if (filterInput instanceof HTMLInputElement && boardCards.length > 0) {
+        filterInput.addEventListener('input', () => {
+          const query = filterInput.value.trim().toLowerCase();
+          let visibleCount = 0;
+
+          boardCards.forEach((card) => {
+            const haystack = card.getAttribute('data-search') || '';
+            const matches = !query || haystack.includes(query);
+            card.classList.toggle('hidden', !matches);
+            if (matches) visibleCount++;
+          });
+
+          emptyState?.classList.toggle('hidden', visibleCount > 0);
+        });
+      }
+    }
+
+    initPunjabPage();
+    document.addEventListener('astro:page-load', initPunjabPage);
+  </script>
+</Layout>

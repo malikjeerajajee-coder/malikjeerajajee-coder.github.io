@@ -1,0 +1,495 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const sscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Studies',
+  'General Science',
+  'General Mathematics',
+  'Civics',
+  'Economics',
+  'Geography',
+  'Islamic History',
+  'Islamic Studies',
+  'Arabic',
+  'Persian',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Home Economics',
+  'Health and Physical Education',
+  'Commercial Geography',
+  'Art and Model Drawing',
+  'Ethics'
+];
+
+const hsscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'Statistics',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Economics',
+  'Civics',
+  'Sociology',
+  'Psychology',
+  'Education',
+  'Geography',
+  'General History',
+  'Islamic History',
+  'Islamic Studies',
+  'Philosophy',
+  'Logic',
+  'Sindhi Elective',
+  'Arabic',
+  'Persian',
+  'English Literature',
+  'Urdu Literature',
+  'Fine Arts',
+  'Home Economics',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Health and Physical Education'
+];
+
+const board = {
+  pagePath: '/past-papers/sindh/hyderabad/',
+  shortName: 'BISE Hyderabad',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE Hyderabad Past Papers – Class 9, 10, 1st Year and 2nd Year',
+  schemaDescription:
+    'Browse BISE Hyderabad past papers for Class 9, 10, 1st Year (XI) and 2nd Year (XII) across Hyderabad, Jamshoro, Matiari, Tando Allahyar, Tando Muhammad Khan, Badin, Thatta, Sujawal, and Dadu.',
+  classListName: 'BISE Hyderabad past papers by class',
+
+  seo: {
+    title: 'BISE Hyderabad Past Papers PDF | Class 9, 10, 1st & 2nd Year (BISEH)',
+    description:
+      'Browse BISE Hyderabad past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Hyderabad, Jamshoro, Matiari, Badin, Thatta, Sujawal, Tando Allahyar, TMK & Dadu.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Sindh', url: '/past-papers/sindh/' },
+    { name: 'Hyderabad Board', url: '/past-papers/sindh/hyderabad/' }
+  ],
+
+  hero: {
+    badge: 'BISE Hyderabad • Lower Sindh',
+    h1Title: 'BISE Hyderabad Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Hyderabad Board previous examination papers for Matric (SSC Part I &amp; II) and Intermediate (HSC Part I &amp; II) candidates across <strong>nine Lower Sindh districts</strong>—Hyderabad, Jamshoro, Matiari, Tando Allahyar, Tando Muhammad Khan, Badin, Thatta, Sujawal, and Dadu. Practise MCQs, short answers, and descriptive questions aligned with <strong>Sindh Textbook Board (Jamshoro)</strong> curricula.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Sindhi, Accounting, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Jurisdiction', value: '9 Lower Sindh Districts' },
+    { label: 'Curriculum', value: 'STBB (Jamshoro)' },
+    { label: 'Established', value: '1961 (Latifabad Unit 8)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 Sindhi', class: 10, subject: 'Sindhi' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '1st Year Accounting', class: 11, subject: 'Principles of Accounting' }
+  ],
+
+  intro: {
+    eyebrow: 'Lower Sindh Study Resources',
+    heading: 'BISE Hyderabad Past Papers by Class & Subject',
+    summary:
+      'Established in 1961 and headquartered in Latifabad Unit No. 8, Hyderabad, BISE Hyderabad conducts both Matric (SSC) and Intermediate (HSC) examinations across Lower Sindh under the Sindh Textbook Board (STBB) syllabus. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: '9 Lower Sindh districts covered',
+        description:
+          'Covers candidates across Hyderabad, Jamshoro, Matiari, Tando Allahyar, Tando Muhammad Khan, Badin, Thatta, Sujawal, and most of Dadu.'
+      },
+      {
+        title: 'Both SSC & HSC under one board',
+        description:
+          'Unlike Karachi (which splits BSEK and BIEK), BISE Hyderabad conducts all four classes—Class 9, 10, 11 (1st Year), and 12 (2nd Year).'
+      },
+      {
+        title: 'STBB Jamshoro & multi-medium aligned',
+        description:
+          'Supports Science, General, Pre-Medical, Pre-Engineering, Computer Science, Commerce, Humanities, and Sindhi/Urdu/English language papers.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9 (IX)',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 Hyderabad Board Past Papers',
+      description:
+        'Browse 9th class BISE Hyderabad past papers for SSC Part I. Practise Science Group and General Group MCQs, short answers, and descriptive questions based on Sindh Textbook Board (STBB) books.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Islamiyat'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE Hyderabad.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10 (X)',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 Hyderabad Board Past Papers',
+      description:
+        'Explore 10th class Hyderabad Board past papers for SSC Part II, covering Science and General Group theory papers alongside practical exam preparation.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Pakistan Studies'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE Hyderabad.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: '1st Year (XI)',
+      alternate: 'Class 11',
+      level: 'HSC Part I',
+      heading: '1st Year (Class 11) Hyderabad Board Past Papers',
+      description:
+        'Browse 1st Year BISE Hyderabad past papers for HSC Part I across Pre-Medical, Pre-Engineering, Science General (Computer Science), Commerce, and Humanities.',
+      compulsory: ['English', 'Urdu', 'Islamiyat'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE Hyderabad.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: '2nd Year (XII)',
+      alternate: 'Class 12',
+      level: 'HSC Part II',
+      heading: '2nd Year (Class 12) Hyderabad Board Past Papers',
+      description:
+        'Find 2nd Year Hyderabad Board past papers for HSC Part II. Open your subject archive to practise objective MCQs, numericals, accounting problems, and essays.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE Hyderabad.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Lower Sindh Jurisdiction',
+    heading: 'About BISE Hyderabad',
+    paragraphsHtml: [
+      'Formed in <strong>1961</strong> under the West Pakistan Intermediate and Secondary Education Ordinance (with Dr. G. A. Jafri as its founding chairman), the Board of Intermediate and Secondary Education (BISE) Hyderabad is one of Sindh’s oldest and largest examination boards.',
+      'Headquartered in <strong>Latifabad Unit No. 8, Hyderabad</strong>, BISE Hyderabad originally covered almost all of interior Sindh before regional boards were bifurcated for Mirpurkhas (1973), Sukkur (1979), Larkana (1995), and Shaheed Benazirabad (2015). Today, BISE Hyderabad conducts SSC and HSC exams across <strong>nine districts</strong>: Hyderabad, Jamshoro, Matiari, Tando Allahyar, Tando Muhammad Khan, Badin, Thatta, Sujawal, and most of Dadu.',
+      'BISE Hyderabad publishes results primarily as downloadable <strong>Gazette PDFs</strong> and seat-number lookups inside the Important Updates section on <strong>biseh.edu.pk</strong>, declaring Matric (Science &amp; General) and Intermediate (Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Home Economics) groups in phases.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, Hyderabad' },
+      { label: 'Established', value: '1961' },
+      { label: 'Headquarters', value: 'Latifabad Unit No. 8, Hyderabad, Sindh' },
+      { label: 'Helpline', value: '022-9260277 / 022-9260278 • info@biseh.edu.pk' },
+      { label: 'Official website', value: 'biseh.edu.pk' }
+    ],
+    table: {
+      title: 'Districts & Talukas Covered Under BISE Hyderabad',
+      subtitle: 'All nine districts cover both Matric (SSC 9th–10th) and Intermediate (HSC 11th–12th) examinations.',
+      badge: '9 Districts',
+      columns: {
+        col1: 'District',
+        col2: 'Talukas & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Hyderabad',
+          badge: 'HQ',
+          area: 'Hyderabad City, Latifabad, Qasimabad, Hyderabad Rural',
+          note: 'Board HQ at Latifabad Unit No. 8; covers all four Hyderabad talukas across SSC & HSC.'
+        },
+        {
+          name: 'Jamshoro',
+          badge: null,
+          area: 'Kotri, Sehwan Sharif, Thano Bula Khan, Manjhand',
+          note: 'Full SSC & HSC affiliation across Jamshoro District (home to Sindh Textbook Board, Jamshoro).'
+        },
+        {
+          name: 'Matiari',
+          badge: null,
+          area: 'Matiari, Hala, Saeedabad',
+          note: 'Full SSC & HSC affiliation across all three Matiari talukas.'
+        },
+        {
+          name: 'Tando Allahyar',
+          badge: null,
+          area: 'Tando Allahyar, Chamber, Jhando Mari',
+          note: 'Full SSC & HSC affiliation across all three Tando Allahyar talukas.'
+        },
+        {
+          name: 'Tando Muhammad Khan',
+          badge: null,
+          area: 'Tando Muhammad Khan, Tando Ghulam Hyder, Bulri Shah Karim',
+          note: 'Full SSC & HSC affiliation across all three talukas.'
+        },
+        {
+          name: 'Badin',
+          badge: null,
+          area: 'Badin, Matli, Talhar, Tando Bago, Shaheed Fazil Rahu (Golarchi)',
+          note: 'Full SSC & HSC affiliation across all five Badin talukas.'
+        },
+        {
+          name: 'Thatta',
+          badge: null,
+          area: 'Thatta, Mirpur Sakro, Ghorabari, Keti Bunder',
+          note: 'Full SSC & HSC affiliation across coastal and delta talukas of Thatta.'
+        },
+        {
+          name: 'Sujawal',
+          badge: null,
+          area: 'Sujawal, Mirpur Bathoro, Jati, Shah Bunder, Kharo Chan',
+          note: 'Carved out of Thatta District; schools and colleges examine directly under BISE Hyderabad.'
+        },
+        {
+          name: 'Dadu',
+          badge: 'Check Admit Card',
+          area: 'Dadu, Johi, Khairpur Nathan Shah, Mehar',
+          note: 'Most of Dadu District examines under BISE Hyderabad (confirm BISEH vs. BISE SBA/Larkana on your seat-number slip).'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Historical Jurisdiction Update',
+    title: 'BISE Hyderabad vs. Mirpurkhas & Shaheed Benazirabad (Nawabshah)',
+    body: 'If you are looking at older Sindh board lists, keep in mind that Sanghar, Mirpurkhas, Tharparkar, and Umerkot examine under BISE Mirpurkhas (or Sanghar under BISE Shaheed Benazirabad alongside Nawabshah and Naushahro Feroze). BISE Hyderabad currently covers Hyderabad, Jamshoro, Matiari, Tando Allahyar, Tando Muhammad Khan, Badin, Thatta, Sujawal, and most of Dadu.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & STBB Curriculum',
+    heading: 'BISE Hyderabad Paper Structure, Passing Marks & Practicals',
+    subtitle:
+      'Understand how Section A/B/C splits, STBB textbooks, and practical assessments work in BISE Hyderabad exams.',
+    cards: [
+      {
+        title: 'Section A (MCQs), Section B (Short) & Section C (Descriptive)',
+        description:
+          'BISE Hyderabad theory papers combine Section A (Objective Multiple Choice Questions), Section B (Short-Answer Questions and numericals), and Section C (Detailed/Descriptive Questions) aligned with Sindh Universities & Boards guidelines.'
+      },
+      {
+        title: 'SSC 1,100 Marks & 33% Passing Standard',
+        description:
+          'Recent BISE Hyderabad SSC results are calculated out of 1,100 total marks across Part I and Part II with a 33% subject pass threshold, graded from A-1 (80%+) down to E.'
+      },
+      {
+        title: 'Sindh Textbook Board (STBB Jamshoro) Alignment',
+        description:
+          'Questions and Science/Computer practicals in English, Urdu, and Sindhi mediums are drawn directly from Sindh Textbook Board (STBB) Jamshoro textbooks.'
+      },
+      {
+        title: 'Group-by-Group Annual & Supply Exams',
+        description:
+          'BISE Hyderabad conducts SSC exams in spring followed by HSC exams, declaring results group-by-group (Science, General, Medical, Pre-Engineering, Computer Science, Commerce, and Home Economics) via Gazette PDFs.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use Hyderabad Board Past Papers Effectively',
+    intro:
+      'Combine BISE Hyderabad past 5–10 year papers with Sindh Textbook Board (Jamshoro) textbooks to build speed on MCQs and precision on short and descriptive answers.',
+    steps: [
+      {
+        title: 'Practise Section A MCQs directly from STBB textbooks',
+        text: 'BISE Hyderabad objective MCQs frequently test definitions, formulas, dates, and chapter-end exercises from Sindh Textbook Board books—read every chapter thoroughly before testing yourself.'
+      },
+      {
+        title: 'Drill Section B short answers & numericals',
+        text: 'In Physics, Chemistry, Biology, Mathematics, and Principles of Accounting, practise concise short answers, balanced equations, and step-wise numericals under timed conditions.'
+      },
+      {
+        title: 'Don’t neglect Sindhi, Urdu, Islamiyat & Pakistan Studies',
+        text: 'Consistent high scores in compulsory papers—especially Sindhi (Salees/Normal) and English—push your aggregate out of 1,100 into the A-1 bracket.'
+      },
+      {
+        title: 'Prepare Science & Computer practical journals early',
+        text: 'Review practical procedures, circuit/microscope diagrams, titrations, and viva questions ahead of the post-theory practical schedule.'
+      },
+      {
+        title: 'Compare with BSEK/BIEK or Sukkur papers only as extras',
+        text: 'Other Sindh boards share STBB curricula and are useful extra drills, but always prioritise BISE Hyderabad’s own past papers first.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Using Punjab (PCTB) or FBISE past papers for BISE Hyderabad',
+        text: 'BISE Hyderabad follows Sindh Textbook Board (Jamshoro) editions and Sindh marking patterns—Punjab or Federal Board papers have different chapter content and weightage.'
+      },
+      {
+        title: 'Ignoring Sindhi compulsory preparation',
+        text: 'Many Science and Pre-Medical students lose easy A-1 aggregate marks by leaving Sindhi, Islamiyat, or Pakistan Studies until the last day.'
+      },
+      {
+        title: 'Relying on typo-filled solved guides without textbook checks',
+        text: 'Verify numerical calculations, chemical equations, and MCQ keys in commercial five-year books directly against your official STBB textbook.'
+      },
+      {
+        title: 'Waiting for a single unified result portal',
+        text: 'BISE Hyderabad publishes results group-by-group as Gazette PDFs in the Important Updates box on biseh.edu.pk—always keep your exact seat number and group name handy.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE Hyderabad Official Website & Gazette Portals',
+    intro:
+      'Consult BISE Hyderabad’s official portal for verified date sheets, seat-number slips, Gazette PDF results, position holder lists, and board notifications.',
+    links: [
+      {
+        title: 'BISE Hyderabad Official Website (BISEH)',
+        description: 'Official portal for SSC & HSC Gazette PDFs, Important Updates, notifications, and board contacts.',
+        url: 'https://www.biseh.edu.pk/'
+      },
+      {
+        title: 'Sindh Textbook Board (Jamshoro) Reference',
+        description: 'Provincial textbook authority publishing the official curricula used across BISE Hyderabad.',
+        url: 'https://stbb.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Sindh Board Past Papers',
+    subtitle: 'Browse neighbouring Sindh BISE directories including Karachi (BSEK/BIEK), Sukkur, Larkana, and Mirpurkhas.',
+    links: [
+      {
+        title: 'All Sindh Boards',
+        desc: 'Browse past papers across all secondary and intermediate boards in Sindh.',
+        url: '/past-papers/sindh/'
+      },
+      {
+        title: 'BSEK Karachi (9th & 10th)',
+        desc: 'Explore Karachi Matric Science and General Group past papers.',
+        url: '/past-papers/sindh/bsek/'
+      },
+      {
+        title: 'BIEK Karachi (11th & 12th)',
+        desc: 'Explore Karachi Intermediate Science, Commerce & Humanities papers.',
+        url: '/past-papers/sindh/biek/'
+      },
+      {
+        title: 'Sukkur Board Past Papers',
+        desc: 'Browse BISE Sukkur archives for Sukkur, Khairpur & Ghotki.',
+        url: '/past-papers/sindh/sukkur/'
+      },
+      {
+        title: 'Mirpurkhas Board Past Papers',
+        desc: 'Explore BISE Mirpurkhas past papers for Mirpurkhas, Umerkot & Tharparkar.',
+        url: '/past-papers/sindh/mirpurkhas/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE Hyderabad. Examination schedules, paper patterns, passing rules, and result procedures may change. Always verify critical information on biseh.edu.pk.',
+
+  faqs: {
+    title: 'Hyderabad Board Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BISE Hyderabad’s 9 districts, Matric & Intermediate classes, STBB syllabus, and Gazette PDF results.',
+    items: [
+      {
+        q: 'Which districts come under BISE Hyderabad?',
+        a: 'BISE Hyderabad covers nine districts in Lower Sindh: Hyderabad, Jamshoro, Matiari, Tando Allahyar, Tando Muhammad Khan, Badin, Thatta, Sujawal, and most of Dadu.'
+      },
+      {
+        q: 'Does BISE Hyderabad conduct both Matric (9th–10th) and Intermediate (11th–12th)?',
+        a: 'Yes. Unlike Karachi (which splits BSEK and BIEK), BISE Hyderabad conducts all four classes: SSC Part I (9th), SSC Part II (10th), HSC Part I (11th / 1st Year), and HSC Part II (12th / 2nd Year).'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE Hyderabad past papers?',
+        a: 'Select Class 9 (IX) or Class 10 (X) from the directory on this page and open your subject archive. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year (XI) and 2nd Year (XII) Hyderabad Board past papers available?',
+        a: 'Yes. Open 1st Year (XI) or 2nd Year (XII) to browse compulsory papers and Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities electives.'
+      },
+      {
+        q: 'When was BISE Hyderabad established and where is its office?',
+        a: 'BISE Hyderabad was established in 1961 under the West Pakistan Intermediate and Secondary Education Ordinance. Its headquarters is located in Latifabad Unit No. 8, Hyderabad.'
+      },
+      {
+        q: 'Does Sujawal fall under BISE Hyderabad?',
+        a: 'Yes. Sujawal District (carved out of Thatta District) examines directly under BISE Hyderabad for both SSC and HSC examinations.'
+      },
+      {
+        q: 'How can I check official BISE Hyderabad results and date sheets?',
+        a: 'Visit BISE Hyderabad\'s official website at biseh.edu.pk and check the Important Updates section, where the board publishes official date sheets and group-wise Gazette PDFs searched by seat number. You can also contact the exchange at 022-9260277 / 022-9260278.'
+      },
+      {
+        q: 'Which textbooks does BISE Hyderabad follow?',
+        a: 'BISE Hyderabad follows textbooks published by the Sindh Textbook Board (STBB), Jamshoro, across English, Urdu, and Sindhi mediums.'
+      },
+      {
+        q: 'Can I use Karachi (BSEK/BIEK) or Sukkur Board past papers for BISE Hyderabad practice?',
+        a: 'Yes, as supplementary practice since Sindh boards share Sindh Textbook Board curricula—just prioritise BISE Hyderabad\'s own past papers first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE Hyderabad?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Hyderabad. Always verify official admissions, date sheets, and results on biseh.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Sindh Board Past Papers',
+    description: 'Browse previous examination papers for other Sindh boards or the full Pakistan board directory.',
+    primaryText: 'Explore Sindh Boards',
+    primaryPath: 'past-papers/sindh/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://www.biseh.edu.pk/#organization',
+    name: 'Board of Intermediate and Secondary Education, Hyderabad',
+    alternateName: ['BISE Hyderabad', 'BISEH'],
+    foundingDate: '1961',
+    telephone: '+92-22-9260277',
+    email: 'info@biseh.edu.pk',
+    url: 'https://www.biseh.edu.pk/',
+    sameAs: ['https://www.biseh.edu.pk/'],
+    streetAddress: 'Latifabad Unit No. 8',
+    locality: 'Hyderabad',
+    region: 'Sindh'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

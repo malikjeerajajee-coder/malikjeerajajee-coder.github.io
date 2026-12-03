@@ -1,0 +1,539 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-9-urdu/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F.pdf';
+
+const faqs = [
+  { q: 'What is the total marks of the Class 9 Urdu paper in 2027?', a: 'The Class 9 Urdu Lazmi paper carries 75 marks: 15 objective marks and 60 subjective marks.' },
+  { q: 'How much time is allowed for the Urdu paper?', a: 'The total examination duration is 2 hours and 30 minutes. The objective portion has 20 minutes, while the subjective portion has 2 hours and 10 minutes.' },
+  { q: 'How many MCQs are included in the Class 9 Urdu paper?', a: 'There are 15 MCQs. Ten come from the textbook (7 prose, 2 nazm, 1 ghazal) and five from Urdu grammar.' },
+  { q: 'How many Urdu lessons are deleted for the 2027 examination?', a: 'Six complete lessons have been excluded under the PECTAA smart syllabus, leaving 14 lessons for examination preparation.' },
+  { q: 'Are author and poet introductions included in the Urdu examination?', a: 'No. PECTAA has explicitly stated that no examination question will be asked from the introductions (تعارف) of authors and poets.' },
+  { q: 'How many marks are allocated to poetry explanation?', a: 'Q.2 carries 10 marks. Students explain three nazm extracts (out of four) and two ghazal extracts (out of three).' },
+  { q: 'How many short questions must students attempt?', a: 'Eight short questions are provided in Q.4, and students must attempt any five. Each question carries two marks.' },
+  { q: 'Are applications and letters both included?', a: 'Yes. Q.7 offers a choice between an application and a letter. The question carries 10 marks.' },
+  { q: 'Is the 2027 Urdu pairing scheme the same for all Punjab Boards?', a: 'PECTAA has notified the Grade 9 scheme for implementation across Punjab, including Lahore, Gujranwala, Rawalpindi, Faisalabad, Multan, Sargodha, Sahiwal, Bahawalpur and Dera Ghazi Khan boards.' },
+  { q: 'Where can students download the official Class 9 Urdu pairing scheme 2027?', a: 'Students can view or download the official PECTAA Notification No. PECTAA/C&C Unit/2026/1238 using the PDF viewer and download links on this page.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 9 English', slug: 'class-9-english', description: 'English paper pattern and deleted units.' },
+  { name: 'Class 9 Mathematics', slug: 'class-9-mathematics', description: 'Mathematics chapter-wise marks distribution.' },
+  { name: 'Class 9 Physics', slug: 'class-9-physics', description: 'Physics question distribution and preparation.' },
+  { name: 'Class 9 Chemistry', slug: 'class-9-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 9 Biology', slug: 'class-9-biology', description: 'Biology paper pattern and syllabus guidance.' },
+  { name: 'Class 9 Islamiat', slug: 'class-9-islamic-studies', description: 'Islamiat examination preparation.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 9 Urdu Pairing Scheme 2027 Punjab Board',
+      description: 'Download Class 9 Urdu Pairing Scheme 2027 Punjab Board. Check the official 75-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: {
+        '@type': 'Person',
+        name: 'Ms. Ayesha Rehman',
+        jobTitle: 'Urdu Language Specialist',
+        alumniOf: 'Quaid-i-Azam University',
+        url: 'https://taleemmarkaz.com/authors/'
+      },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: 'Class 9 Urdu Pairing Scheme 2027' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' },
+        { '@type': 'ListItem', position: 3, name: 'Class 9 Urdu', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Class 9 Urdu Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Download Class 9 Urdu Pairing Scheme 2027 Punjab Board. Check the official 75-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <style is:global>
+    /* ========================================
+       URDU FONT (GULZAR) — applied globally
+       ======================================== */
+    .font-urdu,
+    .font-urdu * {
+      font-family: 'Gulzar', serif !important;
+    }
+    .font-urdu {
+      line-height: 2.4 !important;
+      font-size: 1.15rem;
+    }
+    .font-urdu p,
+    .font-urdu li,
+    .font-urdu span,
+    .font-urdu div {
+      line-height: 2.4 !important;
+      margin-bottom: 0.5rem;
+    }
+    .font-urdu h1,
+    .font-urdu h2,
+    .font-urdu h3,
+    .font-urdu h4 {
+      line-height: 1.9 !important;
+    }
+    [dir="rtl"] {
+      text-align: right;
+    }
+
+    /* ========================================
+       PAGE CONTENT STYLES
+       ======================================== */
+    .scheme-content { overflow-wrap: anywhere; }
+    :where(.scheme-content) h2 {
+      font-size: 1.55rem;
+      line-height: 1.3;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      padding-bottom: .7rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    :where(.scheme-content) h3 {
+      font-size: 1.15rem;
+      line-height: 1.4;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 1.8rem;
+      margin-bottom: .7rem;
+    }
+    :where(.scheme-content) p { line-height: 1.8; margin-bottom: 1rem; }
+    :where(.scheme-content) a { color: #2563eb; font-weight: 600; }
+    :where(.scheme-content) a:hover { text-decoration: underline; }
+    :where(.scheme-content) ul { padding-left: 1.3rem; margin: .8rem 0 1.2rem; list-style: disc; }
+    :where(.scheme-content) li { margin-bottom: .5rem; line-height: 1.7; }
+
+    .scheme-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .scheme-table th,
+    .scheme-table td { padding: .85rem .9rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .scheme-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
+    .scheme-table tr:last-child td { border-bottom: 0; }
+    .scheme-table td:last-child,
+    .scheme-table th:last-child { text-align: center; }
+
+    @media (max-width: 640px) {
+      :where(.scheme-content) h2 { font-size: 1.35rem; }
+      .scheme-table { font-size: .82rem; }
+      .scheme-table th,
+      .scheme-table td { padding: .7rem .55rem; }
+    }
+  </style>
+
+  <!-- Breadcrumbs -->
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 9 Urdu</li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 9 Urdu Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-8">
+        Preparing for the 9th Class Urdu Lazmi examination in 2027? This guide explains the official Punjab Board paper pattern, marks distribution, MCQs, short questions, deleted lessons, and model paper based on the Grade 9 PECTAA notification.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">
+          View Official PDF
+        </a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">
+          Explore Pairing Scheme
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">75</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Total Marks</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">15</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Objective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">60</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Subjective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">2.5 hrs</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Duration</div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox
+          name="Ms. Ayesha Rehman"
+          role="Urdu Language Specialist"
+          qualifications="BS Urdu Language"
+          university="Quaid-i-Azam University"
+          initials="AR"
+          theme="blue"
+          publishedDate="November 2026"
+          updatedDate="November 19, 2026"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <!-- 1. TABLE OF CONTENTS -->
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!border-0 !p-0 !mb-4 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">1</span>
+          Official PECTAA Reference & PDF
+        </a>
+        <a href="#paper-pattern" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">2</span>
+          Paper Pattern
+        </a>
+        <a href="#pairing-scheme" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">3</span>
+          Question-Wise Pairing Scheme
+        </a>
+        <a href="#book-contents" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">4</span>
+          Book Contents (Chapter Names)
+        </a>
+        <a href="#smart-syllabus" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">5</span>
+          Smart Syllabus (Deleted Lessons)
+        </a>
+        <a href="#urdu-guidance" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">6</span>
+          Urdu Guidance (اردو ہدایات)
+        </a>
+        <a href="#related-schemes" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">7</span>
+          Other Class 9 Schemes
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL PECTAA REFERENCE + PDF (AT THE BEGINNING) -->
+    <section id="official-pdf" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </span>
+        Official PECTAA Reference
+      </h2>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1238</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">6 November 2026</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div>
+          </div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      <PDFViewer
+        pdfUrl={pdfUrl}
+        title="PECTAA Grade 9 Notification 2026–27 – Urdu"
+        downloadName="pectaa-class-9-urdu-2027.pdf"
+      />
+    </section>
+
+    <!-- 3. PAPER PATTERN -->
+    <section id="paper-pattern" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        </span>
+        Paper Pattern 2027
+      </h2>
+      <p class="mb-4">The Urdu Lazmi theory paper carries 75 marks. The objective section contains 15 marks, while the subjective section contains 60 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>Question</th><th>Description</th><th>Marks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-medium text-slate-900">Q.1</td><td>Objective – 15 MCQs</td><td>15</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.2</td><td><span class="font-urdu" dir="rtl">تشریحِ اشعار</span> – Explanation of verses</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.3</td><td><span class="font-urdu" dir="rtl">تشریحِ عبارت</span> – Explanation of prose passage</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.4</td><td><span class="font-urdu" dir="rtl">مختصر سوالات</span> – Attempt 5 out of 8</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.5</td><td><span class="font-urdu" dir="rtl">خلاصہ</span> – Summary of prose lesson</td><td>5</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.6</td><td><span class="font-urdu" dir="rtl">مضمون نویسی</span> – Essay writing</td><td>15</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.7</td><td><span class="font-urdu" dir="rtl">تفہیمِ عبارت</span> – Comprehension</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.8</td><td><span class="font-urdu" dir="rtl">درخواست یا خط</span> – Application or Letter</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.9</td><td><span class="font-urdu" dir="rtl">درستی و تکمیل</span> – Correction & Completion</td><td>5</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td class="text-blue-700">75</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mt-4">
+        <p class="text-sm text-amber-900 mb-0"><strong>Time Division:</strong> Objective: 20 minutes | Subjective: 2 hours 10 minutes | Total: 2 hours 30 minutes.</p>
+      </div>
+    </section>
+
+    <!-- 4. PAIRING SCHEME -->
+    <section id="pairing-scheme" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </span>
+        Urdu Pairing Scheme 2027
+      </h2>
+
+      <h3>Q.1 – MCQs (15 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Source</th><th>MCQs</th></tr></thead>
+          <tbody>
+            <tr><td><span class="font-urdu" dir="rtl">نثر</span> (Prose lessons)</td><td>7</td></tr>
+            <tr><td><span class="font-urdu" dir="rtl">نظم</span> (Poetry)</td><td>2</td></tr>
+            <tr><td><span class="font-urdu" dir="rtl">غزل</span> (Ghazal)</td><td>1</td></tr>
+            <tr><td><span class="font-urdu" dir="rtl">قواعد و انشا</span> (Urdu grammar)</td><td>5</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>15</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-slate-600 mb-6">The seven prose MCQs are distributed across the six prescribed prose lessons: five lessons contribute one MCQ each, while one lesson contributes two.</p>
+
+      <h3>Q.2 – <span class="font-urdu" dir="rtl">تشریحِ اشعار</span> (10 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Section</th><th>Couplets Given</th><th>Attempt</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td><span class="font-urdu" dir="rtl">نظم</span> (Nazm)</td><td>4 (from 5 prescribed poems)</td><td>3</td><td>6</td></tr>
+            <tr><td><span class="font-urdu" dir="rtl">غزل</span> (Ghazal)</td><td>3 (one from each ghazal)</td><td>2</td><td>4</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>7</td><td>5</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.3 – <span class="font-urdu" dir="rtl">تشریحِ عبارت</span> (10 Marks)</h3>
+      <p>Two prose passages will be provided from two different groups. Students attempt the explanation of any <strong>one</strong>.</p>
+      <div class="grid md:grid-cols-2 gap-4 mb-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Group 1</div>
+          <p class="font-urdu mb-0" dir="rtl">اخلاقِ نبوی ﷺ، سرسید کا بچپن، کنارہ، سیرے جوگل آکھ میری کلی</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Group 2</div>
+          <p class="font-urdu mb-0" dir="rtl">دوستی کا پھل، میرا گاؤں</p>
+        </div>
+      </div>
+
+      <h3>Q.4 – <span class="font-urdu" dir="rtl">مختصر سوالات</span> (10 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Section</th><th>Questions</th></tr></thead>
+          <tbody>
+            <tr><td>Prose</td><td>4</td></tr>
+            <tr><td>Nazm</td><td>2</td></tr>
+            <tr><td>Ghazal</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total (Attempt 5)</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.5 – <span class="font-urdu" dir="rtl">خلاصہ</span> (5 Marks)</h3>
+      <p>Two prose lessons will be offered (one from Group 1, one from Group 2). Students must write the summary of any <strong>one</strong> lesson.</p>
+
+      <h3>Q.6 – <span class="font-urdu" dir="rtl">مضمون نویسی</span> (15 Marks)</h3>
+      <p>Three essay topics will be provided. Students attempt one. Topics are taken from Urdu Qawaid-o-Insha, pages 105–145.</p>
+
+      <h3>Q.7 – <span class="font-urdu" dir="rtl">تفہیمِ عبارت</span> (10 Marks)</h3>
+      <p>One unseen passage is provided. Answer its five comprehension questions. Preparation reference: Urdu Qawaid-o-Insha, pages 147–156.</p>
+
+      <h3>Q.8 – <span class="font-urdu" dir="rtl">درخواست یا خط</span> (10 Marks)</h3>
+      <p>Students will be required to write one application or one letter from the prescribed Urdu Grammar and Composition book.</p>
+
+      <h3>Q.9 – <span class="font-urdu" dir="rtl">درستی و تکمیل</span> (5 Marks)</h3>
+      <p>Seven items will be provided. Students must attempt any <strong>five</strong>. Four items come from grammar and three from proverbs.</p>
+    </section>
+
+    <!-- 5. BOOK CONTENTS -->
+    <section id="book-contents" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </span>
+        Book Contents – Chapter Names
+      </h2>
+      <p class="mb-4">The pairing scheme identifies the following prose lessons and poetry for examination preparation:</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Prose Lessons (<span class="font-urdu" dir="rtl">نثر</span>)</h3>
+          <ul class="space-y-2 text-sm text-slate-700 font-urdu" dir="rtl">
+            <li>اخلاقِ نبوی ﷺ</li>
+            <li>سرسید کا بچپن</li>
+            <li>کنارہ</li>
+            <li>سیرے جوگل آکھ میری کلی</li>
+            <li>دوستی کا پھل</li>
+            <li>میرا گاؤں</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Poetry (<span class="font-urdu" dir="rtl">شاعری</span>)</h3>
+          <div class="mb-3">
+            <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Nazm (<span class="font-urdu" dir="rtl">نظم</span>)</span>
+            <ul class="space-y-1 text-sm text-slate-700 mt-1 font-urdu" dir="rtl">
+              <li>حمد</li>
+              <li>نعت</li>
+              <li>آدمی نامہ</li>
+              <li>نمونۂ خط</li>
+              <li>خطاب بہ جوانانِ اسلام</li>
+            </ul>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Ghazal (<span class="font-urdu" dir="rtl">غزل</span>)</span>
+            <p class="text-sm text-slate-700 mt-1 font-urdu" dir="rtl">Three prescribed ghazals remain. Check the current textbook edition for their exact titles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SMART SYLLABUS -->
+    <section id="smart-syllabus" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </span>
+        Smart Syllabus 2027 (Deleted Lessons)
+      </h2>
+      <p class="mb-6">PECTAA has excluded six complete lessons from the Class 9 Urdu textbook. 14 of 20 lessons remain for examination preparation.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>Deleted Lesson</th><th>Author / Identification</th><th>Textbook Pages</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-urdu" dir="rtl">محسنِ محلہ</td><td>اشفاق احمد</td><td>28–33</td></tr>
+            <tr><td class="font-urdu" dir="rtl">بابل کے کھنڈر</td><td>جمیل الدین عالی</td><td>74–81</td></tr>
+            <tr><td class="font-urdu" dir="rtl">نثری سبق</td><td>مرزا ادیب</td><td>83–99</td></tr>
+            <tr><td class="font-urdu" dir="rtl">کچھ ذرا یہ تعلیم کے باب میں</td><td>ڈاکٹر ابواللیث صدیقی</td><td>101–106</td></tr>
+            <tr><td class="font-urdu" dir="rtl">نظم</td><td>انور مسعود</td><td>126–129</td></tr>
+            <tr><td class="font-urdu" dir="rtl">غزل: یوں کہے کہ میرا یہ اظہار بہت ہے</td><td>زہرہ نگاہ</td><td>146–149</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-5 mt-5">
+        <h3 class="!mt-0 text-amber-950">Important ALP Instruction</h3>
+        <p class="text-sm text-amber-900 mb-0">PECTAA states that questions will <strong>not</strong> be asked about the introductions (<span class="font-urdu" dir="rtl">تعارف</span>) of authors and poets in the board examination. Additionally, verify the exact titles of the Mirza Adeeb prose lesson and Anwar Masood poem using your textbook page references, as the scanned notification transcription may have variations.</p>
+      </div>
+    </section>
+
+    <!-- 7. TUITION AD -->
+    <TuitionAd subject="Urdu" classLevel="Class 9" />
+
+    <!-- 8. URDU GUIDANCE -->
+    <section id="urdu-guidance" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        </span>
+        Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span>
+      </h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">جماعت نہم اردو کے امتحان 2027 کی تیاری کیسے کریں؟</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• سب سے پہلے چھ حذف شدہ اسباق کو اپنی کتاب میں نشان زد کریں۔</li>
+          <li>• باقی 14 اسباق مکمل تیار کریں۔</li>
+          <li>• نظم اور غزل کے اشعار کی تشریح لکھنے کی مشق کریں۔</li>
+          <li>• نثر کے اہم پیراگراف کی تشریح اور اسباق کے خلاصے تیار کریں۔</li>
+          <li>• قواعد و انشا کی مشق کریں، خصوصاً مضمون نویسی اور تفہیمِ عبارت۔</li>
+          <li>• مصنفین اور شعرا کے تعارف یاد کرنے میں وقت ضائع نہ کریں، کیونکہ نوٹیفکیشن کے مطابق ان سے سوال نہیں آئے گا۔</li>
+          <li>• درخواست اور خط دونوں کی فارمیٹ کی مشق کریں۔</li>
+          <li>• ماڈل پیپر مقررہ وقت میں حل کریں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RELATED SCHEMES -->
+    <div id="related-schemes">
+      <RelatedLinks
+        title="Other Class 9 Pairing Schemes"
+        links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))}
+      />
+    </div>
+
+    <!-- Source and accuracy -->
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 9 notification, No. PECTAA/C&C Unit/2026/1238, dated 6 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 9 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 9 Urdu Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board Urdu paper."
+  />
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

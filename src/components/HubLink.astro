@@ -1,0 +1,29 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  description?: string;
+  count?: number;
+  countLabel?: string;
+}
+
+const { href, label, description, count, countLabel = 'item' } = Astro.props;
+---
+<a
+  href={href}
+  class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400"
+>
+  <div>
+    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Browse Hub</p>
+    <p class="mt-1 text-lg font-bold text-slate-950 group-hover:text-blue-700">{label}</p>
+    {description && <p class="mt-0.5 text-xs text-slate-500">{description}</p>}
+    {count !== undefined && count > 0 && (
+      <p class="mt-0.5 text-xs text-slate-500">
+        {count} {countLabel}{count === 1 ? '' : 's'} available
+      </p>
+    )}
+  </div>
+  <svg class="h-5 w-5 text-slate-400 group-hover:text-blue-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+  </svg>
+</a>

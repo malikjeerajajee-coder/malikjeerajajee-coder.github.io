@@ -1,0 +1,466 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const matricSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Pashto',
+  'Civics',
+  'Education',
+  'Economics',
+  'Geography',
+  'Arabic',
+  'Persian',
+  'Islamic History',
+  'Home Economics',
+  'Health and Physical Education',
+  'Food and Nutrition',
+  'Agriculture',
+  'English Literature',
+  'Urdu Literature',
+  'Art and Model Drawing'
+];
+
+const intermediateSubjects = [
+  'Biology',
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Statistics',
+  'Economics',
+  'Computer Science',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Pashto',
+  'Geography',
+  'General History',
+  'Civics',
+  'Education',
+  'Psychology',
+  'Sociology',
+  'Philosophy',
+  'Logic',
+  'Archaeology',
+  'Library Science',
+  'Pakistani Culture',
+  'Arabic',
+  'Persian',
+  'English Advanced',
+  'Urdu Advance',
+  'Fine Arts',
+  'Health and Physical Education',
+  'Home Economics',
+  'Islamic Studies',
+  'Islamic History'
+];
+
+const board = {
+  pagePath: '/past-papers/kpk/di-khan/',
+  shortName: 'BISE D.I. Khan',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE D.I. Khan Past Papers – Class 9, 10, 1st Year and 2nd Year',
+  schemaDescription:
+    'Browse BISE Dera Ismail Khan past papers for Class 9, 10, 1st Year and 2nd Year across D.I. Khan, Tank, Upper South Waziristan, and Lower South Waziristan.',
+  classListName: 'BISE D.I. Khan past papers by class',
+
+  seo: {
+    title: 'BISE D.I. Khan Past Papers PDF | Class 9, 10, 1st & 2nd Year (BISEDIK)',
+    description:
+      'Browse BISE Dera Ismail Khan past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers D.I. Khan, Tank & Upper/Lower South Waziristan (Wana) exams.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'KPK', url: '/past-papers/kpk/' },
+    { name: 'D.I. Khan Board', url: '/past-papers/kpk/di-khan/' }
+  ],
+
+  hero: {
+    badge: 'BISE D.I. Khan • Southernmost KPK',
+    h1Title: 'BISE D.I. Khan Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Dera Ismail Khan Board previous examination papers for Matric (SSC) and Intermediate (HSSC) candidates across <strong>D.I. Khan, Tank, Upper South Waziristan, and Lower South Waziristan</strong>. Practise KPTBB SLO-based MCQs and subjective board questions across Annual-I and Annual-II sessions.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Biology, Pashto, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Jurisdiction', value: 'D.I. Khan, Tank & S. Waziristan' },
+    { label: 'Curriculum', value: 'KPTBB (SLO Aligned)' },
+    { label: 'Established', value: '2006 (Sheikh Yousaf Rd HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 English', class: 10, subject: 'English' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '12th Class Pakistan Studies', class: 12, subject: 'Pakistan Studies' }
+  ],
+
+  intro: {
+    eyebrow: 'D.I. Khan, Tank & South Waziristan Resources',
+    heading: 'BISE D.I. Khan Past Papers by Class & Subject',
+    summary:
+      'Established in 2006 as Khyber Pakhtunkhwa’s youngest BISE board and headquartered on Sheikh Yousaf Road, BISE Dera Ismail Khan conducts Matric and Intermediate examinations under the KPTBB syllabus. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'Southern KPK & merged coverage',
+        description:
+          'Covers candidates across D.I. Khan (including Paharpur, Kulachi, Darazinda), Tank (including Jandola), and Upper & Lower South Waziristan (Wana).'
+      },
+      {
+        title: 'KPTBB & Mutalia-e-Quran aligned',
+        description:
+          'Includes KPK compulsory subjects such as Mutalia-e-Quran alongside Science, Computer Science, Commerce (ICom), Pashto, and Humanities electives.'
+      },
+      {
+        title: 'Clarifies regional & provincial borders',
+        description:
+          'Helps students distinguish BISE D.I. Khan from BISE Bannu (North Waziristan/Lakki) and neighbouring BISE Sargodha across the Indus (Bhakkar).'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 D.I. Khan Board Past Papers',
+      description:
+        'Browse 9th class BISE D.I. Khan past papers for SSC Part I. Practise KPTBB Science and Arts papers across compulsory and elective subjects.',
+      compulsory: ['Urdu', 'English', 'Islamiyat', 'Mutalia-e-Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE D.I. Khan.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 D.I. Khan Board Past Papers',
+      description:
+        'Explore 10th class D.I. Khan Board past papers for SSC Part II, including Annual-I and Annual-II question sets aligned with the active Matric scheme.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE D.I. Khan.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: 'Class 11',
+      alternate: '1st Year',
+      level: 'HSSC Part I',
+      heading: 'Class 11 (1st Year) D.I. Khan Board Past Papers',
+      description:
+        'Browse 1st Year BISE D.I. Khan past papers for Intermediate Part I across FSc Pre-Medical, Pre-Engineering, ICS, ICom, and Humanities (FA) groups.',
+      compulsory: ['Urdu', 'English', 'Islamic Education', 'Mutalia-e-Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE D.I. Khan.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: 'Class 12',
+      alternate: '2nd Year',
+      level: 'HSSC Part II',
+      heading: 'Class 12 (2nd Year) D.I. Khan Board Past Papers',
+      description:
+        'Find 2nd Year D.I. Khan Board past papers for Intermediate Part II. Open your subject archive to practise conceptual short questions, numericals, and essays.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE D.I. Khan.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Regional Jurisdiction',
+    heading: 'About BISE Dera Ismail Khan',
+    paragraphsHtml: [
+      'Established in <strong>2006</strong> following its separation from BISE Bannu, the Board of Intermediate and Secondary Education (BISE) Dera Ismail Khan is Khyber Pakhtunkhwa’s youngest examination board, created to serve students in the province’s southernmost districts.',
+      'Headquartered on <strong>Sheikh Yousaf Road, near Grid Station, Dera Ismail Khan (29050)</strong>, the board administers SSC and HSSC examinations across <strong>Dera Ismail Khan, Tank, Upper South Waziristan, and Lower South Waziristan</strong>—including former Frontier Region zones Darazinda and Jandola.',
+      'Through <strong>bisedik.edu.pk</strong>, BISE D.I. Khan provides online admissions, digital roll number slips, date sheets, result gazettes, and verification/retotalling services across both Annual-I and Annual-II exam sessions.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, Dera Ismail Khan' },
+      { label: 'Established', value: '2006' },
+      { label: 'Headquarters', value: 'Sheikh Yousaf Road, Near Grid Station, D.I. Khan' },
+      { label: 'Helpline & SMS', value: '0966-730417 / 9280197 • SMS: 9818 / 8583' },
+      { label: 'Official website', value: 'bisedik.edu.pk' }
+    ],
+    table: {
+      title: 'Districts & Tehsils Covered Under BISE D.I. Khan',
+      subtitle: 'All listed districts cover both Matric (SSC 9th–10th) and Intermediate (HSSC 11th–12th) examinations.',
+      badge: '4 Administrative Districts',
+      columns: {
+        col1: 'District',
+        col2: 'Tehsils & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Dera Ismail Khan',
+          badge: 'HQ',
+          area: 'D.I. Khan, Paharpur, Kulachi, Daraban, Paroa, Darazinda (former FR D.I. Khan)',
+          note: 'Board HQ on Sheikh Yousaf Road; covers all six D.I. Khan tehsils across SSC & HSSC.'
+        },
+        {
+          name: 'Tank',
+          badge: null,
+          area: 'Tank, Jandola (former FR Tank)',
+          note: 'Full SSC & HSSC affiliation across Tank District and Jandola institutions.'
+        },
+        {
+          name: 'Lower South Waziristan',
+          badge: 'Merged District',
+          area: 'Wana, Shakai, Birmal, Toi Khulla',
+          note: 'Merged district carved from South Waziristan; affiliated directly with BISE D.I. Khan.'
+        },
+        {
+          name: 'Upper South Waziristan',
+          badge: 'Merged District',
+          area: 'Spinkai Raghzai (Kotkai), Ladha, Makeen, Sarwakai, Sararogha, Tiarza',
+          note: 'Merged district carved from South Waziristan; examined directly under BISE D.I. Khan.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Regional & Provincial Border Clarification',
+    title: 'BISE D.I. Khan vs. BISE Bannu & BISE Sargodha (Bhakkar)',
+    body: 'Although South Waziristan was split into Upper and Lower South Waziristan, both districts continue examining under BISE D.I. Khan (whereas North Waziristan examines under BISE Bannu). Also note that Bhakkar and Darya Khan—just across the Indus River bridge from D.I. Khan—fall in Punjab under BISE Sargodha, not BISE D.I. Khan.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & KPK System',
+    heading: 'BISE D.I. Khan Paper Structure, Grading & Sessions',
+    subtitle:
+      'Understand how Section A/B/C splits, KPTBB SLO questions, and KPK’s 40% passing rule apply across BISE D.I. Khan papers.',
+    cards: [
+      {
+        title: 'SSC / Matric (1,200 Marks & 40% Pass Rule)',
+        description:
+          'BISE D.I. Khan Matric papers split into Section A (Objective MCQs) and Sections B & C (Subjective short and long questions). Under KPK reforms, Matric follows a 1,200-mark scale (including Mutalia-e-Quran) and an A1–E grading system with a 40% minimum pass threshold.'
+      },
+      {
+        title: 'HSSC / Intermediate (FSc, ICS, ICom & FA)',
+        description:
+          'Intermediate exams test Section A (MCQs), Section B (conceptual short questions), and Section C (essay/numerical problems). Physics, Chemistry, Biology, and Computer Science include separate practical assessments.'
+      },
+      {
+        title: 'KPTBB Student Learning Outcomes (SLOs)',
+        description:
+          'Question papers align with Khyber Pakhtunkhwa Textbook Board (KPTBB) SLOs, placing emphasis on conceptual reasoning, definitions, derivations, and numerical problem-solving rather than pure memorisation.'
+      },
+      {
+        title: 'Annual-I & Annual-II Sessions',
+        description:
+          'BISE D.I. Khan holds two regular examination cycles each year: Annual-I (spring/summer main session) and Annual-II (autumn supplementary/improvement session), giving students two board paper sets annually.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use D.I. Khan Board Past Papers Effectively',
+    intro:
+      'Use BISE D.I. Khan previous papers alongside your prescribed KPTBB textbooks to sharpen Section A MCQ speed and structured Section B & C answers.',
+    steps: [
+      {
+        title: 'Start with BISE D.I. Khan Annual-I & Annual-II papers',
+        text: 'Practise both Annual-I and Annual-II question papers from recent years to see how KPTBB chapters are weighted across objective and subjective sections.'
+      },
+      {
+        title: 'Focus on Section B conceptual short questions',
+        text: 'Section B carries the largest share of written marks in KPK papers. Practise concise, point-wise explanations and textbook exercise variations.'
+      },
+      {
+        title: 'Time Section A (MCQs) strictly',
+        text: 'Section A objective papers are collected first. Practise solving 12–18 MCQs accurately within 15–20 minutes.'
+      },
+      {
+        title: 'Cross-check older papers for Mutalia-e-Quran & syllabus updates',
+        text: 'Older 1,100-mark papers remain strong practice for Science, Maths, and English, provided you verify chapter changes and Mutalia-e-Quran marks against the current scheme.'
+      },
+      {
+        title: 'Write neat steps, units, and labelled diagrams',
+        text: 'In Physics, Chemistry, Biology, and Mathematics, clearly written formulas, SI units, and diagrams secure full step-by-step marks.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Confusing South Waziristan with North Waziristan',
+        text: 'Both Upper and Lower South Waziristan examine under BISE D.I. Khan, whereas North Waziristan examines under BISE Bannu.'
+      },
+      {
+        title: 'Mixing Punjab (Sargodha/DG Khan) papers with KPK papers',
+        text: 'Even though Bhakkar and Taunsa lie nearby, BISE D.I. Khan follows KPTBB textbooks and KPK grading—prioritise BISE D.I. Khan and neighbouring KPK board papers.'
+      },
+      {
+        title: 'Skipping numericals and Section B short questions',
+        text: 'Focusing only on long essays leaves out conceptual short questions and numericals that decide top grades.'
+      },
+      {
+        title: 'Aiming close to the 40% pass threshold',
+        text: 'Under KPK’s 40% minimum pass standard per subject, leave yourself a comfortable margin in Mathematics, Physics, Chemistry, and English.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE D.I. Khan Official Website & Portals',
+    intro:
+      'Consult BISE Dera Ismail Khan’s official website for verified date sheets, roll number slips, result gazettes, and online fee/retotalling notices.',
+    links: [
+      {
+        title: 'BISE D.I. Khan Official Website',
+        description: 'Official portal for results, date sheets, roll number slips, downloads, and notifications.',
+        url: 'https://www.bisedik.edu.pk/'
+      },
+      {
+        title: 'BISE Bannu (Parent Board) Reference',
+        description: 'Neighbouring KPK board portal for shared provincial KPTBB curriculum context.',
+        url: 'https://www.biseb.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More KPK Board Past Papers',
+    subtitle: 'Browse previous examination papers from neighbouring Khyber Pakhtunkhwa BISE boards.',
+    links: [
+      {
+        title: 'All KPK Boards',
+        desc: 'Browse past papers across all Khyber Pakhtunkhwa BISE boards.',
+        url: '/past-papers/kpk/'
+      },
+      {
+        title: 'Bannu Board Past Papers',
+        desc: 'Explore neighbouring BISE Bannu papers for Bannu, Lakki Marwat & N. Waziristan.',
+        url: '/past-papers/kpk/bannu/'
+      },
+      {
+        title: 'Kohat Board Past Papers',
+        desc: 'Browse BISE Kohat papers for Kohat, Karak, Hangu, Kurram & Orakzai.',
+        url: '/past-papers/kpk/kohat/'
+      },
+      {
+        title: 'Peshawar Board Past Papers',
+        desc: 'Explore BISE Peshawar Matric and Intermediate subject archives.',
+        url: '/past-papers/kpk/peshawar/'
+      },
+      {
+        title: 'Mardan Board Past Papers',
+        desc: 'Browse BISE Mardan papers for Mardan, Swabi & Nowshera.',
+        url: '/past-papers/kpk/mardan/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE Dera Ismail Khan. Examination schedules, grading schemes, syllabus updates, and result procedures may change. Always verify critical information on bisedik.edu.pk.',
+
+  faqs: {
+    title: 'D.I. Khan Board Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BISE D.I. Khan districts (D.I. Khan, Tank & Upper/Lower South Waziristan), Annual-I/II exams, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BISE Dera Ismail Khan (D.I. Khan)?',
+        a: 'BISE D.I. Khan covers Dera Ismail Khan (including Darazinda / former FR D.I. Khan), Tank (including Jandola / former FR Tank), Lower South Waziristan (Wana), and Upper South Waziristan.'
+      },
+      {
+        q: 'Do Upper and Lower South Waziristan fall under BISE D.I. Khan?',
+        a: 'Yes. Both Upper South Waziristan and Lower South Waziristan (Wana) examine directly under BISE D.I. Khan for Matric (SSC) and Intermediate (HSSC), while North Waziristan examines under BISE Bannu.'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE D.I. Khan past papers?',
+        a: 'Select Class 9 (SSC Part I) or Class 10 (SSC Part II) from the directory on this page and choose your subject. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year and 2nd Year D.I. Khan Board past papers available?',
+        a: 'Yes. Open Class 11 (1st Year / HSSC Part I) or Class 12 (2nd Year / HSSC Part II) to browse compulsory and elective subjects for FSc, ICS, ICom, and FA.'
+      },
+      {
+        q: 'When was BISE D.I. Khan established and where is its office?',
+        a: 'BISE Dera Ismail Khan was established in 2006 (separated from BISE Bannu) as KPK\'s youngest board. Its headquarters is located on Sheikh Yousaf Road, near Grid Station, D.I. Khan.'
+      },
+      {
+        q: 'What are Annual-I and Annual-II exams in BISE D.I. Khan?',
+        a: 'BISE D.I. Khan conducts two examination cycles every year: Annual-I (the regular annual session) and Annual-II (the second annual / supplementary session for reappear and marks improvement).'
+      },
+      {
+        q: 'How can I check official BISE D.I. Khan results, roll number slips, and notifications?',
+        a: 'Visit BISE D.I. Khan\'s official website at bisedik.edu.pk for roll number slips, date sheets, and results. Candidates can also check results via SMS (send BISEDIK followed by space and Roll Number to 9818 or 8583—verify the active code on your roll number slip) or call 0966-730417 / 9280197.'
+      },
+      {
+        q: 'Does Bhakkar fall under BISE D.I. Khan or BISE Sargodha?',
+        a: 'Bhakkar and Darya Khan are districts of Punjab and fall under BISE Sargodha—not BISE D.I. Khan.'
+      },
+      {
+        q: 'Can I use Bannu or Kohat Board past papers for BISE D.I. Khan practice?',
+        a: 'Yes, as supplementary practice since KPK boards share KPTBB textbooks and SLO patterns—just prioritise BISE D.I. Khan\'s own Annual-I and Annual-II papers first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE D.I. Khan?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Dera Ismail Khan. Always verify official admissions, date sheets, and results on bisedik.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Past Papers',
+    description: 'Browse previous examination papers for other KPK boards or the full Pakistan board directory.',
+    primaryText: 'Explore KPK Boards',
+    primaryPath: 'past-papers/kpk/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://www.bisedik.edu.pk/#organization',
+    name: 'Board of Intermediate and Secondary Education, Dera Ismail Khan',
+    alternateName: ['BISE D.I. Khan', 'BISEDIK', 'BISE DIKH'],
+    foundingDate: '2006',
+    telephone: '+92-966-730417',
+    url: 'https://www.bisedik.edu.pk/',
+    sameAs: ['https://www.bisedik.edu.pk/'],
+    streetAddress: 'Sheikh Yousaf Road, Near Grid Station',
+    locality: 'Dera Ismail Khan',
+    region: 'Khyber Pakhtunkhwa'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

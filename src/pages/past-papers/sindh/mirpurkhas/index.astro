@@ -1,0 +1,459 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const sscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Studies',
+  'General Science',
+  'General Mathematics',
+  'Civics',
+  'Economics',
+  'Geography',
+  'Islamic History',
+  'Islamic Studies',
+  'Arabic',
+  'Persian',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Home Economics',
+  'Health and Physical Education',
+  'Commercial Geography',
+  'Art and Model Drawing',
+  'Ethics'
+];
+
+const hsscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'Statistics',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Economics',
+  'Civics',
+  'Sociology',
+  'Psychology',
+  'Education',
+  'Geography',
+  'General History',
+  'Islamic History',
+  'Islamic Studies',
+  'Philosophy',
+  'Logic',
+  'Sindhi Elective',
+  'Arabic',
+  'Persian',
+  'English Literature',
+  'Urdu Literature',
+  'Fine Arts',
+  'Home Economics',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Health and Physical Education'
+];
+
+const board = {
+  pagePath: '/past-papers/sindh/mirpurkhas/',
+  shortName: 'BISE Mirpurkhas',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE Mirpurkhas Past Papers – Class 9, 10, 1st Year and 2nd Year',
+  schemaDescription:
+    'Browse BISE Mirpurkhas past papers for Class 9, 10, 1st Year (XI) and 2nd Year (XII) across Mirpurkhas, Umerkot, and Tharparkar districts in eastern Sindh.',
+  classListName: 'BISE Mirpurkhas past papers by class',
+
+  seo: {
+    title: 'BISE Mirpurkhas Past Papers PDF | Class 9, 10, 1st & 2nd Year (BISEMPK)',
+    description:
+      'Browse BISE Mirpurkhas past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Mirpurkhas, Umerkot & Tharparkar (Mithi/Islamkot) SSC and HSC exams.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Sindh', url: '/past-papers/sindh/' },
+    { name: 'Mirpurkhas Board', url: '/past-papers/sindh/mirpurkhas/' }
+  ],
+
+  hero: {
+    badge: 'BISE Mirpurkhas • Mirpurkhas Division',
+    h1Title: 'BISE Mirpurkhas Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Mirpurkhas Board previous examination papers for Matric (SSC Part I &amp; II) and Intermediate (HSC Part I &amp; II) candidates across <strong>Mirpurkhas, Umerkot, and Tharparkar</strong>. Practise OMR MCQs, short answers, and descriptive questions aligned with <strong>Sindh Textbook Board (STBB)</strong> curricula.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Sindhi, Accounting, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Jurisdiction', value: 'Mirpurkhas, Umerkot & Thar' },
+    { label: 'Curriculum', value: 'STBB (Jamshoro)' },
+    { label: 'Established', value: '1973 (Ring Road HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 Sindhi', class: 10, subject: 'Sindhi' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '1st Year Accounting', class: 11, subject: 'Principles of Accounting' }
+  ],
+
+  intro: {
+    eyebrow: 'Eastern Sindh Study Resources',
+    heading: 'BISE Mirpurkhas Past Papers by Class & Subject',
+    summary:
+      'Established in 1973 and headquartered on Ring Road, Mirpurkhas, BISE Mirpurkhas conducts both Matric (SSC) and Intermediate (HSC) examinations across Mirpurkhas, Umerkot, and Tharparkar under the Sindh Textbook Board (STBB) syllabus. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'Mirpurkhas, Umerkot & Tharparkar coverage',
+        description:
+          'Covers candidates across all 18 talukas of Mirpurkhas, Umerkot, and Tharparkar (from Digri and Kunri to Mithi, Islamkot, and Nagarparkar).'
+      },
+      {
+        title: 'Both SSC & HSC under one board',
+        description:
+          'Conducts Class 9, Class 10, 1st Year (XI), and 2nd Year (XII) exams across Science, General, Pre-Medical, Pre-Engineering, Commerce, and Humanities.'
+      },
+      {
+        title: 'OMR & Model Paper aligned',
+        description:
+          'Supports BISE Mirpurkhas OMR objective sheet practice and STBB-aligned subjective questions across Sindhi, English, and Urdu mediums.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9 (IX)',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 Mirpurkhas Board Past Papers',
+      description:
+        'Browse 9th class BISE Mirpurkhas past papers for SSC Part I. Practise Science Group and General Group MCQs, short answers, and descriptive questions based on Sindh Textbook Board (STBB) books.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Islamiyat'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE Mirpurkhas.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10 (X)',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 Mirpurkhas Board Past Papers',
+      description:
+        'Explore 10th class Mirpurkhas Board past papers for SSC Part II, covering Science and General Group theory papers alongside practical exam preparation.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Pakistan Studies'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE Mirpurkhas.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: '1st Year (XI)',
+      alternate: 'Class 11',
+      level: 'HSC Part I',
+      heading: '1st Year (Class 11) Mirpurkhas Board Past Papers',
+      description:
+        'Browse 1st Year BISE Mirpurkhas past papers for HSC Part I across Pre-Medical, Pre-Engineering, Science General (Computer Science), Commerce, and Humanities.',
+      compulsory: ['English', 'Urdu', 'Islamiyat'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE Mirpurkhas.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: '2nd Year (XII)',
+      alternate: 'Class 12',
+      level: 'HSC Part II',
+      heading: '2nd Year (Class 12) Mirpurkhas Board Past Papers',
+      description:
+        'Find 2nd Year Mirpurkhas Board past papers for HSC Part II. Open your subject archive to practise objective MCQs, numericals, accounting problems, and essays.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE Mirpurkhas.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Eastern Sindh Jurisdiction',
+    heading: 'About BISE Mirpurkhas',
+    paragraphsHtml: [
+      'Established in <strong>1973</strong> following the bifurcation of BISE Hyderabad, the Board of Intermediate and Secondary Education (BISE) Mirpurkhas serves eastern and desert Sindh across Matric (SSC) and Intermediate (HSC) levels.',
+      'Headquartered on <strong>Ring Road (near M.A. Jinnah School), Mirpurkhas</strong>, the board administers examinations across <strong>Mirpurkhas, Umerkot, and Tharparkar</strong>—spanning 18 talukas from Digri and Kunri to Mithi, Islamkot, and Nagarparkar. (Following the creation of BISE Shaheed Benazirabad in 2015, Sanghar District largely shifted toward Shaheed Benazirabad, though students in eastern border talukas should always confirm their board on their admit card.)',
+      'Through <strong>bisempk.edu.pk</strong> and <strong>online.bisempk.edu.pk</strong>, BISE Mirpurkhas provides online slips, model papers, eAcademy resources, OMR filling instructions, duplicate transcripts, and annual/supplementary result lookups.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, Mirpurkhas' },
+      { label: 'Established', value: '1973' },
+      { label: 'Headquarters', value: 'Ring Road, Near M.A. Jinnah School, Mirpurkhas' },
+      { label: 'Helpline & WhatsApp', value: '0233-9290351 / 9290354 • 0333-2999977' },
+      { label: 'Official website', value: 'bisempk.edu.pk' }
+    ],
+    table: {
+      title: 'Districts & Talukas Covered Under BISE Mirpurkhas',
+      subtitle: 'All listed districts cover both Matric (SSC 9th–10th) and Intermediate (HSC 11th–12th) examinations.',
+      badge: '3 Core Districts • 18 Talukas',
+      columns: {
+        col1: 'District',
+        col2: 'Talukas & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Mirpurkhas',
+          badge: 'HQ',
+          area: 'Mirpurkhas, Digri, Kot Ghulam Muhammad, Jhudo, Sindhri, Hussain Bux Mari, Shujabad',
+          note: 'Board HQ on Ring Road, Mirpurkhas; covers all seven Mirpurkhas talukas across SSC & HSC.'
+        },
+        {
+          name: 'Umerkot',
+          badge: null,
+          area: 'Umerkot, Kunri, Pithoro, Samaro',
+          note: 'Full SSC & HSC affiliation across all four Umerkot talukas.'
+        },
+        {
+          name: 'Tharparkar',
+          badge: null,
+          area: 'Mithi, Islamkot, Chachro, Diplo, Nagarparkar, Dahli, Kaloi',
+          note: 'Full SSC & HSC affiliation across all seven desert talukas of Tharparkar.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Important Note for Sanghar & Border Students',
+    title: 'BISE Mirpurkhas vs. BISE Shaheed Benazirabad (Sanghar)',
+    body: 'Historically, Sanghar District was part of BISE Mirpurkhas, and some older websites still list Sanghar under Mirpurkhas. Since BISE Shaheed Benazirabad (Nawabshah) was formed in 2015, Sanghar institutions largely register with Shaheed Benazirabad Board—always verify whether your seat-number slip carries BISE Mirpurkhas or BISE Shaheed Benazirabad before selecting past papers.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & STBB Curriculum',
+    heading: 'BISE Mirpurkhas Paper Structure, OMR MCQs & Practicals',
+    subtitle:
+      'Understand how Section A/B/C splits, OMR sheet instructions, STBB textbooks, and practical assessments work in BISE Mirpurkhas exams.',
+    cards: [
+      {
+        title: 'Section A (OMR MCQs), Section B (Short) & Section C (Descriptive)',
+        description:
+          'BISE Mirpurkhas theory papers combine Section A (Objective Multiple Choice Questions marked on OMR sheets), Section B (Short-Answer Questions and numericals), and Section C (Detailed/Descriptive Questions).'
+      },
+      {
+        title: 'OMR Bubble-Sheet Accuracy',
+        description:
+          'BISE Mirpurkhas explicitly instructs candidates to fill OMR circles cleanly without stray marks or double-shading so optical scanners grade Section A objective marks accurately.'
+      },
+      {
+        title: 'Sindh Textbook Board (STBB Jamshoro) Alignment',
+        description:
+          'Questions and Science/Computer practicals in Sindhi, English, and Urdu mediums are drawn directly from Sindh Textbook Board (STBB) Jamshoro textbooks.'
+      },
+      {
+        title: '33% Pass Standard & Practical Exams',
+        description:
+          'Individual theory papers follow Sindh’s 33% passing threshold, while Science and Computer subjects require separate practical assessments and certified STBB journals following written exams.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use Mirpurkhas Board Past Papers Effectively',
+    intro:
+      'Combine BISE Mirpurkhas past papers and official Model Papers with Sindh Textbook Board (Jamshoro) textbooks to build speed on OMR MCQs and precision on short and descriptive answers.',
+    steps: [
+      {
+        title: 'Practise Section A MCQs with OMR discipline',
+        text: 'Read STBB textbook chapters line by line and practise timing Section A MCQs cleanly without double-marking bubbles or leaving stray pen marks on the sheet.'
+      },
+      {
+        title: 'Compare BISE Mirpurkhas Model Papers with past papers',
+        text: 'Check the Model Papers section on bisempk.edu.pk first so you know the exact short-question choices and descriptive marks breakdown before drilling older papers.'
+      },
+      {
+        title: 'Drill Section B numericals & short answers',
+        text: 'In Physics, Chemistry, Biology, Mathematics, and Accounting, write step-wise formulas, balanced equations, and units clearly under timed conditions.'
+      },
+      {
+        title: 'Give equal attention to Sindhi, Urdu, Islamiyat & Pakistan Studies',
+        text: 'Consistent high scores in compulsory papers—especially Sindhi (Salees/Normal), Urdu, and English—raise your overall percentage into A and A-1 grades.'
+      },
+      {
+        title: 'Use Hyderabad or Sukkur papers only as extra practice',
+        text: 'Other Sindh boards share STBB curricula and make helpful supplementary drills, but always prioritise BISE Mirpurkhas’s own past papers first.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Smudging or double-filling OMR MCQ sheets',
+        text: 'Optical Mark Recognition scanners reject double-shaded or poorly erased bubbles—mark OMR circles carefully only once you are sure.'
+      },
+      {
+        title: 'Using Punjab (PCTB) or FBISE past papers',
+        text: 'BISE Mirpurkhas follows Sindh Textbook Board (Jamshoro) books and Sindh marking patterns—never confuse Punjab or Federal Board papers with BISE Mirpurkhas.'
+      },
+      {
+        title: 'Ignoring Sindhi compulsory preparation',
+        text: 'Many Science and Pre-Medical students lose easy aggregate marks by leaving Sindhi, Islamiyat, or Pakistan Studies until the last day.'
+      },
+      {
+        title: 'Relying on typo-filled solved guides without textbook checks',
+        text: 'Verify numerical calculations, chemical equations, and MCQ keys in commercial five-year books directly against your official STBB textbook.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE Mirpurkhas Official Website & Student Portals',
+    intro:
+      'Consult BISE Mirpurkhas’s official portal for verified date sheets, online slips, model papers, OMR guides, online results, and duplicate transcripts.',
+    links: [
+      {
+        title: 'BISE Mirpurkhas Official Website',
+        description: 'Official portal for online results, online slips, model papers, eAcademy, and notifications.',
+        url: 'https://bisempk.edu.pk/'
+      },
+      {
+        title: 'BISE Mirpurkhas Online Institute Portal',
+        description: 'Official school/college enrollment, registration, and private candidate portal.',
+        url: 'https://online.bisempk.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Sindh Board Past Papers',
+    subtitle: 'Browse neighbouring Sindh BISE directories including Hyderabad, Shaheed Benazirabad, Sukkur, and Karachi.',
+    links: [
+      {
+        title: 'All Sindh Boards',
+        desc: 'Browse past papers across all secondary and intermediate boards in Sindh.',
+        url: '/past-papers/sindh/'
+      },
+      {
+        title: 'Hyderabad Board Past Papers',
+        desc: 'Explore neighbouring BISE Hyderabad papers for Hyderabad, Badin & Thatta.',
+        url: '/past-papers/sindh/hyderabad/'
+      },
+      {
+        title: 'Shaheed Benazirabad Past Papers',
+        desc: 'Browse neighbouring BISE SBA (Nawabshah) papers for Sanghar & Nawabshah.',
+        url: '/past-papers/sindh/shaheed-benazirabad/'
+      },
+      {
+        title: 'BSEK Karachi (9th & 10th)',
+        desc: 'Explore Karachi Matric Science and General Group past papers.',
+        url: '/past-papers/sindh/bsek/'
+      },
+      {
+        title: 'BIEK Karachi (11th & 12th)',
+        desc: 'Explore Karachi Intermediate Science, Commerce & Humanities papers.',
+        url: '/past-papers/sindh/biek/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE Mirpurkhas. Examination schedules, paper patterns, OMR rules, and result procedures may change. Always verify critical information on bisempk.edu.pk.',
+
+  faqs: {
+    title: 'Mirpurkhas Board Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BISE Mirpurkhas districts (Mirpurkhas, Umerkot & Tharparkar), Sanghar boundary, Matric & Inter classes, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BISE Mirpurkhas?',
+        a: 'BISE Mirpurkhas covers three districts of Mirpurkhas Division in eastern Sindh: Mirpurkhas, Umerkot, and Tharparkar (Mithi, Islamkot, Chachro, Diplo, Nagarparkar)—spanning 18 talukas.'
+      },
+      {
+        q: 'Does Sanghar fall under BISE Mirpurkhas or BISE Shaheed Benazirabad?',
+        a: 'Historically Sanghar was part of BISE Mirpurkhas, but since BISE Shaheed Benazirabad (Nawabshah) was established in 2015, Sanghar District largely examines under Shaheed Benazirabad. Always check your admit card to confirm your assigned board.'
+      },
+      {
+        q: 'Does BISE Mirpurkhas conduct both Matric (9th–10th) and Intermediate (11th–12th)?',
+        a: 'Yes. BISE Mirpurkhas conducts all four classes: SSC Part I (9th), SSC Part II (10th), HSC Part I (11th / 1st Year), and HSC Part II (12th / 2nd Year).'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE Mirpurkhas past papers?',
+        a: 'Select Class 9 (IX) or Class 10 (X) from the directory on this page and open your subject archive. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year (XI) and 2nd Year (XII) Mirpurkhas Board past papers available?',
+        a: 'Yes. Open 1st Year (XI) or 2nd Year (XII) to browse compulsory papers and Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities electives.'
+      },
+      {
+        q: 'When was BISE Mirpurkhas established and where is its office?',
+        a: 'BISE Mirpurkhas was established in 1973 (separated from BISE Hyderabad). Its headquarters is located on Ring Road (near M.A. Jinnah School), Mirpurkhas, Sindh.'
+      },
+      {
+        q: 'How can I check official BISE Mirpurkhas results, online slips, and model papers?',
+        a: 'Visit BISE Mirpurkhas\'s official website at bisempk.edu.pk (or online.bisempk.edu.pk / results.bisempk.edu.pk). You can also contact the board office at 0233-9290351 / 9290354 or send SMS/WhatsApp queries to 0333-2999977.'
+      },
+      {
+        q: 'Which textbooks does BISE Mirpurkhas follow?',
+        a: 'BISE Mirpurkhas follows textbooks published by the Sindh Textbook Board (STBB), Jamshoro, across Sindhi, English, and Urdu mediums.'
+      },
+      {
+        q: 'Can I use Hyderabad or Sukkur Board past papers for BISE Mirpurkhas practice?',
+        a: 'Yes, as supplementary practice since Sindh boards share Sindh Textbook Board curricula—just prioritise BISE Mirpurkhas\'s own Model Papers and past papers first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE Mirpurkhas?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Mirpurkhas. Always verify official admissions, date sheets, and results on bisempk.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Sindh Board Past Papers',
+    description: 'Browse previous examination papers for other Sindh boards or the full Pakistan board directory.',
+    primaryText: 'Explore Sindh Boards',
+    primaryPath: 'past-papers/sindh/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://bisempk.edu.pk/#organization',
+    name: 'Board of Intermediate and Secondary Education, Mirpurkhas',
+    alternateName: ['BISE Mirpurkhas', 'BISEMPK', 'MPS Board'],
+    foundingDate: '1973',
+    telephone: '+92-233-9290351',
+    email: 'info@bisempk.edu.pk',
+    url: 'https://bisempk.edu.pk/',
+    sameAs: ['https://bisempk.edu.pk/', 'https://online.bisempk.edu.pk/', 'https://results.bisempk.edu.pk/'],
+    streetAddress: 'Ring Road, Near M.A. Jinnah School',
+    locality: 'Mirpurkhas',
+    region: 'Sindh'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

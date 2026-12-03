@@ -1,0 +1,462 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const sscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Civics',
+  'Economics',
+  'Geography',
+  'History of Pakistan',
+  'Islamic History',
+  'Islamic Studies',
+  'Arabic',
+  'Persian',
+  'Home Economics',
+  'Food and Nutrition',
+  'Health and Physical Education',
+  'Art and Model Drawing',
+  'Matric-Tech (Vocational & Technical)',
+  'Ethics'
+];
+
+const hsscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'Statistics',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Economics',
+  'Civics',
+  'Sociology',
+  'Psychology',
+  'Education',
+  'Geography',
+  'History of Islam',
+  'History of Pakistan',
+  'Islamic Studies',
+  'Philosophy',
+  'Logic',
+  'Library Science',
+  'Arabic',
+  'Persian',
+  'English Literature',
+  'Urdu Literature',
+  'Fine Arts',
+  'Home Economics',
+  'Health and Physical Education'
+];
+
+const board = {
+  pagePath: '/past-papers/federal/fbise/',
+  shortName: 'FBISE',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'FBISE Past Papers – Class 9, 10, 1st Year & 2nd Year (Federal Board)',
+  schemaDescription:
+    'Browse Federal Board (FBISE Islamabad) past papers, SLO model papers, and PBA guides for Class 9, 10, 11 (1st Year), and 12 (2nd Year) across Islamabad, Cantonments nationwide, Gilgit-Baltistan, and overseas schools.',
+  classListName: 'FBISE Federal Board past papers by class',
+
+  seo: {
+    title: 'FBISE Past Papers PDF | Class 9, 10, 11 & 12 Federal Board (SLO & PBA)',
+    description:
+      'Browse FBISE Federal Board past papers for 9th, 10th, 1st Year & 2nd Year. Covers SLO-based MCQs, E-Sheet subjective papers & PBA across ICT, Cantts, GB & overseas.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Federal Board', url: '/past-papers/federal/' },
+    { name: 'FBISE Islamabad', url: '/past-papers/federal/fbise/' }
+  ],
+
+  hero: {
+    badge: 'FBISE Islamabad • National & Overseas Board',
+    h1Title: 'FBISE Federal Board Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Federal Board of Intermediate and Secondary Education (FBISE) previous examination papers for <strong>SSC (9th &amp; 10th) and HSSC (11th &amp; 12th)</strong> across <strong>Islamabad (ICT), Cantonment &amp; Garrison schools nationwide, Gilgit-Baltistan, and Overseas Pakistani centres</strong>. Practise NCP <strong>SLO-based</strong> MCQs, E-Sheet subjective answers, and <strong>Practical-Based Assessments (PBA)</strong>.',
+    actions: [
+      { label: 'Explore SSC (9th–10th) Papers →', href: '#class-9' },
+      { label: 'Explore HSSC (11th–12th) Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter FBISE subjects (e.g. Physics, Computer Science, Accounting) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (SSC-I/II & HSSC-I/II)' },
+    { label: 'Jurisdiction', value: 'ICT, Cantts, GB & Overseas' },
+    { label: 'Exam System', value: 'NCP SLOs + PBA + E-Sheets' },
+    { label: 'Established', value: '1975 (Sector H-8/4 HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'SSC-I Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'SSC-II Physics', class: 10, subject: 'Physics' },
+    { label: 'SSC-II English', class: 10, subject: 'English' },
+    { label: 'HSSC-I Biology', class: 11, subject: 'Biology' },
+    { label: 'HSSC-II Chemistry', class: 12, subject: 'Chemistry' },
+    { label: 'HSSC-II Computer Science', class: 12, subject: 'Computer Science' }
+  ],
+
+  intro: {
+    eyebrow: 'Federal Board Study Resources',
+    heading: 'FBISE Past Papers by Class & Subject',
+    summary:
+      'Established under Act No. LXVIII of 1975 and headquartered in Sector H-8/4, Islamabad, FBISE conducts SSC and HSSC exams for Islamabad, FGEI/Cantonment/APS/PAF/Bahria institutions nationwide, Gilgit-Baltistan, and Pakistan International Schools abroad. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'SLO & NCP 2022–23 aligned',
+        description:
+          'Questions test conceptual Knowledge, Understanding, and Application (K:U:A) from the National Curriculum of Pakistan rather than rote memorisation of a single textbook.'
+      },
+      {
+        title: 'Includes E-Sheets & PBA (Practical-Based Assessment)',
+        description:
+          'Supports FBISE’s structured E-Sheet e-Marking layout and written Practical-Based Assessment (PBA) exams for Science and Computer subjects.'
+      },
+      {
+        title: '1st Annual & 2nd Annual sessions',
+        description:
+          'Covers both regular 1st Annual and 2nd Annual (reappear/improvement) question sets, including separate Overseas examination variants where applicable.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'SSC Part I (9th)',
+      alternate: 'Class 9',
+      level: 'SSC-I',
+      heading: 'SSC Part I (9th Class) FBISE Past Papers',
+      description:
+        'Browse 9th class Federal Board (FBISE) past papers for SSC-I. Practise SLO-based Section A MCQs, Section B/C short and long questions, and PBA preparation.',
+      compulsory: ['English', 'Urdu', 'Islamiyat', 'Tarjuma-tul-Quran'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science, Humanities, Computer Science, and Matric-Tech subjects under FBISE.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'SSC Part II (10th)',
+      alternate: 'Class 10',
+      level: 'SSC-II',
+      heading: 'SSC Part II (10th Class) FBISE Past Papers',
+      description:
+        'Explore 10th class Federal Board (FBISE) past papers for SSC-II across 1st Annual and 2nd Annual sessions, including Practical-Based Assessment (PBA) topics.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies', 'Tarjuma-tul-Quran'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science, Humanities, Computer Science, and Matric-Tech subjects under FBISE.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: 'HSSC Part I (11th)',
+      alternate: '1st Year',
+      level: 'HSSC-I',
+      heading: 'HSSC Part I (1st Year) FBISE Past Papers',
+      description:
+        'Browse 1st Year Federal Board (FBISE) past papers for HSSC-I across Pre-Medical, Pre-Engineering, ICS, ICom, and Humanities groups.',
+      compulsory: ['English', 'Urdu', 'Islamiyat', 'Tarjuma-tul-Quran'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, ICS, ICom, and Humanities electives under FBISE.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: 'HSSC Part II (12th)',
+      alternate: '2nd Year',
+      level: 'HSSC-II',
+      heading: 'HSSC Part II (2nd Year) FBISE Past Papers',
+      description:
+        'Find 2nd Year Federal Board (FBISE) past papers for HSSC-II. Practise conceptual SLO questions, numericals, essays, and HSSC PBA assessments.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies', 'Tarjuma-tul-Quran'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, ICS, ICom, and Humanities electives under FBISE.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Global Jurisdiction',
+    heading: 'About FBISE (Federal Board Islamabad)',
+    paragraphsHtml: [
+      'Established under the <strong>Federal Board of Intermediate and Secondary Education Act, 1975 (Act No. LXVIII of 1975)</strong> and operating from <strong>Sector H-8/4, Islamabad</strong>, FBISE is Pakistan’s premier federal examining authority under the Ministry of Federal Education and Professional Training.',
+      'Unlike provincial boards restricted to a single division, FBISE oversees <strong>Islamabad Capital Territory (ICT)</strong>, Federal Government (FGEI C/G), Army Public Schools (APS), Fazaia (PAF), and Bahria/Pakistan Navy institutions across <strong>cantonments and garrisons nationwide</strong>, affiliated institutions in <strong>Gilgit-Baltistan</strong>, and <strong>Overseas Pakistan International Schools</strong> in Saudi Arabia, UAE, Qatar, Kuwait, Oman, Bahrain, China, and beyond.',
+      'FBISE leads examination reform in Pakistan through <strong>National Curriculum of Pakistan (NCP 2022–23) SLO-based testing</strong>, <strong>On-Screen E-Sheet Marking</strong>, <strong>Practical-Based Assessment (PBA)</strong> replacing traditional lab practicals, <strong>40% minimum subject passing marks</strong>, and digital portals at <strong>fbise.edu.pk</strong>.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Federal Board of Intermediate and Secondary Education (FBISE)' },
+      { label: 'Established', value: '1975 (Act No. LXVIII of 1975)' },
+      { label: 'Headquarters', value: 'Sector H-8/4, Islamabad (44000)' },
+      { label: 'Helpline & SMS', value: '051-9269555 / 111-032-473 • SMS: 5050' },
+      { label: 'Official website', value: 'fbise.edu.pk' }
+    ],
+    table: {
+      title: 'Regions & Institutions Covered Under FBISE',
+      subtitle: 'FBISE manages SSC (9th–10th) and HSSC (11th–12th) examinations across federal and overseas centres.',
+      badge: 'National & Global Reach',
+      columns: {
+        col1: 'Region / Network',
+        col2: 'Key Areas & Institutions',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Islamabad Capital Territory (ICT)',
+          badge: 'HQ',
+          area: 'Islamabad Urban Sectors, Model Colleges (IMCG / IMCB), ICT Rural Areas',
+          note: 'Board HQ at Sector H-8/4; primary local board for federal public & private schools in Islamabad.'
+        },
+        {
+          name: 'Cantonments & Garrisons Nationwide',
+          badge: null,
+          area: 'Rawalpindi, Wah Cantt, Lahore, Karachi, Peshawar, Abbottabad, Quetta, Multan, Sargodha, Bahawalpur',
+          note: 'Covers FGEI (C/G), Army Public Schools (APS), Fazaia (PAF), Bahria/Navy, and Rangers institutions.'
+        },
+        {
+          name: 'Gilgit-Baltistan',
+          badge: null,
+          area: 'Gilgit, Skardu, Hunza, Nagar, Ghizer, Diamer, Astore, Ghanche, Shigar, Kharmang',
+          note: 'Affiliated SSC & HSSC public, private, and FGEI institutions across Gilgit-Baltistan.'
+        },
+        {
+          name: 'Overseas Pakistani Centres',
+          badge: 'International',
+          area: 'Saudi Arabia (Riyadh, Jeddah, Dammam), UAE, Qatar, Kuwait, Oman, Bahrain, China, Europe',
+          note: 'Pakistan International Schools & embassy centres worldwide (often using dedicated overseas question sets).'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Critical FBISE Distinction',
+    title: 'Why Provincial Past Papers Don’t Match FBISE SLO & PBA Exams',
+    body: 'Many students in Rawalpindi, Wah Cantt, Abbottabad, Peshawar, or Karachi confuse local provincial boards (BISE Rawalpindi, BISE Lahore, BSEK/BIEK) with FBISE. FBISE follows the National Curriculum of Pakistan (NCP) with concept-driven Student Learning Outcomes (SLOs)—not verbatim textbook questions—uses E-Sheets with fixed question boxes, and tests lab skills via written Practical-Based Assessments (PBA).'
+  },
+
+  examPattern: {
+    eyebrow: 'FBISE Assessment Reform',
+    heading: 'SLO Cognitive Levels (K:U:A), E-Sheets, PBA & Grading',
+    subtitle:
+      'Understand how FBISE’s modern SLO blueprints, Practical-Based Assessments, and IBCC grading work.',
+    cards: [
+      {
+        title: 'SLO-Based Testing & Cognitive Ratios (K : U : A)',
+        description:
+          'FBISE builds papers around Student Learning Outcomes (SLOs) mapped to Knowledge (K), Understanding (U), and Application (A) percentages in each subject’s official Model Question Paper—meaning questions test concepts across any NCP-aligned book (such as NBF).'
+      },
+      {
+        title: 'Practical-Based Assessment (PBA)',
+        description:
+          'FBISE replaced traditional hands-on lab viva practicals with written Practical-Based Assessments (PBA) for Physics, Chemistry, Biology, and Computer Science—testing apparatus handling, tables, graphs, calculations, and error analysis on paper.'
+      },
+      {
+        title: 'E-Sheets & On-Screen Marking (e-Marking)',
+        description:
+          'Answer sheets are scanned into FBISE’s e-Marking system. Candidates receive structured E-Sheets with dedicated answer boxes per question part—answers written outside the allotted box or without proper numbering risk missing marks.'
+      },
+      {
+        title: '40% Passing Marks & 1st / 2nd Annual Cycles',
+        description:
+          'FBISE requires a minimum 40% pass mark per subject under the IBCC grading scale and holds two regular sessions yearly: 1st Annual (spring/summer) and 2nd Annual (autumn, open for both reappear and grade improvement).'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use FBISE Past Papers Effectively',
+    intro:
+      'Because FBISE papers are strictly SLO-based and E-Sheet formatted, combine past 1st/2nd Annual papers with official FBISE Model Question Papers and PBA sample papers.',
+    steps: [
+      {
+        title: 'Download the official Model Question Paper & SLO Table first',
+        text: 'Before solving older papers, check FBISE’s latest Model Question Paper on fbise.edu.pk to see the active NCP 2022–23 syllabus, Section A MCQ count, and K:U:A difficulty split.'
+      },
+      {
+        title: 'Prepare separately for Practical-Based Assessment (PBA)',
+        text: 'Solve FBISE’s official PBA sample and past papers for Physics, Chemistry, Biology, and Computer Science—practise reading burette/vernier/micrometer scales, plotting graphs, and writing lab precautions.'
+      },
+      {
+        title: 'Practise staying strictly inside E-Sheet boxes',
+        text: 'When practising Section B and Section C answers at home, limit your explanation to concise, high-value points and clear equations that fit comfortably within an E-Sheet response box.'
+      },
+      {
+        title: 'Study concepts, not single-book wording',
+        text: 'In FBISE exams, examiners rephrase questions so rote-memorised answers fail. Focus on "why" and "how" reasoning using NBF / NCP textbooks and past Section B conceptual parts.'
+      },
+      {
+        title: 'Practise both Local and Overseas FBISE variants',
+        text: 'FBISE frequently sets distinct question papers for Pakistan and Overseas centres, plus 1st Annual and 2nd Annual sessions—solving both doubles your SLO question bank.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Relying on provincial (BISE Lahore/Rawalpindi/BSEK) past papers',
+        text: 'Provincial boards use different curricula and traditional paper patterns—never substitute provincial past papers for FBISE SLO and PBA papers.'
+      },
+      {
+        title: 'Writing answers across wrong E-Sheet boxes or margins',
+        text: 'Under FBISE e-Marking, examiners only see the scanned box for that question number. Never write "continued on page X" outside the assigned response area.'
+      },
+      {
+        title: 'Neglecting PBA (Practical-Based Assessment) preparation',
+        text: 'Because PBA is a written exam testing experimental reasoning, skipping it until after theory exams can cost valuable marks in Science and Computer subjects.'
+      },
+      {
+        title: 'Assuming 33% is still the pass mark',
+        text: 'FBISE enforces a 40% minimum pass threshold per subject—always target safe margins in Mathematics, Physics, Chemistry, and English.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'FBISE Official Website, Model Papers & Online Portals',
+    intro:
+      'Consult FBISE’s official website for NCP-aligned Model Question Papers, PBA sample papers, E-Sheet guides, roll number slips, date sheets, and results.',
+    links: [
+      {
+        title: 'FBISE Official Website (fbise.edu.pk)',
+        description: 'Official portal for Model Papers, PBA guides, date sheets, notifications, and results (SMS: 5050).',
+        url: 'https://www.fbise.edu.pk/'
+      },
+      {
+        title: 'FBISE Online Services Portal',
+        description: 'Official portal for student registration, admissions, verification, and e-services.',
+        url: 'https://online.fbise.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Regional & National Past Papers',
+    subtitle: 'Compare neighbouring board archives in Islamabad/Rawalpindi, KPK, Sindh, and across Pakistan.',
+    links: [
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Browse past paper directories across all provincial and federal boards.',
+        url: '/past-papers/'
+      },
+      {
+        title: 'Rawalpindi Board Past Papers',
+        desc: 'Check whether your Rawalpindi/Wah school uses BISE Rawalpindi or FBISE.',
+        url: '/past-papers/punjab/rawalpindi/'
+      },
+      {
+        title: 'Abbottabad Board Past Papers',
+        desc: 'Compare BISE Abbottabad vs. FBISE in Abbottabad Cantt & Hazara.',
+        url: '/past-papers/kpk/abbottabad/'
+      },
+      {
+        title: 'Peshawar Board Past Papers',
+        desc: 'Explore BISE Peshawar archives vs. Peshawar Cantt FBISE schools.',
+        url: '/past-papers/kpk/peshawar/'
+      },
+      {
+        title: 'BSEK Karachi (9th & 10th)',
+        desc: 'Compare Karachi Matric provincial archives with FBISE.',
+        url: '/past-papers/sindh/bsek/'
+      },
+      {
+        title: 'BIEK Karachi (11th & 12th)',
+        desc: 'Compare Karachi Intermediate provincial archives with FBISE.',
+        url: '/past-papers/sindh/biek/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with the Federal Board of Intermediate and Secondary Education (FBISE). Examination schedules, NCP/SLO blueprints, PBA formats, and grading policies may change. Always verify critical information on fbise.edu.pk.',
+
+  faqs: {
+    title: 'FBISE Federal Board Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about FBISE SLO exams, Practical-Based Assessment (PBA), E-Sheets, 40% pass marks, overseas centres, and official portals.',
+    items: [
+      {
+        q: 'Which regions and schools come under FBISE?',
+        a: 'FBISE covers Islamabad Capital Territory (ICT), Federal Government (FGEI), Army Public Schools (APS), Fazaia (PAF), and Bahria/Navy institutions in cantonments across Pakistan, affiliated institutions in Gilgit-Baltistan, and Pakistan International Schools overseas.'
+      },
+      {
+        q: 'What are FBISE SLO-based past papers?',
+        a: 'SLO (Student Learning Outcomes) exams test conceptual Knowledge, Understanding, and Application aligned with the National Curriculum of Pakistan (NCP 2022–23) rather than rote memorisation from a single textbook.'
+      },
+      {
+        q: 'What is PBA (Practical-Based Assessment) in FBISE?',
+        a: 'FBISE replaced traditional hands-on laboratory practicals with PBA—a structured written assessment testing experimental methodology, apparatus reading, graphing, calculations, and observation skills in Physics, Chemistry, Biology, and Computer Science.'
+      },
+      {
+        q: 'What is the passing marks requirement for FBISE SSC and HSSC?',
+        a: 'FBISE requires at least 40% passing marks in each subject under the updated IBCC grading framework.'
+      },
+      {
+        q: 'Where can I find 9th, 10th, 11th, and 12th class FBISE past papers?',
+        a: 'Select SSC Part I (9th), SSC Part II (10th), HSSC Part I (11th / 1st Year), or HSSC Part II (12th / 2nd Year) from the directory on this page and open your subject archive, or filter directly using the search bar.'
+      },
+      {
+        q: 'What are FBISE 1st Annual and 2nd Annual examinations?',
+        a: 'FBISE holds two exam sessions each year: 1st Annual (spring/summer main exam) and 2nd Annual (autumn exam for reappear candidates as well as students wishing to improve their grades).'
+      },
+      {
+        q: 'Why do FBISE E-Sheets require writing strictly inside boxes?',
+        a: 'FBISE scans answer scripts for digital On-Screen Marking (e-Marking). Examiners view only the designated response box for each question part, so answers written outside boxes or on random pages can be missed.'
+      },
+      {
+        q: 'How can I check official FBISE results, roll number slips, and model papers?',
+        a: 'Visit FBISE\'s official website at fbise.edu.pk (or online.fbise.edu.pk). Candidates can also check results via SMS by sending FB followed by a space and Roll Number to 5050, or call 051-9269555 / 111-032-473.'
+      },
+      {
+        q: 'Are overseas FBISE past papers different from local Pakistan papers?',
+        a: 'FBISE often prepares separate question sets for Overseas centres due to time-zone differences, though both follow the exact same NCP/SLO syllabus—practising both sets is great extra preparation.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with FBISE?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with FBISE. Always verify official admissions, date sheets, model papers, and results on fbise.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Pakistan Board Past Papers',
+    description: 'Browse previous examination papers across provincial BISE boards or return to the national past papers hub.',
+    primaryText: 'All Pakistan Boards',
+    primaryPath: 'past-papers/',
+    secondaryText: 'Pairing Schemes',
+    secondaryPath: 'pairing-schemes/'
+  },
+
+  organization: {
+    id: 'https://www.fbise.edu.pk/#organization',
+    name: 'Federal Board of Intermediate and Secondary Education',
+    alternateName: ['FBISE', 'Federal Board', 'FBISE Islamabad'],
+    foundingDate: '1975',
+    telephone: '+92-51-9269555',
+    url: 'https://www.fbise.edu.pk/',
+    sameAs: ['https://www.fbise.edu.pk/', 'https://online.fbise.edu.pk/'],
+    streetAddress: 'Sector H-8/4',
+    locality: 'Islamabad',
+    region: 'Islamabad Capital Territory'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

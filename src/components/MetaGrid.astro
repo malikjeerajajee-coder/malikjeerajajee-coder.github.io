@@ -1,0 +1,25 @@
+---
+export interface MetaItem {
+  label: string;
+  value?: string | number | null;
+}
+
+interface Props {
+  items: MetaItem[];
+}
+
+const { items } = Astro.props;
+const visible = items.filter(
+  (i) => i.value !== undefined && i.value !== null && i.value !== ''
+);
+---
+{visible.length > 0 && (
+  <dl class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+    {visible.map((item) => (
+      <div class="rounded-lg border border-slate-200 bg-white p-3">
+        <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">{item.label}</dt>
+        <dd class="mt-1 text-sm font-bold leading-snug text-slate-950">{item.value}</dd>
+      </div>
+    ))}
+  </dl>
+)}

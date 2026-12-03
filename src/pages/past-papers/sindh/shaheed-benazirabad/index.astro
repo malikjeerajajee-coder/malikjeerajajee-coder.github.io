@@ -1,0 +1,459 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const sscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Studies',
+  'General Science',
+  'General Mathematics',
+  'Civics',
+  'Economics',
+  'Geography',
+  'Islamic History',
+  'Islamic Studies',
+  'Arabic',
+  'Persian',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Home Economics',
+  'Health and Physical Education',
+  'Commercial Geography',
+  'Art and Model Drawing',
+  'Ethics'
+];
+
+const hsscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'Statistics',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Economics',
+  'Civics',
+  'Sociology',
+  'Psychology',
+  'Education',
+  'Geography',
+  'General History',
+  'Islamic History',
+  'Islamic Studies',
+  'Philosophy',
+  'Logic',
+  'Sindhi Elective',
+  'Arabic',
+  'Persian',
+  'English Literature',
+  'Urdu Literature',
+  'Fine Arts',
+  'Home Economics',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Health and Physical Education'
+];
+
+const board = {
+  pagePath: '/past-papers/sindh/shaheed-benazirabad/',
+  shortName: 'BISE Shaheed Benazirabad',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE Shaheed Benazirabad (Nawabshah) Past Papers – Class 9, 10, 1st Year & 2nd Year',
+  schemaDescription:
+    'Browse BISE Shaheed Benazirabad (Nawabshah Board) past papers for Class 9, 10, 1st Year (XI) and 2nd Year (XII) across Shaheed Benazirabad, Naushahro Feroze, and Sanghar.',
+  classListName: 'BISE Shaheed Benazirabad past papers by class',
+
+  seo: {
+    title: 'BISE Shaheed Benazirabad (Nawabshah) Past Papers PDF | Class 9, 10, 11 & 12',
+    description:
+      'Browse BISE Shaheed Benazirabad (Nawabshah Board) past papers for 9th, 10th, 1st Year & 2nd Year. Covers Nawabshah, Naushahro Feroze & Sanghar SSC and HSC exams.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Sindh', url: '/past-papers/sindh/' },
+    { name: 'Shaheed Benazirabad Board', url: '/past-papers/sindh/shaheed-benazirabad/' }
+  ],
+
+  hero: {
+    badge: 'BISE Shaheed Benazirabad • Nawabshah Board',
+    h1Title: 'BISE Shaheed Benazirabad Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year (Nawabshah)',
+    leadHtml:
+      'Access Shaheed Benazirabad (Nawabshah) Board previous examination papers for Matric (SSC Part I &amp; II) and Intermediate (HSC Part I &amp; II) candidates across <strong>Shaheed Benazirabad, Naushahro Feroze, and Sanghar</strong>. Practise MCQs, short answers, and descriptive questions aligned with <strong>Sindh Textbook Board (STBB)</strong> curricula.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Sindhi, Accounting, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Jurisdiction', value: '3 SBA Div. Districts (15 Talukas)' },
+    { label: 'Curriculum', value: 'STBB (Jamshoro)' },
+    { label: 'Headquarters', value: 'Nawabshah (SBA, Sindh)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 Sindhi', class: 10, subject: 'Sindhi' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '1st Year Accounting', class: 11, subject: 'Principles of Accounting' }
+  ],
+
+  intro: {
+    eyebrow: 'Central Sindh Study Resources',
+    heading: 'BISE Shaheed Benazirabad (Nawabshah) Past Papers by Class & Subject',
+    summary:
+      'Headquartered in Nawabshah to serve central Sindh’s Shaheed Benazirabad Division, BISE Shaheed Benazirabad (BISE SBA) conducts both Matric (SSC) and Intermediate (HSC) examinations under the Sindh Textbook Board (STBB) syllabus. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'Nawabshah, Naushahro Feroze & Sanghar',
+        description:
+          'Covers candidates across all 15 talukas of Shaheed Benazirabad Division, including Sakrand, Qazi Ahmed, Moro, Kandiaro, Shahdadpur, and Tando Adam.'
+      },
+      {
+        title: 'Both SSC & HSC under one board',
+        description:
+          'Conducts Class 9, Class 10, 1st Year (XI), and 2nd Year (XII) exams across Science, General, Pre-Medical, Pre-Engineering, Commerce, and Humanities.'
+      },
+      {
+        title: 'E-Marking & digital portal aligned',
+        description:
+          'Reflects BISE SBA’s digital evaluation and STBB-aligned Section A/B/C structure across Sindhi, English, and Urdu mediums.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9 (IX)',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 Shaheed Benazirabad (Nawabshah) Past Papers',
+      description:
+        'Browse 9th class BISE Shaheed Benazirabad past papers for SSC Part I. Practise Science Group and General Group MCQs, short answers, and descriptive questions based on Sindh Textbook Board (STBB) books.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Islamiyat'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE SBA.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10 (X)',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 Shaheed Benazirabad (Nawabshah) Past Papers',
+      description:
+        'Explore 10th class Nawabshah Board past papers for SSC Part II, covering Science and General Group theory papers alongside practical exam preparation.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Pakistan Studies'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE SBA.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: '1st Year (XI)',
+      alternate: 'Class 11',
+      level: 'HSC Part I',
+      heading: '1st Year (Class 11) Shaheed Benazirabad Past Papers',
+      description:
+        'Browse 1st Year BISE Shaheed Benazirabad past papers for HSC Part I across Pre-Medical, Pre-Engineering, Science General (Computer Science), Commerce, and Humanities.',
+      compulsory: ['English', 'Urdu', 'Islamiyat'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE SBA.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: '2nd Year (XII)',
+      alternate: 'Class 12',
+      level: 'HSC Part II',
+      heading: '2nd Year (Class 12) Shaheed Benazirabad Past Papers',
+      description:
+        'Find 2nd Year Nawabshah Board past papers for HSC Part II. Open your subject archive to practise objective MCQs, numericals, accounting problems, and essays.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE SBA.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Central Sindh Jurisdiction',
+    heading: 'About BISE Shaheed Benazirabad (Nawabshah Board)',
+    paragraphsHtml: [
+      'Commonly known as the <strong>Nawabshah Board</strong>, the Board of Intermediate and Secondary Education (BISE) Shaheed Benazirabad (BISE SBA) is Sindh’s newest regional board, established to decentralise Matric (SSC) and Intermediate (HSC) examinations for central Sindh’s <strong>Shaheed Benazirabad Division</strong>.',
+      'Headquartered in <strong>Nawabshah (Shaheed Benazirabad)</strong>, the board serves three districts—<strong>Shaheed Benazirabad (Nawabshah), Naushahro Feroze, and Sanghar</strong>—spanning 15 talukas. Previously, students in Nawabshah and Naushahro Feroze appeared under BISE Hyderabad or Sukkur, while Sanghar students appeared under BISE Mirpurkhas.',
+      'Operating online portals at <strong>bisesba.edu.pk</strong> and <strong>online.bisesba.edu.pk</strong> (alongside its <strong>BISESBA E-Marking</strong> digital checking system), BISE SBA manages online challans, seat-number lookups, result records, and certificate tracking for annual and supply exams.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, Shaheed Benazirabad' },
+      { label: 'Common name', value: 'Nawabshah Board (BISE SBA)' },
+      { label: 'Headquarters', value: 'Nawabshah, District Shaheed Benazirabad, Sindh' },
+      { label: 'Official email', value: 'info@bisesba.edu.pk' },
+      { label: 'Official website', value: 'bisesba.edu.pk' }
+    ],
+    table: {
+      title: 'Districts & Talukas Covered Under BISE Shaheed Benazirabad',
+      subtitle: 'All three districts cover both Matric (SSC 9th–10th) and Intermediate (HSC 11th–12th) examinations.',
+      badge: '3 Districts • 15 Talukas',
+      columns: {
+        col1: 'District',
+        col2: 'Talukas & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Shaheed Benazirabad (Nawabshah)',
+          badge: 'HQ',
+          area: 'Nawabshah, Sakrand, Qazi Ahmed (Kazi Ahmed), Daur',
+          note: 'Board HQ in Nawabshah; covers all four talukas across SSC & HSC.'
+        },
+        {
+          name: 'Naushahro Feroze',
+          badge: null,
+          area: 'Naushahro Feroze, Moro, Kandiaro, Mehrabpur, Bhiria',
+          note: 'Full SSC & HSC affiliation across all five Naushahro Feroze talukas.'
+        },
+        {
+          name: 'Sanghar',
+          badge: null,
+          area: 'Sanghar, Shahdadpur, Tando Adam, Sinjhoro, Khipro, Jam Nawaz Ali',
+          note: 'Full SSC & HSC affiliation across all six Sanghar talukas (transferred from BISE Mirpurkhas).'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Older vs. Current Board Records',
+    title: 'Using Older Hyderabad, Sukkur, or Mirpurkhas Papers for Nawabshah Board Prep',
+    body: 'Because BISE Shaheed Benazirabad is Sindh’s newest BISE board (operating online archives from 2020–2021 onward), older 10-year past papers for Nawabshah, Naushahro Feroze, and Sanghar may be labelled under BISE Hyderabad, BISE Sukkur, or BISE Mirpurkhas. Since all four boards follow Sindh Textbook Board (STBB) Jamshoro curricula, those older papers remain valid extra practice alongside recent BISE SBA papers.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & STBB Curriculum',
+    heading: 'BISE Shaheed Benazirabad Paper Structure, E-Marking & Practicals',
+    subtitle:
+      'Understand how Section A/B/C splits, digital e-marking, STBB textbooks, and practical assessments work in BISE SBA exams.',
+    cards: [
+      {
+        title: 'Section A (MCQs), Section B (Short) & Section C (Descriptive)',
+        description:
+          'BISE SBA theory papers combine Section A (Objective Multiple Choice Questions), Section B (Short-Answer Questions and numericals), and Section C (Detailed/Descriptive Questions) aligned with Sindh Universities & Boards guidelines.'
+      },
+      {
+        title: 'BISESBA E-Marking & Clean Presentation',
+        description:
+          'With BISE Shaheed Benazirabad utilising its digital e-marking system, clear handwriting, proper question numbering, and keeping diagrams/numericals inside answer-sheet margins directly protects your score.'
+      },
+      {
+        title: 'Sindh Textbook Board (STBB Jamshoro) Alignment',
+        description:
+          'Questions and Science/Computer practicals in Sindhi, English, and Urdu mediums are drawn directly from Sindh Textbook Board (STBB) Jamshoro textbooks.'
+      },
+      {
+        title: 'Annual & Supply Schedules',
+        description:
+          'BISE SBA typically schedules Grade 9 & 10 annual exams in March–April and Grade 11 & 12 exams in May–June, followed by Science practicals and second annual / supply sessions.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use Shaheed Benazirabad (Nawabshah) Past Papers Effectively',
+    intro:
+      'Combine recent BISE SBA papers with Sindh Textbook Board (Jamshoro) textbooks to build speed on MCQs and clarity on short and descriptive answers.',
+    steps: [
+      {
+        title: 'Practise Section A MCQs directly from STBB textbooks',
+        text: 'BISE SBA objective MCQs test definitions, formulas, dates, and chapter-end exercises from Sindh Textbook Board books—read every chapter thoroughly before testing yourself.'
+      },
+      {
+        title: 'Write cleanly for digital e-marking',
+        text: 'Number every Section B and Section C answer clearly, underline headings, and keep balanced chemical equations and Physics/Maths numericals neatly inside margins.'
+      },
+      {
+        title: 'Supplement newer BISE SBA papers with Sukkur/Hyderabad papers',
+        text: 'Because BISE SBA’s recent archive begins in the 2020s, pairing it with older BISE Hyderabad, Sukkur, or Mirpurkhas STBB papers gives you a full 10-year question bank.'
+      },
+      {
+        title: 'Give equal attention to Sindhi, Urdu, Islamiyat & Pakistan Studies',
+        text: 'Consistent high scores in compulsory papers—especially Sindhi (Salees/Normal), Urdu, and English—lift your overall percentage into A and A-1 grades.'
+      },
+      {
+        title: 'Prepare Science & Computer practical journals early',
+        text: 'Review practical procedures, circuit/microscope diagrams, titrations, and viva questions ahead of the post-theory practical schedule.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Using Punjab (PCTB) or FBISE past papers',
+        text: 'BISE Shaheed Benazirabad follows Sindh Textbook Board (Jamshoro) curricula—never mix Punjab or Federal Board papers with Sindh board preparation.'
+      },
+      {
+        title: 'Writing messy or unnumbered answers',
+        text: 'Under e-marking workflows, unnumbered sub-parts or writing outside margins makes answers harder for examiners to verify quickly.'
+      },
+      {
+        title: 'Ignoring Sindhi compulsory preparation',
+        text: 'Many Science and Pre-Medical students lose easy aggregate marks by leaving Sindhi, Islamiyat, or Pakistan Studies until the last day.'
+      },
+      {
+        title: 'Relying on typo-filled solved guides without textbook checks',
+        text: 'Verify numerical calculations, chemical equations, and MCQ keys in commercial five-year books directly against your official STBB textbook.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE Shaheed Benazirabad Official Website & Student Portals',
+    intro:
+      'Consult BISE SBA’s official portals for verified online results, private candidate logins, online challan generation, and board notifications.',
+    links: [
+      {
+        title: 'BISE Shaheed Benazirabad Official Website',
+        description: 'Official portal for online result search, online challans, news updates, and mobile app links.',
+        url: 'https://bisesba.edu.pk/'
+      },
+      {
+        title: 'BISE SBA Online Private Portal',
+        description: 'Official private candidate sign-in and duplicate marks/pass certificate challan portal.',
+        url: 'https://online.bisesba.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Sindh Board Past Papers',
+    subtitle: 'Browse neighbouring Sindh BISE directories including Hyderabad, Sukkur, Mirpurkhas, Larkana, and Karachi.',
+    links: [
+      {
+        title: 'All Sindh Boards',
+        desc: 'Browse past papers across all secondary and intermediate boards in Sindh.',
+        url: '/past-papers/sindh/'
+      },
+      {
+        title: 'Hyderabad Board Past Papers',
+        desc: 'Explore neighbouring BISE Hyderabad papers for Jamshoro, Matiari & Badin.',
+        url: '/past-papers/sindh/hyderabad/'
+      },
+      {
+        title: 'Sukkur Board Past Papers',
+        desc: 'Browse neighbouring BISE Sukkur papers for Sukkur, Khairpur & Ghotki.',
+        url: '/past-papers/sindh/sukkur/'
+      },
+      {
+        title: 'Mirpurkhas Board Past Papers',
+        desc: 'Explore neighbouring BISE Mirpurkhas papers for Mirpurkhas, Umerkot & Thar.',
+        url: '/past-papers/sindh/mirpurkhas/'
+      },
+      {
+        title: 'BSEK Karachi (9th & 10th)',
+        desc: 'Explore Karachi Matric Science and General Group past papers.',
+        url: '/past-papers/sindh/bsek/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE Shaheed Benazirabad (Nawabshah Board). Examination schedules, paper patterns, e-marking rules, and result procedures may change. Always verify critical information on bisesba.edu.pk.',
+
+  faqs: {
+    title: 'Shaheed Benazirabad (Nawabshah) Board Past Papers – FAQs',
+    subtitle:
+      'Answers about BISE SBA districts (Nawabshah, Naushahro Feroze & Sanghar), Matric & Inter classes, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BISE Shaheed Benazirabad (Nawabshah Board)?',
+        a: 'BISE Shaheed Benazirabad covers all three districts of Shaheed Benazirabad Division: Shaheed Benazirabad (Nawabshah, Sakrand, Qazi Ahmed, Daur), Naushahro Feroze (Naushahro Feroze, Moro, Kandiaro, Mehrabpur, Bhiria), and Sanghar (Sanghar, Shahdadpur, Tando Adam, Sinjhoro, Khipro, Jam Nawaz Ali).'
+      },
+      {
+        q: 'Are BISE Shaheed Benazirabad and Nawabshah Board the same?',
+        a: 'Yes. The Board of Intermediate and Secondary Education, Shaheed Benazirabad (BISE SBA) is headquartered in Nawabshah and is widely referred to as the Nawabshah Board.'
+      },
+      {
+        q: 'Does BISE Shaheed Benazirabad conduct both Matric (9th–10th) and Intermediate (11th–12th)?',
+        a: 'Yes. BISE SBA conducts all four classes: SSC-I (9th), SSC-II (10th), HSC-I (11th / 1st Year), and HSC-II (12th / 2nd Year) across Science, General, Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities.'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE Shaheed Benazirabad past papers?',
+        a: 'Select Class 9 (IX) or Class 10 (X) from the directory on this page and open your subject archive. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year (XI) and 2nd Year (XII) Nawabshah Board past papers available?',
+        a: 'Yes. Open 1st Year (XI) or 2nd Year (XII) to browse compulsory papers and Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities electives.'
+      },
+      {
+        q: 'Why do older Sanghar or Naushahro Feroze past papers show Mirpurkhas, Sukkur, or Hyderabad?',
+        a: 'Before BISE Shaheed Benazirabad became operational (with online services starting around 2020–2021), Nawabshah and Naushahro Feroze were linked with BISE Hyderabad/Sukkur and Sanghar with BISE Mirpurkhas. Since all Sindh boards follow STBB Jamshoro curricula, those older papers remain valid extra practice.'
+      },
+      {
+        q: 'How can I check official BISE Shaheed Benazirabad results and online challans?',
+        a: 'Visit BISE SBA\'s official website at bisesba.edu.pk (online results section) or online.bisesba.edu.pk for private candidate services and online challans, or email info@bisesba.edu.pk.'
+      },
+      {
+        q: 'Which textbooks does BISE Shaheed Benazirabad follow?',
+        a: 'BISE Shaheed Benazirabad follows textbooks published by the Sindh Textbook Board (STBB), Jamshoro, across Sindhi, English, and Urdu mediums.'
+      },
+      {
+        q: 'Can I use Hyderabad or Sukkur Board past papers for BISE SBA practice?',
+        a: 'Yes. Because Sindh boards follow common STBB curricula, BISE Hyderabad, BISE Sukkur, and BISE Mirpurkhas papers make excellent supplementary practice alongside recent BISE SBA papers.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE Shaheed Benazirabad?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Shaheed Benazirabad. Always verify official admissions, date sheets, and results on bisesba.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Sindh Board Past Papers',
+    description: 'Browse previous examination papers for other Sindh boards or the full Pakistan board directory.',
+    primaryText: 'Explore Sindh Boards',
+    primaryPath: 'past-papers/sindh/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://bisesba.edu.pk/#organization',
+    name: 'Board of Intermediate and Secondary Education, Shaheed Benazirabad',
+    alternateName: ['BISE Shaheed Benazirabad', 'BISE SBA', 'Nawabshah Board', 'BISESBA'],
+    foundingDate: '2021',
+    telephone: undefined,
+    email: 'info@bisesba.edu.pk',
+    url: 'https://bisesba.edu.pk/',
+    sameAs: ['https://bisesba.edu.pk/', 'https://online.bisesba.edu.pk/'],
+    streetAddress: 'Nawabshah',
+    locality: 'Nawabshah (Shaheed Benazirabad)',
+    region: 'Sindh'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

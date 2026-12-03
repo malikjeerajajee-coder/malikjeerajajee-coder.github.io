@@ -1,0 +1,425 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const sscScienceSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Studies'
+];
+
+const sscGeneralAndElectiveSubjects = [
+  'General Science',
+  'General Mathematics',
+  'Civics',
+  'Economics',
+  'Geography',
+  'Islamic History',
+  'Islamic Studies',
+  'Arabic',
+  'Persian',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Home Economics',
+  'Health and Physical Education',
+  'Commercial Geography',
+  'Art and Model Drawing',
+  'Ethics'
+];
+
+const board = {
+  pagePath: '/past-papers/sindh/bsek/',
+  shortName: 'BSEK Karachi',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BSEK Karachi Past Papers – Class 9 (IX) & Class 10 (X) Matric',
+  schemaDescription:
+    'Browse Board of Secondary Education Karachi (BSEK) past papers for Class 9 and Class 10 Science and General Groups across all 7 districts of Karachi.',
+  classListName: 'BSEK Karachi Matric past papers by class',
+
+  seo: {
+    title: 'BSEK Karachi Past Papers PDF | Class 9 (IX) & 10 (X) Matric Papers',
+    description:
+      'Browse BSEK Karachi past papers for 9th class (SSC Part I) and 10th class (SSC Part II) Science & General Groups. Covers all 7 Karachi districts under STBB syllabus.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Sindh', url: '/past-papers/sindh/' },
+    { name: 'BSEK Karachi', url: '/past-papers/sindh/bsek/' }
+  ],
+
+  hero: {
+    badge: 'BSEK Karachi • Matric (SSC Part I & II)',
+    h1Title: 'BSEK Karachi Past Papers',
+    h1Highlight: 'Class 9 (IX) & Class 10 (X) Matric',
+    leadHtml:
+      'Access Board of Secondary Education Karachi (BSEK) previous examination papers for <strong>Class 9 (SSC Part I) and Class 10 (SSC Part II)</strong> across all <strong>seven Karachi districts</strong>. Practise Science and General Group papers aligned with Sindh Textbook Board (STBB) books and BSEK’s 40-40-20 model paper format.',
+    actions: [
+      { label: 'Explore Class 9 (SSC-I) →', href: '#class-9' },
+      { label: 'Explore Class 10 (SSC-II)', href: '#class-10' }
+    ],
+    searchPlaceholder: 'Filter Matric subjects (e.g. Physics, Sindhi, Computer Studies, Maths) — press /'
+  },
+
+  stats: [
+    { label: 'Exam levels', value: 'SSC Part I & II (9th–10th)' },
+    { label: 'Jurisdiction', value: 'All 7 Karachi Districts' },
+    { label: 'Scale', value: '400,000+ Students / 4,000+ Schools' },
+    { label: 'Established', value: '1950 (Nazimabad Block-5 HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 Chemistry', class: 10, subject: 'Chemistry' },
+    { label: 'Class 9 Computer Studies', class: 9, subject: 'Computer Studies' },
+    { label: 'Class 10 English', class: 10, subject: 'English' },
+    { label: 'Class 10 Pakistan Studies', class: 10, subject: 'Pakistan Studies' }
+  ],
+
+  intro: {
+    eyebrow: 'Karachi Matric Study Resources',
+    heading: 'BSEK Karachi Past Papers by Class & Subject',
+    summary:
+      'Founded in 1950 under Central Legislative Act No. XVI and headquartered in Block-5, Nazimabad, BSEK conducts Secondary School Certificate (Matric) examinations for over 400,000 students annually across Karachi. (Intermediate Class 11 & 12 exams in Karachi are managed separately by BIEK.)',
+    features: [
+      {
+        title: 'All 7 Karachi districts covered',
+        description:
+          'Serves regular and private candidates across Karachi Central, East, West, South, Korangi, Malir, and Keamari.'
+      },
+      {
+        title: 'Science & General Group archives',
+        description:
+          'Includes Science Group subjects (Physics, Chemistry, Biology, Computer Studies) alongside General Group, Sindhi, and Urdu/English electives.'
+      },
+      {
+        title: '40% MCQs / 40% Short / 20% Long format',
+        description:
+          'Reflects BSEK’s updated model paper blueprint built around Sindh Textbook Board (STBB) Jamshoro textbooks and practical journals.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9 (IX)',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 (SSC Part I) BSEK Karachi Past Papers',
+      description:
+        'Browse 9th class Karachi Board past papers for SSC Part I. Practise Science Group and General Group MCQs, short answers, and descriptive questions based on Sindh Textbook Board books.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Islamiyat'],
+      subjects: [...sscScienceSubjects, ...sscGeneralAndElectiveSubjects],
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BSEK Karachi.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10 (X)',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 (SSC Part II) BSEK Karachi Past Papers',
+      description:
+        'Explore 10th class Karachi Board past papers for SSC Part II, covering theory papers and practical preparation for Science and General Group students.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Pakistan Studies'],
+      subjects: [...sscScienceSubjects, ...sscGeneralAndElectiveSubjects],
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BSEK Karachi.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Karachi Jurisdiction',
+    heading: 'About BSEK (Board of Secondary Education Karachi)',
+    paragraphsHtml: [
+      'Established in <strong>1950</strong> by the promulgation of the Central Legislative Act No. XVI of 1950, the Board of Secondary Education Karachi (BSEK) is Pakistan’s oldest post-independence secondary examination board, dedicated exclusively to <strong>Class IX and Class X (Matric / SSC)</strong>.',
+      'Headquartered at <strong>Block-5, Nazimabad (Shahrah-e-Sher Shah Suri), Karachi</strong>, BSEK registers more than <strong>400,000 candidates</strong> across over <strong>4,000 affiliated schools</strong> spanning all <strong>seven administrative districts of Karachi Division</strong>: Central, East, West, South, Korangi, Malir, and Keamari.',
+      'Unlike consolidated boards in Punjab or KPK, Karachi splits secondary and higher secondary exams: <strong>BSEK</strong> conducts Class 9 & 10 exams, whereas <strong>BIEK (Board of Intermediate Education Karachi)</strong> conducts Class 11 & 12 exams. BSEK publishes model papers, practical experiment lists, and digital e-verification/results through <strong>bsek.edu.pk</strong>.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Secondary Education, Karachi (BSEK)' },
+      { label: 'Established', value: '1950 (Act No. XVI of 1950)' },
+      { label: 'Classes managed', value: 'Class 9 & Class 10 (SSC Part I & II Only)' },
+      { label: 'Headquarters', value: 'Block-5, Nazimabad, Karachi' },
+      { label: 'Helpline & SMS', value: '021-99260256 • WhatsApp: 0311-1333447 • SMS: 8583' },
+      { label: 'Official website', value: 'bsek.edu.pk' }
+    ],
+    table: {
+      title: 'Karachi Districts & Towns Covered Under BSEK',
+      subtitle: 'BSEK manages SSC Part I (Class 9) & SSC Part II (Class 10) across all seven districts of Karachi Division.',
+      badge: '7 Districts',
+      columns: {
+        col1: 'District',
+        col2: 'Major Towns & Areas',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Karachi Central',
+          badge: 'HQ',
+          area: 'Nazimabad, North Nazimabad, Gulberg, Liaquatabad, New Karachi',
+          note: 'BSEK HQ in Block-5, Nazimabad; dense hub of public & private SSC schools.'
+        },
+        {
+          name: 'Karachi East',
+          badge: null,
+          area: 'Gulshan-e-Iqbal, Gulistan-e-Johar, Jamshed Town, Ferozabad',
+          note: 'Full SSC Part I & II affiliation across Karachi East institutions.'
+        },
+        {
+          name: 'Karachi West',
+          badge: null,
+          area: 'Orangi Town, SITE, Manghopir, Mominabad',
+          note: 'Full SSC Part I & II affiliation across Karachi West schools.'
+        },
+        {
+          name: 'Karachi South',
+          badge: null,
+          area: 'Saddar, Clifton, DHA, Lyari, Garden, Civil Lines',
+          note: 'Covers BSEK-affiliated schools (note: several DHA/Cantt schools use AKU-EB, FBISE, or O-Levels).'
+        },
+        {
+          name: 'Korangi',
+          badge: null,
+          area: 'Korangi, Landhi, Shah Faisal Colony, Model Colony',
+          note: 'Full SSC Part I & II affiliation across Korangi District.'
+        },
+        {
+          name: 'Malir',
+          badge: null,
+          area: 'Malir, Bin Qasim, Gadap, Ibrahim Hyderi, Murad Memon',
+          note: 'Full SSC Part I & II affiliation across suburban and coastal Malir towns.'
+        },
+        {
+          name: 'Keamari',
+          badge: '7th District',
+          area: 'Keamari, Baldia Town, Mauripur, Harbour Belt',
+          note: 'Karachi’s 7th administrative district (carved from Karachi West); schools examine under BSEK.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Karachi Board Distinction',
+    title: 'BSEK vs. BIEK vs. AKU-EB & FBISE in Karachi',
+    body: 'BSEK handles only Class 9 and Class 10 (Matric). For Class 11 and Class 12 (Intermediate) in Karachi, students register under BIEK (Board of Intermediate Education Karachi). Additionally, several private and cantonment schools in Karachi affiliate with AKU-EB, Federal Board (FBISE), or Cambridge O-Levels—always confirm BSEK on your admit card before downloading past papers.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & STBB Curriculum',
+    heading: 'BSEK Karachi Paper Structure, 40-40-20 Blueprint & Practicals',
+    subtitle:
+      'Understand how BSEK divides MCQs, short answers, descriptive questions, and Science practical exams.',
+    cards: [
+      {
+        title: 'Section A (40% MCQs) / B (40% Short) / C (20% Descriptive)',
+        description:
+          'BSEK’s model paper blueprint allocates 40% of theory marks to Section A (Multiple Choice Questions), 40% to Section B (Short Answer Questions & numericals), and 20% to Section C (Detailed/Descriptive Questions).'
+      },
+      {
+        title: '1,200 Total Marks & Grading Scale',
+        description:
+          'SSC Part I & II together aggregate on the updated 1,200-mark system across Science and General Groups, graded from A-1 (80%+), A (70–79%), B (60–69%), C (50–59%), and D (40–49%).'
+      },
+      {
+        title: 'Sindh Textbook Board (STBB) Jamshoro Alignment',
+        description:
+          'All BSEK question papers and revised practical experiment lists for Physics, Chemistry, Biology, and Computer Studies are drawn directly from Sindh Textbook Board (Jamshoro) editions.'
+      },
+      {
+        title: 'March Theory & April Practical Schedule',
+        description:
+          'BSEK usually conducts written SSC exams in March followed by Science Group practical exams in April, with General Group results declared around June and Science Group results in July (plus Second Annual/Supply exams later in the year).'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use BSEK Karachi Past Papers Effectively',
+    intro:
+      'Combine BSEK past papers with official BSEK model papers and Sindh Textbook Board (STBB) exercises to master both 40% MCQ sections and structured subjective answers.',
+    steps: [
+      {
+        title: 'Target the 40% Section A (MCQs) first',
+        text: 'Because 40% of theory marks come from MCQs, practise chapter-end STBB multiple-choice questions and past 5-year Section A papers under a strict timer.'
+      },
+      {
+        title: 'Drill Section B short answers & numericals (40%)',
+        text: 'Section B carries another 40% of marks. Practise writing crisp, accurate definitions, balanced chemical equations, and step-by-step Physics/Maths numericals.'
+      },
+      {
+        title: 'Compare BSEK Model Papers with past 5-year papers',
+        text: 'Check BSEK’s latest SSC Part I & II Model Papers on bsek.edu.pk to see exact section choices and mark breakdowns before solving older papers.'
+      },
+      {
+        title: 'Prepare STBB practical journals early',
+        text: 'For Science and Computer Studies, revise BSEK’s official practical experiment list and viva questions alongside your written theory prep.'
+      },
+      {
+        title: 'Practise Sindhi & Urdu language formats properly',
+        text: 'Review past papers for Sindhi (Salees/Normal), Urdu, and English essay, letter, precis, and central-idea formats specific to Karachi Board marking.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Using Punjab or FBISE past papers for BSEK exams',
+        text: 'Karachi Board follows Sindh Textbook Board (STBB) Jamshoro books and BSEK’s 40-40-20 pattern—Punjab (PCTB) or FBISE papers have different chapters and weightage.'
+      },
+      {
+        title: 'Underestimating Section A MCQs (40% marks)',
+        text: 'Guessing MCQs without thorough textbook line-by-line reading can drop a student straight from an A-1 grade to a B grade.'
+      },
+      {
+        title: 'Skipping General Group or Sindhi compulsory prep',
+        text: 'Sindhi, Islamiyat, and Pakistan Studies carry substantial weight in the final SSC aggregate—never leave them for the night before the exam.'
+      },
+      {
+        title: 'Confusing BSEK with BIEK when searching Inter papers',
+        text: 'BSEK only manages Class 9 and 10. For Class 11 and 12 in Karachi, always look under BIEK (Board of Intermediate Education Karachi).'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BSEK Karachi Official Website & Student Portals',
+    intro:
+      'Consult BSEK’s official website and institute portal for verified date sheets, admit cards, model papers, practical lists, results, and certificate e-verification.',
+    links: [
+      {
+        title: 'BSEK Karachi Official Website',
+        description: 'Official portal for SSC Part I & II results, model papers, date sheets, curriculum, and e-verification.',
+        url: 'https://bsek.edu.pk/'
+      },
+      {
+        title: 'BSEK Online Portal for Institutes & Students',
+        description: 'Official registration, school login, enrollment, and examination management portal.',
+        url: 'https://portal.bsek.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Sindh & Karachi Board Resources',
+    subtitle: 'Browse Karachi Intermediate (BIEK) and neighbouring Sindh BISE past paper directories.',
+    links: [
+      {
+        title: 'BIEK Karachi (11th & 12th Inter)',
+        desc: 'Looking for Class 11 & 12 in Karachi? Visit Board of Intermediate Education Karachi.',
+        url: '/past-papers/sindh/biek/'
+      },
+      {
+        title: 'All Sindh Boards',
+        desc: 'Browse past papers across all secondary and intermediate boards in Sindh.',
+        url: '/past-papers/sindh/'
+      },
+      {
+        title: 'Hyderabad Board Past Papers',
+        desc: 'Explore BISE Hyderabad Matric and Intermediate subject archives.',
+        url: '/past-papers/sindh/hyderabad/'
+      },
+      {
+        title: 'Sukkur Board Past Papers',
+        desc: 'Browse BISE Sukkur previous papers for Class 9, 10, 11 & 12.',
+        url: '/past-papers/sindh/sukkur/'
+      },
+      {
+        title: 'Larkana Board Past Papers',
+        desc: 'Explore BISE Larkana Matric and Intermediate past paper collections.',
+        url: '/past-papers/sindh/larkana/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with the Board of Secondary Education Karachi (BSEK). Examination schedules, model paper patterns, practical lists, and result procedures may change. Always verify critical information on bsek.edu.pk.',
+
+  faqs: {
+    title: 'BSEK Karachi Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BSEK’s 7 Karachi districts, Class 9 & 10 Science/General Groups, 40-40-20 pattern, BIEK differences, and official portals.',
+    items: [
+      {
+        q: 'Which classes does BSEK Karachi conduct?',
+        a: 'BSEK (Board of Secondary Education Karachi) conducts only Matric (Class 9 / SSC Part I and Class 10 / SSC Part II) examinations for Science and General Groups. Class 11 and 12 (Intermediate) exams in Karachi are conducted separately by BIEK (Board of Intermediate Education Karachi).'
+      },
+      {
+        q: 'Which districts of Karachi come under BSEK?',
+        a: 'BSEK covers all seven administrative districts of Karachi Division: Karachi Central, Karachi East, Karachi West, Karachi South, Korangi, Malir, and Keamari.'
+      },
+      {
+        q: 'What is the BSEK Karachi Matric paper pattern?',
+        a: 'BSEK’s model paper structure splits theory papers into Section A (40% Multiple Choice Questions), Section B (40% Short Answer Questions), and Section C (20% Descriptive Answer Questions), based on Sindh Textbook Board (STBB) Jamshoro textbooks.'
+      },
+      {
+        q: 'Where can I find Class 9 and Class 10 BSEK Karachi past papers?',
+        a: 'Select Class 9 (SSC Part I) or Class 10 (SSC Part II) from the directory on this page and open your subject archive. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Does BSEK Karachi have Science Group and General Group?',
+        a: 'Yes. Students register under either the Science Group (Biology or Computer Studies with Physics & Chemistry) or the General Group (General Science, General Mathematics, Civics, Economics, and humanities electives).'
+      },
+      {
+        q: 'When was BSEK Karachi established and where is its office?',
+        a: 'BSEK was established in 1950 under Central Legislative Act No. XVI of 1950. Its headquarters is located at Block-5, Nazimabad (Shahrah-e-Sher Shah Suri), Karachi.'
+      },
+      {
+        q: 'What is the difference between BSEK, AKU-EB, and FBISE in Karachi?',
+        a: 'BSEK is the provincial Sindh government board for Matric in Karachi following STBB books. AKU-EB (Aga Khan University Examination Board) and FBISE (Federal Board, followed by certain DHA/Cantonment/forces schools) are separate boards with different syllabi and exam patterns.'
+      },
+      {
+        q: 'How can I check official BSEK Karachi results, admit cards, and model papers?',
+        a: 'Visit BSEK\'s official website at bsek.edu.pk or portal.bsek.edu.pk. For SMS result alerts, check the active SMS code announced with results (historically 8583 / 800294), contact WhatsApp support at 0311-1333447, or call 021-99260256.'
+      },
+      {
+        q: 'Can I use Hyderabad or Sukkur Board past papers for BSEK practice?',
+        a: 'Yes, as supplementary practice since Sindh boards share Sindh Textbook Board (STBB) curricula—just prioritise BSEK Karachi\'s own model papers and past 5-year papers first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BSEK Karachi?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BSEK Karachi. Always verify official admissions, date sheets, and results on bsek.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Sindh & Karachi Papers',
+    description: 'Looking for Karachi 11th & 12th Intermediate (BIEK) or other Sindh boards? Browse the full directories below.',
+    primaryText: 'Explore BIEK Karachi (Inter)',
+    primaryPath: 'past-papers/sindh/biek/',
+    secondaryText: 'All Sindh Boards',
+    secondaryPath: 'past-papers/sindh/'
+  },
+
+  organization: {
+    id: 'https://bsek.edu.pk/#organization',
+    name: 'Board of Secondary Education, Karachi',
+    alternateName: ['BSEK', 'BSEK Karachi', 'BSE Karachi'],
+    foundingDate: '1950',
+    telephone: '+92-21-99260256',
+    email: 'crm@bsek.edu.pk',
+    url: 'https://bsek.edu.pk/',
+    sameAs: ['https://bsek.edu.pk/', 'https://portal.bsek.edu.pk/'],
+    streetAddress: 'Block-5, Nazimabad, Shahrah-e-Sher Shah Suri',
+    locality: 'Karachi',
+    region: 'Sindh'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

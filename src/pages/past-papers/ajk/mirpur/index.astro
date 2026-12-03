@@ -1,0 +1,459 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const matricSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Civics',
+  'Education',
+  'Economics',
+  'Geography',
+  'Arabic',
+  'Persian',
+  'Punjabi',
+  'Islamic History',
+  'Home Economics',
+  'Health and Physical Education',
+  'Food and Nutrition',
+  'Agriculture',
+  'English Literature',
+  'Urdu Literature',
+  'Art and Model Drawing',
+  'Ethics'
+];
+
+const intermediateSubjects = [
+  'Biology',
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Statistics',
+  'Economics',
+  'Computer Science',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Geography',
+  'History',
+  'Islamic History and Culture',
+  'Islamic Studies',
+  'Civics',
+  'Education',
+  'Psychology',
+  'Sociology',
+  'Philosophy',
+  'Logic',
+  'Library Science',
+  'Arabic',
+  'Persian',
+  'Punjabi',
+  'English Elective',
+  'Urdu Advance',
+  'Fine Arts',
+  'Health and Physical Education',
+  'Home Economics'
+];
+
+const board = {
+  pagePath: '/past-papers/ajk/mirpur/',
+  shortName: 'BISE AJK',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE AJK Mirpur Past Papers – Class 9, 10, 1st Year & 2nd Year',
+  schemaDescription:
+    'Browse Azad Jammu & Kashmir Board (BISE AJK Mirpur) past papers for Class 9, 10, 1st Year and 2nd Year across all 10 AJK districts including Mirpur, Muzaffarabad, Rawalakot, Kotli, Bagh, Bhimber, and Neelum.',
+  classListName: 'BISE AJK Mirpur past papers by class',
+
+  seo: {
+    title: 'BISE AJK Mirpur Past Papers PDF | Class 9, 10, 1st & 2nd Year (AJKBISE)',
+    description:
+      'Browse BISE AJK Mirpur past papers for 9th, 10th, 1st Year & 2nd Year across all 10 AJK districts (Mirpur, Kotli, Bhimber, Rawalakot, Bagh, Muzaffarabad & Neelum).'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'AJK', url: '/past-papers/ajk/' },
+    { name: 'BISE AJK Mirpur', url: '/past-papers/ajk/mirpur/' }
+  ],
+
+  hero: {
+    badge: 'BISE AJK Mirpur • All 10 Districts of Azad Kashmir',
+    h1Title: 'BISE AJK Mirpur Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Azad Jammu &amp; Kashmir Board (BISE AJK Mirpur) previous examination papers for <strong>Matric (SSC Part I &amp; II) and Intermediate (HSSC Part I &amp; II)</strong> across all <strong>ten districts of AJK</strong>—Mirpur, Bhimber, Kotli, Poonch (Rawalakot), Bagh, Haveli, Sudhnoti, Muzaffarabad, Jhelum Valley, and Neelum. Practise MCQs, short answers, and descriptive questions aligned with AJK curricula.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Biology, Accounting, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Jurisdiction', value: 'All 10 AJK Districts (3 Divisions)' },
+    { label: 'Exam System', value: 'SLO Aligned • 1st & 2nd Annual' },
+    { label: 'Established', value: '1973 (Mirpur HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 English', class: 10, subject: 'English' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '12th Class Pakistan Studies', class: 12, subject: 'Pakistan Studies' }
+  ],
+
+  intro: {
+    eyebrow: 'Azad Jammu & Kashmir Study Resources',
+    heading: 'BISE AJK Past Papers by Class & Subject',
+    summary:
+      'Established in 1973 and headquartered in Mirpur, BISE AJK is the sole regional examination board for Azad Jammu & Kashmir, serving all ten districts across Mirpur, Poonch, and Muzaffarabad divisions. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'All 10 AJK districts covered',
+        description:
+          'Covers candidates across Mirpur, Bhimber, Kotli, Poonch (Rawalakot), Bagh, Haveli, Sudhnoti, Muzaffarabad, Jhelum Valley (Hattian Bala), and Neelum.'
+      },
+      {
+        title: 'Both SSC & HSSC under one board',
+        description:
+          'Conducts Class 9, Class 10, 1st Year (11th), and 2nd Year (12th) exams across Science, Humanities, ICS, and Commerce (ICom) groups.'
+      },
+      {
+        title: '1st Annual & 2nd Annual sessions',
+        description:
+          'Supports students preparing with objective MCQs, subjective short/long questions, and SLO-aligned concepts across both annual cycles.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 BISE AJK (Mirpur) Past Papers',
+      description:
+        'Browse 9th class BISE AJK past papers for SSC Part I. Practise Science and Arts Group MCQs, short answers, and descriptive questions across all compulsory and elective subjects.',
+      compulsory: ['Urdu', 'English', 'Islamiyat', 'Translation of the Holy Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, Computer Science, and Humanities subjects under BISE AJK.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 BISE AJK (Mirpur) Past Papers',
+      description:
+        'Explore 10th class AJK Board past papers for SSC Part II across 1st Annual and 2nd Annual sessions, including Science practical prep.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, Computer Science, and Humanities subjects under BISE AJK.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: '1st Year (XI)',
+      alternate: 'Class 11',
+      level: 'HSSC Part I',
+      heading: '1st Year (Class 11) BISE AJK Past Papers',
+      description:
+        'Browse 1st Year BISE AJK past papers for HSSC Part I across FSc Pre-Medical, Pre-Engineering, Computer Science (ICS), ICom, and Humanities.',
+      compulsory: ['Urdu', 'English', 'Islamic Education', 'Translation of the Holy Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE AJK.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: '2nd Year (XII)',
+      alternate: 'Class 12',
+      level: 'HSSC Part II',
+      heading: '2nd Year (Class 12) BISE AJK Past Papers',
+      description:
+        'Find 2nd Year AJK Board past papers for HSSC Part II. Open your subject archive to practise objective MCQs, numericals, and descriptive questions.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE AJK.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Territory-Wide Jurisdiction',
+    heading: 'About BISE AJK (Mirpur Board)',
+    paragraphsHtml: [
+      'Established in <strong>1973</strong> under the Azad Jammu &amp; Kashmir Board of Intermediate and Secondary Education Act, <strong>BISE AJK</strong> is the sole examining body for Matric (SSC) and Intermediate (HSSC) education across Azad Jammu &amp; Kashmir.',
+      'Headquartered at <strong>Sector F-1 (Kotli Road), Mirpur</strong>, BISE AJK conducts examinations across all <strong>ten districts</strong> spanning three divisions: <strong>Mirpur Division</strong> (Mirpur, Bhimber, Kotli), <strong>Poonch Division</strong> (Poonch/Rawalakot, Bagh, Haveli, Sudhnoti), and <strong>Muzaffarabad Division</strong> (Muzaffarabad, Jhelum Valley/Hattian Bala, Neelum).',
+      'Unlike Pakistani provincial boards that use <code>.edu.pk</code> domains, BISE AJK’s official portal runs at <strong>ajkbise.net</strong> (and <strong>online.ajkbise.net</strong>), offering digital roll number slips, date sheets, online registration, and result lookups alongside SMS results via <strong>5050</strong>.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, AJK (Mirpur)' },
+      { label: 'Established', value: '1973' },
+      { label: 'Headquarters', value: 'Sector F-1, Kotli Road, Mirpur, AJK' },
+      { label: 'Helpline & SMS', value: '05827-960033 / 960040 • SMS: 5050' },
+      { label: 'Official website', value: 'ajkbise.net' }
+    ],
+    table: {
+      title: 'AJK Divisions & All 10 Districts Covered Under BISE AJK',
+      subtitle: 'BISE AJK conducts both Matric (SSC 9th–10th) and Intermediate (HSSC 11th–12th) exams across every division.',
+      badge: '3 Divisions • 10 Districts',
+      columns: {
+        col1: 'Division',
+        col2: 'Districts & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Mirpur Division',
+          badge: 'HQ',
+          area: 'Mirpur (Dadyal, Chakswari, Islamgarh), Bhimber (Barnala, Samahni), Kotli (Nakyal, Khoi Ratta, Charhoi, Sehnsa)',
+          note: 'Board HQ at Sector F-1, Mirpur; covers southern AJK districts across SSC & HSSC.'
+        },
+        {
+          name: 'Poonch Division',
+          badge: null,
+          area: 'Poonch / Rawalakot (Hajira, Abbaspur, Thorar), Bagh (Dhirkot, Hari Ghel), Haveli (Forward Kahuta), Sudhnoti (Pallandri, Trarkhal)',
+          note: 'Full SSC & HSSC affiliation across central AJK hill districts (excludes FBISE-affiliated cadet/APS institutions).'
+        },
+        {
+          name: 'Muzaffarabad Division',
+          badge: null,
+          area: 'Muzaffarabad (Pattika/Naseerabad), Jhelum Valley / Hattian Bala (Chikkar, Leepa), Neelum (Athmuqam, Sharda)',
+          note: 'Full SSC & HSSC affiliation across northern AJK, Jhelum Valley, and Neelum Valley.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Important Note for AJK Students',
+    title: 'BISE AJK (ajkbise.net) vs. Federal Board (FBISE) & Official Domain Check',
+    body: 'Several cadet colleges, garrison schools, and Army Public Schools (APS) in Muzaffarabad, Rawalakot, Pallandri, and Mirpur affiliate with FBISE Islamabad rather than BISE AJK—always verify your board on your roll number slip. Also remember that BISE AJK’s official website is ajkbise.net (not a .com or .pk lookalike).'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & Curriculum',
+    heading: 'BISE AJK Paper Structure, 1,200 Marks & Sessions',
+    subtitle:
+      'Understand how objective MCQs, subjective sections, 1,200-mark totals, and 1st/2nd Annual sessions work under BISE AJK.',
+    cards: [
+      {
+        title: 'SSC 1,200-Mark Scheme & Translation of the Holy Quran',
+        description:
+          'Under updated SSC rules, BISE AJK Matric combines Part I (600) and Part II (600) to total 1,200 marks—including Translation of the Holy Quran alongside English, Urdu, Islamiyat, and Pakistan Studies.'
+      },
+      {
+        title: 'Objective MCQs + Subjective Short & Long Questions',
+        description:
+          'Theory papers split into an Objective MCQ sheet (collected first) and a Subjective paper containing short conceptual questions and detailed long/numerical questions.'
+      },
+      {
+        title: '1st Annual & 2nd Annual Examination Cycles',
+        description:
+          'BISE AJK holds two exam sessions each year—1st Annual (main spring/summer session) and 2nd Annual (autumn session for reappear and marks improvement)—giving students two official question papers annually.'
+      },
+      {
+        title: 'Science & Computer Science Practicals',
+        description:
+          'Physics, Chemistry, Biology, and Computer Science include separate practical assessments following written theory exams, requiring completed practical notebooks and viva preparation.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use BISE AJK (Mirpur) Past Papers Effectively',
+    intro:
+      'Combine BISE AJK 1st Annual and 2nd Annual past papers with your prescribed AJK textbooks to master objective MCQs and structured written answers.',
+    steps: [
+      {
+        title: 'Verify BISE AJK vs. FBISE affiliation first',
+        text: 'Students at APS, cadet colleges, or federal institutions in AJK should confirm on their registration/roll number slip whether they appear under BISE AJK or FBISE Islamabad.'
+      },
+      {
+        title: 'Practise both 1st Annual and 2nd Annual papers',
+        text: 'Solving both 1st Annual and 2nd Annual question papers from recent years exposes you to twice as many official BISE AJK question variations.'
+      },
+      {
+        title: 'Time the Objective MCQ sheet strictly',
+        text: 'BISE AJK collects the objective MCQ sheet first. Practise finishing 12–17 MCQs accurately within 15–20 minutes without leaving blanks.'
+      },
+      {
+        title: 'Check older 1,100-mark papers against the 1,200-mark scheme',
+        text: 'Older 1,100-mark papers remain strong practice for Science, Maths, and English, provided you account for updated chapters and Translation of the Holy Quran.'
+      },
+      {
+        title: 'Write neat formulas, units, and labelled diagrams',
+        text: 'In Physics, Chemistry, Biology, and Mathematics, clearly written steps, SI units, and labelled diagrams secure full marks.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Confusing BISE Rawalpindi or BISE Abbottabad with BISE AJK',
+        text: 'Even though Rawalpindi, Jhelum, Gujrat, and Murree border AJK, all 10 districts of Azad Kashmir examine under BISE AJK (Mirpur)—always prioritise BISE AJK papers first.'
+      },
+      {
+        title: 'Visiting unofficial lookalike domains instead of ajkbise.net',
+        text: 'Always verify roll number slips, date sheets, and results directly on BISE AJK’s official .net domain (ajkbise.net).'
+      },
+      {
+        title: 'Neglecting Translation of the Holy Quran & compulsory papers',
+        text: 'Compulsory subjects make up a major portion of the 1,200-mark aggregate—consistent high scores here are essential for top positions.'
+      },
+      {
+        title: 'Skipping Science practical journals until the last week',
+        text: 'Prepare your practical notebooks and viva questions early so post-theory practicals are effortless.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE AJK Official Website & Online Portals',
+    intro:
+      'Consult BISE AJK’s official portal for verified date sheets, roll number slips, Gazette results, and online candidate services.',
+    links: [
+      {
+        title: 'BISE AJK Official Website (ajkbise.net)',
+        description: 'Official portal for results, date sheets, model papers, downloads, and notifications (SMS: 5050).',
+        url: 'https://ajkbise.net/'
+      },
+      {
+        title: 'BISE AJK Online Portal',
+        description: 'Official school/college registration, online admissions, and roll number slip portal.',
+        url: 'https://online.ajkbise.net/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Neighbouring & National Past Papers',
+    subtitle: 'Browse neighbouring Punjab, KPK, and Federal board archives alongside national directories.',
+    links: [
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Browse past paper directories across every provincial, federal, and AJK board.',
+        url: '/past-papers/'
+      },
+      {
+        title: 'Federal Board (FBISE)',
+        desc: 'Check FBISE archives for APS, cadet colleges & federal schools in AJK.',
+        url: '/past-papers/federal/fbise/'
+      },
+      {
+        title: 'Rawalpindi Board Past Papers',
+        desc: 'Neighbouring Potohar/Murree Punjab BISE past paper archives.',
+        url: '/past-papers/punjab/rawalpindi/'
+      },
+      {
+        title: 'Gujranwala Board Past Papers',
+        desc: 'Neighbouring Gujrat/Sialkot Punjab BISE past paper archives.',
+        url: '/past-papers/punjab/gujranwala/'
+      },
+      {
+        title: 'Abbottabad Board Past Papers',
+        desc: 'Neighbouring Hazara KPK BISE archives (Mansehra / Kohistan border).',
+        url: '/past-papers/kpk/abbottabad/'
+      },
+      {
+        title: 'All Punjab Boards',
+        desc: 'Explore all nine Punjab BISE past paper directories.',
+        url: '/past-papers/punjab/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE AJK (Mirpur). Examination schedules, paper patterns, syllabus updates, and result procedures may change. Always verify critical information on ajkbise.net.',
+
+  faqs: {
+    title: 'BISE AJK Mirpur Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BISE AJK’s 10 districts, Matric & Intermediate classes, 1st/2nd Annual exams, FBISE differences, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BISE AJK (Mirpur Board)?',
+        a: 'BISE AJK covers all ten districts of Azad Jammu & Kashmir across three divisions: Mirpur, Bhimber, Kotli, Poonch (Rawalakot), Bagh, Haveli, Sudhnoti, Muzaffarabad, Jhelum Valley (Hattian Bala), and Neelum.'
+      },
+      {
+        q: 'Does BISE AJK conduct both Matric (9th–10th) and Intermediate (11th–12th)?',
+        a: 'Yes. BISE AJK conducts all four classes: SSC Part I (9th), SSC Part II (10th), HSSC Part I (11th / 1st Year), and HSSC Part II (12th / 2nd Year).'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE AJK past papers?',
+        a: 'Select Class 9 or Class 10 from the directory on this page and open your subject archive. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year and 2nd Year AJK Board past papers available?',
+        a: 'Yes. Open 1st Year (XI) or 2nd Year (XII) to browse compulsory papers and FSc Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities electives.'
+      },
+      {
+        q: 'When was BISE AJK established and where is its office?',
+        a: 'BISE AJK was established in 1973 under the Azad Jammu & Kashmir Board of Intermediate and Secondary Education Act. Its headquarters is located in Sector F-1, Kotli Road, Mirpur, AJK.'
+      },
+      {
+        q: 'Why do some schools in AJK follow FBISE instead of BISE AJK?',
+        a: 'Cadet colleges, Army Public Schools (APS), and certain federal institutions in AJK affiliate with FBISE Islamabad rather than BISE AJK. Always verify your board name on your roll number slip.'
+      },
+      {
+        q: 'What is the official website for BISE AJK?',
+        a: 'BISE AJK\'s official website is ajkbise.net (along with online.ajkbise.net for registration and slips). Avoid unofficial lookalike .com or .pk sites.'
+      },
+      {
+        q: 'How can I check official BISE AJK results and roll number slips?',
+        a: 'Visit ajkbise.net to check roll-number results and Gazette PDFs. Candidates can also check results via SMS by sending their roll number to 5050, or contact the board at 05827-960033 / 960040.'
+      },
+      {
+        q: 'What are 1st Annual and 2nd Annual exams in BISE AJK?',
+        a: 'BISE AJK conducts two exam cycles per year: 1st Annual (regular annual exam) and 2nd Annual (autumn session for reappear candidates and marks improvement).'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE AJK?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE AJK. Always verify official admissions, date sheets, and results on ajkbise.net.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Pakistan Board Past Papers',
+    description: 'Browse previous examination papers across other regional boards or return to the national past papers hub.',
+    primaryText: 'All Pakistan Boards',
+    primaryPath: 'past-papers/',
+    secondaryText: 'Federal Board (FBISE)',
+    secondaryPath: 'past-papers/federal/fbise/'
+  },
+
+  organization: {
+    id: 'https://ajkbise.net/#organization',
+    name: 'Board of Intermediate and Secondary Education, Azad Jammu & Kashmir (Mirpur)',
+    alternateName: ['BISE AJK', 'AJK BISE', 'BISE Mirpur AJK'],
+    foundingDate: '1973',
+    telephone: '+92-5827-960033',
+    url: 'https://ajkbise.net/',
+    sameAs: ['https://ajkbise.net/', 'https://online.ajkbise.net/'],
+    streetAddress: 'Sector F-1, Kotli Road',
+    locality: 'Mirpur',
+    region: 'Azad Jammu & Kashmir'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

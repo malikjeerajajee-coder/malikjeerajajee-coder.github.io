@@ -1,0 +1,499 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const sscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Civics',
+  'Economics',
+  'Geography',
+  'History of Pakistan',
+  'Islamic History',
+  'Islamic Studies',
+  'Arabic',
+  'Persian',
+  'Home Economics',
+  'Health and Physical Education',
+  'Food and Nutrition',
+  'Agriculture',
+  'Art and Model Drawing',
+  'Ethics'
+];
+
+const hsscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'Statistics',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Economics',
+  'Civics',
+  'Sociology',
+  'Psychology',
+  'Education',
+  'Geography',
+  'General History',
+  'Islamic History',
+  'Islamic Studies',
+  'Philosophy',
+  'Logic',
+  'Library Science',
+  'Arabic',
+  'Persian',
+  'English Literature',
+  'Urdu Literature',
+  'Fine Arts',
+  'Home Economics',
+  'Health and Physical Education'
+];
+
+const board = {
+  pagePath: '/past-papers/gilgit-baltistan/kiu/',
+  shortName: 'KIU Board',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'KIU Board Past Papers – Class 9, 10, 1st Year & 2nd Year (Gilgit-Baltistan)',
+  schemaDescription:
+    'Browse Karakoram International University External Examinations (KIU Board) past papers for Matric (SSC Part I/II) and Intermediate (HSSC Part I/II) across all 10 districts of Gilgit-Baltistan.',
+  classListName: 'KIU Examination Board past papers by class',
+
+  seo: {
+    title: 'KIU Board Past Papers PDF | Class 9, 10, 1st & 2nd Year (Gilgit-Baltistan)',
+    description:
+      'Browse KIU External Examinations past papers for 9th, 10th, 1st Year & 2nd Year across Gilgit, Skardu, Hunza, Nagar, Ghizer, Diamer, Astore, Ghanche, Shigar & Kharmang.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Gilgit-Baltistan', url: '/past-papers/gilgit-baltistan/' },
+    { name: 'KIU Board', url: '/past-papers/gilgit-baltistan/kiu/' }
+  ],
+
+  hero: {
+    badge: 'KIU External Examinations • Gilgit-Baltistan',
+    h1Title: 'KIU Board Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year (Gilgit-Baltistan)',
+    leadHtml:
+      'Access Karakoram International University External Examinations (<strong>KIU Board</strong>) previous papers for <strong>Matric (SSC-I &amp; SSC-II) and Intermediate (HSSC-I &amp; HSSC-II)</strong> across all <strong>ten districts of Gilgit-Baltistan</strong>—Gilgit, Ghizer, Hunza, Nagar, Skardu, Shigar, Ghanche, Kharmang, Diamer, and Astore. Practise MCQs, short answers, and descriptive questions aligned with KIU’s prescribed assessment models.',
+    actions: [
+      { label: 'Explore SSC (9th–10th) Papers →', href: '#class-9' },
+      { label: 'Explore HSSC (11th–12th) Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter KIU subjects (e.g. Physics, Biology, Maths, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (SSC-I/II & HSSC-I/II)' },
+    { label: 'Jurisdiction', value: '10 GB Districts (3 Divisions)' },
+    { label: 'Scheme & Marks', value: '1,200 SSC Marks • 1st & 2nd Annual' },
+    { label: 'Headquarters', value: 'University Road, Konodas, Gilgit' }
+  ],
+
+  popularSubjects: [
+    { label: 'SSC-I Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'SSC-II Physics', class: 10, subject: 'Physics' },
+    { label: 'SSC-II English', class: 10, subject: 'English' },
+    { label: 'HSSC-I Biology', class: 11, subject: 'Biology' },
+    { label: 'HSSC-II Chemistry', class: 12, subject: 'Chemistry' },
+    { label: 'HSSC-II Computer Science', class: 12, subject: 'Computer Science' }
+  ],
+
+  intro: {
+    eyebrow: 'Gilgit-Baltistan Study Resources',
+    heading: 'KIU External Examinations Past Papers by Class & Subject',
+    summary:
+      'Managed by the External Examinations Section at Karakoram International University, Gilgit, the KIU Board conducts Matric (SSC) and Intermediate (HSSC) examinations for affiliated public, community, and private institutions across Gilgit-Baltistan. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'All 10 Gilgit-Baltistan districts',
+        description:
+          'Covers KIU-affiliated centres across Gilgit, Ghizer, Hunza, Nagar, Skardu, Shigar, Ghanche, Kharmang, Diamer (Chilas), and Astore.'
+      },
+      {
+        title: 'SSC & HSSC board archives only',
+        description:
+          'Dedicated specifically to Matric (9th–10th) and Intermediate (11th–12th) board exams—separate from KIU Associate Degree, B.Ed, and MA external papers.'
+      },
+      {
+        title: 'Inclusive Scheme of Studies (1,200 Marks)',
+        description:
+          'Aligned with KIU’s updated SSC & HSSC curriculum frameworks, including Translation of the Holy Quran as a separate compulsory subject.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'SSC-I (Class 9)',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'SSC-I (Class 9) KIU Board Past Papers',
+      description:
+        'Browse 9th class KIU External Examinations past papers for SSC-I. Practise Science and Humanities MCQs, short answers, and long questions.',
+      compulsory: ['English', 'Urdu', 'Islamiyat', 'Translation of the Holy Quran'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science, Computer Science, and Arts subjects under KIU External Examinations.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'SSC-II (Class 10)',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'SSC-II (Class 10) KIU Board Past Papers',
+      description:
+        'Explore 10th class KIU Board past papers for SSC-II across First Annual and Second Annual sessions, including Science practical prep.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies', 'Translation of the Holy Quran'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science, Computer Science, and Arts subjects under KIU External Examinations.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: 'HSSC-I (1st Year)',
+      alternate: 'Class 11',
+      level: 'HSSC Part I',
+      heading: 'HSSC-I (1st Year) KIU Board Past Papers',
+      description:
+        'Browse 1st Year KIU Board past papers for HSSC-I across FSc Pre-Medical, Pre-Engineering, Computer Science (ICS), ICom, and Humanities.',
+      compulsory: ['English', 'Urdu', 'Islamiyat', 'Translation of the Holy Quran'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under KIU External Examinations.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: 'HSSC-II (2nd Year)',
+      alternate: 'Class 12',
+      level: 'HSSC Part II',
+      heading: 'HSSC-II (2nd Year) KIU Board Past Papers',
+      description:
+        'Find 2nd Year KIU Board past papers for HSSC-II. Open your subject archive to practise objective MCQs, numericals, and descriptive questions.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies', 'Translation of the Holy Quran'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under KIU External Examinations.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Gilgit-Baltistan Jurisdiction',
+    heading: 'About KIU External Examinations (Gilgit-Baltistan Board)',
+    paragraphsHtml: [
+      'Operating under the charter of <strong>Karakoram International University (founded 2002)</strong>, the <strong>KIU External Examinations Section</strong> (led by the Office of the Controller of Examinations) serves as Gilgit-Baltistan’s regional board for Matric (SSC-I/II) and Intermediate (HSSC-I/II) alongside external Associate Degree and MA programmes.',
+      'Headquartered on <strong>University Road, Gilgit</strong>, KIU’s External Examinations portal registers schools and colleges across all <strong>ten districts</strong> of Gilgit-Baltistan: <strong>Gilgit, Ghizer, Nagar, Hunza, Skardu, Kharmang, Shigar, Ghanche, Astore, and Diamer</strong> (including newly carved sub-regions such as Gupis-Yasin, Roundu, Darel, and Tangir).',
+      'Through <strong>examinations.kiu.edu.pk</strong>, students and affiliated institutions access official SSC &amp; HSSC course outlines and assessment models, online admit cards, First Annual and Second Annual date sheets, and roll-number results.'
+    ],
+    facts: [
+      { label: 'Board wing', value: 'KIU External Examinations (Controller of Examinations)' },
+      { label: 'University chartered', value: '2002' },
+      { label: 'Headquarters', value: 'University Road, Gilgit, Gilgit-Baltistan' },
+      { label: 'Helpline & hours', value: '05811-960010 / 960070 (Mon–Fri, 8 AM–4 PM)' },
+      { label: 'Email & exam portal', value: 'info@kiu.edu.pk • examinations.kiu.edu.pk' }
+    ],
+    table: {
+      title: 'Gilgit-Baltistan Districts Covered Under KIU External Examinations',
+      subtitle: 'KIU conducts SSC (9th–10th) and HSSC (11th–12th) exams for KIU-affiliated schools and colleges across GB.',
+      badge: '10 Districts • 3 Divisions',
+      columns: {
+        col1: 'District',
+        col2: 'Major Towns & Valleys',
+        col3: 'Jurisdiction & Board Notes'
+      },
+      rows: [
+        {
+          name: 'Gilgit',
+          badge: 'HQ',
+          area: 'Gilgit City, Danyor, Naltar, Juglot, Bagrot',
+          note: 'KIU Main Campus & External Examinations HQ; covers KIU-affiliated public, DJ, and private schools (FBISE & AKU-EB also operate in Gilgit).'
+        },
+        {
+          name: 'Hunza',
+          badge: null,
+          area: 'Aliabad, Karimabad, Hussainabad, Gojal (Gulmit, Sost, Passu)',
+          note: 'Covers KIU-affiliated schools/colleges including community & Diamond Jubilee campuses (note: AKHSS uses AKU-EB).'
+        },
+        {
+          name: 'Nagar',
+          badge: null,
+          area: 'Nagar Khas, Chalt, Sikandarabad',
+          note: 'SSC & HSSC affiliation for KIU-registered institutions across Nagar.'
+        },
+        {
+          name: 'Ghizer',
+          badge: null,
+          area: 'Gahkuch, Punial, Ishkoman, Gupis, Yasin',
+          note: 'Covers KIU-affiliated schools across Ghizer & Gupis-Yasin valleys (alongside AKU-EB & FBISE campuses).'
+        },
+        {
+          name: 'Skardu',
+          badge: 'Baltistan Hub',
+          area: 'Skardu, Roundu, Gultari',
+          note: 'Major Baltistan centre for KIU-affiliated SSC & HSSC institutions.'
+        },
+        {
+          name: 'Shigar',
+          badge: null,
+          area: 'Shigar, Braldu',
+          note: 'SSC & HSSC affiliation across Shigar District.'
+        },
+        {
+          name: 'Ghanche',
+          badge: null,
+          area: 'Khaplu, Mashabrum, Chorbat',
+          note: 'SSC & HSSC affiliation across Ghanche District.'
+        },
+        {
+          name: 'Kharmang',
+          badge: null,
+          area: 'Tolti, Kharmang',
+          note: 'SSC & HSSC affiliation across Kharmang District.'
+        },
+        {
+          name: 'Diamer',
+          badge: null,
+          area: 'Chilas, Darel, Tangir, Babusar',
+          note: 'SSC & HSSC affiliation across Diamer, Darel, and Tangir areas.'
+        },
+        {
+          name: 'Astore',
+          badge: null,
+          area: 'Eidgah (Astore), Gorikot, Shounter',
+          note: 'SSC & HSSC affiliation across Astore Valley.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Critical Gilgit-Baltistan Clarification',
+    title: 'KIU External Examinations vs. FBISE vs. AKU-EB in Gilgit-Baltistan',
+    body: 'Three different examination boards operate across Gilgit-Baltistan: KIU External Examinations (examinations.kiu.edu.pk), Federal Board (FBISE, serving many federal, FGEI, APS, and government institutions), and Aga Khan University Examination Board (AKU-EB, serving Aga Khan Higher Secondary Schools and partner campuses). Always check your admit card to confirm which board conducts your exam—and note that Chitral (KPK) examines under BISE Peshawar or AKU-EB, not KIU.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & 2025–2026 Reforms',
+    heading: 'KIU Board Paper Structure, Inclusive Scheme & Sessions',
+    subtitle:
+      'Understand how KIU’s Inclusive Scheme of Studies (1,200 marks), grading updates, and First/Second Annual cycles work.',
+    cards: [
+      {
+        title: 'Inclusive Scheme of Studies (1,200 SSC Marks)',
+        description:
+          'Under KIU’s implementation of the Inclusive Scheme of Studies (notified April 2025), SSC totals 1,200 marks across Part I and Part II, with Translation of the Holy Quran assessed as a separate compulsory subject.'
+      },
+      {
+        title: 'Section A (MCQs), Section B (Short) & Section C (Long)',
+        description:
+          'KIU SSC and HSSC theory papers combine Section A (Objective Multiple Choice Questions) with Subjective Sections B and C (short conceptual questions, numericals, and detailed descriptive/essay questions).'
+      },
+      {
+        title: 'First Annual & Second Annual Examination Cycles',
+        description:
+          'KIU conducts First Annual and Second Annual exams for SSC-I/II and HSSC-I/II, scheduling theory and practical exams around Gilgit-Baltistan’s mountain weather windows.'
+      },
+      {
+        title: 'Official Prescribed Syllabi & Assessment Models',
+        description:
+          'KIU publishes official SSC-I, SSC-II, HSSC-I, and HSSC-II course outlines, curriculum frameworks, and assessment models directly on examinations.kiu.edu.pk alongside updated IBCC-aligned grading policies.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use KIU Board Past Papers Effectively',
+    intro:
+      'Combine KIU External Examinations past papers with KIU’s prescribed SSC/HSSC syllabus outlines and textbooks to sharpen MCQ speed and structured written answers.',
+    steps: [
+      {
+        title: 'Verify KIU vs. FBISE vs. AKU-EB on your admit card first',
+        text: 'Because Gilgit, Hunza, Skardu, and Ghizer schools affiliate with three different boards, make sure your admit card lists Karakoram International University before relying on KIU past papers.'
+      },
+      {
+        title: 'Check KIU’s official Syllabus & Curriculum page first',
+        text: 'Before drilling older papers, check KIU’s SSC/HSSC course outlines and assessment models on examinations.kiu.edu.pk so you match the active Inclusive Scheme of Studies.'
+      },
+      {
+        title: 'Time Section A (MCQs) strictly',
+        text: 'Section A objective papers are collected first. Practise solving chapter-end and past-paper MCQs accurately within 15–20 minutes.'
+      },
+      {
+        title: 'Write neat steps, formulas, and units in Section B & C',
+        text: 'In Physics, Chemistry, Biology, and Mathematics, clearly written formulas, balanced equations, SI units, and labelled diagrams protect full step marks.'
+      },
+      {
+        title: 'Practise both First Annual and Second Annual papers',
+        text: 'Solving both First Annual and Second Annual question sets from recent years exposes you to twice as many official KIU exam variations.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Confusing KIU SSC/HSSC board papers with KIU BA/BSc/MA papers',
+        text: 'examinations.kiu.edu.pk hosts both SSC/HSSC board exams and Associate Degree/MA external exams—make sure you download Class 9–12 SSC/HSSC archives.'
+      },
+      {
+        title: 'Mixing AKU-EB or provincial BISE papers with KIU prep',
+        text: 'AKU-EB uses Paper I/II CRQ/ERQ rubrics and provincial boards (Punjab/Sindh) use different textbook editions—stick to KIU and aligned national materials.'
+      },
+      {
+        title: 'Overlooking Translation of the Holy Quran & compulsory papers',
+        text: 'Consistent high scores across English, Urdu, Islamiyat, Pakistan Studies, and Translation of the Holy Quran lift your 1,200-mark aggregate significantly.'
+      },
+      {
+        title: 'Missing practical date sheets on examinations.kiu.edu.pk',
+        text: 'Always check examinations.kiu.edu.pk directly for admit card printing, practical schedules, and First/Second Annual announcements.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'KIU External Examinations Portal & University Website',
+    intro:
+      'Consult KIU’s official External Examinations portal for verified SSC & HSSC syllabi, date sheets, admit cards, grading notifications, and results.',
+    links: [
+      {
+        title: 'KIU External Examinations (examinations.kiu.edu.pk)',
+        description: 'Official portal for SSC/HSSC syllabi, date sheets, admit card printing, notifications, and results.',
+        url: 'https://examinations.kiu.edu.pk/'
+      },
+      {
+        title: 'Karakoram International University (kiu.edu.pk)',
+        description: 'Main university website hosting institutional announcements and regional campuses (Hunza, Ghizer, Diamer).',
+        url: 'https://www.kiu.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Northern & National Examination Boards',
+    subtitle: 'Compare KIU with FBISE and AKU-EB (also active in Gilgit-Baltistan) as well as neighbouring KPK & AJK boards.',
+    links: [
+      {
+        title: 'Federal Board (FBISE)',
+        desc: 'Many FGEI, APS & public schools in Gilgit-Baltistan affiliate with FBISE.',
+        url: '/past-papers/federal/fbise/'
+      },
+      {
+        title: 'AKU-EB Past Papers',
+        desc: 'Widely used by AKHSS & community schools across Hunza, Gilgit & Ghizer.',
+        url: '/past-papers/akueb/'
+      },
+      {
+        title: 'Abbottabad Board Past Papers',
+        desc: 'Neighbouring Hazara/Kohistan KPK board archives (Diamer border).',
+        url: '/past-papers/kpk/abbottabad/'
+      },
+      {
+        title: 'Peshawar Board Past Papers',
+        desc: 'Covers neighbouring Chitral (Upper & Lower) KPK board exams.',
+        url: '/past-papers/kpk/peshawar/'
+      },
+      {
+        title: 'BISE AJK Mirpur Past Papers',
+        desc: 'Neighbouring Azad Kashmir board (Neelum/Astore border).',
+        url: '/past-papers/ajk/mirpur/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with Karakoram International University (KIU) or KIU External Examinations. Examination schedules, syllabus rules, grading policies, and result procedures may change. Always verify critical information on examinations.kiu.edu.pk.',
+
+  faqs: {
+    title: 'KIU Board (Gilgit-Baltistan) Past Papers – FAQs',
+    subtitle:
+      'Answers about KIU External Examinations’ 10 GB districts, SSC & HSSC classes, Inclusive Scheme 1,200 marks, FBISE/AKU-EB differences, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under KIU External Examinations?',
+        a: 'KIU External Examinations covers KIU-affiliated schools and colleges across all ten districts of Gilgit-Baltistan: Gilgit, Ghizer, Nagar, Hunza, Skardu, Kharmang, Shigar, Ghanche, Astore, and Diamer (Chilas).'
+      },
+      {
+        q: 'Does KIU conduct both Matric (9th–10th) and Intermediate (11th–12th) exams?',
+        a: 'Yes. KIU\'s External Examinations Section conducts both SSC (Class 9 & 10) and HSSC (Class 11 & 12) board examinations across First Annual and Second Annual sessions, alongside external Associate Degree and MA exams.'
+      },
+      {
+        q: 'Why do students in Gilgit-Baltistan also appear under FBISE and AKU-EB?',
+        a: 'In Gilgit-Baltistan, KIU-affiliated public, community, and Diamond Jubilee schools register with KIU External Examinations, federal/FGEI/APS institutions register with FBISE Islamabad, and Aga Khan Higher Secondary Schools (AKHSS) and partner schools register with AKU-EB. Always confirm your board on your admit card.'
+      },
+      {
+        q: 'Where can I find 9th and 10th class KIU Board past papers?',
+        a: 'Select SSC-I (Class 9) or SSC-II (Class 10) from the directory on this page and open your subject archive, or filter directly using the search bar.'
+      },
+      {
+        q: 'Are 1st Year and 2nd Year KIU Board past papers available?',
+        a: 'Yes. Open HSSC-I (1st Year) or HSSC-II (2nd Year) to browse compulsory papers and FSc Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities electives.'
+      },
+      {
+        q: 'Does Chitral fall under KIU Examination Board?',
+        a: 'No. Upper and Lower Chitral are part of Khyber Pakhtunkhwa and examine under BISE Peshawar (or AKU-EB for affiliated schools), not KIU.'
+      },
+      {
+        q: 'What is the total marks scheme for KIU SSC (Matric) exams?',
+        a: 'Under KIU\'s Inclusive Scheme of Studies 2024 implementation (notified in April 2025), SSC totals 1,200 marks across Part I and Part II, with Translation of the Holy Quran assessed as a separate compulsory subject.'
+      },
+      {
+        q: 'How can I check official KIU SSC/HSSC results, admit cards, and date sheets?',
+        a: 'Visit KIU\'s official External Examinations portal at examinations.kiu.edu.pk (for results, admit card printing via CNIC/registration number, date sheets, and official syllabi), or contact 05811-960010 / 960070 (controller.exams@kiu.edu.pk).'
+      },
+      {
+        q: 'Where is KIU External Examinations located?',
+        a: 'It is located at Karakoram International University\'s Main Campus on University Road, Gilgit, Gilgit-Baltistan.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with KIU?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with Karakoram International University. Always verify official admissions, date sheets, and results on examinations.kiu.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Pakistan Board Past Papers',
+    description: 'Browse Federal Board (FBISE), AKU-EB, or other regional board archives across Pakistan.',
+    primaryText: 'Explore Federal Board (FBISE)',
+    primaryPath: 'past-papers/federal/fbise/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://examinations.kiu.edu.pk/#organization',
+    name: 'Karakoram International University External Examinations',
+    alternateName: ['KIU Board', 'KIU External Examinations', 'KIU Examination Board', 'Gilgit-Baltistan Board'],
+    foundingDate: '2002',
+    telephone: '+92-5811-960010',
+    email: 'controller.exams@kiu.edu.pk',
+    url: 'https://examinations.kiu.edu.pk/',
+    sameAs: ['https://examinations.kiu.edu.pk/', 'https://www.kiu.edu.pk/'],
+    streetAddress: 'Main Campus, University Road, Konodas',
+    locality: 'Gilgit',
+    region: 'Gilgit-Baltistan'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

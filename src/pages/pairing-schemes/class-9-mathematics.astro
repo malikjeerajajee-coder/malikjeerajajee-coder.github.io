@@ -1,0 +1,927 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-9-mathematics/';
+const pdfUrl =
+  'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F.pdf';
+
+const faqs = [
+  {
+    q: 'What are the total marks for Class 9 Mathematics in 2027?',
+    a: 'The Mathematics paper carries 75 marks: 15 objective and 60 subjective.'
+  },
+  {
+    q: 'How much time is allowed for the Mathematics paper?',
+    a: 'The total duration is 2 hours 30 minutes, including 20 minutes for MCQs and 2 hours 10 minutes for the subjective section.'
+  },
+  {
+    q: 'How many MCQs will appear?',
+    a: 'There will be 15 MCQs, each carrying one mark.'
+  },
+  {
+    q: 'How many short questions must students attempt?',
+    a: 'Students must attempt six out of nine questions in each of Q2, Q3 and Q4.'
+  },
+  {
+    q: 'Which chapters are included in Q2?',
+    a: 'Q2 includes Units 1, 2, 3, 4 and 5.'
+  },
+  {
+    q: 'Which chapters are included in Q3?',
+    a: 'Q3 includes Units 6, 7 and 9.'
+  },
+  {
+    q: 'Which chapters are included in Q4?',
+    a: 'Q4 includes Units 10, 11, 12 and 13.'
+  },
+  {
+    q: 'Is Chapter 8 Logic deleted completely?',
+    a: 'Yes. The complete Logic unit is excluded from the Class 9 Mathematics examination under the 2026–27 ALP.'
+  },
+  {
+    q: 'Are the other chapters also deleted?',
+    a: 'No. The other units have selected exclusions, but their remaining prescribed content is still part of the syllabus.'
+  },
+  {
+    q: 'How many long questions should students attempt?',
+    a: 'Attempt any two complete questions from Q5–Q7 and any one complete question from Q8–Q9.'
+  },
+  {
+    q: 'Where can I download the official pairing scheme?',
+    a: 'The pairing scheme is available on pages 21–22 of PECTAA Notification No. 1238. The official PDF link is provided on this page.'
+  },
+  {
+    q: 'Is this scheme applicable to all Punjab Boards?',
+    a: 'The PECTAA notification is issued for implementation across Punjab and covers the Punjab BISE annual examination 2027. Students should also follow any subsequent official instructions issued by their respective board.'
+  }
+];
+
+const relatedSchemes = [
+  {
+    name: 'Class 9 English',
+    subject: 'English',
+    slug: 'class-9-english',
+    description: 'English paper pattern and deleted units guidance.'
+  },
+  {
+    name: 'Class 9 Physics',
+    subject: 'Physics',
+    slug: 'class-9-physics',
+    description: 'Physics examination structure and question distribution.'
+  },
+  {
+    name: 'Class 9 Chemistry',
+    subject: 'Chemistry',
+    slug: 'class-9-chemistry',
+    description: 'Chemistry pairing scheme and examination preparation.'
+  },
+  {
+    name: 'Class 9 Biology',
+    subject: 'Biology',
+    slug: 'class-9-biology',
+    description: 'Biology paper pattern and syllabus guidance.'
+  },
+  {
+    name: 'Class 9 Urdu',
+    subject: 'Urdu',
+    slug: 'class-9-urdu',
+    description: 'Urdu paper pattern and question distribution.'
+  },
+  {
+    name: 'Class 9 Islamiat',
+    subject: 'Islamiat',
+    slug: 'class-9-islamic-studies',
+    description: 'Islamiat examination preparation and paper pattern.'
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 9 Mathematics Pairing Scheme 2027 Punjab Board',
+      description:
+        'Class 9 Mathematics Pairing Scheme 2027 for Punjab Board. Explore the official PECTAA paper pattern, 75-mark distribution, MCQs, short questions, deleted units, model paper and PDF.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: {
+        '@type': 'Organization',
+        name: 'TaleemMarkaz Academic Team',
+        url: 'https://taleemmarkaz.com/'
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'TaleemMarkaz',
+        url: 'https://taleemmarkaz.com/'
+      },
+      about: {
+        '@type': 'Thing',
+        name: 'Class 9 Mathematics Pairing Scheme 2027'
+      }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://taleemmarkaz.com/'
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Pairing Schemes',
+          item: 'https://taleemmarkaz.com/pairing-schemes/'
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Class 9 Mathematics',
+          item: pageUrl
+        }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a
+        }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Class 9 Mathematics Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Download Class 9 Mathematics Pairing Scheme 2027 Punjab Board. Check the official 75-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <style is:global>
+    .scheme-content {
+      overflow-wrap: anywhere;
+    }
+    .scheme-content h2 {
+      font-size: 1.55rem;
+      line-height: 1.3;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .scheme-content h3 {
+      font-size: 1.15rem;
+      line-height: 1.4;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 1.8rem;
+      margin-bottom: 0.7rem;
+    }
+    .scheme-content p {
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .scheme-content a {
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .scheme-content a:hover {
+      text-decoration: underline;
+    }
+    .scheme-content ul {
+      padding-left: 1.3rem;
+      margin: 0.8rem 0 1.2rem;
+      list-style: disc;
+    }
+    .scheme-content li {
+      margin-bottom: 0.5rem;
+      line-height: 1.7;
+    }
+    .scheme-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .scheme-table th,
+    .scheme-table td {
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    .scheme-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .scheme-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .scheme-table td:last-child,
+    .scheme-table th:last-child {
+      text-align: center;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 680px;
+      border: 0;
+      display: block;
+      background: #f1f5f9;
+    }
+    @media (max-width: 640px) {
+      .scheme-content h2 {
+        font-size: 1.35rem;
+      }
+      .scheme-table {
+        font-size: 0.82rem;
+      }
+      .scheme-table th,
+      .scheme-table td {
+        padding: 0.7rem 0.55rem;
+      }
+      .pdf-frame {
+        height: 480px;
+      }
+    }
+  </style>
+
+  <!-- Breadcrumbs -->
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li>
+        <a href={base} class="hover:text-blue-700">Home</a>
+      </li>
+      <li aria-hidden="true">/</li>
+      <li>
+        <a href={`${base}pairing-schemes/`} class="hover:text-blue-700">
+          Pairing Schemes
+        </a>
+      </li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">
+        Class 9 Mathematics
+      </li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div
+        class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5"
+      >
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 9 Mathematics Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-7">
+        Preparing for the 9th Class Mathematics examination in 2027? This guide explains the official Punjab Board paper pattern, marks distribution, MCQs, short questions, textbook coverage and model paper. It is based on the Grade 9 PECTAA notification for the 2026–27 academic session.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a
+          href="#paper-pattern"
+          class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors"
+        >
+          Explore Paper Pattern
+        </a>
+        <a
+          href={pdfUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors"
+        >
+          Official PDF
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Total Marks</div>
+          <div class="text-2xl font-extrabold text-slate-900">75</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Objective</div>
+          <div class="text-2xl font-extrabold text-slate-900">15</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Subjective</div>
+          <div class="text-2xl font-extrabold text-slate-900">60</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Duration</div>
+          <div class="text-2xl font-extrabold text-slate-900">2.5 hrs</div>
+        </div>
+      </div>
+      <AuthorBox
+        name="TaleemMarkaz Academic Team"
+        role="Academic Research & Review"
+        qualifications="Checked against the PECTAA Grade 9 notification"
+        initials="TM"
+        theme="blue"
+        publishedDate="November 2026"
+        updatedDate="November 19, 2026"
+      />
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+    <!-- Source note -->
+    <section class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-10">
+      <div class="flex gap-3">
+        <div class="shrink-0 text-blue-700 text-xl font-black">i</div>
+        <div>
+          <h2 class="!mt-0 !mb-2 !border-0 !p-0 text-lg text-blue-950">
+            Official source and examination session
+          </h2>
+          <p class="text-sm text-blue-900 mb-3">
+            This page follows PECTAA Notification No. PECTAA/C&C Unit/2026/1238, dated 6 November 2026, for Grade 9, Academic Session 2026–27 and BISE Annual Examination 2027.
+          </p>
+          <a
+            href="https://pectaa.edu.pk/curriculum-compliance/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-bold text-blue-800 underline"
+          >
+            Check PECTAA Curriculum & Compliance
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Official Model Paper -->
+    <section id="model-paper">
+      <h2>5. Official Class 9 Mathematics model paper 2027</h2>
+      <p>
+        The official Mathematics model paper is included in PECTAA Notification No. 1238. It appears on pages 23–28 of the notification. Students can use it to understand the style of questions and the arrangement of the paper.
+      </p>
+      <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+        <div class="p-5 md:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-blue-700 font-extrabold mb-2">
+                Original Government Document
+              </div>
+              <h3 class="!mt-0 !mb-1 text-lg">PECTAA Grade 9 Notification 2026–27</h3>
+              <p class="text-sm text-slate-500 mb-0">
+                Includes ALP, pairing schemes and model papers.
+              </p>
+            </div>
+            <a
+              href={pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex justify-center items-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold text-sm transition-colors"
+            >
+              Open Official PDF
+            </a>
+          </div>
+        </div>
+        <div class="border-t border-slate-200 bg-slate-100 p-2">
+          <div class="flex items-center justify-between flex-wrap gap-2 px-2 py-2">
+            <span class="text-sm font-bold text-slate-700">PDF preview – Mathematics section</span>
+            <span class="text-xs text-slate-500">Pages 21–28</span>
+          </div>
+          <iframe
+            class="pdf-frame"
+            src={`https://docs.google.com/gview?url=${encodeURIComponent(pdfUrl)}&embedded=true`}
+            title="Official PECTAA Class 9 Mathematics pairing scheme and model paper PDF"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <div class="p-5 flex flex-wrap gap-3">
+          <a
+            href={pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 text-sm font-bold"
+          >
+            View / Download Official PDF
+          </a>
+          <a
+            href="https://pectaa.edu.pk/curriculum-compliance/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800 px-5 py-3 text-sm font-bold"
+          >
+            PECTAA Official Website
+          </a>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 mt-3">
+        If the embedded PDF does not load on your device, open the original PDF using the button above. The official document takes priority over this explanatory guide.
+      </p>
+    </section>
+
+  <!-- Table of contents -->
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!mt-0 !border-0 !p-0 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#paper-pattern">Paper pattern</a>
+        <a href="#pairing-scheme">Complete pairing scheme</a>
+        <a href="#textbook-contents">Complete textbook chapter list</a>
+        <a href="#deleted-topics">Smart Syllabus / ALP deleted topics</a>
+        <a href="#model-paper">Official model paper and PDF</a>
+        <a href="#preparation">Mathematics preparation strategy</a>
+        <a href="#urdu-guidance">Urdu preparation guidance</a>
+        <a href="#related-schemes">Related Class 9 pairing schemes</a>
+      </div>
+    </section>
+
+    <!-- 1. Paper Pattern -->
+    <section id="paper-pattern">
+      <h2>1. Class 9 Mathematics paper pattern</h2>
+      <p>The official scheme divides the 75-mark paper into three parts:</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Question</th>
+              <th>Attempt</th>
+              <th>Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Objective</td><td>Q1 – 15 MCQs</td><td>All 15</td><td>15</td></tr>
+            <tr><td>Short questions</td><td>Q2</td><td>6 out of 9</td><td>12</td></tr>
+            <tr><td>Short questions</td><td>Q3</td><td>6 out of 9</td><td>12</td></tr>
+            <tr><td>Short questions</td><td>Q4</td><td>6 out of 9</td><td>12</td></tr>
+            <tr><td>Long questions</td><td>Q5, Q6, Q7</td><td>Any 2 out of 3</td><td>16</td></tr>
+            <tr><td>Long questions</td><td>Q8, Q9</td><td>Any 1 out of 2</td><td>8</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td></td><td>75</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4">
+        Each short question carries 2 marks. Each long question is divided into two parts, carrying 4 marks each. For Q5–Q7, attempt two complete questions; for Q8–Q9, attempt one complete question.
+      </p>
+    </section>
+
+    <!-- 2. Complete Pairing Scheme -->
+    <section id="pairing-scheme">
+      <h2>2. Complete Mathematics pairing scheme 2027</h2>
+      
+      <h3>Q1 – MCQs distribution (15 marks)</h3>
+      <p>There are 15 MCQs from the retained textbook content.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>MCQs</th></tr></thead>
+          <tbody>
+            <tr><td>1 – Real Numbers</td><td>1</td></tr>
+            <tr><td>2 – Logarithms</td><td>1</td></tr>
+            <tr><td>3 – Sets and Functions</td><td>2</td></tr>
+            <tr><td>4 – Factorization and Algebraic Manipulation</td><td>2</td></tr>
+            <tr><td>5 – Linear Equations and Inequalities</td><td>1</td></tr>
+            <tr><td>6 – Trigonometry</td><td>2</td></tr>
+            <tr><td>7 – Coordinate Geometry</td><td>1</td></tr>
+            <tr><td>8 – Logic</td><td class="text-red-600 font-bold">Deleted</td></tr>
+            <tr><td>9 – Similar Figures</td><td>1</td></tr>
+            <tr><td>10 – Graphs of Functions</td><td>1</td></tr>
+            <tr><td>11 – Loci and Construction</td><td>1</td></tr>
+            <tr><td>12 – Information Handling</td><td>1</td></tr>
+            <tr><td>13 – Probability</td><td>1</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>15</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q2 – Short questions (12 marks)</h3>
+      <p>Attempt any 6 out of 9 questions.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Questions offered</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 1 – Real Numbers</td><td>2</td></tr>
+            <tr><td>Chapter 2 – Logarithms</td><td>2</td></tr>
+            <tr><td>Chapter 3 – Sets and Functions</td><td>2</td></tr>
+            <tr><td>Chapter 4 – Factorization and Algebraic Manipulation</td><td>2</td></tr>
+            <tr><td>Chapter 5 – Linear Equations and Inequalities</td><td>1</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total offered</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q3 – Short questions (12 marks)</h3>
+      <p>Attempt any 6 out of 9 questions.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Questions offered</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 6 – Trigonometry</td><td>3</td></tr>
+            <tr><td>Chapter 7 – Coordinate Geometry</td><td>3</td></tr>
+            <tr><td>Chapter 9 – Similar Figures</td><td>3</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total offered</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q4 – Short questions (12 marks)</h3>
+      <p>Attempt any 6 out of 9 questions.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Questions offered</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 10 – Graphs of Functions</td><td>2</td></tr>
+            <tr><td>Chapter 11 – Loci and Construction</td><td>2</td></tr>
+            <tr><td>Chapter 12 – Information Handling</td><td>3</td></tr>
+            <tr><td>Chapter 13 – Probability</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total offered</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q5–Q7 – Long questions (16 marks)</h3>
+      <p>Attempt any 2 complete questions out of 3.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Part (a) – 4 marks</th><th>Part (b) – 4 marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q5</td><td>Chapter 1</td><td>Chapter 2</td></tr>
+            <tr><td>Q6</td><td>Chapter 3</td><td>Chapter 4</td></tr>
+            <tr><td>Q7</td><td>Chapter 5</td><td>Chapter 6</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q8–Q9 – Long questions (8 marks)</h3>
+      <p>Attempt any 1 complete question out of 2.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Part (a) – 4 marks</th><th>Part (b) – 4 marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q8</td><td>Chapter 7 or Chapter 10</td><td>Chapter 9</td></tr>
+            <tr><td>Q9</td><td>Chapter 12</td><td>Chapter 11 or Chapter 13</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-5 mt-4">
+        <p class="text-sm text-amber-900 mb-0">
+          <strong>Important:</strong> In the last section, the choice is between the complete Q8 and Q9. It is not a choice to mix individual parts from both questions.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Textbook Contents -->
+    <section id="textbook-contents">
+      <h2>3. Complete Class 9 Mathematics textbook contents</h2>
+      <p>The Punjab Mathematics–9 textbook is organised into 13 units. The chapter titles below follow the prescribed book:</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Unit</th><th>Chapter title</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Real Numbers</td></tr>
+            <tr><td>2</td><td>Logarithms</td></tr>
+            <tr><td>3</td><td>Sets and Functions</td></tr>
+            <tr><td>4</td><td>Factorization and Algebraic Manipulation</td></tr>
+            <tr><td>5</td><td>Linear Equations and Inequalities</td></tr>
+            <tr><td>6</td><td>Trigonometry</td></tr>
+            <tr><td>7</td><td>Coordinate Geometry</td></tr>
+            <tr><td>8</td><td>Logic</td></tr>
+            <tr><td>9</td><td>Similar Figures</td></tr>
+            <tr><td>10</td><td>Graphs of Functions</td></tr>
+            <tr><td>11</td><td>Loci and Construction</td></tr>
+            <tr><td>12</td><td>Information Handling</td></tr>
+            <tr><td>13</td><td>Probability</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-slate-600">
+        <strong>Syllabus status:</strong> Units 1–7 and 9–13 have selected exclusions. Unit 8, Logic, is excluded completely. The chapter list is included so students can identify the relevant unit in their textbook; the ALP section below specifies what to leave out.
+      </p>
+    </section>
+
+    <!-- 4. Smart Syllabus -->
+    <section id="deleted-topics">
+      <h2>4. Class 9 Mathematics Smart Syllabus 2026–27 – ALP deleted content</h2>
+      <p>
+        PECTAA has issued a reduced syllabus for Mathematics–9 for the 2027 annual examination. The notification specifies excluded topics, examples, exercises and review-exercise questions. It does not mean that every remaining topic in a partly reduced unit has been deleted.
+      </p>
+
+      <div class="rounded-xl bg-red-50 border border-red-200 p-5 mb-6">
+        <h3 class="!mt-0 text-red-950">Most important syllabus change: Unit 8 – Logic</h3>
+        <p class="text-sm text-red-900 mb-0">
+          The complete chapter is excluded from the 2027 Mathematics examination. The other listed units are only partially reduced.
+        </p>
+      </div>
+
+      <h3>Unit 1 – Real Numbers</h3>
+      <ul>
+        <li>1.1 Introduction to Real Numbers – pages 1–3.</li>
+        <li>1.3 Applications of Real Numbers in Daily Life – pages 14–15.</li>
+        <li>1.3.1 Temperature Conversion, Example 10 – pages 15–16.</li>
+        <li>1.3.2 Profit and Loss, Examples 11–14 – pages 16–18.</li>
+        <li>Complete Exercise 1.3 – pages 18–19.</li>
+        <li>Review Exercise 1: Questions 3 and 8–10 – page 20 (revised).</li>
+      </ul>
+
+      <h3>Unit 2 – Logarithms</h3>
+      <ul>
+        <li>2.4 Laws of Logarithm, Examples 12–15 – pages 30–34.</li>
+        <li>Complete Exercise 2.4 – pages 34–35.</li>
+        <li>Review Exercise 2: Question 1 (iv, ix, x), Question 6 (ii, iii), and Questions 7–10 – pages 35–36 (revised).</li>
+      </ul>
+
+      <h3>Unit 3 – Sets and Functions</h3>
+      <ul>
+        <li>Introduction – page 37.</li>
+        <li>3.1 Mathematics as the Study of Patterns, Structures and Relationships, before the basic definition of Set – pages 37–39.</li>
+        <li>Example 5 – page 51.</li>
+        <li>Exercise 3.2: Questions 9 and 11–13 – pages 54–55.</li>
+        <li>3.3 Binary Relations, Examples 7 and 8 – pages 55–56.</li>
+        <li>3.3.1 Relation as Table, Ordered Pair and Graphs – pages 56–57.</li>
+        <li>3.3.2 Functions and its Domain and Range, Example 9 – pages 57–59.</li>
+        <li>3.3.3 Notation of Function – page 59.</li>
+        <li>3.3.4 Linear and Quadratic Functions, Examples 10 and 11 – pages 59–60.</li>
+        <li>Complete Exercise 3.3 – page 61.</li>
+        <li>Review Exercise 3: Question 1 (vii–x) and Questions 10–16 – pages 62–64.</li>
+      </ul>
+
+      <h3>Unit 4 – Factorization and Algebraic Manipulation</h3>
+      <ul>
+        <li>4.4 Square Root of an Algebraic Expression, Examples 26 and 27 – pages 77–78.</li>
+        <li>4.4.1 Real World Problems of Factorization, Examples 28–30 – pages 78–79.</li>
+        <li>Complete Exercise 4.4 – pages 79–80.</li>
+        <li>Review Exercise 4: Question 1 (vi), Questions 4 and 5 – page 81.</li>
+      </ul>
+
+      <h3>Unit 5 – Linear Equations and Inequalities</h3>
+      <ul>
+        <li>5.3 Feasible Solution, Example 6 – pages 91–92.</li>
+        <li>5.3.2 Maximum and Minimum Values of a Function in the Feasible Solution, Example 7 – pages 93–94.</li>
+        <li>Complete Exercise 5.2 – pages 94–95.</li>
+        <li>Review Exercise 5: Question 1 (vii, ix, x) and Questions 3–5 – pages 95–96 (revised).</li>
+      </ul>
+
+      <h3>Unit 6 – Trigonometry</h3>
+      <ul>
+        <li>Example 12 – page 109.</li>
+        <li>Exercise 6.3: Questions 10–12 – page 111.</li>
+        <li>Exercise 6.4: Question 2 (vii, viii) and Question 3 (iii) – page 113.</li>
+        <li>Exercise 6.5: Questions 5, 6 and 9 – pages 117–118.</li>
+        <li>6.6 The Angle of Elevation and the Angle of Depression, Examples 19 and 20 – pages 118–119.</li>
+        <li>Complete Exercise 6.6 – page 120.</li>
+        <li>Review Exercise 6: Question 1 (iii), Question 3 (iii–vi), and Questions 5 and 6 – pages 121–122 (revised).</li>
+      </ul>
+
+      <h3>Unit 7 – Coordinate Geometry</h3>
+      <ul>
+        <li>Exercise 7.1: Questions 6, 9 and 10 – page 128.</li>
+        <li>Exercise 7.2: Question 2 (iii, iv) and Questions 12 and 13 – pages 140–141.</li>
+        <li>7.3 Applications of Coordinate Geometry in Real Life Situations, Examples 14–20 – pages 141–144.</li>
+        <li>Complete Exercise 7.3 – pages 144–145.</li>
+        <li>Review Exercise 7: Questions 4–10 – page 146.</li>
+      </ul>
+
+      <h3>Unit 8 – Logic</h3>
+      <p><strong>Completely excluded.</strong> The complete unit is excluded from the 2027 examination.</p>
+
+      <h3>Unit 9 – Similar Figures</h3>
+      <ul>
+        <li>Exercise 9.1: Questions 8 and 9 – page 166.</li>
+        <li>Exercise 9.2: Questions 5 and 8 – page 172.</li>
+        <li>9.4 Geometrical Properties of Polygon and their Applications – page 177.</li>
+        <li>9.4.1 Geometrical Properties of Regular Polygon – pages 177–178.</li>
+        <li>9.4.2 Geometrical Properties of Triangle – page 178.</li>
+        <li>9.4.3 Geometrical Properties of Parallelogram, Example 13 – page 178.</li>
+        <li>9.4.4 Applications of Polygon, Examples 14–18 – pages 179–181.</li>
+        <li>Complete Exercise 9.4 – page 182.</li>
+        <li>Review Exercise 9: Question 1 (iv, vi–x), Questions 2, 4 and 7–9 – pages 183–184 (revised).</li>
+      </ul>
+
+      <h3>Unit 10 – Graphs of Functions</h3>
+      <ul>
+        <li>10.2 Exponential Growth / Decay of a Practical Phenomenon through its Graph, Example 12 – pages 193–194.</li>
+        <li>10.2.1 Gradients of Curves by Drawing Tangents, Example 13 – page 194.</li>
+        <li>10.2.2 Applications of Graph in Real Life, Examples 14 and 15 – pages 195–196.</li>
+        <li>Complete Exercise 10.2 – page 197.</li>
+        <li>Review Exercise 10: Question 3 and Questions 5–7 – page 199.</li>
+      </ul>
+
+      <h3>Unit 11 – Loci and Construction</h3>
+      <ul>
+        <li>11.5.2 Intersection of Loci, Examples 10–12 – pages 209–211.</li>
+        <li>11.6 Real Life Application of Loci – page 211.</li>
+        <li>Complete Exercise 11.2 – pages 212–213.</li>
+        <li>Review Exercise 11: Question 1 (x) and Questions 2–8 – page 214 (revised).</li>
+      </ul>
+
+      <h3>Unit 12 – Information Handling</h3>
+      <ul>
+        <li>Exercise 12.1: Question 8 – page 224.</li>
+        <li>12.2.4 Weighted Mean, Examples 19 and 20 – pages 234–235.</li>
+        <li>Exercise 12.2: Question 11 (ii) and Questions 13–20 – pages 238–239 (revised).</li>
+        <li>Review Exercise 12: Questions 7 and 12 – pages 241–242.</li>
+      </ul>
+
+      <h3>Unit 13 – Probability</h3>
+      <ul>
+        <li>13.6 Expected Frequency, Example 11 – page 255.</li>
+        <li>13.7 Real Life Application on Expected Frequency, Examples 12 and 13 – pages 255–256.</li>
+        <li>Exercise 13.2: Questions 5–8 – page 257.</li>
+        <li>Review Exercise 13: Question 1 (v), Question 2 (ii) and Questions 3–7 – pages 258–259 (revised).</li>
+      </ul>
+
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-5 mt-6">
+        <h3 class="!mt-0 text-amber-950">Textbook edition reminder</h3>
+        <p class="text-sm text-amber-900 mb-0">
+          Page references correspond to the textbook edition identified in the PECTAA ALP document. If your printed book has different pagination, match the exercise and topic headings rather than relying on page numbers alone.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Preparation Strategy -->
+    <section id="preparation">
+      <h2>6. Mathematics preparation strategy</h2>
+      <p>A useful preparation plan is to organise your practice around the official question groups.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Preparation area</th><th>What to practise</th></tr></thead>
+          <tbody>
+            <tr><td>MCQs</td><td>Formulae, definitions, identities and textbook concepts from all included units</td></tr>
+            <tr><td>Q2</td><td>Units 1–5</td></tr>
+            <tr><td>Q3</td><td>Units 6, 7 and 9</td></tr>
+            <tr><td>Q4</td><td>Units 10–13</td></tr>
+            <tr><td>Long questions Q5–Q7</td><td>Units 1–6</td></tr>
+            <tr><td>Long questions Q8–Q9</td><td>Units 7, 9–13</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Practical study recommendations</h3>
+      <ul>
+        <li>Complete the retained textbook exercises before relying on guess papers.</li>
+        <li>Keep a separate notebook for formulas, identities and important steps.</li>
+        <li>Practise algebraic simplification and factorization regularly.</li>
+        <li>Draw graphs and geometrical figures neatly, with proper labels.</li>
+        <li>Show working in numerical and proof-based questions.</li>
+        <li>Revise the excluded-content list before your final revision so that you do not spend unnecessary time on deleted questions.</li>
+        <li>Practise the official model paper within the allotted time.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Tuition Support -->
+    <TuitionAd subject="Mathematics" classLevel="Class 9" />
+
+    <!-- 8. Urdu Guidance -->
+    <section id="urdu-guidance" class="mt-14 font-urdu" dir="rtl" lang="ur">
+      <h2>جماعت نہم ریاضی پیئرنگ اسکیم 2027 – اردو میں رہنمائی</h2>
+      <p>
+        پنجاب بورڈ کے سالانہ امتحان 2027 کے لیے جماعت نہم ریاضی کا پرچہ 75 نمبروں پر مشتمل ہوگا۔ اس میں 15 نمبر کے معروضی سوالات اور 60 نمبر کے تحریری سوالات شامل ہیں۔
+      </p>
+
+      <h3>پرچے کی تقسیم</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>سوال نمبر</th><th>تفصیل</th><th>نمبر</th></tr></thead>
+          <tbody>
+            <tr><td>سوال 1</td><td>15 MCQs</td><td>15</td></tr>
+            <tr><td>سوال 2</td><td>9 میں سے کوئی 6 مختصر سوالات</td><td>12</td></tr>
+            <tr><td>سوال 3</td><td>9 میں سے کوئی 6 مختصر سوالات</td><td>12</td></tr>
+            <tr><td>سوال 4</td><td>9 میں سے کوئی 6 مختصر سوالات</td><td>12</td></tr>
+            <tr><td>سوال 5 تا 7</td><td>3 میں سے کوئی 2 مکمل تفصیلی سوالات</td><td>16</td></tr>
+            <tr><td>سوال 8 اور 9</td><td>2 میں سے کوئی 1 مکمل تفصیلی سوال</td><td>8</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>کل نمبر</td><td></td><td>75</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4">کل وقت: 2 گھنٹے 30 منٹ۔ معروضی حصہ: 20 منٹ۔ تحریری حصہ: 2 گھنٹے 10 منٹ۔</p>
+
+      <h3>مختصر سوالات کی تقسیم</h3>
+      <ul>
+        <li>سوال نمبر 2: ابواب 1، 2، 3، 4 اور 5۔</li>
+        <li>سوال نمبر 3: ابواب 6، 7 اور 9۔</li>
+        <li>سوال نمبر 4: ابواب 10، 11، 12 اور 13۔</li>
+      </ul>
+      <p>ہر گروپ میں 9 مختصر سوالات دیے جائیں گے اور ان میں سے کوئی 6 حل کرنے ہوں گے۔</p>
+
+      <h3>تفصیلی سوالات کی تقسیم</h3>
+      <ul>
+        <li>سوال نمبر 5: باب 1 اور باب 2۔</li>
+        <li>سوال نمبر 6: باب 3 اور باب 4۔</li>
+        <li>سوال نمبر 7: باب 5 اور باب 6۔</li>
+        <li>سوال نمبر 8: (الف) باب 7 یا باب 10، (ب) باب 9۔</li>
+        <li>سوال نمبر 9: (الف) باب 12، (ب) باب 11 یا باب 13۔</li>
+      </ul>
+      <p>سوال نمبر 5، 6 اور 7 میں سے کوئی دو مکمل سوالات حل کریں۔ سوال نمبر 8 اور 9 میں سے کوئی ایک مکمل سوال حل کریں۔</p>
+
+      <h3>سمارٹ سلیبس کے بارے میں اہم بات</h3>
+      <p>PECTAA کے مطابق باب نمبر 8 یعنی Logic مکمل طور پر خارج ہے۔ باقی ابواب میں صرف مخصوص موضوعات، مثالیں اور مشقوں کے سوالات حذف کیے گئے ہیں۔</p>
+      <p>طلبہ کو چاہیے کہ:</p>
+      <ul>
+        <li>تمام شامل ابواب کی تیاری کریں۔</li>
+        <li>ہر مشق کے سوالات کو ALP فہرست سے چیک کریں۔</li>
+        <li>فارمولوں اور شناختوں کی روزانہ دہرائی کریں۔</li>
+        <li>گراف، جیومیٹری اور تعمیر کے سوالات خود حل کرنے کی مشق کریں۔</li>
+        <li>صرف پیئرنگ اسکیم پر انحصار نہ کریں بلکہ تمام شامل نصاب تیار کریں۔</li>
+      </ul>
+      <p class="font-bold">یاد رکھیں: پیئرنگ اسکیم سوالات کی تقسیم بتاتی ہے، جبکہ سمارٹ سلیبس امتحان میں شامل اور خارج شدہ مواد کی وضاحت کرتا ہے۔</p>
+    </section>
+
+    <!-- 9. Related Schemes -->
+    <section id="related-schemes" class="mt-14">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">
+            More Examination Resources
+          </div>
+          <h2 class="!mt-0 !mb-2 !border-0 !p-0">Other Class 9 Pairing Schemes</h2>
+          <p class="text-sm text-slate-600 mb-0">
+            Explore pairing schemes and paper patterns for other Grade 9 subjects.
+          </p>
+        </div>
+        <a
+          href={`${base}pairing-schemes/`}
+          class="text-sm font-bold text-blue-700 hover:underline"
+        >
+          All Pairing Schemes →
+        </a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {relatedSchemes.map((item) => (
+          <a
+            href={`${base}pairing-schemes/${item.slug}/`}
+            class="group rounded-xl border border-slate-200 bg-white p-5 hover:border-blue-300 hover:shadow-sm transition-all"
+          >
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
+                Class 9
+              </span>
+              <span class="text-blue-700 group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="!mt-0 !mb-2 text-base group-hover:text-blue-700">
+              {item.name}
+            </h3>
+            <p class="text-sm text-slate-500 mb-0">
+              {item.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 10. Official Sources -->
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Official sources and editorial information</h2>
+      <p class="text-sm mb-4">
+        <strong>Primary source:</strong>
+      </p>
+      <ul class="list-disc pl-5 text-sm space-y-2 mb-4">
+        <li>
+          <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold hover:underline">
+            PECTAA – Curriculum & Compliance
+          </a> – official curriculum and Smart Syllabus page.
+        </li>
+        <li>
+          <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold hover:underline">
+            PECTAA Notification No. 1238 – Grade 9, 6 November 2026
+          </a> – official notification containing the ALP, pairing scheme and model paper.
+        </li>
+      </ul>
+      <p class="text-sm mb-4">
+        <strong>Cross-checking reference:</strong>
+      </p>
+      <ul class="list-disc pl-5 text-sm space-y-2 mb-4">
+        <li>
+          <a href="https://cti.ac.pk/smart-syllabus-9th-class/mathematics" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold hover:underline">
+            Class 9 Mathematics Pairing Scheme and Model Paper reference
+          </a> – searchable transcription of the notification.
+        </li>
+      </ul>
+      <p class="text-sm text-slate-600 italic">
+        <strong>Editorial note:</strong> The PECTAA notification takes priority over any secondary explanation if a discrepancy is found. The named Mathematics subject reviewer has not been independently confirmed, so this page should not claim a specialist review until one has actually been completed.
+      </p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 9 Mathematics Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board Mathematics paper."
+  />
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

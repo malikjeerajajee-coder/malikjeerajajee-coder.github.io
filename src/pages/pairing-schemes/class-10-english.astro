@@ -1,0 +1,436 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-10-english/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-10-Notification-14.11.2026-F.pdf';
+
+const faqs = [
+  { q: 'How many marks is the Class 10 English paper in 2027?', a: 'The paper carries 75 marks: 19 objective marks and 56 subjective marks.' },
+  { q: 'How many MCQs are included?', a: 'There are 19 MCQs carrying 19 marks, divided into verb forms, spellings, word meanings, and grammar.' },
+  { q: 'Which units are deleted from the English syllabus?', a: 'Units 4 (The Earth: Act Now for Tomorrow), 7 (Time), and 10 (The Three Questions) are completely excluded.' },
+  { q: 'How many units remain in the syllabus?', a: 'Seven units remain: 1, 2, 3, 5, 6, 8, and 9, along with Review-I and Review-II.' },
+  { q: 'How many short questions must students attempt?', a: 'Students attempt five out of eight in Q.2. Each question carries 2 marks.' },
+  { q: 'Is Unit 7 poem included in Q.4?', a: 'No. PECTAA explicitly excludes Unit 7, Time, from the poem summary or stanza explanation question.' },
+  { q: 'Does the scheme apply to all Punjab Boards?', a: 'Yes. It is notified for the 2027 annual examination across all Punjab BISE boards.' },
+  { q: 'Where can I download the official English pairing scheme PDF?', a: 'The English pairing scheme and model paper are included in PECTAA Notification No. PECTAA/C&C Unit/2026/1257. You can view or download the official PDF using the links on this page.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 10 Mathematics', slug: 'class-10-mathematics', description: 'Mathematics paper pattern and chapter-wise preparation.' },
+  { name: 'Class 10 Physics', slug: 'class-10-physics', description: 'Physics examination structure and question distribution.' },
+  { name: 'Class 10 Chemistry', slug: 'class-10-chemistry', description: 'Chemistry pairing scheme and examination preparation.' },
+  { name: 'Class 10 Biology', slug: 'class-10-biology', description: 'Biology paper pattern and syllabus guidance.' },
+  { name: 'Class 10 Urdu', slug: 'class-10-urdu', description: 'Urdu paper pattern and question distribution.' },
+  { name: 'Class 10 Islamiat', slug: 'class-10-islamic-studies', description: 'Islamiat examination preparation and paper pattern.' },
+  { name: 'Class 10 Computer Science', slug: 'class-10-computer-science', description: 'Computer Science paper pattern.' },
+  { name: 'Class 10 Pakistan Studies', slug: 'class-10-pakistan-studies', description: 'Pak Studies pairing scheme.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 10 English Pairing Scheme 2027 Punjab Board',
+      description: 'Download Class 10 English Pairing Scheme 2027 Punjab Board. Check the official 75-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: {
+        '@type': 'Organization',
+        name: 'TaleemMarkaz Academic Team',
+        url: 'https://taleemmarkaz.com/'
+      },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: 'Class 10 English Pairing Scheme 2027' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' },
+        { '@type': 'ListItem', position: 3, name: 'Class 10 English', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Class 10 English Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Download Class 10 English Pairing Scheme 2027 Punjab Board. Check the official 75-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <style is:global>
+    .scheme-content { overflow-wrap: anywhere; }
+    :where(.scheme-content) h2 { font-size: 1.55rem; line-height: 1.3; font-weight: 800; color: #0f172a; margin-top: 3rem; margin-bottom: 1rem; padding-bottom: .7rem; border-bottom: 1px solid #e2e8f0; }
+    :where(.scheme-content) h3 { font-size: 1.15rem; line-height: 1.4; font-weight: 800; color: #0f172a; margin-top: 1.8rem; margin-bottom: .7rem; }
+    :where(.scheme-content) p { line-height: 1.8; margin-bottom: 1rem; }
+    :where(.scheme-content) a { color: #2563eb; font-weight: 600; }
+    :where(.scheme-content) a:hover { text-decoration: underline; }
+    :where(.scheme-content) ul { padding-left: 1.3rem; margin: .8rem 0 1.2rem; list-style: disc; }
+    :where(.scheme-content) li { margin-bottom: .5rem; line-height: 1.7; }
+    .scheme-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .scheme-table th, .scheme-table td { padding: .85rem .9rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .scheme-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
+    .scheme-table tr:last-child td { border-bottom: 0; }
+    .scheme-table td:last-child, .scheme-table th:last-child { text-align: center; }
+    @media (max-width: 640px) {
+      :where(.scheme-content) h2 { font-size: 1.35rem; }
+      .scheme-table { font-size: .82rem; }
+      .scheme-table th, .scheme-table td { padding: .7rem .55rem; }
+    }
+  </style>
+
+  <!-- Breadcrumbs -->
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 10 English</li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 10 English Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-8">
+        Preparing for the 10th Class English examination in 2027? This guide explains the official Punjab Board paper pattern, marks distribution, MCQs, short questions, textbook coverage, and model paper based on the Grade 10 PECTAA notification.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">
+          View Official PDF
+        </a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">
+          Explore Pairing Scheme
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">75</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Total Marks</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">19</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Objective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">56</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Subjective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">2.5 hrs</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Duration</div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox
+          name="TaleemMarkaz Academic Team"
+          role="Academic Research & Review"
+          qualifications="Checked against the PECTAA Grade 10 notification"
+          initials="TM"
+          theme="blue"
+          publishedDate="November 2026"
+          updatedDate="November 19, 2026"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <!-- 1. TABLE OF CONTENTS -->
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!border-0 !p-0 !mb-4 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">1</span>
+          Official PECTAA Reference & PDF
+        </a>
+        <a href="#paper-pattern" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">2</span>
+          Paper Pattern
+        </a>
+        <a href="#pairing-scheme" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">3</span>
+          Question-Wise Pairing Scheme
+        </a>
+        <a href="#book-contents" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">4</span>
+          Book Contents (Chapter Names)
+        </a>
+        <a href="#smart-syllabus" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">5</span>
+          Smart Syllabus (Deleted Units)
+        </a>
+        <a href="#urdu-guidance" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">6</span>
+          Urdu Guidance (اردو ہدایات)
+        </a>
+        <a href="#related-schemes" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">7</span>
+          Other Class 10 Schemes
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL PECTAA REFERENCE + PDF (AT THE BEGINNING) -->
+    <section id="official-pdf" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </span>
+        Official PECTAA Reference
+      </h2>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1257</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">14 November 2026</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div>
+          </div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      <PDFViewer
+        pdfUrl={pdfUrl}
+        title="PECTAA Grade 10 Notification 2026–27 – English"
+        downloadName="pectaa-class-10-english-2027.pdf"
+      />
+    </section>
+
+    <!-- 3. PAPER PATTERN -->
+    <section id="paper-pattern" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        </span>
+        Paper Pattern 2027
+      </h2>
+      <p class="mb-4">The English theory paper carries 75 marks. The objective section contains 19 marks, while the subjective section contains 56 marks. The question-wise distribution is explained below.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>Question</th><th>Description</th><th>Marks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-medium text-slate-900">Q.1</td><td>Objective MCQs</td><td>19</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.2</td><td>Short questions (attempt 5 out of 8)</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.3</td><td>Translation into Urdu or rewriting in simple English</td><td>8</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.4</td><td>Poem summary or stanza explanation</td><td>5</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.5</td><td>Essay or paragraph writing</td><td>15</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.6</td><td>Change sentences into indirect speech (5 out of 8)</td><td>5</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.7</td><td>Use pairs of words in sentences (5 out of 8)</td><td>5</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.8</td><td>Urdu-to-English translation or 10-sentence paragraph</td><td>8</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td class="text-blue-700">75</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. PAIRING SCHEME -->
+    <section id="pairing-scheme" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </span>
+        English Pairing Scheme 2027
+      </h2>
+
+      <h3>Q.1 – Objective Type Questions / MCQs (19 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Part</th><th>Content</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>(a)</td><td>Correct forms of verbs (English Grammar and Composition 9–10)</td><td>5</td></tr>
+            <tr><td>(b)</td><td>Correct spellings (Units 1, 2, 3, 5 + Review-I: 2 marks; Units 6, 8, 9 + Review-II: 2 marks)</td><td>4</td></tr>
+            <tr><td>(c)</td><td>Correct meanings of underlined words (Units 1, 2, 3, 5 + Review-I: 2 marks; Units 6, 8, 9 + Review-II: 3 marks)</td><td>5</td></tr>
+            <tr><td>(d)</td><td>Grammar questions from English textbook Units 1, 2, 3, 5, 6, 8, 9 and Grammar & Composition 9–10</td><td>5</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td>19</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.2 – Short Questions (10 Marks)</h3>
+      <p>Attempt 5 out of 8 short questions. Each carries 2 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Textbook portion</th><th>Questions provided</th></tr></thead>
+          <tbody>
+            <tr><td>Units 1, 2, 3, 5 + Review-I</td><td>4</td></tr>
+            <tr><td>Units 6, 8, 9 + Review-II</td><td>4</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.3 to Q.8 – Translation and Writing Questions</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>What to prepare</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q.3</td><td>Two paragraphs given: one from Units 1, 2, 3, 5 + Review-I and one from Units 6, 8, 9 + Review-II. Attempt one by translating into Urdu or rewriting in simple English.</td><td>8</td></tr>
+            <tr><td>Q.4</td><td>Write the summary of one poem OR explain a stanza from the other poem with reference to context. <strong>Unit 7, Time, is excluded.</strong></td><td>5</td></tr>
+            <tr><td>Q.5</td><td>Essay of 150–200 words on one of three topics OR paragraph of 100–150 words on one of three topics.</td><td>15</td></tr>
+            <tr><td>Q.6</td><td>Change 5 out of 8 sentences into indirect speech.</td><td>5</td></tr>
+            <tr><td>Q.7</td><td>Use 5 out of 8 pairs of words in your own sentences.</td><td>5</td></tr>
+            <tr><td>Q.8</td><td>Translate an Urdu paragraph into English OR, exclusively for English-medium examination candidates, write a paragraph of 10 sentences on the given topic.</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. BOOK CONTENTS -->
+    <section id="book-contents" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </span>
+        Book Contents – Chapter Names
+      </h2>
+      <p class="mb-4">The prescribed Class 10 English textbook contains 10 units. The unit titles below follow the official PCTB book, with their 2027 examination status.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Unit</th><th>Unit Title</th><th class="!text-center">2027 Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>The Quaid's Vision</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>2</td><td>First Aid</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>3</td><td>The Ambulance Driver</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>4</td><td>The Earth: Act Now for Tomorrow</td><td class="text-red-600 font-bold">Deleted</td></tr>
+            <tr><td>5</td><td>Try Again</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>6</td><td>The Dying Sun</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>7</td><td>Time (Poem)</td><td class="text-red-600 font-bold">Deleted</td></tr>
+            <tr><td>8</td><td>Using Science</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>9</td><td>My School</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>10</td><td>The Three Questions</td><td class="text-red-600 font-bold">Deleted</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. SMART SYLLABUS -->
+    <section id="smart-syllabus" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </span>
+        Smart Syllabus 2027 (Deleted Units)
+      </h2>
+      <p class="mb-6">PECTAA has excluded three complete units from the Class 10 English textbook. The remaining 7 units are included in the examination coverage, subject to the specific deleted topics and exercise questions stated in the official document.</p>
+      
+      <div class="space-y-6">
+        <div class="rounded-xl bg-red-50 border border-red-200 p-5">
+          <h3 class="!mt-0 text-red-950">Completely Deleted Units</h3>
+          <ul class="list-disc pl-5 text-sm text-red-900 space-y-2 mt-2">
+            <li><strong>Unit 4:</strong> The Earth: Act Now for Tomorrow (Pages 38–47)</li>
+            <li><strong>Unit 7:</strong> Time (Poem) (Pages 72–79)</li>
+            <li><strong>Unit 10:</strong> The Three Questions (Pages 103–113)</li>
+          </ul>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-5">
+          <h3 class="!mt-0 text-emerald-950">Units Remaining in the Prescribed Coverage</h3>
+          <p class="text-sm text-emerald-900 mt-2">Units 1, 2, 3, 5, 6, 8, and 9 remain in the syllabus. The notification also mentions Review-I and Review-II in the spelling, vocabulary, and short-question distribution. Do not automatically skip those review exercises just because some original units have been deleted.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TUITION AD -->
+    <TuitionAd subject="English" classLevel="Class 10" />
+
+    <!-- 8. URDU GUIDANCE -->
+    <section id="urdu-guidance" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        </span>
+        Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span>
+      </h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">جماعت دہم انگریزی کے امتحان 2027 کی تیاری کیسے کریں؟</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• یونٹ نمبر 1، 2، 3، 5، 6، 8 اور 9 مکمل تیار کریں۔</li>
+          <li>• یونٹ نمبر 4، 7 اور 10 بورڈ امتحان کے لیے حذف ہیں۔</li>
+          <li>• گرامر کی تیاری کے لیے English Grammar and Composition 9–10 ضرور پڑھیں۔</li>
+          <li>• Direct and Indirect Speech کی روزانہ مشق کریں۔</li>
+          <li>• Essays، Paragraphs اور Pair of Words کی تحریری مشق کریں۔</li>
+          <li>• دونوں حصوں کے مختصر سوالات کی تیاری کریں تاکہ امتحان میں بہتر انتخاب مل سکے۔</li>
+          <li>• ماڈل پیپر مقررہ وقت میں حل کریں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RELATED SCHEMES -->
+    <div id="related-schemes">
+      <RelatedLinks
+        title="Other Class 10 Pairing Schemes"
+        links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))}
+      />
+    </div>
+
+    <!-- Source and accuracy -->
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 10 notification, No. PECTAA/C&C Unit/2026/1257, dated 14 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 10 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 10 English Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board English paper."
+  />
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

@@ -1,0 +1,1251 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import AuthorBox from '../../../../components/AuthorBox.astro';
+import RelatedLinks from '../../../../components/RelatedLinks.astro';
+import FAQSection from '../../../../components/FAQSection.astro';
+import CTASection from '../../../../components/CTASection.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pagePath = '/past-papers/punjab/rawalpindi/';
+const canonical = `${siteUrl}${pagePath}`;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const localUrl = (path) => `${base}${String(path).replace(/^\/+/, '')}`;
+
+const slugify = (value) =>
+  value
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const subjectUrl = (classNumber, subject) =>
+  localUrl(`past-papers/punjab/rawalpindi/class-${classNumber}/${slugify(subject)}/`);
+
+const publishedDate = '2026-11-22';
+const modifiedDate = '2026-11-22';
+const displayDate = '22 November 2026';
+const authorDisplayDate = '22 Nov 2026';
+
+const matricSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science and Entrepreneurship',
+  'General Mathematics',
+  'General Science',
+  'Civics',
+  'Education',
+  'Economics',
+  'Geography',
+  'Arabic',
+  'Persian',
+  'Punjabi',
+  'Food and Nutrition',
+  'Agriculture',
+  'Health and Physical Education',
+  'Islamic History',
+  'English Literature',
+  'Urdu Literature',
+  'Art and Model Drawing'
+];
+
+const intermediateSubjects = [
+  'Biology',
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Statistics',
+  'Economics',
+  'Computer Science and Entrepreneurship',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Computer Studies',
+  'Banking',
+  'Geography',
+  'History',
+  'Civics',
+  'Education',
+  'Psychology',
+  'Sociology',
+  'Philosophy',
+  'Arabic',
+  'Persian',
+  'Punjabi',
+  'English Elective',
+  'Urdu Advance',
+  'Fine Arts',
+  'Health and Physical Education',
+  'Home Management',
+  'Clothing and Textiles',
+  'Food and Nutrition',
+  'Applied Art',
+  'Child Development and Family Living',
+  'Islamic Studies',
+  'Islamic History and Culture'
+];
+
+const classes = [
+  {
+    number: 9,
+    badge: '09',
+    title: 'Class 9',
+    alternate: '9th Class',
+    level: 'SSC Part I',
+    description:
+      'Find 9th class BISE Rawalpindi past papers for SSC Part I. Browse compulsory subjects and the full Matric directory for Rawalpindi, Attock, Chakwal, Jhelum, Murree, and Talagang students.',
+    compulsory: ['Urdu', 'English', 'Islamiyat', 'Translation of the Holy Quran'],
+    subjects: matricSubjects
+  },
+  {
+    number: 10,
+    badge: '10',
+    title: 'Class 10',
+    alternate: '10th Class',
+    level: 'SSC Part II',
+    description:
+      'Explore 10th class Rawalpindi Board past papers for SSC Part II, including compulsory papers and elective subjects aligned with the current Matric examination scheme.',
+    compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
+    subjects: matricSubjects
+  },
+  {
+    number: 11,
+    badge: '11',
+    title: 'Class 11',
+    alternate: '1st Year',
+    level: 'HSSC Part I',
+    description:
+      'Browse 1st Year BISE Rawalpindi past papers for Intermediate Part I across Pre-Medical, Pre-Engineering, ICS, ICom, and Humanities (FA) groups.',
+    compulsory: ['Urdu', 'English', 'Islamic Education', 'Translation of the Holy Quran'],
+    subjects: intermediateSubjects
+  },
+  {
+    number: 12,
+    badge: '12',
+    title: 'Class 12',
+    alternate: '2nd Year',
+    level: 'HSSC Part II',
+    description:
+      'Find 2nd Year Rawalpindi Board past papers for Intermediate Part II. Select your subject archive to practise objective MCQs and subjective board questions.',
+    compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
+    subjects: intermediateSubjects
+  }
+];
+
+const coveredDistricts = [
+  {
+    district: 'Rawalpindi',
+    badge: 'HQ',
+    tehsils: 'Rawalpindi City, Rawalpindi Saddar, Gujar Khan, Kahuta, Kallar Syedan, Taxila',
+    note: 'Board HQ at Morgah Road; covers provincial schools & colleges (excludes FBISE-affiliated cantonment/federal institutions).'
+  },
+  {
+    district: 'Attock',
+    badge: null,
+    tehsils: 'Attock, Fateh Jang, Hasan Abdal, Hazro, Jand, Pindigheb',
+    note: 'Full SSC & HSSC affiliation across all six Attock tehsils.'
+  },
+  {
+    district: 'Chakwal',
+    badge: null,
+    tehsils: 'Chakwal, Choa Saidan Shah, Kalar Kahar',
+    note: 'Full SSC & HSSC affiliation across Chakwal District centres.'
+  },
+  {
+    district: 'Jhelum',
+    badge: null,
+    tehsils: 'Jhelum, Dina, Pind Dadan Khan, Sohawa',
+    note: 'Full SSC & HSSC affiliation across all four Jhelum tehsils.'
+  },
+  {
+    district: 'Murree',
+    badge: 'Included',
+    tehsils: 'Murree, Kotli Sattian',
+    note: 'Carved out of Rawalpindi District; local schools & colleges remain under BISE Rawalpindi.'
+  },
+  {
+    district: 'Talagang',
+    badge: 'Included',
+    tehsils: 'Talagang, Lawa',
+    note: 'Carved out of Chakwal District; institutions remain listed under BISE Rawalpindi E-Services.'
+  }
+];
+
+const allSubjectNames = new Set([
+  ...matricSubjects,
+  ...intermediateSubjects,
+  ...classes.flatMap((item) => item.compulsory)
+]);
+
+const totalSubjectLinks = classes.reduce(
+  (sum, item) => sum + item.compulsory.length + item.subjects.length,
+  0
+);
+
+const stats = [
+  { label: 'Classes covered', value: '4 (9th–12th)' },
+  { label: 'Unique subjects', value: String(allSubjectNames.size) },
+  { label: 'Jurisdiction', value: '6 Potohar Districts' },
+  { label: 'Established', value: 'October 1977 (Morgah HQ)' }
+];
+
+const popularSubjects = [
+  { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+  { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+  { label: 'Class 10 English', class: 10, subject: 'English' },
+  { label: '1st Year Chemistry', class: 11, subject: 'Chemistry' },
+  { label: '2nd Year Computer Science', class: 12, subject: 'Computer Science and Entrepreneurship' },
+  { label: '12th Class Pakistan Studies', class: 12, subject: 'Pakistan Studies' }
+];
+
+const archiveFeatures = [
+  {
+    title: '6-district Rawalpindi Division directory',
+    description:
+      'Tailored for students registered across Rawalpindi, Attock, Chakwal, Jhelum, Murree, and Talagang without mixing up BISE Rawalpindi and FBISE Islamabad.'
+  },
+  {
+    title: 'Compulsory & elective separation',
+    description:
+      'Every class section clearly separates compulsory subjects (including Translation of the Holy Quran) from Science, ICS, Commerce, and Humanities electives.'
+  },
+  {
+    title: 'Instant subject filtering',
+    description:
+      'Use the search bar above to jump straight to any Matric or Intermediate subject archive across all four classes.'
+  }
+];
+
+const paperStructure = [
+  {
+    level: 'SSC / Matric (1,200 vs 1,100 Marks Scheme)',
+    structure:
+      'Current BISE Rawalpindi Matric examinations follow the 1,200-mark scheme (with Translation of the Holy Quran added as a compulsory subject), whereas older past papers follow the 1,100-mark scheme. Objective MCQs and subjective short/long questions remain standard.'
+  },
+  {
+    level: 'HSSC / Intermediate (Part I & Part II)',
+    structure:
+      'Intermediate papers pair an objective MCQ sheet with a subjective short-answer and essay/numerical paper. Science and computer subjects carry separate practical assessments under the board scheme.'
+  },
+  {
+    level: 'Morning (Group I) & Evening (Group II) Shifts',
+    structure:
+      'High-enrolment BISE Rawalpindi papers such as Mathematics, English, Physics, Chemistry, and Biology are frequently conducted in two shifts—Group I (Morning) and Group II (Evening)—giving students two distinct question sets per year.'
+  },
+  {
+    level: 'BISE Rawalpindi vs. Federal Board (FBISE)',
+    structure:
+      'Students in Rawalpindi Cantonment, Chaklala, or Wah Cantt should confirm their registration card before practising: cantonment and garrison schools often affiliate with FBISE Islamabad rather than BISE Rawalpindi.'
+  }
+];
+
+const preparationChecklist = [
+  {
+    title: 'Confirm BISE Rawalpindi registration (not FBISE)',
+    text:
+      'Because Rawalpindi and Islamabad share twin-city schools, check your registration slip or roll number slip to ensure your exam board is BISE Rawalpindi before downloading past papers.'
+  },
+  {
+    title: 'Practise both Group I and Group II papers',
+    text:
+      'When available, solve both Morning and Evening papers from the same year to cover double the question variety across your Punjab textbook chapters.'
+  },
+  {
+    title: 'Account for scheme updates',
+    text:
+      'When using older 1,100-mark papers for 9th or 10th class practice, cross-check chapter weightage and Translation of the Holy Quran requirements against the current scheme.'
+  },
+  {
+    title: 'Time the Objective MCQ bubble sheet separately',
+    text:
+      'BISE Rawalpindi collects the objective sheet first before continuing subjective time. Practise completing MCQs within 15–20 minutes without rushing.'
+  },
+  {
+    title: 'Check conceptual and SLO-style questions',
+    text:
+      'Recent Punjab board assessments place growing emphasis on conceptual short questions and textbook exercises rather than verbatim memorisation—test yourself by writing full solutions.'
+  }
+];
+
+const commonMistakes = [
+  {
+    title: 'Confusing BISE Rawalpindi with FBISE past papers',
+    text:
+      'Federal Board (FBISE) follows a different syllabus, SLO framework, and paper layout from BISE Rawalpindi. Never mix the two when preparing for board exams.'
+  },
+  {
+    title: 'Assuming Murree or Talagang use another board',
+    text:
+      'Murree (previously part of Rawalpindi district) and Talagang (previously part of Chakwal district) both fall directly under BISE Rawalpindi jurisdiction.'
+  },
+  {
+    title: 'Ignoring Second Annual (Supply) papers',
+    text:
+      'BISE Rawalpindi Second Annual papers use the same board standard and syllabus as First Annual papers and are great extra practice.'
+  },
+  {
+    title: 'Memorising answers without textbook revision',
+    text:
+      'Use past papers to test weak chapters, then return to your Punjab Curriculum and Textbook Board (PCTB) book to fix conceptual gaps.'
+  }
+];
+
+const faqs = [
+  {
+    q: 'Which districts come under BISE Rawalpindi?',
+    a: 'BISE Rawalpindi covers six districts in the Potohar / Rawalpindi Division region: Rawalpindi, Attock, Chakwal, Jhelum, Murree, and Talagang. Some older websites still list only four districts, but BISE Rawalpindi officially includes Murree and Talagang in its E-Services and district administration.'
+  },
+  {
+    q: 'Are Murree and Talagang schools under BISE Rawalpindi?',
+    a: 'Yes. Both Murree (carved out of Rawalpindi District) and Talagang (carved out of Chakwal District) fall under BISE Rawalpindi jurisdiction for Matric (SSC) and Intermediate (HSSC) examinations.'
+  },
+  {
+    q: 'What is the difference between BISE Rawalpindi and Federal Board (FBISE) in Rawalpindi?',
+    a: 'BISE Rawalpindi is a Punjab provincial board headquartered at Morgah, Rawalpindi, serving provincial public and private schools across six districts. FBISE is a separate federal examination board in Islamabad that many cantonment, garrison, and federal-sector institutions in Rawalpindi affiliate with. Always verify your board name on your roll number slip.'
+  },
+  {
+    q: 'Where can I find 9th and 10th class BISE Rawalpindi past papers?',
+    a: 'Select Class 9 (SSC Part I) or Class 10 (SSC Part II) from the class directory on this page, then open your subject archive. You can also filter by subject name using the search bar.'
+  },
+  {
+    q: 'Are 1st Year and 2nd Year Rawalpindi Board past papers available here?',
+    a: 'Yes. Use the Class 11 (1st Year / HSSC Part I) and Class 12 (2nd Year / HSSC Part II) directories to browse compulsory and elective subjects across FSc, ICS, ICom, and FA.'
+  },
+  {
+    q: 'Why do BISE Rawalpindi past papers have Group I and Group II?',
+    a: 'For major subjects with large candidate numbers, BISE Rawalpindi conducts exams in two daily shifts: Group I (Morning) and Group II (Evening). Each shift has its own distinct question paper.'
+  },
+  {
+    q: 'How do older 1,100-mark Matric papers compare with the 1,200-mark scheme?',
+    a: 'The newer Punjab Matric scheme totals 1,200 marks (adding Translation of the Holy Quran across 9th and 10th classes) compared to the older 1,100-mark scheme. Subject content in core subjects like Maths, Physics, Chemistry, and English remains helpful for practice, provided you verify chapter changes with your current textbook.'
+  },
+  {
+    q: 'How can I check official BISE Rawalpindi results, roll number slips, and gazettes?',
+    a: 'Visit BISE Rawalpindi\'s official website at biserawalpindi.edu.pk, the official result portal at results.biserawalpindi.edu.pk, or the E-Services portal at eservices.biserawalpindi.edu.pk. Candidates can also check results via SMS by sending their roll number to 800296.'
+  },
+  {
+    q: 'Can I practise Lahore or Gujranwala Board past papers for BISE Rawalpindi exams?',
+    a: 'Yes, as supplementary practice when both Punjab boards follow the same PCTB textbook and pairing scheme—just prioritise BISE Rawalpindi\'s own Morning, Evening, and Second Annual papers first.'
+  },
+  {
+    q: 'Is TaleemMarkaz affiliated with BISE Rawalpindi?',
+    a: 'No. TaleemMarkaz is an independent educational resource portal and is not operated by or affiliated with BISE Rawalpindi. Official admissions, date sheets, roll number slips, and results should always be checked on BISE Rawalpindi\'s official portals.'
+  }
+];
+
+const biseRawalpindiId = 'https://www.biserawalpindi.edu.pk/#organization';
+const orgId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: 'BISE Rawalpindi Past Papers – Class 9, 10, 1st Year and 2nd Year',
+      description:
+        'Browse BISE Rawalpindi past papers for Class 9, 10, 1st Year and 2nd Year across Rawalpindi, Attock, Chakwal, Jhelum, Murree, and Talagang.',
+      inLanguage: 'en-PK',
+      datePublished: publishedDate,
+      dateModified: modifiedDate,
+      isPartOf: { '@id': websiteId },
+      publisher: { '@id': orgId },
+      about: { '@id': biseRawalpindiId },
+      author: {
+        '@type': 'Person',
+        name: 'Malik Muhammad Ahsan Jahangir',
+        jobTitle: 'Lead Academic Author',
+        url: `${siteUrl}/authors/`
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        '@id': `${canonical}#classes`,
+        name: 'BISE Rawalpindi past papers by class',
+        numberOfItems: classes.length,
+        itemListElement: classes.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: `${item.title} Rawalpindi Board Past Papers`,
+          url: `${canonical}#class-${item.number}`
+        }))
+      }
+    },
+    {
+      '@type': 'EducationalOrganization',
+      '@id': biseRawalpindiId,
+      name: 'Board of Intermediate and Secondary Education, Rawalpindi',
+      alternateName: ['BISE Rawalpindi', 'BISE RWP'],
+      foundingDate: '1977-10',
+      telephone: '+92-51-5450929',
+      url: 'https://www.biserawalpindi.edu.pk/',
+      sameAs: ['https://www.biserawalpindi.edu.pk/', 'https://eservices.biserawalpindi.edu.pk/'],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Near Attock Oil Refinery, Morgah Road',
+        addressLocality: 'Rawalpindi',
+        addressRegion: 'Punjab',
+        addressCountry: 'PK'
+      },
+      areaServed: coveredDistricts.map((item) => ({
+        '@type': 'AdministrativeArea',
+        name: `${item.district} District, Punjab`
+      }))
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a
+        }
+      }))
+    }
+  ]
+};
+
+const officialLinks = [
+  {
+    title: 'BISE Rawalpindi Official Website',
+    description: 'Main portal for official board announcements, downloads, date sheets, and rules.',
+    url: 'https://www.biserawalpindi.edu.pk/'
+  },
+  {
+    title: 'BISE Rawalpindi E-Services Portal',
+    description: 'Online roll number slips, SSC/HSSC registration, admissions, NOC/migration, and rechecking.',
+    url: 'https://eservices.biserawalpindi.edu.pk/'
+  },
+  {
+    title: 'BISE Rawalpindi Online Result Portal',
+    description: 'Official roll-number result checking for 9th, 10th, 11th, 12th, and Second Annual exams (SMS: 800296).',
+    url: 'https://results.biserawalpindi.edu.pk/'
+  },
+  {
+    title: 'Punjab HED Boards Directory',
+    description: 'Provincial Higher Education Department listing of all nine Punjab BISE boards.',
+    url: 'https://hed.punjab.gov.pk/boards'
+  }
+];
+
+const relatedLinks = [
+  {
+    title: 'All Punjab Boards',
+    desc: 'Browse past papers across all nine Punjab BISE examination boards.',
+    url: '/past-papers/punjab/'
+  },
+  {
+    title: 'Lahore Board Past Papers',
+    desc: 'Explore BISE Lahore papers for Class 9, 10, 1st Year and 2nd Year.',
+    url: '/past-papers/punjab/lahore/'
+  },
+  {
+    title: 'Gujranwala Board Past Papers',
+    desc: 'Browse BISE Gujranwala previous papers for Matric and Intermediate.',
+    url: '/past-papers/punjab/gujranwala/'
+  },
+  {
+    title: 'Faisalabad Board Past Papers',
+    desc: 'Browse BISE Faisalabad Matric and Intermediate subject archives.',
+    url: '/past-papers/punjab/faisalabad/'
+  },
+  {
+    title: 'Sargodha Board Past Papers',
+    desc: 'Explore neighbouring Sargodha Division past papers for Class 9–12.',
+    url: '/past-papers/punjab/sargodha/'
+  },
+  {
+    title: 'Pairing Schemes',
+    desc: 'View chapter weightage and paper pairing schemes for Punjab boards.',
+    url: '/pairing-schemes/'
+  }
+];
+---
+
+<Layout
+  title="BISE Rawalpindi Past Papers PDF | Class 9, 10, 1st & 2nd Year (RWP Board)"
+  description="Browse BISE Rawalpindi past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Rawalpindi, Attock, Chakwal, Jhelum, Murree & Talagang Matric and Inter exams."
+  canonical={canonical}
+  schema={schema}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', url: '/' },
+      { name: 'Past Papers', url: '/past-papers/' },
+      { name: 'Punjab', url: '/past-papers/punjab/' },
+      { name: 'Rawalpindi Board', url: '/past-papers/punjab/rawalpindi/' }
+    ]}
+  />
+
+  <!-- ============================
+       HERO
+       ============================ -->
+  <section
+    id="top"
+    class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgb(148_163_184_/_0.25)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-800"
+          >
+            <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+            BISE Rawalpindi • Rawalpindi Division
+          </span>
+
+          <span
+            class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600"
+          >
+            Updated {displayDate}
+          </span>
+        </div>
+
+        <h1 class="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-950 md:text-5xl">
+          BISE Rawalpindi Past Papers
+          <span class="mt-2 block bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 bg-clip-text text-transparent">
+            Class 9, 10, 1st Year &amp; 2nd Year
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg md:leading-8">
+          Access Rawalpindi Board previous examination papers for Matric (SSC) and Intermediate (HSSC) students across
+          <strong>Rawalpindi, Attock, Chakwal, Jhelum, Murree, and Talagang</strong>. Browse subject-wise archives for
+          Morning (Group I), Evening (Group II), and Second Annual preparation.
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="#class-9"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Explore Matric Past Papers →
+          </a>
+
+          <a
+            href="#class-11"
+            class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Explore Intermediate Papers
+          </a>
+        </div>
+      </div>
+
+      <!-- STATS STRIP -->
+      <dl class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+            <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">{stat.label}</dt>
+            <dd class="mt-1 text-base font-extrabold text-slate-950">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <!-- SUBJECT SEARCH -->
+      <div role="search" class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02] md:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <div class="relative flex-1">
+            <label for="subject-search" class="sr-only">Search BISE Rawalpindi subjects</label>
+            <svg
+              class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+              />
+            </svg>
+
+            <input
+              id="subject-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Filter subjects (e.g. Physics, Urdu, Mathematics, Computer) — press /"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pl-11 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
+            />
+          </div>
+
+          <button
+            id="clear-search"
+            type="button"
+            disabled
+            class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Clear
+          </button>
+        </div>
+
+        <p id="search-status" aria-live="polite" class="mt-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+          Showing all {totalSubjectLinks} subject archives across 4 classes
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Popular:</span>
+
+          {popularSubjects.map((item) => (
+            <a
+              href={subjectUrl(item.class, item.subject)}
+              class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CLASS SHORTCUTS
+       ============================ -->
+  <section id="class-directory" aria-label="Choose your examination class" class="mx-auto max-w-6xl scroll-mt-6 px-4 pt-12">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {classes.map((item) => (
+        <a
+          href={`#class-${item.number}`}
+          class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02] transition-all hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+        >
+          <span class="flex items-center gap-3">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-extrabold text-blue-700 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
+            >
+              {item.badge}
+            </span>
+
+            <span>
+              <span class="block text-sm font-extrabold text-slate-950 transition-colors group-hover:text-blue-700">
+                {item.title}
+              </span>
+              <span class="mt-0.5 block text-xs font-medium text-slate-500">
+                {item.alternate} • {item.level}
+              </span>
+            </span>
+          </span>
+
+          <svg
+            class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================
+       INTRODUCTION & ORGANISATION
+       ============================ -->
+  <section class="mx-auto max-w-6xl px-4 pt-14">
+    <div class="grid gap-4 border-b border-slate-200 pb-6 md:grid-cols-2 md:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+          Rawalpindi Board Study Resources
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+          BISE Rawalpindi Past Papers by Class &amp; Subject
+        </h2>
+      </div>
+
+      <p class="text-sm leading-7 text-slate-600">
+        Headquartered in Morgah, Rawalpindi, BISE Rawalpindi conducts SSC and HSSC board examinations across the
+        Potohar region. Select your class below to browse compulsory and elective subject archives tailored to the
+        Punjab board curriculum.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {archiveFeatures.map((feature) => (
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02]">
+          <h3 class="font-bold text-slate-950">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================
+       NO SEARCH RESULTS
+       ============================ -->
+  <div id="no-results" hidden class="mx-auto max-w-6xl px-4 pt-10">
+    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
+      <h3 class="text-lg font-extrabold text-slate-950">No subjects matched your search</h3>
+      <p class="mt-2 text-sm text-slate-600">
+        Try a shorter keyword such as “Physics”, “Urdu”, “Accounts” or “Computer”.
+      </p>
+
+      <button
+        id="reset-search"
+        type="button"
+        class="mt-5 inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+      >
+        Reset search
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================
+       CLASS SECTIONS
+       ============================ -->
+  <div class="mx-auto max-w-6xl px-4 pb-14">
+    {classes.map((item) => (
+      <section
+        id={`class-${item.number}`}
+        data-class-section={item.number}
+        class="scroll-mt-6 pt-14"
+      >
+        <div class="mb-6 flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-start">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-base font-extrabold text-blue-700 ring-1 ring-blue-100">
+            {item.badge}
+          </span>
+
+          <div class="min-w-0">
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+              {item.level} • {item.alternate}
+            </p>
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+              {item.title} Rawalpindi Board Past Papers
+            </h2>
+            <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+              {item.description}
+            </p>
+          </div>
+        </div>
+
+        <!-- Compulsory subjects -->
+        <div data-subject-group class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
+            <div>
+              <h3 class="font-bold text-slate-950">Compulsory Subjects</h3>
+              <p class="mt-0.5 text-xs text-slate-500">
+                Required across {item.title} Science, Arts, and Commerce combinations.
+              </p>
+            </div>
+
+            <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
+              {item.compulsory.length} subjects
+            </span>
+          </div>
+
+          <ul class="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={`${item.title} compulsory subjects`}>
+            {item.compulsory.map((subject) => (
+              <li>
+                <a
+                  href={subjectUrl(item.number, subject)}
+                  data-subject-link
+                  data-name={subject}
+                  class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                >
+                  <span
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path
+                        fill-rule="evenodd"
+                        d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </span>
+
+                  <span class="min-w-0 flex-1 truncate">{subject}</span>
+
+                  <svg
+                    class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Elective & Group subjects -->
+        <div data-subject-group class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
+            <div>
+              <h3 class="font-bold text-slate-950">Elective &amp; Group Subjects</h3>
+              <p class="mt-0.5 text-xs text-slate-500">
+                Science, Humanities, Commerce, and optional subjects offered under BISE Rawalpindi.
+              </p>
+            </div>
+
+            <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700">
+              {item.subjects.length} subjects
+            </span>
+          </div>
+
+          <ul class="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={`${item.title} elective subjects`}>
+            {item.subjects.map((subject) => (
+              <li>
+                <a
+                  href={subjectUrl(item.number, subject)}
+                  data-subject-link
+                  data-name={subject}
+                  class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                >
+                  <span
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path
+                        fill-rule="evenodd"
+                        d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </span>
+
+                  <span class="min-w-0 flex-1 truncate">{subject}</span>
+
+                  <svg
+                    class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <!-- ============================
+       ABOUT BISE RAWALPINDI, JURISDICTION TABLE & EXAM PATTERN
+       ============================ -->
+  <section class="border-y border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-6xl space-y-12 px-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+          Board Overview &amp; Jurisdiction
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+          About BISE Rawalpindi
+        </h2>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-3">
+          <div class="space-y-4 text-sm leading-7 text-slate-600 md:col-span-2">
+            <p>
+              Established in <strong>October 1977</strong>, the Board of Intermediate and Secondary Education (BISE)
+              Rawalpindi conducts Matric (SSC) and Intermediate (HSSC) examinations across northern Punjab’s Potohar
+              plateau. Previously situated in Satellite Town, the board’s headquarters operates at its campus in
+              <strong>Morgah, near Attock Oil Refinery, Rawalpindi</strong>.
+            </p>
+            <p>
+              BISE Rawalpindi officially covers <strong>six districts</strong>: Rawalpindi, Attock, Chakwal, Jhelum,
+              Murree, and Talagang. Because Murree and Talagang were elevated to full districts relatively recently,
+              many older guides still list only four districts—students in Murree, Kotli Sattian, and Talagang appear
+              directly under BISE Rawalpindi.
+            </p>
+            <p>
+              In the Rawalpindi–Islamabad twin-city region, many garrison and cantonment institutions affiliate with the
+              Federal Board (FBISE) instead of BISE Rawalpindi. Always check your roll number slip or registration
+              certificate to verify your exact examination board.
+            </p>
+          </div>
+
+          <dl class="space-y-3.5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Full name</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">Board of Intermediate and Secondary Education, Rawalpindi</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Established</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">October 1977</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Headquarters</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">Morgah Road, Near Attock Refinery, Rawalpindi</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Helpline &amp; SMS</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">051-5450929 • SMS Code: 800296</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Official website</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">biserawalpindi.edu.pk</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Mobile-First Stacked Table -> Desktop 3-Column Table -->
+        <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-4 sm:px-5">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-950">
+                Districts &amp; Tehsils Covered Under BISE Rawalpindi
+              </h3>
+              <p class="mt-0.5 text-xs leading-5 text-slate-500">
+                All listed districts cover both Matric (SSC 9th–10th) and Intermediate (HSSC 11th–12th) examinations.
+              </p>
+            </div>
+            <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
+              {coveredDistricts.length} Districts
+            </span>
+          </div>
+
+          <table class="block w-full border-collapse text-left text-sm md:table">
+            <thead class="hidden border-b border-slate-200 bg-slate-50/70 text-xs font-bold uppercase tracking-wider text-slate-600 md:table-header-group">
+              <tr>
+                <th scope="col" class="w-48 px-5 py-3.5">District</th>
+                <th scope="col" class="px-5 py-3.5">Tehsils &amp; Major Towns</th>
+                <th scope="col" class="px-5 py-3.5">Jurisdiction &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody class="block divide-y divide-slate-200 text-slate-700 md:table-row-group">
+              {coveredDistricts.map((row, index) => (
+                <tr class={`block p-4 transition-colors md:table-row md:p-0 ${index % 2 === 1 ? 'bg-slate-50/50 md:hover:bg-blue-50/30' : 'bg-white md:hover:bg-blue-50/30'}`}>
+                  <td class="block pb-2.5 align-top font-bold text-slate-950 md:table-cell md:px-5 md:py-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-base font-extrabold md:text-sm">{row.district}</span>
+                      {row.badge && (
+                        <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700">
+                          {row.badge}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+
+                  <td class="block pb-2.5 align-top leading-6 text-slate-800 md:table-cell md:px-5 md:py-4">
+                    <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400 md:hidden">
+                      Tehsils &amp; Major Towns
+                    </span>
+                    <span class="font-medium">{row.tehsils}</span>
+                  </td>
+
+                  <td class="block align-top leading-6 text-slate-600 md:table-cell md:px-5 md:py-4">
+                    <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400 md:hidden">
+                      Jurisdiction &amp; Notes
+                    </span>
+                    <span>{row.note}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="mb-6 max-w-3xl border-b border-slate-200 pb-5">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+            Exam Pattern &amp; Board Distinctions
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+            BISE Rawalpindi Paper Structure &amp; Marking Schemes
+          </h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            Before practising past papers, confirm which marking scheme and shift pattern applies to your exam session.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          {paperStructure.map((row) => (
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="font-bold text-slate-950">{row.level}</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">{row.structure}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PREPARATION GUIDE
+       ============================ -->
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white md:p-10">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-300">
+          Student Preparation Guide
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white md:text-3xl">
+          How to Use Rawalpindi Board Past Papers Effectively
+        </h2>
+
+        <p class="mt-3 text-sm leading-7 text-slate-300 md:text-base">
+          Previous question papers help you understand BISE Rawalpindi’s question style, practise full-length written
+          answers, and improve time management across objective and subjective sections.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {preparationChecklist.map((step, index) => (
+          <div class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 class="text-sm font-bold text-white">{step.title}</h3>
+              <p class="mt-1.5 text-sm leading-6 text-slate-300">{step.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 border-t border-white/10 pt-8">
+        <h3 class="text-base font-bold text-white">
+          Common mistakes to avoid
+        </h3>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          {commonMistakes.map((mistake) => (
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <h4 class="text-sm font-bold text-white">{mistake.title}</h4>
+              <p class="mt-1 text-sm leading-6 text-slate-300">{mistake.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       OFFICIAL LINKS, RELATED LINKS COMPONENT & AUTHOR BOX
+       ============================ -->
+  <section class="border-y border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-6xl space-y-10 px-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+            Official Reference
+          </p>
+
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950">
+            BISE Rawalpindi Official Website, E-Services &amp; Result Portals
+          </h2>
+
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            Use BISE Rawalpindi’s official online portals for roll number slips, admissions, date sheets, result
+            gazettes, and certificate verification.
+          </p>
+        </div>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          {officialLinks.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-400 hover:bg-blue-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            >
+              <span>
+                <span class="block text-sm font-bold text-blue-700 group-hover:underline">
+                  {link.title}
+                </span>
+
+                <span class="mt-1 block text-xs leading-5 text-slate-500">
+                  {link.description}
+                </span>
+              </span>
+
+              <svg
+                class="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-blue-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                />
+              </svg>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <RelatedLinks
+        links={relatedLinks}
+        title="Explore More Punjab Board Past Papers"
+        subtitle="Browse previous examination papers from neighbouring Punjab BISE boards and subject pairing schemes."
+      />
+
+      <p class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
+        <strong>Independent Platform Notice:</strong> TaleemMarkaz is an independent educational resource and is not
+        officially affiliated with BISE Rawalpindi. Examination schedules, marking schemes, syllabus updates, and result
+        procedures may change. Always verify critical information from the official BISE Rawalpindi website.
+      </p>
+
+      <AuthorBox
+        publishedDate={authorDisplayDate}
+        updatedDate={authorDisplayDate}
+        authorUrl={localUrl('authors/')}
+      />
+    </div>
+  </section>
+
+  <FAQSection
+    faqs={faqs}
+    title="Rawalpindi Board Past Papers – Frequently Asked Questions"
+    subtitle="Answers about BISE Rawalpindi districts (including Murree & Talagang), FBISE differences, Matric, Intermediate, and exam portals."
+  />
+
+  <CTASection
+    title="Explore More Past Papers"
+    description="Browse previous examination papers for other Punjab boards or the full Pakistan board directory."
+    primaryText="Explore Punjab Boards"
+    primaryUrl={localUrl('past-papers/punjab/')}
+    secondaryText="All Pakistan Boards"
+    secondaryUrl={localUrl('past-papers/')}
+  />
+
+  <script>
+    function initRawalpindiSearch() {
+      const search = document.getElementById('subject-search');
+      const clearButton = document.getElementById('clear-search');
+      const resetButton = document.getElementById('reset-search');
+      const status = document.getElementById('search-status');
+      const emptyState = document.getElementById('no-results');
+
+      if (!(search instanceof HTMLInputElement) || search.dataset.bound === 'true') {
+        return;
+      }
+
+      search.dataset.bound = 'true';
+
+      const links = Array.from(document.querySelectorAll('[data-subject-link]'));
+      const groups = Array.from(document.querySelectorAll('[data-subject-group]'));
+      const sections = Array.from(document.querySelectorAll('section[data-class-section]'));
+      const total = links.length;
+
+      function applySearch() {
+        const query = search.value.trim().toLowerCase();
+        const groupCounts = new Map(groups.map((group) => [group, 0]));
+        const sectionCounts = new Map(sections.map((section) => [section, 0]));
+        let visibleTotal = 0;
+
+        links.forEach((link) => {
+          const name = (link.getAttribute('data-name') || '').toLowerCase();
+          const matches = !query || name.includes(query);
+          const listItem = link.closest('li');
+
+          if (listItem) {
+            listItem.hidden = !matches;
+          }
+
+          if (matches) {
+            visibleTotal += 1;
+
+            const group = link.closest('[data-subject-group]');
+            if (group && groupCounts.has(group)) {
+              groupCounts.set(group, groupCounts.get(group) + 1);
+            }
+
+            const section = link.closest('section[data-class-section]');
+            if (section && sectionCounts.has(section)) {
+              sectionCounts.set(section, sectionCounts.get(section) + 1);
+            }
+          }
+        });
+
+        groups.forEach((group) => {
+          group.hidden = (groupCounts.get(group) || 0) === 0;
+        });
+
+        sections.forEach((section) => {
+          section.hidden = (sectionCounts.get(section) || 0) === 0;
+        });
+
+        if (clearButton instanceof HTMLButtonElement) {
+          clearButton.disabled = !query;
+        }
+
+        if (status) {
+          status.textContent = query
+            ? `${visibleTotal} subject archive${visibleTotal === 1 ? '' : 's'} found`
+            : `Showing all ${total} subject archives across 4 classes`;
+        }
+
+        if (emptyState) {
+          emptyState.hidden = visibleTotal > 0;
+        }
+      }
+
+      function resetSearch() {
+        search.value = '';
+        applySearch();
+        search.focus();
+      }
+
+      search.addEventListener('input', applySearch);
+      search.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && search.value) {
+          event.preventDefault();
+          resetSearch();
+        }
+      });
+
+      clearButton?.addEventListener('click', resetSearch);
+      resetButton?.addEventListener('click', resetSearch);
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) {
+          return;
+        }
+
+        const target = event.target;
+        const tag = target instanceof HTMLElement ? target.tagName : '';
+
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+          return;
+        }
+
+        event.preventDefault();
+        search.focus();
+      });
+
+      applySearch();
+    }
+
+    initRawalpindiSearch();
+    document.addEventListener('astro:page-load', initRawalpindiSearch);
+  </script>
+</Layout>

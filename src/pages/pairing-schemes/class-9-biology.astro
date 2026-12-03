@@ -1,0 +1,517 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-9-biology/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F_Redacted.pdf';
+
+const faqs = [
+  { q: 'Is the Class 9 Biology pairing scheme 2027 officially announced?', a: 'Yes. PECTAA issued the Grade 9 notification on 6 November 2026 under Notification No. PECTAA/C&C Unit/2026/1238.' },
+  { q: 'How many marks is the Biology paper?', a: 'The theory paper carries 60 marks, including 12 objective marks and 48 subjective marks.' },
+  { q: 'How many MCQs are included?', a: 'There are 12 MCQs: one each from Chapters 1–8 and two each from Chapters 9 and 10.' },
+  { q: 'How many short questions must students attempt?', a: 'Students must attempt five out of eight in each of Q2, Q3 and Q4.' },
+  { q: 'How many detailed questions are required?', a: 'Students must attempt any two of the three detailed questions. Each carries 9 marks.' },
+  { q: 'Is Chapter 11 deleted for the 2027 examination?', a: 'Yes. The complete Chapter 11, Biostatistics, is deleted.' },
+  { q: 'Is the Biology glossary included in the examination?', a: 'No. PECTAA has excluded the complete glossary at the end of the textbook.' },
+  { q: 'Are Chapters 1–10 completely included?', a: 'No. Chapters 1–10 remain examinable, but each has specific exclusions listed in the official ALP.' },
+  { q: 'Does the pairing scheme apply to all Punjab Boards?', a: 'The notification states that the Grade 9 schemes and smart syllabus are notified for implementation across Punjab, including the listed BISE boards.' },
+  { q: 'Where can I download the official Biology model paper?', a: 'The official model paper is included in the Grade 9 PECTAA notification. Open the PDF linked in this guide and go to the Biology section.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 9 Physics', slug: 'class-9-physics', description: 'Physics question distribution and preparation.' },
+  { name: 'Class 9 Chemistry', slug: 'class-9-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 9 Mathematics', slug: 'class-9-mathematics', description: 'Mathematics chapter-wise marks distribution.' },
+  { name: 'Class 9 Urdu', slug: 'class-9-urdu', description: 'Urdu paper pattern and question distribution.' },
+  { name: 'Class 9 English', slug: 'class-9-english', description: 'English paper pattern and deleted units.' },
+  { name: 'Class 9 Islamiat', slug: 'class-9-islamic-studies', description: 'Islamiat examination preparation.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 9 Biology Pairing Scheme 2027 Punjab Board',
+      description: 'Download Class 9 Biology Pairing Scheme 2027 Punjab Board. Check the official 60-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: {
+        '@type': 'Person',
+        name: 'Malik Muhammad Ahsan Jahangir',
+        jobTitle: 'Lead Academic Author & Biology Specialist',
+        alumniOf: 'PMAS-Arid Agriculture University',
+        url: 'https://taleemmarkaz.com/authors/'
+      },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: 'Class 9 Biology Pairing Scheme 2027' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' },
+        { '@type': 'ListItem', position: 3, name: 'Class 9 Biology', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Class 9 Biology Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Download Class 9 Biology Pairing Scheme 2027 Punjab Board. Check the official 60-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <style is:global>
+    .scheme-content { overflow-wrap: anywhere; }
+    :where(.scheme-content) h2 { font-size: 1.55rem; line-height: 1.3; font-weight: 800; color: #0f172a; margin-top: 3rem; margin-bottom: 1rem; padding-bottom: .7rem; border-bottom: 1px solid #e2e8f0; }
+    :where(.scheme-content) h3 { font-size: 1.15rem; line-height: 1.4; font-weight: 800; color: #0f172a; margin-top: 1.8rem; margin-bottom: .7rem; }
+    :where(.scheme-content) p { line-height: 1.8; margin-bottom: 1rem; }
+    :where(.scheme-content) a { color: #2563eb; font-weight: 600; }
+    :where(.scheme-content) a:hover { text-decoration: underline; }
+    :where(.scheme-content) ul { padding-left: 1.3rem; margin: .8rem 0 1.2rem; list-style: disc; }
+    :where(.scheme-content) li { margin-bottom: .5rem; line-height: 1.7; }
+    .scheme-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .scheme-table th, .scheme-table td { padding: .85rem .9rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .scheme-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
+    .scheme-table tr:last-child td { border-bottom: 0; }
+    .scheme-table td:last-child, .scheme-table th:last-child { text-align: center; }
+    @media (max-width: 640px) {
+      :where(.scheme-content) h2 { font-size: 1.35rem; }
+      .scheme-table { font-size: .82rem; }
+      .scheme-table th, .scheme-table td { padding: .7rem .55rem; }
+    }
+  </style>
+
+  <!-- Breadcrumbs -->
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 9 Biology</li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 9 Biology Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-8">
+        Preparing for the 9th Class Biology examination in 2027? This guide explains the official Punjab Board paper pattern, marks distribution, MCQs, short questions, detailed questions, and the complete smart syllabus (ALP) exclusions.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">
+          View Official PDF
+        </a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">
+          Explore Pairing Scheme
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">60</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Total Marks</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">12</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Objective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">48</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Subjective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">2 hrs</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Duration</div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox
+          name="Malik Muhammad Ahsan Jahangir"
+          role="Lead Academic Author & Biology Specialist"
+          qualifications="BS (Hons) Microbiology, MPhil Biotechnology"
+          university="PMAS-Arid Agriculture University"
+          initials="MA"
+          theme="blue"
+          publishedDate="November 2026"
+          updatedDate="November 19, 2026"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <!-- 1. TABLE OF CONTENTS -->
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!border-0 !p-0 !mb-4 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">1</span>
+          Official PECTAA Reference & PDF
+        </a>
+        <a href="#paper-pattern" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">2</span>
+          Paper Pattern
+        </a>
+        <a href="#pairing-scheme" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">3</span>
+          Question-Wise Pairing Scheme
+        </a>
+        <a href="#book-contents" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">4</span>
+          Book Contents (Chapter Names)
+        </a>
+        <a href="#smart-syllabus" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">5</span>
+          Smart Syllabus (ALP Deleted Content)
+        </a>
+        <a href="#urdu-guidance" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">6</span>
+          Urdu Guidance (اردو ہدایات)
+        </a>
+        <a href="#related-schemes" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">7</span>
+          Other Class 9 Schemes
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL PECTAA REFERENCE + PDF (AT THE BEGINNING) -->
+    <section id="official-pdf" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </span>
+        Official PECTAA Reference
+      </h2>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1238</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">6 November 2026</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div>
+          </div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      <PDFViewer
+        pdfUrl={pdfUrl}
+        title="PECTAA Grade 9 Notification 2026–27 – Biology"
+        downloadName="pectaa-class-9-biology-2027.pdf"
+      />
+    </section>
+
+    <!-- 3. PAPER PATTERN -->
+    <section id="paper-pattern" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        </span>
+        Paper Pattern 2027
+      </h2>
+      <p class="mb-4">The Class 9 Biology theory paper carries 60 marks. The objective section contains 12 marks, while the subjective section contains 48 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>Paper Section</th><th>Question</th><th>Marks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-medium text-slate-900">Objective</td><td>Q1 – 12 MCQs</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Short questions</td><td>Q2 – Attempt 5 out of 8</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Short questions</td><td>Q3 – Attempt 5 out of 8</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Short questions</td><td>Q4 – Attempt 5 out of 8</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Detailed questions</td><td>Q5, Q6, Q7 – Attempt any 2</td><td>18</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td class="text-blue-700">60</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mt-4">
+        <p class="text-sm text-amber-900 mb-0"><strong>Important:</strong> Each short question carries 2 marks. Each detailed question carries 9 marks, divided into a 5-mark part and a 4-mark part.</p>
+      </div>
+    </section>
+
+    <!-- 4. PAIRING SCHEME -->
+    <section id="pairing-scheme" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </span>
+        Biology Pairing Scheme 2027
+      </h2>
+
+      <h3>Q1 – Multiple-Choice Questions (12 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>MCQs</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 1 – The Science of Biology</td><td>1</td></tr>
+            <tr><td>Chapter 2 – Biodiversity</td><td>1</td></tr>
+            <tr><td>Chapter 3 – The Cell</td><td>1</td></tr>
+            <tr><td>Chapter 4 – Cell Cycle</td><td>1</td></tr>
+            <tr><td>Chapter 5 – Tissues, Organs and Organ System</td><td>1</td></tr>
+            <tr><td>Chapter 6 – Biomolecules</td><td>1</td></tr>
+            <tr><td>Chapter 7 – Enzymes</td><td>1</td></tr>
+            <tr><td>Chapter 8 – Bioenergetics</td><td>1</td></tr>
+            <tr><td>Chapter 9 – Plant Physiology</td><td>2</td></tr>
+            <tr><td>Chapter 10 – Reproduction in Plants</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q2 – Short Questions (10 Marks)</h3>
+      <p>Attempt any five out of eight questions.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Questions Included</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 1</td><td>4</td></tr>
+            <tr><td>Chapter 2</td><td>2</td></tr>
+            <tr><td>Chapter 3</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total Available</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q3 – Short Questions (10 Marks)</h3>
+      <p>Attempt any five out of eight questions.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Questions Included</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 4</td><td>2</td></tr>
+            <tr><td>Chapter 5</td><td>2</td></tr>
+            <tr><td>Chapter 6</td><td>2</td></tr>
+            <tr><td>Chapter 10</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total Available</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q4 – Short Questions (10 Marks)</h3>
+      <p>Attempt any five out of eight questions.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Questions Included</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 7</td><td>2</td></tr>
+            <tr><td>Chapter 8</td><td>3</td></tr>
+            <tr><td>Chapter 9</td><td>3</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total Available</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q5, Q6, Q7 – Detailed Questions (18 Marks)</h3>
+      <p>Attempt any two complete questions out of three. Each carries 9 marks (Part a: 5 marks, Part b: 4 marks).</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Part (a) – 5 marks</th><th>Part (b) – 4 marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q5</td><td>Chapter 2 (Biodiversity)</td><td>Chapter 3 (The Cell)</td></tr>
+            <tr><td>Q6</td><td>Chapter 6 (Biomolecules)</td><td>Chapter 7 (Enzymes)</td></tr>
+            <tr><td>Q7</td><td>Chapter 9 (Plant Physiology)</td><td>Chapter 10 (Reproduction in Plants)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-red-50 border border-red-200 p-4">
+        <p class="text-sm text-red-900 mb-0"><strong>Important:</strong> Prepare both parts of each detailed-question combination. Students should not assume that only one part of a question is required.</p>
+      </div>
+    </section>
+
+    <!-- 5. BOOK CONTENTS -->
+    <section id="book-contents" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </span>
+        Book Contents – Chapter Names
+      </h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Chapter Name</th><th class="!text-center">2027 Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>The Science of Biology</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>2</td><td>Biodiversity</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>3</td><td>The Cell</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>4</td><td>Cell Cycle</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>5</td><td>Tissues, Organs and Organ System</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>6</td><td>Biomolecules</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>7</td><td>Enzymes</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>8</td><td>Bioenergetics</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>9</td><td>Plant Physiology</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>10</td><td>Reproduction in Plants</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>11</td><td>Biostatistics</td><td class="text-red-600 font-bold">Deleted in full</td></tr>
+            <tr><td>-</td><td>Glossary</td><td class="text-red-600 font-bold">Deleted in full</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. SMART SYLLABUS -->
+    <section id="smart-syllabus" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </span>
+        Smart Syllabus 2027 (ALP Deleted Content)
+      </h2>
+      <p class="mb-6"><strong>Important:</strong> A chapter marked "included with exclusions" is not deleted in full. Only the listed material is excluded. The remaining examinable content must still be prepared.</p>
+      
+      <div class="space-y-6">
+        <div>
+          <h3>Chapter 1 – The Science of Biology</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 1.2 Relation of Biology with other sciences (pp. 8–10), 1.3 Careers in Biology (pp. 10–12), 1.5 Science as a collaborative field (pp. 13–14), 1.8 Malaria – An example of Biological Method (pp. 17–20), Key Points (pp. 21–22).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (9, 10), Short answers (3, 5), Long questions (1–3, 6–7), Inquisitive questions (All).</p>
+        </div>
+        <div>
+          <h3>Chapter 2 – Biodiversity</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Advantages of classification (p. 27), Tables (pp. 28, 31, 35), Box (p. 36), History of classification (p. 29), Key Points (p. 38).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (8–10), Short answers (1, 2, 4), Long questions (1, 2), Inquisitive questions (All).</p>
+        </div>
+        <div>
+          <h3>Chapter 3 – The Cell</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Side box and table (p. 52), Table (p. 53), 3.3 Structural Advantages of Plant and Animal Cells (pp. 53–54), Division of Labour within and across cells (pp. 56–57), Key Points (p. 59).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (4, 11, 14), Short answers (4, 10, 14), Long questions (8, 9), Inquisitive questions (All).</p>
+        </div>
+        <div>
+          <h3>Chapter 4 – Cell Cycle</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Box (p. 65), 4.4 Comparison between Meiosis and Mitosis (pp. 73–75), Key Points (p. 76).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (3, 8), Short answers (8, 10), Long questions (2), Inquisitive questions (All).</p>
+        </div>
+        <div>
+          <h3>Chapter 5 – Tissues, Organs and Organ System</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Emergent Properties (pp. 81–82), Role of Organ System in Homeostasis (p. 89), Key Points (p. 90).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (1, 3, 7), Short answers (5, 7), Long questions (6, 9, 10), Inquisitive questions (All).</p>
+        </div>
+        <div>
+          <h3>Chapter 6 – Biomolecules</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Key Points (pp. 105–106).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (1, 8), Short answers (1, 4), Long questions (6), Inquisitive questions (All).</p>
+        </div>
+        <div>
+          <h3>Chapter 7 – Enzymes</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Key Points (p. 116).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (1, 4), Short answers (2, 5), Long questions (4), Inquisitive questions (All).</p>
+        </div>
+        <div>
+          <h3>Chapter 8 – Bioenergetics</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Use of Respiratory Energy in Body (p. 128), Tables (pp. 128, 129), Figure 8.8 (p. 129), Key Points (p. 130).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (3, 9), Short answers (3, 7, 8, 9, 13), Long questions (3, 6), Inquisitive questions (All).</p>
+        </div>
+        <div>
+          <h3>Chapter 9 – Plant Physiology</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Roles of Nitrogen and Magnesium (p. 135), Key Points (p. 148).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (4, 7), Short answers (1, 3), Long questions (3, 8), Inquisitive questions (All).</p>
+        </div>
+        <div>
+          <h3>Chapter 10 – Reproduction in Plants</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Key Points (p. 163).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (4, 10), Short answers (3, 10), Inquisitive questions (All).</p>
+        </div>
+        <div class="rounded-xl bg-red-50 border border-red-200 p-5">
+          <h3 class="!mt-0 text-red-950">Chapter 11 (Biostatistics) & Glossary – Completely Deleted</h3>
+          <p class="text-sm text-red-900 mb-0">The complete Chapter 11 (pp. 167–175) and the Glossary (pp. 176–180) are excluded from the 2027 Biology examination.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TUITION AD -->
+    <TuitionAd subject="Biology" classLevel="Class 9" />
+
+    <!-- 8. URDU GUIDANCE -->
+    <section id="urdu-guidance" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        </span>
+        Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span>
+      </h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">بائیولوجی کا پیپر پیٹرن</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• اس پیپر میں کل 60 نمبر ہیں جن میں 12 نمبر معروضی (MCQs) اور 48 نمبر سوالیہ (Subjective) ہیں۔</li>
+          <li>• پیپر کا وقت 2 گھنٹے ہوگا۔ معروضی حصے کے لیے 15 منٹ اور سوالیہ حصے کے لیے 1 گھنٹہ 45 منٹ ہوں گے۔</li>
+          <li>• سوالیہ حصے میں Q.2, Q.3 اور Q.4 شامل ہیں، ہر سوال میں 8 میں سے 5 سوالات حل کرنے ہوں گے۔</li>
+          <li>• طویل سوالات میں Q.5 تا Q.7 میں سے 2 سوال حل کرنے ہوں گے۔ ہر سوال کے دو حصے (a) اور (b) ہوں گے۔</li>
+          <li>• باب 11 (Biostatistics) اور کتاب کے آخر میں دیا گیا لغت (Glossary) مکمل طور پر خارج کر دیا گیا ہے۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RELATED SCHEMES -->
+    <div id="related-schemes">
+      <RelatedLinks
+        title="Other Class 9 Pairing Schemes"
+        links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))}
+      />
+    </div>
+
+    <!-- Source and accuracy -->
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 9 notification, No. PECTAA/C&C Unit/2026/1238, dated 6 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 9 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 9 Biology Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board Biology paper."
+  />
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

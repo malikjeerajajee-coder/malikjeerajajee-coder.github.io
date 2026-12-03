@@ -1,0 +1,1221 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import AuthorBox from '../../../../components/AuthorBox.astro';
+import RelatedLinks from '../../../../components/RelatedLinks.astro';
+import FAQSection from '../../../../components/FAQSection.astro';
+import CTASection from '../../../../components/CTASection.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pagePath = '/past-papers/kpk/mardan/';
+const canonical = `${siteUrl}${pagePath}`;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const localUrl = (path) => `${base}${String(path).replace(/^\/+/, '')}`;
+
+const slugify = (value) =>
+  value
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const subjectUrl = (classNumber, subject) =>
+  localUrl(`past-papers/kpk/mardan/class-${classNumber}/${slugify(subject)}/`);
+
+const publishedDate = '2026-11-22';
+const modifiedDate = '2026-11-22';
+const displayDate = '22 November 2026';
+const authorDisplayDate = '22 Nov 2026';
+
+const matricSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Pashto',
+  'Civics',
+  'Education',
+  'Economics',
+  'Geography',
+  'Arabic',
+  'Persian',
+  'Islamic History',
+  'Home Economics',
+  'Health and Physical Education',
+  'Food and Nutrition',
+  'Agriculture',
+  'English Literature',
+  'Urdu Literature',
+  'Art and Model Drawing'
+];
+
+const intermediateSubjects = [
+  'Biology',
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Statistics',
+  'Economics',
+  'Computer Science',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Pashto',
+  'Geography',
+  'General History',
+  'Civics',
+  'Education',
+  'Psychology',
+  'Sociology',
+  'Philosophy',
+  'Logic',
+  'Archaeology',
+  'Library Science',
+  'Pakistani Culture',
+  'Arabic',
+  'Persian',
+  'English Advanced',
+  'Urdu Advance',
+  'Fine Arts',
+  'Health and Physical Education',
+  'Home Economics',
+  'Islamic Studies',
+  'Islamic History'
+];
+
+const classes = [
+  {
+    number: 9,
+    badge: '09',
+    title: 'Class 9',
+    alternate: '9th Class',
+    level: 'SSC Part I',
+    description:
+      'Find 9th class BISE Mardan past papers for SSC Part I. Browse compulsory subjects and the full Matric directory for Mardan, Swabi, and Nowshera students.',
+    compulsory: ['Urdu', 'English', 'Islamiyat', 'Mutalia-e-Quran'],
+    subjects: matricSubjects
+  },
+  {
+    number: 10,
+    badge: '10',
+    title: 'Class 10',
+    alternate: '10th Class',
+    level: 'SSC Part II',
+    description:
+      'Explore 10th class Mardan Board past papers for SSC Part II, including compulsory papers and elective archives aligned with the KPTBB SLO-based Matric scheme.',
+    compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+    subjects: matricSubjects
+  },
+  {
+    number: 11,
+    badge: '11',
+    title: 'Class 11',
+    alternate: '1st Year',
+    level: 'HSSC Part I',
+    description:
+      'Browse 1st Year BISE Mardan past papers for Intermediate Part I across FSc Pre-Medical, Pre-Engineering, Computer Science (ICS), ICom, and Humanities (FA) groups.',
+    compulsory: ['Urdu', 'English', 'Islamic Education', 'Mutalia-e-Quran'],
+    subjects: intermediateSubjects
+  },
+  {
+    number: 12,
+    badge: '12',
+    title: 'Class 12',
+    alternate: '2nd Year',
+    level: 'HSSC Part II',
+    description:
+      'Find 2nd Year Mardan Board past papers for Intermediate Part II. Select your subject archive to practise Annual-I and Annual-II board questions.',
+    compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+    subjects: intermediateSubjects
+  }
+];
+
+const coveredDistricts = [
+  {
+    district: 'Mardan',
+    badge: 'HQ',
+    tehsils: 'Mardan, Takht Bhai, Katlang, Rustam, Garhi Kapura',
+    note: 'Board HQ on Nowshera Road, Mardan; covers all five Mardan tehsils across SSC & HSSC.'
+  },
+  {
+    district: 'Swabi',
+    badge: null,
+    tehsils: 'Swabi, Topi, Lahor (Chota Lahor), Razar',
+    note: 'Full SSC & HSSC affiliation across all four Swabi tehsils (including Gadoon & Topi institutions).'
+  },
+  {
+    district: 'Nowshera',
+    badge: 'Note',
+    tehsils: 'Nowshera, Pabbi, Jehangira',
+    note: 'Although administratively in Peshawar Division, provincial schools & colleges in Nowshera examine under BISE Mardan (excludes FBISE cantonment/Risalpur schools).'
+  }
+];
+
+const allSubjectNames = new Set([
+  ...matricSubjects,
+  ...intermediateSubjects,
+  ...classes.flatMap((item) => item.compulsory)
+]);
+
+const totalSubjectLinks = classes.reduce(
+  (sum, item) => sum + item.compulsory.length + item.subjects.length,
+  0
+);
+
+const stats = [
+  { label: 'Classes covered', value: '4 (9th–12th)' },
+  { label: 'Unique subjects', value: String(allSubjectNames.size) },
+  { label: 'Jurisdiction', value: 'Mardan, Swabi & Nowshera' },
+  { label: 'Established', value: '1990 (Nowshera Road HQ)' }
+];
+
+const popularSubjects = [
+  { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+  { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+  { label: 'Class 10 English', class: 10, subject: 'English' },
+  { label: '1st Year Biology', class: 11, subject: 'Biology' },
+  { label: '2nd Year Computer Science', class: 12, subject: 'Computer Science' },
+  { label: '12th Class Pakistan Studies', class: 12, subject: 'Pakistan Studies' }
+];
+
+const archiveFeatures = [
+  {
+    title: 'Mardan, Swabi & Nowshera coverage',
+    description:
+      'Organised for students across all 12 tehsils of Mardan, Swabi, and Nowshera districts under BISE Mardan.'
+  },
+  {
+    title: 'KPTBB & SLO-aligned subjects',
+    description:
+      'Includes KPK compulsory and elective subjects such as Mutalia-e-Quran, Pashto, Archaeology, Logic, and Pakistani Culture.'
+  },
+  {
+    title: 'Instant subject search',
+    description:
+      'Filter any Matric or Intermediate subject across all four classes immediately without scrolling.'
+  }
+];
+
+const paperStructure = [
+  {
+    level: 'SSC / Matric (KPK Scheme & 40% Pass Rule)',
+    structure:
+      'BISE Mardan Matric exams combine Section A (Objective MCQs) and Sections B & C (Subjective short and long questions). Updated KPK boards follow a 1,200-mark scale across Part I & II with an A1–E grading system (40% minimum pass threshold).'
+  },
+  {
+    level: 'HSSC / Intermediate (Annual-I & Annual-II)',
+    structure:
+      'Intermediate papers test Section A (MCQs), Section B (short conceptual/SLO questions), and Section C (essay/numerical questions). Science and Computer Science subjects include practical examinations.'
+  },
+  {
+    level: 'KPTBB Student Learning Outcomes (SLOs)',
+    structure:
+      'BISE Mardan assessments align with Khyber Pakhtunkhwa Textbook Board (KPTBB) SLOs—testing conceptual application in Physics, Chemistry, Biology, and Mathematics alongside textbook exercises.'
+  },
+  {
+    level: 'BISE Mardan vs. Peshawar & FBISE',
+    structure:
+      'Students in Nowshera and Pabbi often ask whether they fall under BISE Peshawar: provincial schools in Nowshera examine under BISE Mardan, while Risalpur/Nowshera Cantt garrison institutions often follow FBISE Islamabad.'
+  }
+];
+
+const preparationChecklist = [
+  {
+    title: 'Confirm BISE Mardan vs. FBISE registration',
+    text:
+      'If you attend a school or college in Mardan Cantt, Risalpur, or Nowshera Cantt, verify your board name on your registration/roll number slip (BISE Mardan uses KPTBB; FBISE uses federal curricula).'
+  },
+  {
+    title: 'Practise SLO-based Section B short questions',
+    text:
+      'Section B short questions account for a large share of marks in BISE Mardan papers. Test yourself on conceptual reasoning and textbook exercise variations.'
+  },
+  {
+    title: 'Time Section A (MCQs) strictly',
+    text:
+      'Section A objective papers are collected first. Practise solving MCQs quickly and accurately from previous Annual-I and Annual-II papers.'
+  },
+  {
+    title: 'Show complete formulas, units, and diagrams',
+    text:
+      'In Mathematics, Physics, and Chemistry, write formulas, substitutions, units, and neat labelled diagrams so examiners award full step-by-step credit.'
+  },
+  {
+    title: 'Use Annual-II papers for timed mock exams',
+    text:
+      'BISE Mardan Annual-II (Supplementary) papers match the exact same KPTBB syllabus and difficulty standard as Annual-I papers.'
+  }
+];
+
+const commonMistakes = [
+  {
+    title: 'Assuming Nowshera schools use BISE Peshawar',
+    text:
+      'Although Nowshera is administratively part of Peshawar Division, its provincial Matric and Intermediate exams are conducted by BISE Mardan.'
+  },
+  {
+    title: 'Mixing up Punjab or FBISE papers with BISE Mardan',
+    text:
+      'BISE Mardan follows KPTBB textbooks and KPK grading—prioritise BISE Mardan and other KPK board papers first rather than Punjab or FBISE formats.'
+  },
+  {
+    title: 'Skipping Section B conceptual & numerical questions',
+    text:
+      'Focusing only on long questions misses conceptual short questions in Section B that often decide A1 and A grades.'
+  },
+  {
+    title: 'Overlooking the 40% subject passing mark',
+    text:
+      'Under KPK’s updated grading rules, aim comfortably above the 40% passing mark in every paper—especially Mathematics, Physics, Chemistry, and English.'
+  }
+];
+
+const faqs = [
+  {
+    q: 'Which districts come under BISE Mardan?',
+    a: 'BISE Mardan covers three districts in Khyber Pakhtunkhwa: Mardan, Swabi, and Nowshera—including tehsils such as Takht Bhai, Katlang, Rustam, Garhi Kapura, Topi, Lahor, Razar, Pabbi, and Jehangira.'
+  },
+  {
+    q: 'Does Nowshera District fall under BISE Mardan or BISE Peshawar?',
+    a: 'Nowshera District falls under BISE Mardan for provincial SSC (9th–10th) and HSSC (11th–12th) examinations, even though Nowshera is part of Peshawar Administrative Division.'
+  },
+  {
+    q: 'Do Swabi, Topi, and Takht Bhai schools fall under BISE Mardan?',
+    a: 'Yes. All tehsils of Swabi District (Swabi, Topi, Lahor, Razar) and Mardan District (Mardan, Takht Bhai, Katlang, Rustam, Garhi Kapura) are affiliated with BISE Mardan.'
+  },
+  {
+    q: 'Where can I find 9th and 10th class BISE Mardan past papers?',
+    a: 'Select Class 9 (SSC Part I) or Class 10 (SSC Part II) from the directory on this page and choose your subject. You can also filter directly by subject name using the search bar.'
+  },
+  {
+    q: 'Are 1st Year and 2nd Year Mardan Board past papers available?',
+    a: 'Yes. Open Class 11 (1st Year / HSSC Part I) or Class 12 (2nd Year / HSSC Part II) to browse compulsory and elective subjects for FSc, ICS, ICom, and FA.'
+  },
+  {
+    q: 'When was BISE Mardan established and where is its office?',
+    a: 'BISE Mardan was established in 1990 (separated from BISE Peshawar). Its headquarters is located on Nowshera Road, Mardan.'
+  },
+  {
+    q: 'What are Annual-I and Annual-II exams in BISE Mardan?',
+    a: 'BISE Mardan conducts two examination cycles per year: Annual-I (the primary annual exam) and Annual-II (the second annual / supplementary exam for reappear and marks improvement).'
+  },
+  {
+    q: 'How can I check official BISE Mardan results, roll number slips, and notifications?',
+    a: 'Visit BISE Mardan\'s official website at web.bisemdn.edu.pk. Candidates can also check results via SMS (type BISEM followed by space and Roll Number and send to 9818—always confirm the active code on your roll number slip), or call 0937-9230295.'
+  },
+  {
+    q: 'Can I use Peshawar or Abbottabad Board past papers for BISE Mardan practice?',
+    a: 'Yes, as supplementary practice since KPK boards follow KPTBB textbooks—just prioritise BISE Mardan\'s own Annual-I and Annual-II papers first.'
+  },
+  {
+    q: 'Is TaleemMarkaz affiliated with BISE Mardan?',
+    a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Mardan. Always verify official admissions, date sheets, and results on web.bisemdn.edu.pk.'
+  }
+];
+
+const biseMardanId = 'https://web.bisemdn.edu.pk/#organization';
+const orgId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: 'BISE Mardan Past Papers – Class 9, 10, 1st Year and 2nd Year',
+      description:
+        'Browse BISE Mardan past papers for Class 9, 10, 1st Year and 2nd Year across Mardan, Swabi, and Nowshera.',
+      inLanguage: 'en-PK',
+      datePublished: publishedDate,
+      dateModified: modifiedDate,
+      isPartOf: { '@id': websiteId },
+      publisher: { '@id': orgId },
+      about: { '@id': biseMardanId },
+      author: {
+        '@type': 'Person',
+        name: 'Malik Muhammad Ahsan Jahangir',
+        jobTitle: 'Lead Academic Author',
+        url: `${siteUrl}/authors/`
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        '@id': `${canonical}#classes`,
+        name: 'BISE Mardan past papers by class',
+        numberOfItems: classes.length,
+        itemListElement: classes.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: `${item.title} Mardan Board Past Papers`,
+          url: `${canonical}#class-${item.number}`
+        }))
+      }
+    },
+    {
+      '@type': 'EducationalOrganization',
+      '@id': biseMardanId,
+      name: 'Board of Intermediate and Secondary Education, Mardan',
+      alternateName: ['BISE Mardan', 'BISEMDN', 'BISE MDN'],
+      foundingDate: '1990',
+      telephone: '+92-937-9230295',
+      url: 'https://web.bisemdn.edu.pk/',
+      sameAs: ['https://web.bisemdn.edu.pk/'],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Nowshera Road',
+        addressLocality: 'Mardan',
+        addressRegion: 'Khyber Pakhtunkhwa',
+        addressCountry: 'PK'
+      },
+      areaServed: coveredDistricts.map((item) => ({
+        '@type': 'AdministrativeArea',
+        name: `${item.district} District, Khyber Pakhtunkhwa`
+      }))
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a
+        }
+      }))
+    }
+  ]
+};
+
+const officialLinks = [
+  {
+    title: 'BISE Mardan Official Website',
+    description: 'Official portal for results, date sheets, roll number slips, downloads, and fee notifications.',
+    url: 'https://web.bisemdn.edu.pk/'
+  },
+  {
+    title: 'BISE Peshawar (Mother Board) Reference',
+    description: 'Neighbouring KPK board portal for shared provincial KPTBB syllabus context.',
+    url: 'https://www.bisep.edu.pk/'
+  }
+];
+
+const relatedLinks = [
+  {
+    title: 'All KPK Boards',
+    desc: 'Browse past papers across all Khyber Pakhtunkhwa BISE boards.',
+    url: '/past-papers/kpk/'
+  },
+  {
+    title: 'Peshawar Board Past Papers',
+    desc: 'Explore neighbouring BISE Peshawar Matric and Intermediate subject archives.',
+    url: '/past-papers/kpk/peshawar/'
+  },
+  {
+    title: 'Abbottabad Board Past Papers',
+    desc: 'Browse BISE Abbottabad previous papers for Class 9, 10, 1st & 2nd Year.',
+    url: '/past-papers/kpk/abbottabad/'
+  },
+  {
+    title: 'Swat Board Past Papers',
+    desc: 'Explore BISE Swat past papers for Saidu Sharif and Malakand region.',
+    url: '/past-papers/kpk/swat/'
+  },
+  {
+    title: 'Malakand Board Past Papers',
+    desc: 'Browse BISE Malakand Matric and Intermediate subject archives.',
+    url: '/past-papers/kpk/malakand/'
+  },
+  {
+    title: 'All Pakistan Boards',
+    desc: 'Return to the complete national past papers directory across Pakistan.',
+    url: '/past-papers/'
+  }
+];
+---
+
+<Layout
+  title="BISE Mardan Past Papers PDF | Class 9, 10, 1st & 2nd Year (BISEMDN)"
+  description="Browse BISE Mardan past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Mardan, Swabi & Nowshera Matric and Intermediate exams."
+  canonical={canonical}
+  schema={schema}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', url: '/' },
+      { name: 'Past Papers', url: '/past-papers/' },
+      { name: 'KPK', url: '/past-papers/kpk/' },
+      { name: 'Mardan Board', url: '/past-papers/kpk/mardan/' }
+    ]}
+  />
+
+  <!-- ============================
+       HERO
+       ============================ -->
+  <section
+    id="top"
+    class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgb(148_163_184_/_0.25)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-800"
+          >
+            <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+            BISE Mardan • Khyber Pakhtunkhwa
+          </span>
+
+          <span
+            class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600"
+          >
+            Updated {displayDate}
+          </span>
+        </div>
+
+        <h1 class="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-950 md:text-5xl">
+          BISE Mardan Past Papers
+          <span class="mt-2 block bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 bg-clip-text text-transparent">
+            Class 9, 10, 1st Year &amp; 2nd Year
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg md:leading-8">
+          Browse Mardan Board previous examination papers for Matric (SSC) and Intermediate (HSSC) students across
+          <strong>Mardan, Swabi, and Nowshera</strong>. Practise KPTBB SLO-based MCQs and subjective board questions
+          across Annual-I and Annual-II sessions.
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="#class-9"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Explore Matric Past Papers →
+          </a>
+
+          <a
+            href="#class-11"
+            class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Explore Intermediate Papers
+          </a>
+        </div>
+      </div>
+
+      <!-- STATS STRIP -->
+      <dl class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+            <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">{stat.label}</dt>
+            <dd class="mt-1 text-base font-extrabold text-slate-950">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <!-- SUBJECT SEARCH -->
+      <div role="search" class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02] md:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <div class="relative flex-1">
+            <label for="subject-search" class="sr-only">Search BISE Mardan subjects</label>
+            <svg
+              class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+              />
+            </svg>
+
+            <input
+              id="subject-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Filter subjects (e.g. Physics, Pashto, Biology, Computer) — press /"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pl-11 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
+            />
+          </div>
+
+          <button
+            id="clear-search"
+            type="button"
+            disabled
+            class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Clear
+          </button>
+        </div>
+
+        <p id="search-status" aria-live="polite" class="mt-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+          Showing all {totalSubjectLinks} subject archives across 4 classes
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Popular:</span>
+
+          {popularSubjects.map((item) => (
+            <a
+              href={subjectUrl(item.class, item.subject)}
+              class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CLASS SHORTCUTS
+       ============================ -->
+  <section id="class-directory" aria-label="Choose your examination class" class="mx-auto max-w-6xl scroll-mt-6 px-4 pt-12">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {classes.map((item) => (
+        <a
+          href={`#class-${item.number}`}
+          class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02] transition-all hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+        >
+          <span class="flex items-center gap-3">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-extrabold text-blue-700 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
+            >
+              {item.badge}
+            </span>
+
+            <span>
+              <span class="block text-sm font-extrabold text-slate-950 transition-colors group-hover:text-blue-700">
+                {item.title}
+              </span>
+              <span class="mt-0.5 block text-xs font-medium text-slate-500">
+                {item.alternate} • {item.level}
+              </span>
+            </span>
+          </span>
+
+          <svg
+            class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================
+       INTRODUCTION & ORGANISATION
+       ============================ -->
+  <section class="mx-auto max-w-6xl px-4 pt-14">
+    <div class="grid gap-4 border-b border-slate-200 pb-6 md:grid-cols-2 md:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+          Mardan Board Study Resources
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+          BISE Mardan Past Papers by Class &amp; Subject
+        </h2>
+      </div>
+
+      <p class="text-sm leading-7 text-slate-600">
+        Established in 1990 on Nowshera Road, BISE Mardan conducts SSC and HSSC board examinations across Mardan,
+        Swabi, and Nowshera. Browse compulsory and elective subject archives tailored to KPTBB curricula below.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {archiveFeatures.map((feature) => (
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02]">
+          <h3 class="font-bold text-slate-950">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================
+       NO SEARCH RESULTS
+       ============================ -->
+  <div id="no-results" hidden class="mx-auto max-w-6xl px-4 pt-10">
+    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
+      <h3 class="text-lg font-extrabold text-slate-950">No subjects matched your search</h3>
+      <p class="mt-2 text-sm text-slate-600">
+        Try a shorter keyword such as “Physics”, “Pashto”, “Urdu” or “Computer”.
+      </p>
+
+      <button
+        id="reset-search"
+        type="button"
+        class="mt-5 inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+      >
+        Reset search
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================
+       CLASS SECTIONS
+       ============================ -->
+  <div class="mx-auto max-w-6xl px-4 pb-14">
+    {classes.map((item) => (
+      <section
+        id={`class-${item.number}`}
+        data-class-section={item.number}
+        class="scroll-mt-6 pt-14"
+      >
+        <div class="mb-6 flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-start">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-base font-extrabold text-blue-700 ring-1 ring-blue-100">
+            {item.badge}
+          </span>
+
+          <div class="min-w-0">
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+              {item.level} • {item.alternate}
+            </p>
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+              {item.title} Mardan Board Past Papers
+            </h2>
+            <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+              {item.description}
+            </p>
+          </div>
+        </div>
+
+        <!-- Compulsory subjects -->
+        <div data-subject-group class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
+            <div>
+              <h3 class="font-bold text-slate-950">Compulsory Subjects</h3>
+              <p class="mt-0.5 text-xs text-slate-500">
+                Required across {item.title} Science, Humanities, and Commerce combinations.
+              </p>
+            </div>
+
+            <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
+              {item.compulsory.length} subjects
+            </span>
+          </div>
+
+          <ul class="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={`${item.title} compulsory subjects`}>
+            {item.compulsory.map((subject) => (
+              <li>
+                <a
+                  href={subjectUrl(item.number, subject)}
+                  data-subject-link
+                  data-name={subject}
+                  class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                >
+                  <span
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path
+                        fill-rule="evenodd"
+                        d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </span>
+
+                  <span class="min-w-0 flex-1 truncate">{subject}</span>
+
+                  <svg
+                    class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Elective & Group subjects -->
+        <div data-subject-group class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
+            <div>
+              <h3 class="font-bold text-slate-950">Elective &amp; Group Subjects</h3>
+              <p class="mt-0.5 text-xs text-slate-500">
+                Science, Humanities, Commerce (ICom), and KPK optional subjects offered under BISE Mardan.
+              </p>
+            </div>
+
+            <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700">
+              {item.subjects.length} subjects
+            </span>
+          </div>
+
+          <ul class="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={`${item.title} elective subjects`}>
+            {item.subjects.map((subject) => (
+              <li>
+                <a
+                  href={subjectUrl(item.number, subject)}
+                  data-subject-link
+                  data-name={subject}
+                  class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                >
+                  <span
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path
+                        fill-rule="evenodd"
+                        d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </span>
+
+                  <span class="min-w-0 flex-1 truncate">{subject}</span>
+
+                  <svg
+                    class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <!-- ============================
+       ABOUT BISE MARDAN, JURISDICTION TABLE & EXAM PATTERN
+       ============================ -->
+  <section class="border-y border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-6xl space-y-12 px-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+          Board Overview &amp; Jurisdiction
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+          About BISE Mardan
+        </h2>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-3">
+          <div class="space-y-4 text-sm leading-7 text-slate-600 md:col-span-2">
+            <p>
+              Established in <strong>1990</strong> after being separated from BISE Peshawar, the Board of Intermediate
+              and Secondary Education (BISE) Mardan conducts Matric (SSC) and Intermediate (HSSC) examinations across
+              central Khyber Pakhtunkhwa.
+            </p>
+            <p>
+              Operating from <strong>Nowshera Road, Mardan</strong>, the board serves three districts—<strong>Mardan,
+              Swabi, and Nowshera</strong>—spanning 12 tehsils. Notably, even though Nowshera lies inside Peshawar
+              Administrative Division, its provincial schools and colleges are affiliated with BISE Mardan rather than
+              BISE Peshawar.
+            </p>
+            <p>
+              BISE Mardan conducts <strong>Annual-I</strong> and <strong>Annual-II</strong> examinations based on
+              Khyber Pakhtunkhwa Textbook Board (KPTBB) curricula and provides digital portals for admissions, roll
+              number slips, result gazettes, and retotalling services.
+            </p>
+          </div>
+
+          <dl class="space-y-3.5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Full name</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">Board of Intermediate and Secondary Education, Mardan</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Established</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">1990</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Headquarters</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">Nowshera Road, Mardan</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Helpline &amp; SMS</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">0937-9230295 • SMS Code: 9818</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Official website</dt>
+              <dd class="mt-0.5 text-sm font-semibold text-slate-950">web.bisemdn.edu.pk</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Mobile-First Stacked Table -> Desktop 3-Column Table -->
+        <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-4 sm:px-5">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-950">
+                Districts &amp; Tehsils Covered Under BISE Mardan
+              </h3>
+              <p class="mt-0.5 text-xs leading-5 text-slate-500">
+                All three districts cover both Matric (SSC 9th–10th) and Intermediate (HSSC 11th–12th) examinations.
+              </p>
+            </div>
+            <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
+              {coveredDistricts.length} Districts
+            </span>
+          </div>
+
+          <table class="block w-full border-collapse text-left text-sm md:table">
+            <thead class="hidden border-b border-slate-200 bg-slate-50/70 text-xs font-bold uppercase tracking-wider text-slate-600 md:table-header-group">
+              <tr>
+                <th scope="col" class="w-48 px-5 py-3.5">District</th>
+                <th scope="col" class="px-5 py-3.5">Tehsils &amp; Major Towns</th>
+                <th scope="col" class="px-5 py-3.5">Jurisdiction &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody class="block divide-y divide-slate-200 text-slate-700 md:table-row-group">
+              {coveredDistricts.map((row, index) => (
+                <tr class={`block p-4 transition-colors md:table-row md:p-0 ${index % 2 === 1 ? 'bg-slate-50/50 md:hover:bg-blue-50/30' : 'bg-white md:hover:bg-blue-50/30'}`}>
+                  <td class="block pb-2.5 align-top font-bold text-slate-950 md:table-cell md:px-5 md:py-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-base font-extrabold md:text-sm">{row.district}</span>
+                      {row.badge && (
+                        <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700">
+                          {row.badge}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+
+                  <td class="block pb-2.5 align-top leading-6 text-slate-800 md:table-cell md:px-5 md:py-4">
+                    <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400 md:hidden">
+                      Tehsils &amp; Major Towns
+                    </span>
+                    <span class="font-medium">{row.tehsils}</span>
+                  </td>
+
+                  <td class="block align-top leading-6 text-slate-600 md:table-cell md:px-5 md:py-4">
+                    <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400 md:hidden">
+                      Jurisdiction &amp; Notes
+                    </span>
+                    <span>{row.note}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="mb-6 max-w-3xl border-b border-slate-200 pb-5">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+            Exam Pattern &amp; KPK System
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+            BISE Mardan Paper Structure, Grading &amp; Shifts
+          </h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            Understand how Section A/B/C splits, KPTBB SLO questions, and FBISE boundaries work across Mardan, Swabi, and Nowshera.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          {paperStructure.map((row) => (
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="font-bold text-slate-950">{row.level}</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">{row.structure}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PREPARATION GUIDE
+       ============================ -->
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white md:p-10">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-300">
+          Student Preparation Guide
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white md:text-3xl">
+          How to Use Mardan Board Past Papers Effectively
+        </h2>
+
+        <p class="mt-3 text-sm leading-7 text-slate-300 md:text-base">
+          Use BISE Mardan past papers alongside your prescribed KPTBB textbooks to sharpen Section A MCQ speed and
+          structured Section B &amp; C answers.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {preparationChecklist.map((step, index) => (
+          <div class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 class="text-sm font-bold text-white">{step.title}</h3>
+              <p class="mt-1.5 text-sm leading-6 text-slate-300">{step.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 border-t border-white/10 pt-8">
+        <h3 class="text-base font-bold text-white">
+          Common mistakes to avoid
+        </h3>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          {commonMistakes.map((mistake) => (
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <h4 class="text-sm font-bold text-white">{mistake.title}</h4>
+              <p class="mt-1 text-sm leading-6 text-slate-300">{mistake.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       OFFICIAL LINKS, RELATED LINKS COMPONENT & AUTHOR BOX
+       ============================ -->
+  <section class="border-y border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-6xl space-y-10 px-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+            Official Reference
+          </p>
+
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950">
+            BISE Mardan Official Website &amp; Portals
+          </h2>
+
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            Consult BISE Mardan’s official portal for verified date sheets, roll number slips, notifications, and
+            Annual-I or Annual-II results.
+          </p>
+        </div>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          {officialLinks.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-400 hover:bg-blue-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            >
+              <span>
+                <span class="block text-sm font-bold text-blue-700 group-hover:underline">
+                  {link.title}
+                </span>
+
+                <span class="mt-1 block text-xs leading-5 text-slate-500">
+                  {link.description}
+                </span>
+              </span>
+
+              <svg
+                class="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-blue-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                />
+              </svg>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <RelatedLinks
+        links={relatedLinks}
+        title="Explore More KPK Board Past Papers"
+        subtitle="Browse previous examination papers from other Khyber Pakhtunkhwa BISE boards."
+      />
+
+      <p class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
+        <strong>Independent Platform Notice:</strong> TaleemMarkaz is an independent educational resource and is not
+        officially affiliated with BISE Mardan. Examination schedules, grading schemes, syllabus updates, and result
+        procedures may change. Always verify critical information on web.bisemdn.edu.pk.
+      </p>
+
+      <AuthorBox
+        publishedDate={authorDisplayDate}
+        updatedDate={authorDisplayDate}
+        authorUrl={localUrl('authors/')}
+      />
+    </div>
+  </section>
+
+  <FAQSection
+    faqs={faqs}
+    title="Mardan Board Past Papers – Frequently Asked Questions"
+    subtitle="Answers about BISE Mardan districts (Mardan, Swabi & Nowshera), Annual-I/II exams, KPTBB syllabus, and official portals."
+  />
+
+  <CTASection
+    title="Explore More Past Papers"
+    description="Browse previous examination papers for other KPK boards or the full Pakistan board directory."
+    primaryText="Explore KPK Boards"
+    primaryUrl={localUrl('past-papers/kpk/')}
+    secondaryText="All Pakistan Boards"
+    secondaryUrl={localUrl('past-papers/')}
+  />
+
+  <script>
+    function initMardanSearch() {
+      const search = document.getElementById('subject-search');
+      const clearButton = document.getElementById('clear-search');
+      const resetButton = document.getElementById('reset-search');
+      const status = document.getElementById('search-status');
+      const emptyState = document.getElementById('no-results');
+
+      if (!(search instanceof HTMLInputElement) || search.dataset.bound === 'true') {
+        return;
+      }
+
+      search.dataset.bound = 'true';
+
+      const links = Array.from(document.querySelectorAll('[data-subject-link]'));
+      const groups = Array.from(document.querySelectorAll('[data-subject-group]'));
+      const sections = Array.from(document.querySelectorAll('section[data-class-section]'));
+      const total = links.length;
+
+      function applySearch() {
+        const query = search.value.trim().toLowerCase();
+        const groupCounts = new Map(groups.map((group) => [group, 0]));
+        const sectionCounts = new Map(sections.map((section) => [section, 0]));
+        let visibleTotal = 0;
+
+        links.forEach((link) => {
+          const name = (link.getAttribute('data-name') || '').toLowerCase();
+          const matches = !query || name.includes(query);
+          const listItem = link.closest('li');
+
+          if (listItem) {
+            listItem.hidden = !matches;
+          }
+
+          if (matches) {
+            visibleTotal += 1;
+
+            const group = link.closest('[data-subject-group]');
+            if (group && groupCounts.has(group)) {
+              groupCounts.set(group, groupCounts.get(group) + 1);
+            }
+
+            const section = link.closest('section[data-class-section]');
+            if (section && sectionCounts.has(section)) {
+              sectionCounts.set(section, sectionCounts.get(section) + 1);
+            }
+          }
+        });
+
+        groups.forEach((group) => {
+          group.hidden = (groupCounts.get(group) || 0) === 0;
+        });
+
+        sections.forEach((section) => {
+          section.hidden = (sectionCounts.get(section) || 0) === 0;
+        });
+
+        if (clearButton instanceof HTMLButtonElement) {
+          clearButton.disabled = !query;
+        }
+
+        if (status) {
+          status.textContent = query
+            ? `${visibleTotal} subject archive${visibleTotal === 1 ? '' : 's'} found`
+            : `Showing all ${total} subject archives across 4 classes`;
+        }
+
+        if (emptyState) {
+          emptyState.hidden = visibleTotal > 0;
+        }
+      }
+
+      function resetSearch() {
+        search.value = '';
+        applySearch();
+        search.focus();
+      }
+
+      search.addEventListener('input', applySearch);
+      search.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && search.value) {
+          event.preventDefault();
+          resetSearch();
+        }
+      });
+
+      clearButton?.addEventListener('click', resetSearch);
+      resetButton?.addEventListener('click', resetSearch);
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) {
+          return;
+        }
+
+        const target = event.target;
+        const tag = target instanceof HTMLElement ? target.tagName : '';
+
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+          return;
+        }
+
+        event.preventDefault();
+        search.focus();
+      });
+
+      applySearch();
+    }
+
+    initMardanSearch();
+    document.addEventListener('astro:page-load', initMardanSearch);
+  </script>
+</Layout>

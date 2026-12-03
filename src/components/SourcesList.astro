@@ -1,0 +1,48 @@
+---
+export interface Source {
+  label: string;
+  url: string;
+  verifiedOn: string;
+}
+
+interface Props {
+  sources: Source[];
+  heading?: string;
+  eyebrow?: string;
+}
+
+const {
+  sources,
+  heading = 'Verification Sources',
+  eyebrow = 'Official Reference'
+} = Astro.props;
+---
+{sources.length > 0 && (
+  <section class="mb-12 rounded-xl border border-slate-200 bg-white p-6">
+    <p class="text-xs font-bold uppercase tracking-widest text-blue-700">{eyebrow}</p>
+    <h2 class="mt-1 border-b border-slate-200 pb-3 text-2xl font-extrabold text-slate-950">
+      {heading}
+    </h2>
+    <ul class="mt-4 space-y-2">
+      {sources.map((src) => (
+        <li class="flex flex-col gap-1 rounded-lg border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href={src.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-bold text-blue-700 hover:underline"
+          >
+            {src.label} ↗
+          </a>
+          <span class="text-xs text-slate-500">
+            Verified on {new Date(src.verifiedOn).toLocaleDateString('en-PK', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+            })}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

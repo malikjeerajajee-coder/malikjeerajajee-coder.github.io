@@ -1,0 +1,890 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import AuthorBox from './AuthorBox.astro';
+import RelatedLinks from './RelatedLinks.astro';
+import FAQSection from './FAQSection.astro';
+import CTASection from './CTASection.astro';
+
+const { board } = Astro.props;
+
+const siteUrl = 'https://taleemmarkaz.com';
+const canonical = `${siteUrl}${board.pagePath}`;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const localUrl = (path = '') => `${base}${String(path).replace(/^\/+/, '')}`;
+
+const slugify = (value) =>
+  String(value)
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const subjectUrl = (classNumber, subject) =>
+  localUrl(`${board.pagePath.replace(/^\/+|\/+$/g, '')}/class-${classNumber}/${slugify(subject)}/`);
+
+const classes = board.classes || [];
+const totalSubjectLinks = classes.reduce(
+  (sum, item) => sum + (item.compulsory?.length || 0) + (item.subjects?.length || 0),
+  0
+);
+
+const shortcutGridCols =
+  classes.length === 2
+    ? 'grid-cols-1 sm:grid-cols-2'
+    : classes.length === 3
+      ? 'grid-cols-1 sm:grid-cols-3'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+
+const author = {
+  name: board.author?.name || 'Malik Muhammad Ahsan Jahangir',
+  role: board.author?.role || 'Lead Academic Author',
+  qualifications: board.author?.qualifications || 'MPhil Biotechnology',
+  university: board.author?.university || '',
+  initials: board.author?.initials || 'MA',
+  theme: board.author?.theme || 'blue',
+  publishedDate: board.author?.publishedDate || board.authorDisplayDate || '22 Nov 2026',
+  updatedDate: board.author?.updatedDate || board.authorDisplayDate || '22 Nov 2026',
+  authorUrl: board.author?.authorUrl || '/authors/'
+};
+
+const orgId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+const boardOrgId = board.organization.id;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: board.schemaName || board.seo.title,
+      description: board.schemaDescription || board.seo.description,
+      inLanguage: 'en-PK',
+      datePublished: board.publishedDate,
+      dateModified: board.modifiedDate,
+      isPartOf: { '@id': websiteId },
+      publisher: { '@id': orgId },
+      about: { '@id': boardOrgId },
+      author: {
+        '@type': 'Person',
+        name: author.name,
+        jobTitle: author.role,
+        url: `${siteUrl}${author.authorUrl.startsWith('/') ? author.authorUrl : `/${author.authorUrl}`}`
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        '@id': `${canonical}#classes`,
+        name: board.classListName || `${board.shortName} past papers by class`,
+        numberOfItems: classes.length,
+        itemListElement: classes.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: `${item.title} ${board.shortName} Past Papers`,
+          url: `${canonical}#class-${item.number}`
+        }))
+      }
+    },
+    {
+      '@type': 'EducationalOrganization',
+      '@id': boardOrgId,
+      name: board.organization.name,
+      alternateName: board.organization.alternateName,
+      foundingDate: board.organization.foundingDate,
+      telephone: board.organization.telephone,
+      ...(board.organization.email ? { email: board.organization.email } : {}),
+      url: board.organization.url,
+      sameAs: board.organization.sameAs || [board.organization.url],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: board.organization.streetAddress,
+        addressLocality: board.organization.locality,
+        addressRegion: board.organization.region,
+        addressCountry: 'PK'
+      },
+      areaServed: board.about.table.rows.map((row) => ({
+        '@type': 'AdministrativeArea',
+        name: `${row.name}, ${board.organization.region}`
+      }))
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: board.faqs.items.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a
+        }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title={board.seo.title}
+  description={board.seo.description}
+  canonical={canonical}
+  schema={schema}
+>
+  <Breadcrumbs items={board.breadcrumbs} />
+
+  <!-- ============================
+       HERO
+       ============================ -->
+  <section
+    id="top"
+    class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgb(148_163_184_/_0.25)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-800"
+          >
+            <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+            {board.hero.badge}
+          </span>
+
+          <span
+            class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600"
+          >
+            Updated {board.displayDate}
+          </span>
+        </div>
+
+        <h1 class="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-950 md:text-5xl">
+          {board.hero.h1Title}
+          <span class="mt-2 block bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 bg-clip-text text-transparent">
+            {board.hero.h1Highlight}
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg md:leading-8" set:html={board.hero.leadHtml} />
+
+        {board.hero.actions?.length > 0 && (
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+            {board.hero.actions.map((action, index) => (
+              <a
+                href={action.href}
+                class={
+                  index === 0
+                    ? 'inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2'
+                    : 'inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2'
+                }
+              >
+                {action.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <!-- STATS STRIP -->
+      <dl class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {board.stats.map((stat) => (
+          <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+            <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">{stat.label}</dt>
+            <dd class="mt-1 text-base font-extrabold text-slate-950">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <!-- SUBJECT SEARCH -->
+      <div role="search" class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02] md:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <div class="relative flex-1">
+            <label for="subject-search" class="sr-only">Search {board.shortName} subjects</label>
+            <svg
+              class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+              />
+            </svg>
+
+            <input
+              id="subject-search"
+              type="search"
+              autocomplete="off"
+              placeholder={board.hero.searchPlaceholder || 'Filter subjects (e.g. Physics, Urdu, Biology, Computer) — press /'}
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pl-11 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
+            />
+          </div>
+
+          <button
+            id="clear-search"
+            type="button"
+            disabled
+            class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Clear
+          </button>
+        </div>
+
+        <p id="search-status" aria-live="polite" class="mt-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+          Showing all {totalSubjectLinks} subject archives across {classes.length} {classes.length === 1 ? 'class' : 'classes'}
+        </p>
+
+        {board.popularSubjects?.length > 0 && (
+          <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Popular:</span>
+
+            {board.popularSubjects.map((item) => (
+              <a
+                href={subjectUrl(item.class, item.subject)}
+                class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CLASS SHORTCUTS
+       ============================ -->
+  <section id="class-directory" aria-label="Choose your examination class" class="mx-auto max-w-6xl scroll-mt-6 px-4 pt-12">
+    <div class={`grid gap-3 ${shortcutGridCols}`}>
+      {classes.map((item) => (
+        <a
+          href={`#class-${item.number}`}
+          class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02] transition-all hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+        >
+          <span class="flex items-center gap-3">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-extrabold text-blue-700 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
+            >
+              {item.badge}
+            </span>
+
+            <span>
+              <span class="block text-sm font-extrabold text-slate-950 transition-colors group-hover:text-blue-700">
+                {item.title}
+              </span>
+              <span class="mt-0.5 block text-xs font-medium text-slate-500">
+                {item.alternate} • {item.level}
+              </span>
+            </span>
+          </span>
+
+          <svg
+            class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================
+       INTRODUCTION & ORGANISATION
+       ============================ -->
+  <section class="mx-auto max-w-6xl px-4 pt-14">
+    <div class="grid gap-4 border-b border-slate-200 pb-6 md:grid-cols-2 md:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+          {board.intro.eyebrow}
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+          {board.intro.heading}
+        </h2>
+      </div>
+
+      <p class="text-sm leading-7 text-slate-600">
+        {board.intro.summary}
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {board.intro.features.map((feature) => (
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02]">
+          <h3 class="font-bold text-slate-950">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================
+       NO SEARCH RESULTS
+       ============================ -->
+  <div id="no-results" hidden class="mx-auto max-w-6xl px-4 pt-10">
+    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
+      <h3 class="text-lg font-extrabold text-slate-950">No subjects matched your search</h3>
+      <p class="mt-2 text-sm text-slate-600">
+        Try a shorter keyword such as “Physics”, “Urdu”, “Mathematics” or “Computer”.
+      </p>
+
+      <button
+        id="reset-search"
+        type="button"
+        class="mt-5 inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+      >
+        Reset search
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================
+       CLASS SECTIONS
+       ============================ -->
+  <div class="mx-auto max-w-6xl px-4 pb-14">
+    {classes.map((item) => (
+      <section
+        id={`class-${item.number}`}
+        data-class-section={item.number}
+        class="scroll-mt-6 pt-14"
+      >
+        <div class="mb-6 flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-start">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-base font-extrabold text-blue-700 ring-1 ring-blue-100">
+            {item.badge}
+          </span>
+
+          <div class="min-w-0">
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+              {item.level} • {item.alternate}
+            </p>
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+              {item.heading || `${item.title} ${board.shortName} Past Papers`}
+            </h2>
+            <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+              {item.description}
+            </p>
+          </div>
+        </div>
+
+        <!-- Compulsory subjects -->
+        {item.compulsory?.length > 0 && (
+          <div data-subject-group class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
+              <div>
+                <h3 class="font-bold text-slate-950">Compulsory Subjects</h3>
+                <p class="mt-0.5 text-xs text-slate-500">
+                  Required across {item.title} Science, Humanities, and Commerce combinations.
+                </p>
+              </div>
+
+              <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
+                {item.compulsory.length} subjects
+              </span>
+            </div>
+
+            <ul class="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={`${item.title} compulsory subjects`}>
+              {item.compulsory.map((subject) => (
+                <li>
+                  <a
+                    href={subjectUrl(item.number, subject)}
+                    data-subject-link
+                    data-name={subject}
+                    class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                  >
+                    <span
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
+                      aria-hidden="true"
+                    >
+                      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                          fill-rule="evenodd"
+                          d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="min-w-0 flex-1 truncate">{subject}</span>
+
+                    <svg
+                      class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- Elective & Group subjects -->
+        {item.subjects?.length > 0 && (
+          <div data-subject-group class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
+              <div>
+                <h3 class="font-bold text-slate-950">Elective &amp; Group Subjects</h3>
+                <p class="mt-0.5 text-xs text-slate-500">
+                  {item.electiveSubtitle || `Science, Humanities, Commerce, and optional subjects offered under ${board.shortName}.`}
+                </p>
+              </div>
+
+              <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700">
+                {item.subjects.length} subjects
+              </span>
+            </div>
+
+            <ul class="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={`${item.title} elective subjects`}>
+              {item.subjects.map((subject) => (
+                <li>
+                  <a
+                    href={subjectUrl(item.number, subject)}
+                    data-subject-link
+                    data-name={subject}
+                    class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                  >
+                    <span
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
+                      aria-hidden="true"
+                    >
+                      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                          fill-rule="evenodd"
+                          d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="min-w-0 flex-1 truncate">{subject}</span>
+
+                    <svg
+                      class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <!-- ============================
+       BOARD OVERVIEW, JURISDICTION TABLE & EXAM PATTERN
+       ============================ -->
+  <section class="border-y border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-6xl space-y-12 px-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+          {board.about.eyebrow}
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+          {board.about.heading}
+        </h2>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-3">
+          <div class="space-y-4 text-sm leading-7 text-slate-600 md:col-span-2">
+            {board.about.paragraphsHtml.map((html) => (
+              <p set:html={html} />
+            ))}
+          </div>
+
+          <dl class="space-y-3.5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+            {board.about.facts.map((fact) => (
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">{fact.label}</dt>
+                <dd class="mt-0.5 text-sm font-semibold text-slate-950">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <!-- Mobile-First Stacked Table -> Desktop 3-Column Table -->
+        <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-4 sm:px-5">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-950">
+                {board.about.table.title}
+              </h3>
+              <p class="mt-0.5 text-xs leading-5 text-slate-500">
+                {board.about.table.subtitle}
+              </p>
+            </div>
+            <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
+              {board.about.table.badge}
+            </span>
+          </div>
+
+          <table class="block w-full border-collapse text-left text-sm md:table">
+            <thead class="hidden border-b border-slate-200 bg-slate-50/70 text-xs font-bold uppercase tracking-wider text-slate-600 md:table-header-group">
+              <tr>
+                <th scope="col" class="w-52 px-5 py-3.5">{board.about.table.columns?.col1 || 'District'}</th>
+                <th scope="col" class="px-5 py-3.5">{board.about.table.columns?.col2 || 'Tehsils & Major Towns'}</th>
+                <th scope="col" class="px-5 py-3.5">{board.about.table.columns?.col3 || 'Jurisdiction & Notes'}</th>
+              </tr>
+            </thead>
+            <tbody class="block divide-y divide-slate-200 text-slate-700 md:table-row-group">
+              {board.about.table.rows.map((row, index) => (
+                <tr class={`block p-4 transition-colors md:table-row md:p-0 ${index % 2 === 1 ? 'bg-slate-50/50 md:hover:bg-blue-50/30' : 'bg-white md:hover:bg-blue-50/30'}`}>
+                  <td class="block pb-2.5 align-top font-bold text-slate-950 md:table-cell md:px-5 md:py-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-base font-extrabold md:text-sm">{row.name}</span>
+                      {row.badge && (
+                        <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700">
+                          {row.badge}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+
+                  <td class="block pb-2.5 align-top leading-6 text-slate-800 md:table-cell md:px-5 md:py-4">
+                    <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400 md:hidden">
+                      {board.about.table.columns?.col2 || 'Tehsils & Major Towns'}
+                    </span>
+                    <span class="font-medium">{row.area}</span>
+                  </td>
+
+                  <td class="block align-top leading-6 text-slate-600 md:table-cell md:px-5 md:py-4">
+                    <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400 md:hidden">
+                      {board.about.table.columns?.col3 || 'Jurisdiction & Notes'}
+                    </span>
+                    <span>{row.note}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {board.callout && (
+          <div class="mt-6 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5">
+            {board.callout.eyebrow && (
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-800">{board.callout.eyebrow}</p>
+            )}
+            <h3 class="mt-1 text-base font-extrabold text-slate-950">{board.callout.title}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-slate-700">{board.callout.body}</p>
+          </div>
+        )}
+      </div>
+
+      <slot name="after-about" />
+
+      <div>
+        <div class="mb-6 max-w-3xl border-b border-slate-200 pb-5">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+            {board.examPattern.eyebrow}
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+            {board.examPattern.heading}
+          </h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            {board.examPattern.subtitle}
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          {board.examPattern.cards.map((row) => (
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="font-bold text-slate-950">{row.title}</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">{row.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PREPARATION GUIDE
+       ============================ -->
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white md:p-10">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-300">
+          {board.guide.eyebrow}
+        </p>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white md:text-3xl">
+          {board.guide.heading}
+        </h2>
+
+        <p class="mt-3 text-sm leading-7 text-slate-300 md:text-base">
+          {board.guide.intro}
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {board.guide.steps.map((step, index) => (
+          <div class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 class="text-sm font-bold text-white">{step.title}</h3>
+              <p class="mt-1.5 text-sm leading-6 text-slate-300">{step.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {board.guide.mistakes?.length > 0 && (
+        <div class="mt-8 border-t border-white/10 pt-8">
+          <h3 class="text-base font-bold text-white">
+            {board.guide.mistakesHeading || 'Common mistakes to avoid'}
+          </h3>
+
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            {board.guide.mistakes.map((mistake) => (
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+                <h4 class="text-sm font-bold text-white">{mistake.title}</h4>
+                <p class="mt-1 text-sm leading-6 text-slate-300">{mistake.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- ============================
+       OFFICIAL LINKS, RELATED LINKS & AUTHOR BOX
+       ============================ -->
+  <section class="border-y border-slate-200 bg-slate-50 py-14">
+    <div class="mx-auto max-w-6xl space-y-10 px-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+            {board.official.eyebrow || 'Official Reference'}
+          </p>
+
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950">
+            {board.official.heading}
+          </h2>
+
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            {board.official.intro}
+          </p>
+        </div>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          {board.official.links.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-400 hover:bg-blue-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            >
+              <span>
+                <span class="block text-sm font-bold text-blue-700 group-hover:underline">
+                  {link.title}
+                </span>
+
+                <span class="mt-1 block text-xs leading-5 text-slate-500">
+                  {link.description}
+                </span>
+              </span>
+
+              <svg
+                class="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-blue-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                />
+              </svg>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <RelatedLinks
+        links={board.related.links}
+        title={board.related.title}
+        subtitle={board.related.subtitle}
+      />
+
+      <p class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
+        <strong>Independent Platform Notice:</strong> {board.notice}
+      </p>
+
+      <AuthorBox
+        name={author.name}
+        role={author.role}
+        qualifications={author.qualifications}
+        university={author.university}
+        initials={author.initials}
+        theme={author.theme}
+        publishedDate={author.publishedDate}
+        updatedDate={author.updatedDate}
+        authorUrl={localUrl(author.authorUrl)}
+      />
+    </div>
+  </section>
+
+  <slot name="before-faq" />
+
+  <FAQSection
+    faqs={board.faqs.items}
+    title={board.faqs.title}
+    subtitle={board.faqs.subtitle}
+  />
+
+  <CTASection
+    title={board.cta.title}
+    description={board.cta.description}
+    primaryText={board.cta.primaryText}
+    primaryUrl={localUrl(board.cta.primaryPath)}
+    secondaryText={board.cta.secondaryText}
+    secondaryUrl={localUrl(board.cta.secondaryPath)}
+  />
+
+  <script>
+    function initBoardSubjectSearch() {
+      const search = document.getElementById('subject-search');
+      const clearButton = document.getElementById('clear-search');
+      const resetButton = document.getElementById('reset-search');
+      const status = document.getElementById('search-status');
+      const emptyState = document.getElementById('no-results');
+
+      if (!(search instanceof HTMLInputElement) || search.dataset.bound === 'true') {
+        return;
+      }
+
+      search.dataset.bound = 'true';
+
+      const links = Array.from(document.querySelectorAll('[data-subject-link]'));
+      const groups = Array.from(document.querySelectorAll('[data-subject-group]'));
+      const sections = Array.from(document.querySelectorAll('section[data-class-section]'));
+      const total = links.length;
+
+      function applySearch() {
+        const query = search.value.trim().toLowerCase();
+        const groupCounts = new Map(groups.map((group) => [group, 0]));
+        const sectionCounts = new Map(sections.map((section) => [section, 0]));
+        let visibleTotal = 0;
+
+        links.forEach((link) => {
+          const name = (link.getAttribute('data-name') || '').toLowerCase();
+          const matches = !query || name.includes(query);
+          const listItem = link.closest('li');
+
+          if (listItem) {
+            listItem.hidden = !matches;
+          }
+
+          if (matches) {
+            visibleTotal += 1;
+
+            const group = link.closest('[data-subject-group]');
+            if (group && groupCounts.has(group)) {
+              groupCounts.set(group, groupCounts.get(group) + 1);
+            }
+
+            const section = link.closest('section[data-class-section]');
+            if (section && sectionCounts.has(section)) {
+              sectionCounts.set(section, sectionCounts.get(section) + 1);
+            }
+          }
+        });
+
+        groups.forEach((group) => {
+          group.hidden = (groupCounts.get(group) || 0) === 0;
+        });
+
+        sections.forEach((section) => {
+          section.hidden = (sectionCounts.get(section) || 0) === 0;
+        });
+
+        if (clearButton instanceof HTMLButtonElement) {
+          clearButton.disabled = !query;
+        }
+
+        if (status) {
+          status.textContent = query
+            ? `${visibleTotal} subject archive${visibleTotal === 1 ? '' : 's'} found`
+            : `Showing all ${total} subject archives across ${sections.length} ${sections.length === 1 ? 'class' : 'classes'}`;
+        }
+
+        if (emptyState) {
+          emptyState.hidden = visibleTotal > 0;
+        }
+      }
+
+      function resetSearch() {
+        search.value = '';
+        applySearch();
+        search.focus();
+      }
+
+      search.addEventListener('input', applySearch);
+      search.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && search.value) {
+          event.preventDefault();
+          resetSearch();
+        }
+      });
+
+      clearButton?.addEventListener('click', resetSearch);
+      resetButton?.addEventListener('click', resetSearch);
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) {
+          return;
+        }
+
+        const target = event.target;
+        const tag = target instanceof HTMLElement ? target.tagName : '';
+
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+          return;
+        }
+
+        event.preventDefault();
+        search.focus();
+      });
+
+      applySearch();
+    }
+
+    initBoardSubjectSearch();
+    document.addEventListener('astro:page-load', initBoardSubjectSearch);
+  </script>
+</Layout>

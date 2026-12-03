@@ -1,0 +1,523 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-9-chemistry/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F.pdf';
+
+const faqs = [
+  { q: 'Is the Class 9 Chemistry pairing scheme 2027 officially announced?', a: 'Yes. PECTAA issued the Grade 9 smart syllabus, pairing schemes and model papers through Notification No. PECTAA/C&C Unit/2026/1238, dated 6 November 2026.' },
+  { q: 'How many marks is the Class 9 Chemistry paper?', a: 'The paper carries 60 marks: 12 objective marks and 48 subjective marks (30 short, 18 detailed).' },
+  { q: 'How many MCQs are included?', a: 'There are 12 MCQs. Chapters 1–10 contribute one MCQ each, while Chapter 11 contributes two.' },
+  { q: 'How many short questions must students attempt?', a: 'Students must attempt five out of eight short questions in each of Q2, Q3 and Q4.' },
+  { q: 'How many detailed questions are required?', a: 'Students must attempt any two of the three detailed questions (Q5, Q6, Q7). Each carries 9 marks.' },
+  { q: 'Which Chemistry chapters are completely deleted for 2027?', a: 'Chapters 12 (Empirical Data Collection and Analysis) and 13 (Laboratory and Practical Skills) are deleted in full. Chapters 1–11 remain examinable with specific ALP exclusions.' },
+  { q: 'Is Chapter 4 Stoichiometry deleted?', a: 'No. Chapter 4 remains included. PECTAA has excluded selected exercise questions from it, but no separate textbook topic is listed as deleted.' },
+  { q: 'Is the entire Chapter 5 Energetics deleted?', a: 'No. Only the specified partial content of Section 5.3 (Exothermic and Endothermic Reactions) is excluded, along with the listed exercise questions.' },
+  { q: 'Are the same Chemistry pairing schemes applicable to all Punjab boards?', a: 'The notification specifies implementation across Punjab for the 2027 Grade 9 annual examination, covering all Punjab BISE boards.' },
+  { q: 'Where can I download the official Chemistry pairing scheme?', a: 'It is included in the official PECTAA Grade 9 notification. The Chemistry pairing scheme and model paper are in the Chemistry section of that PDF.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 9 Physics', slug: 'class-9-physics', description: 'Physics question distribution and preparation.' },
+  { name: 'Class 9 Mathematics', slug: 'class-9-mathematics', description: 'Mathematics chapter-wise marks distribution.' },
+  { name: 'Class 9 Biology', slug: 'class-9-biology', description: 'Biology paper pattern and syllabus guidance.' },
+  { name: 'Class 9 English', slug: 'class-9-english', description: 'English paper pattern and deleted units.' },
+  { name: 'Class 9 Urdu', slug: 'class-9-urdu', description: 'Urdu paper pattern and question distribution.' },
+  { name: 'Class 9 Islamiat', slug: 'class-9-islamic-studies', description: 'Islamiat examination preparation.' },
+  { name: 'Class 9 Computer Science', slug: 'class-9-computer-science', description: 'Computer Science paper pattern.' },
+  { name: 'Class 9 Pakistan Studies', slug: 'class-9-pakistan-studies', description: 'Pak Studies pairing scheme.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 9 Chemistry Pairing Scheme 2027 Punjab Board',
+      description: 'Download the Class 9 Chemistry Pairing Scheme 2027 for Punjab Boards. Check the official PECTAA paper pattern, chapter-wise questions, ALP deleted topics and model paper.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: {
+        '@type': 'Person',
+        name: 'Ms. Sobiya Kanwal',
+        jobTitle: 'Chemistry Specialist',
+        alumniOf: 'Quaid-i-Azam University',
+        url: 'https://taleemmarkaz.com/authors/'
+      },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: 'Class 9 Chemistry Pairing Scheme 2027' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' },
+        { '@type': 'ListItem', position: 3, name: 'Class 9 Chemistry', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Class 9 Chemistry Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Download the Class 9 Chemistry Pairing Scheme 2027 for Punjab Boards. Check the official PECTAA paper pattern, chapter-wise questions, ALP deleted topics and model paper."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <style is:global>
+    .scheme-content { overflow-wrap: anywhere; }
+    :where(.scheme-content) h2 { font-size: 1.55rem; line-height: 1.3; font-weight: 800; color: #0f172a; margin-top: 3rem; margin-bottom: 1rem; padding-bottom: .7rem; border-bottom: 1px solid #e2e8f0; }
+    :where(.scheme-content) h3 { font-size: 1.15rem; line-height: 1.4; font-weight: 800; color: #0f172a; margin-top: 1.8rem; margin-bottom: .7rem; }
+    :where(.scheme-content) p { line-height: 1.8; margin-bottom: 1rem; }
+    :where(.scheme-content) a { color: #2563eb; font-weight: 600; }
+    :where(.scheme-content) a:hover { text-decoration: underline; }
+    :where(.scheme-content) ul { padding-left: 1.3rem; margin: .8rem 0 1.2rem; list-style: disc; }
+    :where(.scheme-content) li { margin-bottom: .5rem; line-height: 1.7; }
+    .scheme-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .scheme-table th, .scheme-table td { padding: .85rem .9rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .scheme-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
+    .scheme-table tr:last-child td { border-bottom: 0; }
+    .scheme-table td:last-child, .scheme-table th:last-child { text-align: center; }
+    @media (max-width: 640px) {
+      :where(.scheme-content) h2 { font-size: 1.35rem; }
+      .scheme-table { font-size: .82rem; }
+      .scheme-table th, .scheme-table td { padding: .7rem .55rem; }
+    }
+  </style>
+
+  <!-- Breadcrumbs -->
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 9 Chemistry</li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 9 Chemistry Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-8">
+        Preparing for the 9th Class Chemistry examination in 2027? This guide explains the official Punjab Board paper pattern, marks distribution, MCQs, short questions, detailed questions, and the complete smart syllabus (ALP) exclusions.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">
+          View Official PDF
+        </a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">
+          Explore Pairing Scheme
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">60</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Total Marks</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">12</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Objective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">48</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Subjective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">2 hrs</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Duration</div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox
+          name="Ms. Sobiya Kanwal"
+          role="Chemistry Specialist"
+          qualifications="MPhil Chemistry"
+          university="Quaid-i-Azam University"
+          initials="SK"
+          theme="blue"
+          publishedDate="November 2026"
+          updatedDate="November 19, 2026"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <!-- 1. TABLE OF CONTENTS -->
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!border-0 !p-0 !mb-4 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">1</span>
+          Official PECTAA Reference & PDF
+        </a>
+        <a href="#paper-pattern" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">2</span>
+          Paper Pattern
+        </a>
+        <a href="#pairing-scheme" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">3</span>
+          Question-Wise Pairing Scheme
+        </a>
+        <a href="#book-contents" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">4</span>
+          Book Contents (Chapter Names)
+        </a>
+        <a href="#smart-syllabus" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">5</span>
+          Smart Syllabus (ALP Deleted Content)
+        </a>
+        <a href="#urdu-guidance" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">6</span>
+          Urdu Guidance (اردو ہدایات)
+        </a>
+        <a href="#related-schemes" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">7</span>
+          Other Class 9 Schemes
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL PECTAA REFERENCE + PDF (AT THE BEGINNING) -->
+    <section id="official-pdf" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </span>
+        Official PECTAA Reference
+      </h2>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1238</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">6 November 2026</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div>
+          </div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      <PDFViewer
+        pdfUrl={pdfUrl}
+        title="PECTAA Grade 9 Notification 2026–27 – Chemistry"
+        downloadName="pectaa-class-9-chemistry-2027.pdf"
+      />
+    </section>
+
+    <!-- 3. PAPER PATTERN -->
+    <section id="paper-pattern" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        </span>
+        Paper Pattern 2027
+      </h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Section</th><th>Question format</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td class="font-medium text-slate-900">Objective</td><td>12 MCQs</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Q2</td><td>Attempt 5 out of 8 short questions</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q3</td><td>Attempt 5 out of 8 short questions</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q4</td><td>Attempt 5 out of 8 short questions</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q5–Q7</td><td>Attempt any 2 detailed questions</td><td>18</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td class="text-blue-700">60</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mt-4">
+        <p class="text-sm text-amber-900 mb-0"><strong>Important:</strong> Total time is 2 hours (15 minutes for MCQs, 1 hour 45 minutes for subjective). Each short question carries 2 marks. Each detailed question carries 9 marks, divided into a 5-mark part and a 4-mark part.</p>
+      </div>
+    </section>
+
+    <!-- 4. PAIRING SCHEME -->
+    <section id="pairing-scheme" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </span>
+        Chemistry Pairing Scheme 2027
+      </h2>
+
+      <h3>Q1 – MCQs Distribution (12 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapters</th><th>Distribution</th></tr></thead>
+          <tbody>
+            <tr><td>Chapters 1 to 10</td><td>1 MCQ from each (Total: 10)</td></tr>
+            <tr><td>Chapter 11</td><td>2 MCQs</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>12 MCQs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Short Questions Distribution (30 Marks)</h3>
+      <div class="grid md:grid-cols-3 gap-4 mb-6">
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h4 class="font-bold text-slate-900 mb-2">Q2 (10 Marks)</h4>
+          <ul class="text-sm space-y-1">
+            <li>Chapter 1: 1 question</li>
+            <li>Chapter 2: 2 questions</li>
+            <li>Chapter 3: 2 questions</li>
+            <li>Chapter 4: 3 questions</li>
+          </ul>
+          <p class="text-xs text-slate-500 mt-3">Attempt 5 out of 8</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h4 class="font-bold text-slate-900 mb-2">Q3 (10 Marks)</h4>
+          <ul class="text-sm space-y-1">
+            <li>Chapter 5: 3 questions</li>
+            <li>Chapter 6: 2 questions</li>
+            <li>Chapter 7: 1 question</li>
+            <li>Chapter 8: 2 questions</li>
+          </ul>
+          <p class="text-xs text-slate-500 mt-3">Attempt 5 out of 8</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h4 class="font-bold text-slate-900 mb-2">Q4 (10 Marks)</h4>
+          <ul class="text-sm space-y-1">
+            <li>Chapter 9: 3 questions</li>
+            <li>Chapter 10: 2 questions</li>
+            <li>Chapter 11: 3 questions</li>
+          </ul>
+          <p class="text-xs text-slate-500 mt-3">Attempt 5 out of 8</p>
+        </div>
+      </div>
+
+      <h3>Detailed Questions Distribution (18 Marks)</h3>
+      <p class="mb-4">Attempt any two of Q5, Q6 and Q7. Each detailed question is divided into a 5-mark part and a 4-mark part from different chapters.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Part (a) – 5 marks</th><th>Part (b) – 4 marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q5</td><td>Chapter 1</td><td>Chapter 2</td></tr>
+            <tr><td>Q6</td><td>Chapter 3</td><td>Chapter 7</td></tr>
+            <tr><td>Q7</td><td>Chapter 8</td><td>Chapter 10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. BOOK CONTENTS -->
+    <section id="book-contents" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </span>
+        Book Contents – Chapter Names
+      </h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Textbook Chapter Name</th><th class="!text-center">2027 Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>States of Matter and Phase of Change</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>2</td><td>Atomic Structure</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>3</td><td>Chemical Bonding</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>4</td><td>Stoichiometry</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>5</td><td>Energetics</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>6</td><td>Equilibria</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>7</td><td>Acid Base Chemistry</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>8</td><td>Periodic Table and Periodicity</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>9</td><td>Group Properties and Elements</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>10</td><td>Environmental Chemistry</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>11</td><td>Hydrocarbons</td><td class="text-emerald-600 font-bold">Included</td></tr>
+            <tr><td>12</td><td>Empirical Data Collection and Analysis</td><td class="text-red-600 font-bold">Deleted</td></tr>
+            <tr><td>13</td><td>Laboratory and Practical Skills</td><td class="text-red-600 font-bold">Deleted</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. SMART SYLLABUS -->
+    <section id="smart-syllabus" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </span>
+        Smart Syllabus 2027 (ALP Deleted Content)
+      </h2>
+      <p class="mb-6"><strong>Important:</strong> Do not confuse the pairing scheme with the smart syllabus. The pairing scheme explains the distribution of examination questions; the ALP identifies the topics and exercise questions excluded from the examination.</p>
+      
+      <div class="space-y-6">
+        <!-- Ch 1 -->
+        <div>
+          <h3>Chapter 1 – States of Matter and Phase of Change</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 1.2 States of Matter (pp. 4–6), 1.4 Allotropic Forms of Substances (p. 8), 1.8 Effect of Temperature on the Solubility of Solutes (pp. 11–13).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (i, iv, vii, ix, x), SAQs (iii, iv, v, vii), CRQs (i, ii, iv, v, vi, vii, viii), DQs (ii, iii, iv, v), IQs (ii).</p>
+        </div>
+        <!-- Ch 2 -->
+        <div>
+          <h3>Chapter 2 – Atomic Structure</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topic:</strong> 2.3 Isotopes and their Masses, including radioactive isotopes, applications and ionization (pp. 24–26).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (iii, iv, vii, x), SAQs (iv, v), CRQs (iv, v), DQs (i, ii, iii, iv), IQs (i).</p>
+        </div>
+        <!-- Ch 3 -->
+        <div>
+          <h3>Chapter 3 – Chemical Bonding</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 3.6 Compare Properties of Ionic and Covalent Compounds (p. 44), 3.8 Nature of Bonding and Properties (pp. 46–48).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (v, ix), SAQs (ii, iv), CRQs (v, vi), DQs (ii, iv, v), IQs (i, ii).</p>
+        </div>
+        <!-- Ch 4 -->
+        <div>
+          <h3>Chapter 4 – Stoichiometry</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> None listed separately.</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (viii, ix, x), SAQs (ii), CRQs (iv, v), DQs (iii), IQs (i, ii).</p>
+        </div>
+        <!-- Ch 5 -->
+        <div>
+          <h3>Chapter 5 – Energetics</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topic:</strong> Partial content of 5.3 Exothermic and Endothermic Reactions (last paragraph, pp. 71–74).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (vi, vii, ix, x), SAQs (iv), CRQs (i, iii), DQs (i, iv), IQs (ii).</p>
+        </div>
+        <!-- Ch 6 -->
+        <div>
+          <h3>Chapter 6 – Equilibria</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topic:</strong> 6.3 Changing the Physical Conditions of a Chemical Reaction (pp. 86–89).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (iii, iv, vii, x), SAQs (ii, v), CRQs (iv, v), DQs (iii, v), IQs (i, ii).</p>
+        </div>
+        <!-- Ch 7 -->
+        <div>
+          <h3>Chapter 7 – Acid Base Chemistry</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topic:</strong> 7.5 Acid Rain and its Effects (p. 102).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (vii, x), SAQs (v), CRQs (ii), DQs (iv, v), IQs (i).</p>
+        </div>
+        <!-- Ch 8 -->
+        <div>
+          <h3>Chapter 8 – Periodic Table and Periodicity</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topic:</strong> 8.5 Metallic Character and Reactivity (pp. 114–115).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (viii, ix), SAQs (ix, x), CRQs (v), DQs (iv, vi), IQs (ii).</p>
+        </div>
+        <!-- Ch 9 -->
+        <div>
+          <h3>Chapter 9 – Group Properties and Elements</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topic:</strong> 9.5 Physical Properties of Metals and Non-Metals (pp. 124–125).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (viii, ix), SAQs (v), CRQs (iii, vi, vii), DQs (iii, vi), IQs (iii).</p>
+        </div>
+        <!-- Ch 10 -->
+        <div>
+          <h3>Chapter 10 – Environmental Chemistry</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 10.4 Global Warming (Greenhouse Effect) (pp. 136–139), 10.5 Strategies to Reduce Environmental Issues (pp. 139–141).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (i, iv, viii, ix), SAQs (ii, iii, vi, vii), CRQs (iii, iv, v), DQs (ii, iii, iv, v), IQs (i, ii, iii).</p>
+        </div>
+        <!-- Ch 11 -->
+        <div>
+          <h3>Chapter 11 – Hydrocarbons</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topic:</strong> 11.4 Important Reactions (pp. 151–153).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs (iii, vi, ix, x), SAQs (iii, viii, ix), CRQs (iv, v, vi), DQs (iii, v), IQs (i).</p>
+        </div>
+        <!-- Ch 12 & 13 -->
+        <div class="rounded-xl bg-red-50 border border-red-200 p-5">
+          <h3 class="!mt-0 text-red-950">Chapters 12 & 13 – Completely Deleted</h3>
+          <p class="text-sm text-red-900 mb-0">Chapter 12 (Empirical Data Collection and Analysis) and Chapter 13 (Laboratory and Practical Skills) are excluded in full from the 2027 examination.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TUITION AD -->
+    <TuitionAd subject="Chemistry" classLevel="Class 9" />
+
+    <!-- 8. URDU GUIDANCE -->
+    <section id="urdu-guidance" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        </span>
+        Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span>
+      </h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">نویں جماعت کیمسٹری کا پیپر پیٹرن</h3>
+        <div class="grid sm:grid-cols-2 gap-4 mb-6 text-sm">
+          <div class="bg-white p-4 rounded-lg border border-slate-200">
+            <span class="block text-slate-500 text-xs uppercase tracking-wide mb-1">پنجاب بورڈز · سالانہ امتحان 2027</span>
+            <span class="font-bold text-slate-900">کل نمبر: 60</span>
+          </div>
+          <div class="bg-white p-4 rounded-lg border border-slate-200">
+            <span class="block text-slate-500 text-xs uppercase tracking-wide mb-1">کل وقت</span>
+            <span class="font-bold text-slate-900">2 گھنٹے (MCQs: 15 منٹ، سبجیکٹو: 1 گھنٹہ 45 منٹ)</span>
+          </div>
+        </div>
+        <ul class="space-y-3 text-slate-700">
+          <li>• معروضی حصے میں 12 MCQs ہیں۔ ابواب 1 سے 10 میں سے ہر ایک سے ایک MCQ اور باب 11 سے دو MCQs آئیں گے۔</li>
+          <li>• مختصر سوالات (Q2, Q3, Q4) میں ہر سوال میں 8 میں سے 5 سوالات حل کرنے ہوں گے۔ ہر سوال 2 نمبروں کا ہے۔</li>
+          <li>• تفصیلی سوالات (Q5, Q6, Q7) میں سے کوئی سے 2 مکمل سوال حل کرنے ہوں گے۔ ہر سوال 9 نمبروں کا ہے (حصہ الف: 5 نمبر، حصہ ب: 4 نمبر)۔</li>
+          <li>• باب 12 (Empirical Data Collection) اور باب 13 (Laboratory Skills) مکمل طور پر خارج ہیں۔</li>
+          <li>• باقی ابواب (1 تا 11) میں سے صرف وہ مخصوص موضوعات اور مشقیں خارج ہیں جو ALP فہرست میں درج ہیں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RELATED SCHEMES -->
+    <div id="related-schemes">
+      <RelatedLinks
+        title="Other Class 9 Pairing Schemes"
+        links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))}
+      />
+    </div>
+
+    <!-- Source and accuracy -->
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 9 notification, No. PECTAA/C&C Unit/2026/1238, dated 6 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 9 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 9 Chemistry Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board Chemistry paper."
+  />
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

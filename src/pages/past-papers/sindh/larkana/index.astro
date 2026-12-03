@@ -1,0 +1,470 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const sscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Studies',
+  'General Science',
+  'General Mathematics',
+  'Civics',
+  'Economics',
+  'Geography',
+  'Islamic History',
+  'Islamic Studies',
+  'Arabic',
+  'Persian',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Home Economics',
+  'Health and Physical Education',
+  'Commercial Geography',
+  'Art and Model Drawing',
+  'Ethics'
+];
+
+const hsscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'Statistics',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Economics',
+  'Civics',
+  'Sociology',
+  'Psychology',
+  'Education',
+  'Geography',
+  'General History',
+  'Islamic History',
+  'Islamic Studies',
+  'Philosophy',
+  'Logic',
+  'Sindhi Elective',
+  'Arabic',
+  'Persian',
+  'English Literature',
+  'Urdu Literature',
+  'Fine Arts',
+  'Home Economics',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Health and Physical Education'
+];
+
+const board = {
+  pagePath: '/past-papers/sindh/larkana/',
+  shortName: 'BISE Larkana',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE Larkana Past Papers – Class 9, 10, 1st Year and 2nd Year',
+  schemaDescription:
+    'Browse BISE Larkana past papers for Class 9, 10, 1st Year (XI) and 2nd Year (XII) across Larkana, Kambar Shahdadkot, Shikarpur, Jacobabad, and Kashmore districts.',
+  classListName: 'BISE Larkana past papers by class',
+
+  seo: {
+    title: 'BISE Larkana Past Papers PDF | Class 9, 10, 1st & 2nd Year (BISELRK)',
+    description:
+      'Browse BISE Larkana past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Larkana, Kambar Shahdadkot, Shikarpur, Jacobabad & Kashmore (Kandhkot) exams.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Sindh', url: '/past-papers/sindh/' },
+    { name: 'Larkana Board', url: '/past-papers/sindh/larkana/' }
+  ],
+
+  hero: {
+    badge: 'BISE Larkana • Larkana Division',
+    h1Title: 'BISE Larkana Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Larkana Board previous examination papers for Matric (SSC Part I &amp; II) and Intermediate (HSC Part I &amp; II) candidates across all <strong>five districts of Larkana Division</strong>—Larkana, Kambar Shahdadkot, Shikarpur, Jacobabad, and Kashmore. Practise MCQs, short answers, and descriptive questions aligned with <strong>Sindh Textbook Board (STBB)</strong> curricula.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Sindhi, Accounting, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Jurisdiction', value: '5 Larkana Div. Districts' },
+    { label: 'Curriculum', value: 'STBB (Jamshoro)' },
+    { label: 'Established', value: '1995 (Shaikh Zayed HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 Sindhi', class: 10, subject: 'Sindhi' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '1st Year Accounting', class: 11, subject: 'Principles of Accounting' }
+  ],
+
+  intro: {
+    eyebrow: 'Northwestern Sindh Study Resources',
+    heading: 'BISE Larkana Past Papers by Class & Subject',
+    summary:
+      'Established in 1995 and headquartered near Shaikh Zayed Colony, Larkana, BISE Larkana conducts both Matric (SSC) and Intermediate (HSC) examinations across 21 talukas of Larkana Division under the Sindh Textbook Board (STBB) syllabus. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: '5 Larkana Division districts covered',
+        description:
+          'Covers candidates across Larkana, Kambar Shahdadkot, Shikarpur, Jacobabad, and Kashmore (Kandhkot) across all 21 talukas.'
+      },
+      {
+        title: 'Both SSC & HSC under one board',
+        description:
+          'Conducts Class 9, Class 10, 1st Year (XI), and 2nd Year (XII) exams across Science, General, Pre-Medical, Pre-Engineering, Commerce, and Humanities.'
+      },
+      {
+        title: 'STBB Jamshoro & multi-medium aligned',
+        description:
+          'Supports Sindhi, English, and Urdu medium examinations based directly on Sindh Textbook Board (Jamshoro) books.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9 (IX)',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 Larkana Board Past Papers',
+      description:
+        'Browse 9th class BISE Larkana past papers for SSC Part I. Practise Science Group and General Group MCQs, short answers, and descriptive questions based on Sindh Textbook Board (STBB) books.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Islamiyat'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE Larkana.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10 (X)',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 Larkana Board Past Papers',
+      description:
+        'Explore 10th class Larkana Board past papers for SSC Part II, covering Science and General Group theory papers alongside practical exam preparation.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Pakistan Studies'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE Larkana.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: '1st Year (XI)',
+      alternate: 'Class 11',
+      level: 'HSC Part I',
+      heading: '1st Year (Class 11) Larkana Board Past Papers',
+      description:
+        'Browse 1st Year BISE Larkana past papers for HSC Part I across Pre-Medical, Pre-Engineering, Science General (Computer Science), Commerce, and Humanities.',
+      compulsory: ['English', 'Urdu', 'Islamiyat'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE Larkana.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: '2nd Year (XII)',
+      alternate: 'Class 12',
+      level: 'HSC Part II',
+      heading: '2nd Year (Class 12) Larkana Board Past Papers',
+      description:
+        'Find 2nd Year Larkana Board past papers for HSC Part II. Open your subject archive to practise objective MCQs, numericals, accounting problems, and essays.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE Larkana.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Northwestern Sindh Jurisdiction',
+    heading: 'About BISE Larkana',
+    paragraphsHtml: [
+      'Established in <strong>1995</strong> following the bifurcation of BISE Sukkur and BISE Hyderabad, the Board of Intermediate and Secondary Education (BISE) Larkana manages Matric (SSC) and Intermediate (HSC) education across northwestern Sindh.',
+      'Headquartered near <strong>Shaikh Zayed Colony (Sachal Colony), Larkana</strong>, BISE Larkana serves all <strong>five districts of Larkana Division</strong>: <strong>Larkana, Kambar Shahdadkot, Shikarpur, Jacobabad, and Kashmore</strong>—covering 21 talukas stretching from Dokri and Kambar to Kandhkot and Thul.',
+      'Through <strong>biselrk.edu.pk</strong>, <strong>portal.biselrk.edu.pk</strong>, and <strong>result.biselrk.edu.pk</strong>, BISE Larkana provides digital enrollment, seat-number slips, annual and supplementary date sheets, and official result lookups.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, Larkana' },
+      { label: 'Established', value: '1995' },
+      { label: 'Headquarters', value: 'Near Shaikh Zayed Colony, Sachal Colony, Larkana' },
+      { label: 'Helpline & SMS', value: '074-9410523 • SMS: 8583' },
+      { label: 'Official website', value: 'biselrk.edu.pk' }
+    ],
+    table: {
+      title: 'Districts & Talukas Covered Under BISE Larkana',
+      subtitle: 'All five districts cover both Matric (SSC 9th–10th) and Intermediate (HSC 11th–12th) examinations.',
+      badge: '5 Districts • 21 Talukas',
+      columns: {
+        col1: 'District',
+        col2: 'Talukas & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Larkana',
+          badge: 'HQ',
+          area: 'Larkana, Ratodero, Dokri, Bakrani',
+          note: 'Board HQ near Shaikh Zayed Colony; covers all four Larkana talukas across SSC & HSC.'
+        },
+        {
+          name: 'Kambar Shahdadkot',
+          badge: null,
+          area: 'Kambar (Qambar), Shahdadkot, Warah, Mirokhan, Nasirabad, Qubo Saeed Khan, Sujawal Junejo',
+          note: 'Full SSC & HSC affiliation across all seven talukas of Kambar Shahdadkot.'
+        },
+        {
+          name: 'Shikarpur',
+          badge: null,
+          area: 'Shikarpur, Garhi Yasin, Khanpur, Lakhi (Lakhi Ghulam Shah)',
+          note: 'Full SSC & HSC affiliation across all four Shikarpur talukas (separated from BISE Sukkur in 1995).'
+        },
+        {
+          name: 'Jacobabad',
+          badge: null,
+          area: 'Jacobabad, Garhi Khairo, Thul',
+          note: 'Full SSC & HSC affiliation across all three Jacobabad talukas up to the Sindh–Balochistan border.'
+        },
+        {
+          name: 'Kashmore',
+          badge: null,
+          area: 'Kandhkot, Kashmore, Tangwani',
+          note: 'Full SSC & HSC affiliation across all three talukas of Kashmore-Kandhkot District.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Northern Sindh & Balochistan Border Clarification',
+    title: 'BISE Larkana vs. BISE Sukkur, BISE Hyderabad (Dadu) & BISE Quetta',
+    body: 'Students in Shikarpur, Jacobabad, Kambar Shahdadkot, and Kashmore examine under BISE Larkana—not BISE Sukkur (which covers Sukkur, Khairpur, and Ghotki). Neighbouring Dadu District (including Mehar/K.N. Shah) primarily examines under BISE Hyderabad, while border towns inside Balochistan (Jaffarabad, Naseerabad, Sohbatpur) fall under BISE Quetta.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & STBB Curriculum',
+    heading: 'BISE Larkana Paper Structure, Passing Marks & Practicals',
+    subtitle:
+      'Understand how Section A/B/C splits, STBB textbooks, and practical assessments work in BISE Larkana exams.',
+    cards: [
+      {
+        title: 'Section A (MCQs), Section B (Short) & Section C (Descriptive)',
+        description:
+          'BISE Larkana theory papers combine Section A (Objective Multiple Choice Questions), Section B (Short-Answer Questions and numericals), and Section C (Detailed/Descriptive Questions) aligned with Sindh Universities & Boards guidelines.'
+      },
+      {
+        title: 'Sindh Textbook Board (STBB Jamshoro) Alignment',
+        description:
+          'Questions and Science/Computer practicals in Sindhi, English, and Urdu mediums are drawn directly from Sindh Textbook Board (STBB) Jamshoro textbooks.'
+      },
+      {
+        title: 'Science, Pre-Medical, Pre-Engineering, Commerce & Arts',
+        description:
+          'BISE Larkana conducts Matric (Science & General Groups) alongside Intermediate (Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities) across annual and supplementary sessions.'
+      },
+      {
+        title: 'Practical & Viva Assessments',
+        description:
+          'Physics, Chemistry, Biology, and Computer Studies/Computer Science include separate practical exams following theory papers, requiring certified STBB practical journals and viva preparation.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use Larkana Board Past Papers Effectively',
+    intro:
+      'Combine BISE Larkana past 5–10 year papers with Sindh Textbook Board (Jamshoro) textbooks to build speed on MCQs and precision on short and descriptive answers.',
+    steps: [
+      {
+        title: 'Practise Section A MCQs directly from STBB textbooks',
+        text: 'BISE Larkana objective MCQs test definitions, formulas, dates, and chapter-end exercises from Sindh Textbook Board books—read every chapter thoroughly before testing yourself.'
+      },
+      {
+        title: 'Drill Section B short answers & numericals',
+        text: 'In Physics, Chemistry, Biology, Mathematics, and Principles of Accounting, practise concise short answers, balanced equations, and step-wise numericals under timed conditions.'
+      },
+      {
+        title: 'Give equal attention to Sindhi, Urdu, Islamiyat & Pakistan Studies',
+        text: 'Consistent high scores in compulsory papers—especially Sindhi (Salees/Normal), Urdu, and English—lift your total aggregate into the A and A-1 brackets.'
+      },
+      {
+        title: 'Prepare Science & Computer practical journals early',
+        text: 'Review practical procedures, circuit/microscope diagrams, titrations, and viva questions ahead of the post-theory practical schedule.'
+      },
+      {
+        title: 'Use Sukkur or Hyderabad papers only as extra practice',
+        text: 'Other Sindh boards share STBB curricula and make helpful supplementary drills, but always prioritise BISE Larkana’s own past papers first.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Using Balochistan (Quetta) or Punjab past papers',
+        text: 'Even though Jacobabad and Kashmore border Balochistan and Punjab, BISE Larkana follows Sindh Textbook Board (STBB) curricula—always use BISE Larkana and Sindh board papers.'
+      },
+      {
+        title: 'Confusing Shikarpur or Jacobabad with BISE Sukkur',
+        text: 'Shikarpur, Jacobabad, Kambar Shahdadkot, and Kashmore all examine under BISE Larkana, not BISE Sukkur.'
+      },
+      {
+        title: 'Ignoring Sindhi compulsory preparation',
+        text: 'Many Science and Pre-Medical students lose easy aggregate marks by leaving Sindhi, Islamiyat, or Pakistan Studies until the last day.'
+      },
+      {
+        title: 'Relying on typo-filled solved guides without textbook checks',
+        text: 'Verify numerical calculations, chemical equations, and MCQ keys in commercial five-year books directly against your official STBB textbook.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE Larkana Official Website & Result Portals',
+    intro:
+      'Consult BISE Larkana’s official portals for verified date sheets, seat-number slips, Gazette PDF results, online registration, and board notifications.',
+    links: [
+      {
+        title: 'BISE Larkana Official Website',
+        description: 'Official portal for SSC & HSC announcements, date sheets, downloads, and board news.',
+        url: 'https://biselrk.edu.pk/'
+      },
+      {
+        title: 'BISE Larkana Result & Student Portal',
+        description: 'Official seat-number result lookup and online institute/student registration services.',
+        url: 'https://result.biselrk.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Sindh Board Past Papers',
+    subtitle: 'Browse neighbouring Sindh BISE directories including Sukkur, Hyderabad, Shaheed Benazirabad, and Karachi.',
+    links: [
+      {
+        title: 'All Sindh Boards',
+        desc: 'Browse past papers across all secondary and intermediate boards in Sindh.',
+        url: '/past-papers/sindh/'
+      },
+      {
+        title: 'Sukkur Board Past Papers',
+        desc: 'Explore neighbouring BISE Sukkur papers for Sukkur, Khairpur & Ghotki.',
+        url: '/past-papers/sindh/sukkur/'
+      },
+      {
+        title: 'Hyderabad Board Past Papers',
+        desc: 'Browse BISE Hyderabad Matric and Intermediate subject archives.',
+        url: '/past-papers/sindh/hyderabad/'
+      },
+      {
+        title: 'BSEK Karachi (9th & 10th)',
+        desc: 'Explore Karachi Matric Science and General Group past papers.',
+        url: '/past-papers/sindh/bsek/'
+      },
+      {
+        title: 'BIEK Karachi (11th & 12th)',
+        desc: 'Explore Karachi Intermediate Science, Commerce & Humanities papers.',
+        url: '/past-papers/sindh/biek/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE Larkana. Examination schedules, paper patterns, passing rules, and result procedures may change. Always verify critical information on biselrk.edu.pk.',
+
+  faqs: {
+    title: 'Larkana Board Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BISE Larkana’s 5 districts, Matric & Intermediate classes, STBB syllabus, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BISE Larkana?',
+        a: 'BISE Larkana covers all five districts of Larkana Division: Larkana, Kambar Shahdadkot, Shikarpur, Jacobabad, and Kashmore (Kandhkot)—spanning 21 talukas.'
+      },
+      {
+        q: 'Do Shikarpur, Jacobabad, and Kashmore fall under BISE Larkana?',
+        a: 'Yes. Shikarpur, Jacobabad, Kambar Shahdadkot, and Kashmore-Kandhkot all examine directly under BISE Larkana for both Matric (SSC) and Intermediate (HSC).'
+      },
+      {
+        q: 'Does BISE Larkana conduct both Matric (9th–10th) and Intermediate (11th–12th)?',
+        a: 'Yes. BISE Larkana conducts all four classes: SSC Part I (9th), SSC Part II (10th), HSC Part I (11th / 1st Year), and HSC Part II (12th / 2nd Year).'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE Larkana past papers?',
+        a: 'Select Class 9 (IX) or Class 10 (X) from the directory on this page and open your subject archive. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year (XI) and 2nd Year (XII) Larkana Board past papers available?',
+        a: 'Yes. Open 1st Year (XI) or 2nd Year (XII) to browse compulsory papers and Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities electives.'
+      },
+      {
+        q: 'When was BISE Larkana established and where is its office?',
+        a: 'BISE Larkana was established in 1995 (separated from BISE Sukkur and BISE Hyderabad). Its headquarters is located near Shaikh Zayed Colony (Sachal Colony), Larkana.'
+      },
+      {
+        q: 'How can I check official BISE Larkana results, seat-number slips, and date sheets?',
+        a: 'Visit BISE Larkana\'s official website at biselrk.edu.pk or result.biselrk.edu.pk (plus portal.biselrk.edu.pk). Candidates can also check SMS alerts (historically 8583—verify the active code on your seat-number slip) or call 074-9410523.'
+      },
+      {
+        q: 'Which textbooks does BISE Larkana follow?',
+        a: 'BISE Larkana follows textbooks published by the Sindh Textbook Board (STBB), Jamshoro, across Sindhi, English, and Urdu mediums.'
+      },
+      {
+        q: 'Can I use Sukkur or Hyderabad Board past papers for BISE Larkana practice?',
+        a: 'Yes, as supplementary practice since Sindh boards share Sindh Textbook Board curricula—just prioritise BISE Larkana\'s own past papers first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE Larkana?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Larkana. Always verify official admissions, date sheets, and results on biselrk.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Sindh Board Past Papers',
+    description: 'Browse previous examination papers for other Sindh boards or the full Pakistan board directory.',
+    primaryText: 'Explore Sindh Boards',
+    primaryPath: 'past-papers/sindh/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://biselrk.edu.pk/#organization',
+    name: 'Board of Intermediate and Secondary Education, Larkana',
+    alternateName: ['BISE Larkana', 'BISELRK'],
+    foundingDate: '1995',
+    telephone: '+92-74-9410523',
+    url: 'https://biselrk.edu.pk/',
+    sameAs: ['https://biselrk.edu.pk/', 'https://result.biselrk.edu.pk/', 'https://portal.biselrk.edu.pk/'],
+    streetAddress: 'Near Shaikh Zayed Colony, Sachal Colony',
+    locality: 'Larkana',
+    region: 'Sindh'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

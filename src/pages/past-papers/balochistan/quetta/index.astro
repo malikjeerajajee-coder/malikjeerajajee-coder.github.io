@@ -1,0 +1,492 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const matricSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Balochi',
+  'Brahui',
+  'Pashto',
+  'Civics',
+  'Education',
+  'Economics',
+  'Geography',
+  'Arabic',
+  'Persian',
+  'Islamic History',
+  'Home Economics',
+  'Health and Physical Education',
+  'Food and Nutrition',
+  'Agriculture',
+  'English Literature',
+  'Urdu Literature',
+  'Art and Model Drawing'
+];
+
+const intermediateSubjects = [
+  'Biology',
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Statistics',
+  'Economics',
+  'Computer Science',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Balochi',
+  'Brahui',
+  'Pashto',
+  'Geography',
+  'General History',
+  'Islamic History',
+  'Islamic Studies',
+  'Civics',
+  'Education',
+  'Psychology',
+  'Sociology',
+  'Philosophy',
+  'Logic',
+  'Library Science',
+  'Arabic',
+  'Persian',
+  'English Literature',
+  'Urdu Advance',
+  'Fine Arts',
+  'Health and Physical Education',
+  'Home Economics'
+];
+
+const board = {
+  pagePath: '/past-papers/balochistan/quetta/',
+  shortName: 'BBISE Quetta',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BBISE Quetta (Balochistan Board) Past Papers – Class 9, 10, 1st Year & 2nd Year',
+  schemaDescription:
+    'Browse Balochistan Board (BBISE Quetta) past papers for Class 9, 10, 1st Year and 2nd Year across all divisions and districts of Balochistan.',
+  classListName: 'BBISE Quetta Balochistan Board past papers by class',
+
+  seo: {
+    title: 'BBISE Quetta Past Papers PDF | Class 9, 10, 1st & 2nd Year (Balochistan Board)',
+    description:
+      'Browse Balochistan Board (BBISE Quetta) past papers for 9th, 10th, 1st Year & 2nd Year across Quetta, Turbat, Khuzdar, Zhob, Sibi, Naseerabad & Loralai.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Balochistan', url: '/past-papers/balochistan/' },
+    { name: 'BBISE Quetta', url: '/past-papers/balochistan/quetta/' }
+  ],
+
+  hero: {
+    badge: 'BBISE Quetta • All Balochistan',
+    h1Title: 'BBISE Quetta Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year (Balochistan)',
+    leadHtml:
+      'Access Balochistan Board of Intermediate and Secondary Education (BBISE Quetta) previous examination papers for <strong>Matric (SSC) and Intermediate (HSSC)</strong> students across <strong>all divisions and districts of Balochistan</strong>. Practise MCQs, short answers, and descriptive questions aligned with <strong>Balochistan Textbook Board (BTBB)</strong> books across Winter and Summer Zones.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Balochi, Brahui, Biology) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Jurisdiction', value: 'Province-Wide (8 Divisions)' },
+    { label: 'Curriculum', value: 'BTBB Quetta (Winter & Summer Zones)' },
+    { label: 'Established', value: '1976 (Samungli Road HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 English', class: 10, subject: 'English' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '12th Class Pakistan Studies', class: 12, subject: 'Pakistan Studies' }
+  ],
+
+  intro: {
+    eyebrow: 'Balochistan Provincial Study Resources',
+    heading: 'BBISE Quetta Past Papers by Class & Subject',
+    summary:
+      'Established in 1976 and headquartered on Samungli Road, Quetta, BBISE Quetta is Balochistan’s sole provincial examination board for Matric (SSC) and Intermediate (HSSC) education. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'Province-wide 8-division reach',
+        description:
+          'Covers every provincial district from Quetta, Pishin, Chaman, and Zhob to Khuzdar, Kalat, Turbat, Gwadar, Sibi, and Naseerabad.'
+      },
+      {
+        title: 'Winter Zone & Summer Zone alignment',
+        description:
+          'Supports students appearing in both Balochistan’s Cold (Winter) Zone and Hot (Summer) Zone examination calendars.'
+      },
+      {
+        title: 'BTBB & regional languages included',
+        description:
+          'Includes Balochi, Brahui, and Pashto electives alongside Science, Computer Science, Commerce (ICom), and Humanities subjects.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 Balochistan Board (BBISE Quetta) Past Papers',
+      description:
+        'Browse 9th class BBISE Quetta past papers for SSC Part I. Practise Science and General Group MCQs, short answers, and long questions based on Balochistan Textbook Board (BTBB) books.',
+      compulsory: ['Urdu', 'English', 'Islamiyat', 'Translation of the Holy Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and regional languages (Balochi, Brahui, Pashto) under BBISE Quetta.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 Balochistan Board (BBISE Quetta) Past Papers',
+      description:
+        'Explore 10th class Balochistan Board past papers for SSC Part II across Annual and Supplementary sessions, including Science practical prep.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and regional languages (Balochi, Brahui, Pashto) under BBISE Quetta.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: '1st Year (XI)',
+      alternate: 'Class 11',
+      level: 'HSSC Part I',
+      heading: '1st Year (Class 11) Balochistan Board Past Papers',
+      description:
+        'Browse 1st Year BBISE Quetta past papers for HSSC Part I across FSc Pre-Medical, Pre-Engineering, Computer Science (ICS), ICom, and Humanities.',
+      compulsory: ['Urdu', 'English', 'Islamic Education', 'Translation of the Holy Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BBISE Quetta.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: '2nd Year (XII)',
+      alternate: 'Class 12',
+      level: 'HSSC Part II',
+      heading: '2nd Year (Class 12) Balochistan Board Past Papers',
+      description:
+        'Find 2nd Year Balochistan Board past papers for HSSC Part II. Open your subject archive to practise objective MCQs, numericals, and descriptive questions.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BBISE Quetta.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Province-Wide Jurisdiction',
+    heading: 'About BBISE Quetta (Balochistan Board)',
+    paragraphsHtml: [
+      'Established in <strong>1976</strong> under the Balochistan Board of Intermediate and Secondary Education Ordinance, <strong>BBISE Quetta</strong> is the single provincial examining authority for Matric (SSC) and Intermediate (HSSC) education across the entire province of Balochistan.',
+      'Headquartered on <strong>Samungli Road, Quetta (87300)</strong>, the board serves regular and private candidates across all <strong>eight administrative divisions</strong> of Balochistan—Quetta, Kalat, Makran, Naseerabad, Sibi, Zhob, Loralai, and Rakhshan—spanning coastal Makran, central Kalat highlands, the Kachhi plains, and northern Pashtun/Zhob districts.',
+      'Because Balochistan spans severe mountain winters and hot southern plains, BBISE Quetta runs separate <strong>Cold (Winter) Zone</strong> and <strong>Hot (Summer) Zone</strong> examination calendars and publishes model papers, e-slips, and Gazette results on <strong>bbiseqta.edu.pk</strong> and <strong>portal.bbiseqta.edu.pk</strong>.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Balochistan Board of Intermediate and Secondary Education, Quetta' },
+      { label: 'Established', value: '1976' },
+      { label: 'Headquarters', value: 'Samungli Road, Quetta (87300)' },
+      { label: 'Helpline', value: '081-9202016 / 081-9201465' },
+      { label: 'Official website', value: 'bbiseqta.edu.pk' }
+    ],
+    table: {
+      title: 'Balochistan Divisions & Districts Covered Under BBISE Quetta',
+      subtitle: 'BBISE Quetta serves every provincial division across both SSC (9th–10th) and HSSC (11th–12th) levels.',
+      badge: '8 Divisions • Province-Wide',
+      columns: {
+        col1: 'Division',
+        col2: 'Districts Covered',
+        col3: 'Zone & Board Notes'
+      },
+      rows: [
+        {
+          name: 'Quetta Division',
+          badge: 'HQ',
+          area: 'Quetta, Pishin, Killa Abdullah, Chaman, Karezat',
+          note: 'Board HQ on Samungli Road, Quetta; primarily Winter/Cold Zone schedule (excludes FBISE-affiliated Quetta Cantt schools).'
+        },
+        {
+          name: 'Kalat Division',
+          badge: null,
+          area: 'Kalat, Mastung, Khuzdar, Lasbela, Hub, Awaran, Surab',
+          note: 'Spans Cold Zone highlands (Kalat, Mastung) and Summer Zone coastal/southern districts (Lasbela, Hub, Awaran).'
+        },
+        {
+          name: 'Makran Division',
+          badge: null,
+          area: 'Kech (Turbat), Gwadar, Panjgur',
+          note: 'Full SSC & HSSC affiliation across coastal and central Makran.'
+        },
+        {
+          name: 'Naseerabad Division',
+          badge: null,
+          area: 'Naseerabad, Jaffarabad, Sohbatpur, Jhal Magsi, Kachhi (Bolan), Usta Muhammad',
+          note: 'Full SSC & HSSC affiliation across eastern irrigated plains.'
+        },
+        {
+          name: 'Sibi Division',
+          badge: null,
+          area: 'Sibi, Ziarat, Harnai, Kohlu, Dera Bugti',
+          note: 'Spans Summer Zone plains (Sibi, Dera Bugti) and Cold Zone hill stations (Ziarat, Harnai).'
+        },
+        {
+          name: 'Zhob Division',
+          badge: null,
+          area: 'Zhob, Sherani, Killa Saifullah',
+          note: 'Full SSC & HSSC affiliation across northern Balochistan districts.'
+        },
+        {
+          name: 'Loralai Division',
+          badge: null,
+          area: 'Loralai, Barkhan, Duki, Musakhel',
+          note: 'Full SSC & HSSC affiliation across northeastern Balochistan districts.'
+        },
+        {
+          name: 'Rakhshan Division',
+          badge: null,
+          area: 'Nushki, Chagai (Dalbandin), Kharan, Washuk',
+          note: 'Full SSC & HSSC affiliation across western Balochistan.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Cantonment & Cadet College Note',
+    title: 'BBISE Quetta vs. Federal Board (FBISE) in Balochistan',
+    body: 'While BBISE Quetta covers all provincial government and private schools across Balochistan, several cantonment, garrison, and federal-sector institutions (such as schools in Quetta Cantt, Military College Sui, or FGEI/APS campuses) affiliate with FBISE Islamabad instead. Always confirm BBISE Quetta vs. FBISE on your roll number slip.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & BTBB Curriculum',
+    heading: 'BBISE Quetta Paper Structure, Zones & Practicals',
+    subtitle:
+      'Understand how Section A/B/C splits, Cold vs. Hot Zone schedules, and BTBB textbooks work in Balochistan Board exams.',
+    cards: [
+      {
+        title: 'Section A (MCQs), Section B (Short) & Section C (Long)',
+        description:
+          'BBISE Quetta theory papers divide into Objective Section A (Multiple Choice Questions) and Subjective Sections B & C (short conceptual answers, numericals, and detailed descriptive questions).'
+      },
+      {
+        title: 'Cold (Winter) vs. Hot (Summer) Zone Schedules',
+        description:
+          'High-altitude Cold Zone districts (like Quetta, Ziarat, Kalat, and Zhob) hold annual exams earlier in spring under a winter academic calendar, whereas Hot Zone districts (Turbat, Gwadar, Hub, Sibi, Naseerabad) follow the summer calendar.'
+      },
+      {
+        title: 'Balochistan Textbook Board (BTBB) Alignment',
+        description:
+          'Questions and Science/Computer practicals are drawn from Balochistan Textbook Board (Quetta) curricula, including regional language electives in Balochi, Brahui, and Pashto.'
+      },
+      {
+        title: 'Annual & Supplementary Sessions + Practicals',
+        description:
+          'Science and Computer Science candidates complete separate practical assessments after theory papers, with supplementary sessions conducted annually for reappear and improvement candidates.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use Balochistan Board (BBISE Quetta) Past Papers Effectively',
+    intro:
+      'Combine BBISE Quetta past papers and official model papers with Balochistan Textbook Board (BTBB) books to sharpen MCQ speed and structured written answers.',
+    steps: [
+      {
+        title: 'Check BBISE Quetta vs. FBISE affiliation first',
+        text: 'Students in Quetta Cantt or garrison/cadet schools should verify their roll number slip so they prepare from BBISE Quetta (BTBB) papers rather than FBISE SLO papers.'
+      },
+      {
+        title: 'Target Objective Section A from BTBB textbook lines',
+        text: 'Read every chapter summary, formula, definition, and exercise MCQ in your Balochistan Textbook Board book before timing yourself on past Section A papers.'
+      },
+      {
+        title: 'Structure Section B & C answers clearly',
+        text: 'Use neat headings, labelled Science diagrams, balanced chemical equations, and step-by-step Physics/Mathematics numericals with proper SI units.'
+      },
+      {
+        title: 'Prepare Urdu, English, Islamiyat & Pakistan Studies consistently',
+        text: 'High marks in compulsory subjects—plus Balochi, Brahui, or Pashto electives where chosen—make a major difference in final division percentages.'
+      },
+      {
+        title: 'Simulate full papers before Winter or Summer finals',
+        text: 'Solve complete past annual and supplementary papers under exam-room timing two to three weeks before your zone’s exam date sheet.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Using Punjab (PCTB) or Sindh (STBB) papers blindly',
+        text: 'BBISE Quetta follows Balochistan Textbook Board (BTBB) editions—always prioritise BBISE Quetta’s own model papers and past papers over other provinces.'
+      },
+      {
+        title: 'Mixing up Winter Zone and Summer Zone dates',
+        text: 'Check your exact district zone when following BBISE Quetta date sheets, admission deadlines, and roll number slip announcements.'
+      },
+      {
+        title: 'Leaving Science practicals until the last minute',
+        text: 'Complete your Physics, Chemistry, Biology, or Computer Science practical journal cleanly ahead of theory exams so you only need quick viva revision later.'
+      },
+      {
+        title: 'Relying on unverified solved guess papers',
+        text: 'Commercial solved guides frequently carry printing errors—double-check numerical answers and MCQ keys directly in your BTBB textbook.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BBISE Quetta Official Website & Student Portals',
+    intro:
+      'Consult BBISE Quetta’s official portals for verified date sheets, model papers, roll number slips, Gazette PDFs, and online result lookups.',
+    links: [
+      {
+        title: 'BBISE Quetta Official Website',
+        description: 'Official portal for Matric & Inter results, Gazette PDFs, model papers, date sheets, and notifications.',
+        url: 'https://bbiseqta.edu.pk/'
+      },
+      {
+        title: 'BBISE Quetta Online Student & Institute Portal',
+        description: 'Official online registration, admit slips, challans, and verification portal.',
+        url: 'https://portal.bbiseqta.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Regional & National Past Papers',
+    subtitle: 'Browse neighbouring provincial board directories and national past paper hubs across Pakistan.',
+    links: [
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Browse past paper directories across every provincial and federal board.',
+        url: '/past-papers/'
+      },
+      {
+        title: 'Federal Board (FBISE)',
+        desc: 'Check FBISE archives for Quetta Cantt, cadet colleges & federal schools.',
+        url: '/past-papers/federal/fbise/'
+      },
+      {
+        title: 'Larkana Board Past Papers',
+        desc: 'Neighbouring Upper Sindh BISE archives (Jacobabad / Kashmore border).',
+        url: '/past-papers/sindh/larkana/'
+      },
+      {
+        title: 'BSEK Karachi (9th & 10th)',
+        desc: 'Neighbouring coastal Karachi Matric board archives (Hub / Lasbela border).',
+        url: '/past-papers/sindh/bsek/'
+      },
+      {
+        title: 'D.G. Khan Board Past Papers',
+        desc: 'Neighbouring Punjab BISE archives (Barkhan / Musakhel border).',
+        url: '/past-papers/punjab/dg-khan/'
+      },
+      {
+        title: 'D.I. Khan Board Past Papers',
+        desc: 'Neighbouring KPK BISE archives (Zhob / Sherani border).',
+        url: '/past-papers/kpk/di-khan/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BBISE Quetta (Balochistan Board). Examination schedules, Winter/Summer Zone dates, syllabus updates, and result procedures may change. Always verify critical information on bbiseqta.edu.pk.',
+
+  faqs: {
+    title: 'Balochistan Board (BBISE Quetta) Past Papers – FAQs',
+    subtitle:
+      'Answers about BBISE Quetta’s province-wide jurisdiction, Winter vs. Summer Zones, FBISE differences, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BBISE Quetta (Balochistan Board)?',
+        a: 'BBISE Quetta is Balochistan\'s sole provincial board and covers all 8 divisions and 36 districts of Balochistan—including Quetta, Pishin, Chaman, Kalat, Mastung, Khuzdar, Lasbela, Hub, Turbat (Kech), Gwadar, Panjgur, Sibi, Ziarat, Zhob, Loralai, Nushki, Chagai, Naseerabad, and Jaffarabad.'
+      },
+      {
+        q: 'Does BBISE Quetta conduct both Matric (9th–10th) and Intermediate (11th–12th)?',
+        a: 'Yes. BBISE Quetta conducts all four classes: SSC Part I (9th), SSC Part II (10th), HSSC Part I (11th / 1st Year), and HSSC Part II (12th / 2nd Year).'
+      },
+      {
+        q: 'What are Cold (Winter) Zone and Hot (Summer) Zone exams in Balochistan?',
+        a: 'Due to climate differences across Balochistan, BBISE Quetta schedules annual exams earlier in Cold/Winter Zone districts (such as Quetta, Ziarat, Kalat, and Zhob) and on a summer calendar in Hot/Summer Zone districts (such as Turbat, Gwadar, Hub, Sibi, and Naseerabad).'
+      },
+      {
+        q: 'Where can I find 9th and 10th class Balochistan Board past papers?',
+        a: 'Select Class 9 or Class 10 from the directory on this page and open your subject archive. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year and 2nd Year BBISE Quetta past papers available?',
+        a: 'Yes. Open 1st Year (XI) or 2nd Year (XII) to browse compulsory papers and FSc Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities electives (including Balochi, Brahui, and Pashto).'
+      },
+      {
+        q: 'When was BBISE Quetta established and where is its office?',
+        a: 'BBISE Quetta was established in 1976 under the Balochistan Board of Intermediate and Secondary Education Ordinance. Its headquarters is located on Samungli Road, Quetta (87300).'
+      },
+      {
+        q: 'What is the difference between BBISE Quetta and FBISE in Quetta Cantt?',
+        a: 'BBISE Quetta is the provincial Balochistan board following Balochistan Textbook Board (BTBB) books, whereas cantonment, garrison, and certain cadet institutions in Quetta Cantt or Sui affiliate with FBISE Islamabad. Always check your roll number slip.'
+      },
+      {
+        q: 'How can I check official BBISE Quetta results, date sheets, and model papers?',
+        a: 'Visit BBISE Quetta\'s official website at bbiseqta.edu.pk or portal.bbiseqta.edu.pk for roll-number searches, Gazette PDFs, date sheets, and model papers, or contact the board at 081-9202016 / 9201465.'
+      },
+      {
+        q: 'Which textbooks does BBISE Quetta follow?',
+        a: 'BBISE Quetta follows curricula and textbooks published by the Balochistan Textbook Board (BTBB), Quetta.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BBISE Quetta?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BBISE Quetta. Always verify official admissions, date sheets, and results on bbiseqta.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Pakistan Board Past Papers',
+    description: 'Browse previous examination papers across other provincial boards or return to the national past papers hub.',
+    primaryText: 'All Pakistan Boards',
+    primaryPath: 'past-papers/',
+    secondaryText: 'Federal Board (FBISE)',
+    secondaryPath: 'past-papers/federal/fbise/'
+  },
+
+  organization: {
+    id: 'https://bbiseqta.edu.pk/#organization',
+    name: 'Balochistan Board of Intermediate and Secondary Education, Quetta',
+    alternateName: ['BBISE Quetta', 'BISE Quetta', 'Balochistan Board'],
+    foundingDate: '1976',
+    telephone: '+92-81-9202016',
+    url: 'https://bbiseqta.edu.pk/',
+    sameAs: ['https://bbiseqta.edu.pk/', 'https://portal.bbiseqta.edu.pk/'],
+    streetAddress: 'Samungli Road',
+    locality: 'Quetta',
+    region: 'Balochistan'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

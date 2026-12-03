@@ -1,0 +1,854 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/past-papers/`;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const localUrl = (path) => `${base}${path.replace(/^\/+/, '')}`;
+
+const regions = [
+  {
+    name: 'Punjab',
+    description: 'Browse the nine Boards of Intermediate and Secondary Education serving Punjab.',
+    boards: [
+      { name: 'Lahore Board', short: 'BISE Lahore', slug: 'punjab/lahore' },
+      { name: 'Gujranwala Board', short: 'BISE Gujranwala', slug: 'punjab/gujranwala' },
+      { name: 'Rawalpindi Board', short: 'BISE Rawalpindi', slug: 'punjab/rawalpindi' },
+      { name: 'Faisalabad Board', short: 'BISE Faisalabad', slug: 'punjab/faisalabad' },
+      { name: 'Multan Board', short: 'BISE Multan', slug: 'punjab/multan' },
+      { name: 'Sargodha Board', short: 'BISE Sargodha', slug: 'punjab/sargodha' },
+      { name: 'Bahawalpur Board', short: 'BISE Bahawalpur', slug: 'punjab/bahawalpur' },
+      { name: 'Dera Ghazi Khan Board', short: 'BISE D.G. Khan', slug: 'punjab/dg-khan' },
+      { name: 'Sahiwal Board', short: 'BISE Sahiwal', slug: 'punjab/sahiwal' },
+    ],
+  },
+  {
+    name: 'Khyber Pakhtunkhwa',
+    description: 'Find the regional examination boards serving students across Khyber Pakhtunkhwa.',
+    boards: [
+      { name: 'Peshawar Board', short: 'BISE Peshawar', slug: 'kpk/peshawar' },
+      { name: 'Mardan Board', short: 'BISE Mardan', slug: 'kpk/mardan' },
+      { name: 'Abbottabad Board', short: 'BISE Abbottabad', slug: 'kpk/abbottabad' },
+      { name: 'Swat Board', short: 'BISE Swat', slug: 'kpk/swat' },
+      { name: 'Malakand Board', short: 'BISE Malakand', slug: 'kpk/malakand' },
+      { name: 'Kohat Board', short: 'BISE Kohat', slug: 'kpk/kohat' },
+      { name: 'Bannu Board', short: 'BISE Bannu', slug: 'kpk/bannu' },
+      { name: 'Dera Ismail Khan Board', short: 'BISE D.I. Khan', slug: 'kpk/dera-ismail-khan' },
+    ],
+  },
+  {
+    name: 'Sindh',
+    description: 'Select the relevant secondary or intermediate examination authority in Sindh.',
+    boards: [
+      { name: 'Karachi Board – Matric', short: 'BSEK', slug: 'sindh/karachi-matric' },
+      { name: 'Karachi Board – Intermediate', short: 'BIEK', slug: 'sindh/karachi-intermediate' },
+      { name: 'Hyderabad Board', short: 'BISE Hyderabad', slug: 'sindh/hyderabad' },
+      { name: 'Sukkur Board', short: 'BISE Sukkur', slug: 'sindh/sukkur' },
+      { name: 'Larkana Board', short: 'BISE Larkana', slug: 'sindh/larkana' },
+      { name: 'Mirpurkhas Board', short: 'BISE Mirpurkhas', slug: 'sindh/mirpurkhas' },
+      { name: 'Shaheed Benazirabad Board', short: 'BISE SBA', slug: 'sindh/shaheed-benazirabad' },
+    ],
+  },
+  {
+    name: 'Federal',
+    description: 'Examination resources for students registered with the Federal Board.',
+    boards: [
+      { name: 'Federal Board Islamabad', short: 'FBISE', slug: 'federal/fbise' },
+    ],
+  },
+  {
+    name: 'Balochistan',
+    description: 'Find examination resources for students under the Balochistan Board.',
+    boards: [
+      { name: 'Quetta Board', short: 'BBISE Quetta', slug: 'balochistan/quetta' },
+    ],
+  },
+  {
+    name: 'Azad Jammu and Kashmir',
+    description: 'Examination resources for students registered with AJK BISE Mirpur.',
+    boards: [
+      { name: 'AJK Board Mirpur', short: 'AJK BISE', slug: 'ajk/mirpur' },
+    ],
+  },
+];
+
+const otherSystems = [
+  {
+    name: 'Karakoram International University',
+    short: 'KIU External Examinations',
+    description: 'A university examination system listed separately from provincial BISE boards.',
+    slug: 'gilgit-baltistan/kiu',
+  },
+];
+
+const separateBoards = [
+  {
+    name: 'Aga Khan University Examination Board',
+    short: 'AKU-EB',
+    description: 'A separate examination board with its own assessment and examination system.',
+    slug: 'private/aku-eb',
+  },
+  {
+    name: 'Ziauddin University Examination Board',
+    short: 'ZUEB',
+    description: 'A separate examination board offering SSC and HSSC programmes.',
+    slug: 'private/zueb',
+  },
+];
+
+const allBoards = [
+  ...regions.flatMap(region =>
+    region.boards.map(board => ({
+      ...board,
+      region: region.name,
+      type: 'Regional examination board',
+    }))
+  ),
+  ...otherSystems.map(board => ({
+    ...board,
+    region: 'Other examination systems',
+    type: 'University examination system',
+  })),
+  ...separateBoards.map(board => ({
+    ...board,
+    region: 'Separate examination boards',
+    type: 'Separate examination board',
+  })),
+];
+
+const totalBoards = allBoards.length;
+
+const faqs = [
+  {
+    q: 'Where can I find past papers for Pakistani education boards?',
+    a: 'Choose your examination board from the TaleemMarkaz directory. Open its archive page, then select your class and subject to find the listed examination papers.',
+  },
+  {
+    q: 'Which classes are covered in this past papers directory?',
+    a: 'The directory is organised around Class 9, Class 10, 1st Year (Class 11) and 2nd Year (Class 12), covering the commonly used SSC and HSSC examination levels.',
+  },
+  {
+    q: 'Which Punjab boards are included?',
+    a: 'The Punjab directory lists Lahore, Gujranwala, Rawalpindi, Faisalabad, Multan, Sargodha, Bahawalpur, Dera Ghazi Khan and Sahiwal.',
+  },
+  {
+    q: 'How can I find a past paper for a particular subject?',
+    a: 'Select your examination board, choose your class, and open the relevant subject archive. Papers are organised by year and examination session where available.',
+  },
+  {
+    q: 'Are past papers available as PDF downloads?',
+    a: 'PDF viewing and download options are provided on each subject archive. Open the archive to view or download the available papers.',
+  },
+  {
+    q: 'What is the difference between annual and second annual papers?',
+    a: 'Annual and second annual examinations are separate examination sessions. When papers from both sessions are available, they are labelled separately.',
+  },
+  {
+    q: 'Are all papers on TaleemMarkaz official board documents?',
+    a: 'A paper should be described as an official board paper only when its origin can be established. Its board, class, subject, year and examination session should be checked before it is labelled as verified.',
+  },
+  {
+    q: 'Do all Pakistani boards follow the same paper pattern?',
+    a: 'No. Syllabuses, subject combinations, assessment arrangements and examination formats can differ between boards. Follow the current instructions issued by your own examination authority.',
+  },
+  {
+    q: 'Are past papers enough to prepare for board examinations?',
+    a: 'Past papers help students practise questions and understand examination formats, but they should be used alongside the current syllabus, prescribed textbooks, classwork and official examination instructions.',
+  },
+  {
+    q: 'How do I make sure I am using the correct past paper?',
+    a: 'Check the examination board, class, subject, year and session printed on the paper. Compare its content with the syllabus applicable to your examination.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Pakistan Board Past Papers – Examination Board Directory',
+      description: 'Browse examination board directories for Matric and Intermediate past papers in Pakistan. Select a board, class and subject to explore available archives.',
+      inLanguage: 'en-PK',
+      datePublished: '2026-11-20',
+      dateModified: '2026-11-21',
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'TaleemMarkaz',
+        url: `${siteUrl}/`,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Past Papers', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faqs`,
+      mainEntity: faqs.map(faq => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title="Pakistan Board Past Papers – All Boards, Classes 9–12 | TaleemMarkaz"
+  description="Find Matric and Intermediate past papers by examination board, class and subject. Browse Punjab, Sindh, KPK, Federal, Balochistan and AJK board directories on TaleemMarkaz."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+  ]} />
+
+  <!-- ============================
+       HERO
+       ============================ -->
+  <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white px-4 py-12 md:py-16">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgb(148_163_184_/_0.25)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
+    ></div>
+
+    <div class="relative mx-auto max-w-5xl">
+      <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        Pakistan Past Papers Directory
+      </div>
+
+      <h1 class="mb-5 text-3xl font-extrabold leading-[1.1] tracking-tight text-slate-950 md:text-5xl">
+        Pakistan Board Past Papers
+        <span class="mt-2 block bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">
+          Classes 9–12
+        </span>
+      </h1>
+
+      <p class="mb-8 max-w-3xl text-base leading-relaxed text-slate-600 md:text-lg">
+        Find Matric and Intermediate past papers by selecting your examination board, class and subject. Explore the TaleemMarkaz directory to identify the archive relevant to your examination.
+      </p>
+
+      <!-- Search -->
+      <div class="relative mb-3 max-w-2xl">
+        <svg
+          class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+          fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+        </svg>
+
+        <input
+          id="board-search"
+          type="search"
+          placeholder="Search boards: Lahore, Karachi, Federal, Peshawar..."
+          class="w-full rounded-2xl border border-slate-300 bg-white py-4 pl-12 pr-20 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+          autocomplete="off"
+          aria-label="Search examination boards"
+        />
+
+        <button
+          id="clear-board-search"
+          type="button"
+          class="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-lg px-2.5 py-1 text-xs font-bold text-blue-700 transition-colors hover:bg-blue-50 hover:text-blue-900"
+        >
+          Clear
+        </button>
+      </div>
+
+      <p id="board-search-count" class="mb-8 text-sm text-slate-500" role="status" aria-live="polite">
+        Showing {totalBoards} listed examination authorities and systems.
+      </p>
+
+      <!-- Quick Answer -->
+      <div class="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100/60 p-5 md:p-6">
+        <h2 class="mb-2 flex items-center gap-2 text-lg font-bold text-blue-950">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+            </svg>
+          </span>
+          How to find board past papers in Pakistan
+        </h2>
+
+        <p class="mt-3 text-sm leading-relaxed text-blue-950">
+          Select your examination authority, open its TaleemMarkaz archive, and then choose your class and subject. The directory currently lists {totalBoards} examination authorities and systems.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-5xl px-4 py-10 md:py-14">
+
+    <!-- Author / Reviewer -->
+    <section aria-label="Academic reviewer" class="mb-10">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Academic Reviewer"
+        qualifications="MPhil Biotechnology"
+        university="PMAS-Arid Agriculture University Rawalpindi"
+        initials="MA"
+        theme="blue"
+        publishedDate="20 November 2026"
+        updatedDate="21 November 2026"
+        authorUrl="/authors/"
+      />
+    </section>
+
+    <!-- ============================
+         BOARD DIRECTORY
+         ============================ -->
+    <section class="mb-14" id="board-directory">
+      <div class="mb-8 border-b border-slate-200 pb-5">
+        <p class="mb-2 text-xs font-bold uppercase tracking-wider text-blue-700">
+          Browse by examination authority
+        </p>
+
+        <h2 class="text-2xl font-extrabold text-slate-950 md:text-3xl">
+          Educational Boards and Examination Systems
+        </h2>
+
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
+          Select the authority responsible for your examination. If you are unsure, check your roll number slip, registration record or school/college information.
+        </p>
+      </div>
+
+      <div class="space-y-12">
+        {regions.map((region, index) => (
+          <section
+            class="board-region"
+            data-region-section
+            aria-labelledby={`region-${index}`}
+          >
+            <!-- Region header -->
+            <div class="mb-5 flex flex-wrap items-end justify-between gap-3 border-l-4 border-blue-600 pl-4">
+              <h3 id={`region-${index}`} class="text-xl font-extrabold text-slate-900">
+                {region.name}
+              </h3>
+
+              <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+                {region.boards.length} {region.boards.length === 1 ? 'board' : 'boards'}
+              </span>
+            </div>
+
+            <p class="mb-5 max-w-3xl text-sm leading-relaxed text-slate-600">
+              {region.description}
+            </p>
+
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {region.boards.map(board => (
+                <a
+                  href={localUrl(`/past-papers/${board.slug}/`)}
+                  class="board-card group relative rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30"
+                  data-board-card
+                  data-search={`${board.name} ${board.short} ${region.name}`}
+                  aria-label={`Explore ${board.name} past papers`}
+                >
+                  <div class="mb-4 flex items-start justify-between gap-2">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01M15 13v.01M15 16v.01M15 19v.01"/>
+                      </svg>
+                    </div>
+
+                    <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                      Available
+                    </span>
+                  </div>
+
+                  <h4 class="font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-700">
+                    {board.name}
+                  </h4>
+
+                  <p class="mt-1 text-xs text-slate-500">
+                    {board.short}
+                  </p>
+
+                  <div class="mt-5 border-t border-slate-100 pt-3">
+                    <span class="inline-flex items-center gap-1 text-sm font-bold text-blue-700">
+                      Explore past papers
+                      <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6"/>
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <!-- Other Examination Systems -->
+        <section
+          class="board-region border-t border-slate-200 pt-10"
+          data-region-section
+          aria-labelledby="other-systems-heading"
+        >
+          <div class="mb-5 flex flex-wrap items-end justify-between gap-3 border-l-4 border-blue-600 pl-4">
+            <h3 id="other-systems-heading" class="text-xl font-extrabold text-slate-900">
+              Other Examination Systems
+            </h3>
+
+            <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+              {otherSystems.length} listing
+            </span>
+          </div>
+
+          <p class="mb-5 max-w-3xl text-sm leading-relaxed text-slate-600">
+            These university examination arrangements are listed separately from provincial and regional BISE boards.
+          </p>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            {otherSystems.map(board => (
+              <a
+                href={localUrl(`/past-papers/${board.slug}/`)}
+                class="board-card group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30"
+                data-board-card
+                data-search={`${board.name} ${board.short} ${board.description} Gilgit Baltistan`}
+                aria-label={`Explore ${board.name} past papers`}
+              >
+                <div class="mb-4 flex items-start justify-between gap-3">
+                  <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m12 3 9 5-9 5-9-5 9-5Zm-6 8v5l6 4 6-4v-5"/>
+                    </svg>
+                  </div>
+
+                  <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    Available
+                  </span>
+                </div>
+
+                <h4 class="font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-700">
+                  {board.name}
+                </h4>
+                <p class="mt-1 text-xs text-slate-500">{board.short}</p>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">{board.description}</p>
+
+                <div class="mt-5 border-t border-slate-100 pt-3">
+                  <span class="inline-flex items-center gap-1 text-sm font-bold text-blue-700">
+                    Explore past papers
+                    <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <!-- Separate Examination Boards -->
+        <section
+          class="board-region border-t border-slate-200 pt-10"
+          data-region-section
+          aria-labelledby="separate-boards-heading"
+        >
+          <div class="mb-5 flex flex-wrap items-end justify-between gap-3 border-l-4 border-blue-600 pl-4">
+            <h3 id="separate-boards-heading" class="text-xl font-extrabold text-slate-900">
+              Separate Examination Boards
+            </h3>
+
+            <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+              {separateBoards.length} listings
+            </span>
+          </div>
+
+          <p class="mb-5 max-w-3xl text-sm leading-relaxed text-slate-600">
+            These boards operate separate examination programmes and should not be confused with regional BISE boards.
+          </p>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            {separateBoards.map(board => (
+              <a
+                href={localUrl(`/past-papers/${board.slug}/`)}
+                class="board-card group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30"
+                data-board-card
+                data-search={`${board.name} ${board.short} ${board.description}`}
+                aria-label={`Explore ${board.name} past papers`}
+              >
+                <div class="mb-4 flex items-start justify-between gap-3">
+                  <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/>
+                    </svg>
+                  </div>
+
+                  <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    Available
+                  </span>
+                </div>
+
+                <h4 class="font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-700">
+                  {board.name}
+                </h4>
+                <p class="mt-1 text-xs text-slate-500">{board.short}</p>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">{board.description}</p>
+
+                <div class="mt-5 border-t border-slate-100 pt-3">
+                  <span class="inline-flex items-center gap-1 text-sm font-bold text-blue-700">
+                    Explore past papers
+                    <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <!-- Empty Search State -->
+      <div
+        id="no-board-results"
+        class="mt-8 hidden rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center"
+        role="status"
+      >
+        <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-slate-900">
+          No matching examination authority found
+        </h3>
+        <p class="mt-1 text-sm text-slate-600">
+          Try another spelling, city name or board abbreviation.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================
+         HOW TO FIND PAPERS
+         ============================ -->
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">
+          How to Find Your Board Past Papers
+        </h2>
+
+        <p class="mt-2 text-sm text-slate-600">
+          Follow the archive structure: examination board, class, subject and paper year.
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        {[
+          {
+            number: '01',
+            title: 'Select your board',
+            description: 'Choose the examination authority responsible for your examination. Check your roll number slip if you are unsure.',
+          },
+          {
+            number: '02',
+            title: 'Choose class and subject',
+            description: 'Select Class 9, Class 10, 1st Year or 2nd Year, then open the relevant subject archive.',
+          },
+          {
+            number: '03',
+            title: 'Choose the paper year',
+            description: 'Check the examination year and session before viewing or downloading an available paper.',
+          },
+        ].map(step => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-300">
+            <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-sm font-extrabold text-white">
+              {step.number}
+            </span>
+
+            <h3 class="mb-2 font-bold text-slate-900">
+              {step.title}
+            </h3>
+
+            <p class="text-sm leading-relaxed text-slate-600">
+              {step.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============================
+         CLASSES
+         ============================ -->
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">
+          Matric and Intermediate Past Papers
+        </h2>
+
+        <p class="mt-2 text-sm text-slate-600">
+          The directory is organised around Secondary School Certificate (SSC) and Higher Secondary School Certificate (HSSC) levels.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <article class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="mb-3 flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </span>
+            <h3 class="text-lg font-bold text-slate-900">Matric – SSC</h3>
+          </div>
+
+          <ul class="space-y-2 text-sm text-slate-600">
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+              Class 9 – SSC Part I
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+              Class 10 – SSC Part II
+            </li>
+          </ul>
+
+          <p class="mt-4 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-500">
+            Class 9 and Class 10 papers under the Secondary School Certificate level.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="mb-3 flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5Zm0 0v6m0 0-4-2m4 2 4-2"/>
+              </svg>
+            </span>
+            <h3 class="text-lg font-bold text-slate-900">Intermediate – HSSC</h3>
+          </div>
+
+          <ul class="space-y-2 text-sm text-slate-600">
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+              1st Year – HSSC Part I
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+              2nd Year – HSSC Part II
+            </li>
+          </ul>
+
+          <p class="mt-4 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-500">
+            1st Year and 2nd Year papers under the Higher Secondary School Certificate level.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================
+         STUDY GUIDANCE
+         ============================ -->
+    <section class="mb-14 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 md:p-8">
+      <h2 class="mb-3 text-xl font-extrabold text-slate-950">
+        How to Use Past Papers Effectively
+      </h2>
+
+      <p class="mb-5 max-w-3xl text-sm leading-relaxed text-slate-600">
+        Past papers can help you become familiar with question formats, practise time management and identify topics that need more revision. They should support your current syllabus rather than replace it.
+      </p>
+
+      <ul class="space-y-3 text-sm leading-relaxed text-slate-700">
+        <li class="flex gap-3 rounded-lg border border-slate-200 bg-white p-3">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-xs font-bold text-blue-700">01</span>
+          <span>Start with the syllabus and textbook prescribed for your examination year.</span>
+        </li>
+
+        <li class="flex gap-3 rounded-lg border border-slate-200 bg-white p-3">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-xs font-bold text-blue-700">02</span>
+          <span>Attempt a paper under timed conditions after completing the relevant topics.</span>
+        </li>
+
+        <li class="flex gap-3 rounded-lg border border-slate-200 bg-white p-3">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-xs font-bold text-blue-700">03</span>
+          <span>Review mistakes and revise the concepts behind questions you could not answer.</span>
+        </li>
+
+        <li class="flex gap-3 rounded-lg border border-slate-200 bg-white p-3">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-xs font-bold text-blue-700">04</span>
+          <span>Check the paper's board, class, subject, year and session before using it for practice.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============================
+         OFFICIAL REFERENCES
+         ============================ -->
+    <section class="mb-14">
+      <div class="mb-5 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">
+          Official Examination Board Information
+        </h2>
+
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          Confirm examination notices, syllabus changes and assessment instructions through the relevant official authority. TaleemMarkaz is an independent educational resource and is not affiliated with the examination boards listed here.
+        </p>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          { name: 'IBCC – Forum Members and Boards', url: 'https://ibcc.edu.pk/ibcc-forum-members/' },
+          { name: 'Punjab Higher Education – Boards', url: 'https://hed.punjab.gov.pk/boards' },
+          { name: 'Khyber Pakhtunkhwa Education Department', url: 'https://kpese.gov.pk/' },
+          { name: 'Sindh School Education – Board Links', url: 'https://rsusindh.gov.pk/important-links.php' },
+          { name: 'Federal Board – FBISE', url: 'https://fbise.edu.pk/' },
+          { name: 'Balochistan Board – BBISE', url: 'https://bbiseqta.edu.pk/' },
+          { name: 'AJK Board – Mirpur', url: 'https://ajkbise.net/' },
+          { name: 'KIU External Examinations', url: 'https://examinations.kiu.edu.pk/' },
+          { name: 'Aga Khan University Examination Board', url: 'https://examinationboard.aku.edu/' },
+        ].map(reference => (
+          <a
+            href={reference.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800"
+          >
+            <span>{reference.name}</span>
+
+            <svg class="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7v7m-1-6L10 14m-7-1v8h8"/>
+            </svg>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Related Resources -->
+    <RelatedLinks
+      title="Explore Related Study Resources"
+      links={[
+        {
+          title: 'Punjab Board Past Papers',
+          desc: 'Browse the available Lahore Board archive and explore its examination papers.',
+          url: '/past-papers/punjab/lahore/',
+        },
+        {
+          title: 'Pairing Schemes 2027',
+          desc: 'Explore subject-wise examination schemes for Matric and Intermediate.',
+          url: '/pairing-schemes/',
+        },
+        {
+          title: 'TaleemMarkaz Study Resources',
+          desc: 'Explore educational resources for Pakistani students.',
+          url: '/',
+        },
+      ]}
+    />
+
+    <!-- Internal Navigation -->
+    <section class="mb-10 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100/50 p-6 md:p-7">
+      <h2 class="text-lg font-extrabold text-blue-950">
+        Continue Your Exam Preparation
+      </h2>
+
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-blue-900">
+        Alongside past papers, use subject-wise study resources and the relevant examination scheme to plan your preparation.
+      </p>
+
+      <a
+        href={localUrl('/pairing-schemes/')}
+        class="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-800"
+      >
+        Explore Pairing Schemes
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <!-- Tuition -->
+    <TuitionAd
+      subject="Matric and Intermediate Board Exam Preparation"
+      classLevel="Class 9–12"
+    />
+  </main>
+
+  <!-- FAQs -->
+  <FAQSection
+    faqs={faqs}
+    title="Pakistan Board Past Papers – Frequently Asked Questions"
+    subtitle="Answers about examination boards, Matric and Intermediate classes, paper sessions and past-paper availability."
+  />
+
+  <!-- CTA -->
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise study resources, pairing schemes and examination preparation material for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Back to Home"
+    secondaryUrl="/"
+  />
+</Layout>
+
+<script>
+  const searchInput = document.querySelector('#board-search');
+  const boardCards = Array.from(document.querySelectorAll('[data-board-card]'));
+  const regionSections = Array.from(document.querySelectorAll('[data-region-section]'));
+  const countLabel = document.querySelector('#board-search-count');
+  const emptyMessage = document.querySelector('#no-board-results');
+  const clearButton = document.querySelector('#clear-board-search');
+
+  const updateBoardSearch = () => {
+    if (!searchInput) return;
+
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    let visibleCount = 0;
+
+    boardCards.forEach(card => {
+      const searchableText = card.getAttribute('data-search')?.toLocaleLowerCase() || '';
+      const matches = !query || searchableText.includes(query);
+
+      card.classList.toggle('hidden', !matches);
+
+      if (matches) visibleCount += 1;
+    });
+
+    regionSections.forEach(section => {
+      const hasVisibleCard = section.querySelector('[data-board-card]:not(.hidden)');
+      section.classList.toggle('hidden', !hasVisibleCard);
+    });
+
+    if (countLabel) {
+      countLabel.textContent = query
+        ? `${visibleCount} matching examination ${visibleCount === 1 ? 'listing' : 'listings'} found.`
+        : `Showing ${boardCards.length} listed examination authorities and systems.`;
+    }
+
+    emptyMessage?.classList.toggle('hidden', visibleCount > 0);
+    clearButton?.classList.toggle('hidden', !query);
+  };
+
+  searchInput?.addEventListener('input', updateBoardSearch);
+
+  clearButton?.addEventListener('click', () => {
+    if (!searchInput) return;
+
+    searchInput.value = '';
+    updateBoardSearch();
+    searchInput.focus();
+  });
+</script>

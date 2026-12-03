@@ -1,0 +1,15 @@
+---
+interface Props {
+  orgName: string;
+  verifyUrl: string;
+  extraText?: string;
+}
+
+const { orgName, verifyUrl, extraText } = Astro.props;
+---
+<p class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
+  <strong>Independent Platform Notice:</strong> TaleemMarkaz is not affiliated with {orgName}.
+  {extraText && <>{extraText} </>}
+  Always verify official information on
+  <a href={verifyUrl} target="_blank" rel="noopener noreferrer" class="font-bold underline">{verifyUrl}</a>.
+</p>

@@ -1,0 +1,448 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const sscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Environmental Management',
+  'Economics',
+  'Civics',
+  'Geography',
+  'History and Culture of Pakistan',
+  'Food and Nutrition',
+  'Home Economics',
+  'Literature in English',
+  'Ethics'
+];
+
+const hsscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Statistics',
+  'Economics',
+  'Civics',
+  'Sociology',
+  'Psychology',
+  'Literature in English',
+  'Urdu Literature',
+  'Fine Arts',
+  'Home Economics',
+  'Ethics'
+];
+
+const board = {
+  pagePath: '/past-papers/akueb/',
+  shortName: 'AKU-EB',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'AKU-EB Past Papers – SSC (9th–10th) & HSSC (11th–12th) | Aga Khan Board',
+  schemaDescription:
+    'Browse Aga Khan University Examination Board (AKU-EB) past papers, Paper I (MCQs) and Paper II (CRQs & ERQs) for SSC Part I/II and HSSC Part I/II across Pakistan.',
+  classListName: 'AKU-EB past papers by qualification level',
+
+  seo: {
+    title: 'AKU-EB Past Papers PDF | SSC (9th–10th) & HSSC (11th–12th) Aga Khan Board',
+    description:
+      'Browse AKU-EB (Aga Khan University Examination Board) past papers for SSC & HSSC. Practise SLO-based Paper I MCQs & Paper II CRQs/ERQs for May & September exams.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'AKU-EB', url: '/past-papers/akueb/' }
+  ],
+
+  hero: {
+    badge: 'AKU-EB • National Private Examination Board',
+    h1Title: 'AKU-EB Past Papers',
+    h1Highlight: 'SSC (9th–10th) & HSSC (11th–12th)',
+    leadHtml:
+      'Access Aga Khan University Examination Board (<strong>AKU-EB</strong>) previous examination papers for <strong>SSC (Class 9 &amp; 10) and HSSC (Class 11 &amp; 12)</strong> across Pakistan. Practise concept-based <strong>Paper I (MCQs)</strong> and <strong>Paper II (CRQs &amp; ERQs)</strong> mapped to official AKU-EB Student Learning Outcomes (SLOs) for May and September sessions.',
+    actions: [
+      { label: 'Explore SSC (9th–10th) Papers →', href: '#class-9' },
+      { label: 'Explore HSSC (11th–12th) Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter AKU-EB subjects (e.g. Physics, CRQ, Accounting, Biology) — press /'
+  },
+
+  stats: [
+    { label: 'Qualifications', value: 'SSC (9th–10th) & HSSC (11th–12th)' },
+    { label: 'Paper Format', value: 'Paper I (MCQs) + Paper II (CRQ/ERQ)' },
+    { label: 'Reach', value: 'Nationwide (All Provinces & GB)' },
+    { label: 'Established', value: '2002 (Ordinance CXIV)' }
+  ],
+
+  popularSubjects: [
+    { label: 'SSC-I Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'SSC-II Physics', class: 10, subject: 'Physics' },
+    { label: 'SSC-II Chemistry', class: 10, subject: 'Chemistry' },
+    { label: 'HSSC-I Biology', class: 11, subject: 'Biology' },
+    { label: 'HSSC-II Accounting', class: 12, subject: 'Principles of Accounting' },
+    { label: 'HSSC-II Computer Science', class: 12, subject: 'Computer Science' }
+  ],
+
+  intro: {
+    eyebrow: 'Aga Khan Board Study Resources',
+    heading: 'AKU-EB Past Papers by Class & Subject',
+    summary:
+      'Established under Government of Pakistan Ordinance CXIV of 2002, AKU-EB is Pakistan’s first private-sector national examination board, awarding IBCC-equivalent SSC and HSSC qualifications nationwide. Select your level below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'SLO-driven (not rote textbook learning)',
+        description:
+          'Questions test Knowledge (K), Understanding (U), and Application (A) defined in AKU-EB’s official syllabi—meaning answers require conceptual mastery rather than memorising one textbook.'
+      },
+      {
+        title: 'Paper I (MCQs) & Paper II (CRQs / ERQs)',
+        description:
+          'Uses AKU-EB’s signature split between Paper I (optical-scanned MCQs) and Paper II (Constructed Response Questions & Extended Response Questions).'
+      },
+      {
+        title: 'May & September examination sessions',
+        description:
+          'Covers past papers from both the main May examination session and the September supplementary/re-sit session across Science, Commerce, and Humanities.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'SSC Part I (9th)',
+      alternate: 'Class 9',
+      level: 'SSC-I',
+      heading: 'SSC Part I (Class 9) AKU-EB Past Papers',
+      description:
+        'Browse 9th class AKU-EB past papers for SSC Part I. Practise SLO-based Paper I MCQs and Paper II CRQs/ERQs across Science, Computer Science, and Humanities.',
+      compulsory: ['English Compulsory', 'Urdu Compulsory', 'Islamiyat'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science, Environmental Management, Computer Science, and Humanities under AKU-EB.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'SSC Part II (10th)',
+      alternate: 'Class 10',
+      level: 'SSC-II',
+      heading: 'SSC Part II (Class 10) AKU-EB Past Papers',
+      description:
+        'Explore 10th class AKU-EB past papers for SSC Part II across May and September sessions, including practical assessment preparation.',
+      compulsory: ['English Compulsory', 'Urdu Compulsory', 'Pakistan Studies'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science, Environmental Management, Computer Science, and Humanities under AKU-EB.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: 'HSSC Part I (11th)',
+      alternate: '1st Year',
+      level: 'HSSC-I',
+      heading: 'HSSC Part I (1st Year) AKU-EB Past Papers',
+      description:
+        'Browse 1st Year AKU-EB past papers for HSSC Part I across Pre-Medical, Pre-Engineering, Science General, Commerce, and Humanities groups.',
+      compulsory: ['English Compulsory', 'Urdu Compulsory', 'Islamiyat'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under AKU-EB.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: 'HSSC Part II (12th)',
+      alternate: '2nd Year',
+      level: 'HSSC-II',
+      heading: 'HSSC Part II (2nd Year) AKU-EB Past Papers',
+      description:
+        'Find 2nd Year AKU-EB past papers for HSSC Part II. Practise analytical Paper I MCQs and Paper II CRQ/ERQ problems aligned with AKU-EB marking rubrics.',
+      compulsory: ['English Compulsory', 'Urdu Compulsory', 'Pakistan Studies'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under AKU-EB.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & National Reach',
+    heading: 'About AKU-EB (Aga Khan University Examination Board)',
+    paragraphsHtml: [
+      'Established on <strong>8 November 2002</strong> under <strong>Government of Pakistan Ordinance CXIV of 2002</strong> within the Aga Khan University Charter, the <strong>Aga Khan University Examination Board (AKU-EB)</strong> is Pakistan’s first private-sector national examination board.',
+      'Headquartered at the <strong>IED-PDC Campus (Block I, Federal B. Area, Karimabad), Karachi</strong>, AKU-EB is not confined to one city or province—its SSC and HSSC qualifications carry full <strong>IBCC equivalence</strong> nationwide and international recognition, serving over 300 affiliated schools and colleges across Sindh, Gilgit-Baltistan, Chitral, Punjab, Islamabad, KPK, and Balochistan.',
+      'Unlike traditional BISE boards tied to a single provincial textbook, AKU-EB publishes detailed <strong>Subject Syllabi</strong> built around <strong>Student Learning Outcomes (SLOs)</strong> and cognitive levels—<strong>Knowledge (K), Understanding (U), and Application (A)</strong>—and grades scripts via standardised <strong>digital e-Marking</strong>.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Aga Khan University Examination Board (AKU-EB)' },
+      { label: 'Established', value: 'November 2002 (Ordinance CXIV of 2002)' },
+      { label: 'Headquarters', value: '1-5/B-VII, F.B. Area, Karimabad, Karachi' },
+      { label: 'Exam sessions', value: 'May (Annual) & September (Re-sit/Improvement)' },
+      { label: 'Helpline', value: '021-36827011 • examination.board@aku.edu' },
+      { label: 'Official website', value: 'examinationboard.aku.edu' }
+    ],
+    table: {
+      title: 'Regions & School Networks Affiliated With AKU-EB',
+      subtitle: 'AKU-EB operates nationwide across Pakistan (plus Middle School Programme Grades VI–VIII).',
+      badge: 'National & International',
+      columns: {
+        col1: 'Region',
+        col2: 'Key Cities & Hubs',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Karachi & Interior Sindh',
+          badge: 'HQ',
+          area: 'Karachi, Hyderabad, Badin, Mirpurkhas, Sanghar, Thatta, Sukkur, Khairpur',
+          note: 'Board HQ in Karimabad, Karachi; largest cluster of AKU-EB affiliated schools & higher secondary colleges.'
+        },
+        {
+          name: 'Gilgit-Baltistan & Chitral',
+          badge: null,
+          area: 'Gilgit, Hunza, Nagar, Ghizer, Skardu, Chitral, Booni, Mastuj',
+          note: 'Major AKU-EB network across Aga Khan Higher Secondary Schools (AKHSS) and partner campuses.'
+        },
+        {
+          name: 'Punjab & Islamabad (ICT)',
+          badge: null,
+          area: 'Islamabad, Rawalpindi, Lahore, Multan, Faisalabad, Chenab Nagar, Gujrat',
+          note: 'Affiliated private & community schools offering IBCC-equivalent SSC & HSSC qualifications.'
+        },
+        {
+          name: 'KPK & Balochistan',
+          badge: null,
+          area: 'Peshawar, Abbottabad, Quetta, Turbat, Gwadar',
+          note: 'Selected private and community institutions delivering English-medium SLO-based curricula.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Important Curriculum Difference',
+    title: 'AKU-EB vs. Provincial BISE & Cambridge O/A-Levels',
+    body: 'AKU-EB awards Pakistani SSC and HSSC certificates (100% IBCC-equivalent for MDCAT, ECAT, and local universities, with zero equivalence certificate deduction), while using concept-driven SLOs, Paper I MCQs, and Paper II CRQs/ERQs closer in reasoning style to Cambridge O/A-Levels. Never study provincial BISE past papers for AKU-EB exams—always practise authentic AKU-EB Paper I & II archives alongside the official Subject Syllabus.'
+  },
+
+  examPattern: {
+    eyebrow: 'AKU-EB Assessment Structure',
+    heading: 'Paper I (MCQs), Paper II (CRQs & ERQs), Cognitive Levels & e-Marking',
+    subtitle:
+      'Understand the exact structure of AKU-EB examinations so you train for command words and analytical rubrics.',
+    cards: [
+      {
+        title: 'Paper I: Multiple Choice Questions (MCQs)',
+        description:
+          'Paper I tests conceptual precision across all syllabus SLOs using optical-scanned MCQs. Distractors are carefully designed to catch common calculation errors and half-understood definitions.'
+      },
+      {
+        title: 'Paper II: CRQs & ERQs',
+        description:
+          'Paper II splits into Constructed Response Questions (CRQs—short structured answers, graph reading, data analysis, and numericals) and Extended Response Questions (ERQs—in-depth analytical or essay responses with explicit command words like Describe, Explain, Evaluate, or Justify).'
+      },
+      {
+        title: 'Cognitive Levels: Knowledge (K), Understanding (U) & Application (A)',
+        description:
+          'Every AKU-EB syllabus assigns specific percentages to Knowledge (recall), Understanding (comprehension/interpretation), and Application (solving unseen scenarios), with a strong emphasis on U and A.'
+      },
+      {
+        title: 'May & September Sessions + Practicals',
+        description:
+          'AKU-EB conducts its main examination cycle in May and a second session in September (for reappear, improvement, or missed papers), alongside rubric-based Science and Computer practical assessments.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use AKU-EB Past Papers Effectively',
+    intro:
+      'Success in AKU-EB comes from mastering every Student Learning Outcome (SLO) and command word—not memorising textbook paragraphs.',
+    steps: [
+      {
+        title: 'Keep the official AKU-EB Subject Syllabus open while studying',
+        text: 'Download the latest SSC/HSSC syllabus PDF from examinationboard.aku.edu. Check each SLO’s cognitive tag (K, U, or A) so you know whether you need to recall, explain, or apply a concept to an unseen scenario.'
+      },
+      {
+        title: 'Pay close attention to AKU-EB command words in Paper II',
+        text: 'Words like State, Define, Compare, Differentiate, Illustrate, and Justify dictate how many points and what level of reasoning the e-Marking rubric expects.'
+      },
+      {
+        title: 'Practise Paper I MCQs without guessing',
+        text: 'AKU-EB Paper I distractors target common misconceptions. When reviewing a past Paper I, identify why the three wrong options are incorrect—not just why the right one works.'
+      },
+      {
+        title: 'Stay strictly within Paper II answer-book spaces',
+        text: 'AKU-EB scans scripts for digital e-Marking, and each CRQ/ERQ box is sized to match the required depth of response. Practise concise, high-scoring explanations.'
+      },
+      {
+        title: 'Drill May & September papers across multiple years',
+        text: 'Solve both May and September past papers under timed conditions—especially unseen data-interpretation and experimental CRQs in Physics, Chemistry, Biology, and Economics.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Memorising a single textbook without checking SLOs',
+        text: 'AKU-EB examines the syllabus SLOs rather than any single provincial textbook—memorised textbook paragraphs often fail to answer Application (A) questions.'
+      },
+      {
+        title: 'Practising provincial BISE (BSEK/BIEK/Punjab) papers for AKU-EB',
+        text: 'Provincial boards follow different question structures and rote-heavy patterns. Stick to authentic AKU-EB past papers and official specification tables.'
+      },
+      {
+        title: 'Writing overly long stories for 2–3 mark CRQs',
+        text: 'In Paper II CRQs, examiners look for exact key terms, units, or reasoning steps inside the rubric—padding answers wastes time and spills outside the scan box.'
+      },
+      {
+        title: 'Ignoring practical rubrics and lab reasoning',
+        text: 'Science and Computer practicals assess observation, error analysis, and experiment design—review past practical tasks alongside theory.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'AKU-EB Official Website, Syllabi & Past Paper Archives',
+    intro:
+      'Consult AKU-EB’s official portal for verified subject syllabi, specification tables, official past paper samples, exam schedules, and online results.',
+    links: [
+      {
+        title: 'AKU-EB Official Website',
+        description: 'Official portal for SSC & HSSC syllabi, schedules, past paper guidance, and exam announcements.',
+        url: 'https://examinationboard.aku.edu/'
+      },
+      {
+        title: 'Aga Khan University Portal',
+        description: 'Parent university domain hosting AKU-EB institutional governance and academic charters.',
+        url: 'https://www.aku.edu/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More National & Regional Examination Boards',
+    subtitle: 'Compare AKU-EB with Federal Board (FBISE) and major provincial secondary/intermediate boards.',
+    links: [
+      {
+        title: 'Federal Board (FBISE)',
+        desc: 'Compare Pakistan’s public national SLO board (Islamabad) with AKU-EB.',
+        url: '/past-papers/federal/fbise/'
+      },
+      {
+        title: 'BSEK Karachi (9th & 10th)',
+        desc: 'Explore Karachi’s provincial Matric board archives.',
+        url: '/past-papers/sindh/bsek/'
+      },
+      {
+        title: 'BIEK Karachi (11th & 12th)',
+        desc: 'Explore Karachi’s provincial Intermediate board archives.',
+        url: '/past-papers/sindh/biek/'
+      },
+      {
+        title: 'Peshawar Board Past Papers',
+        desc: 'Explore provincial KPK & Chitral BISE archives.',
+        url: '/past-papers/kpk/peshawar/'
+      },
+      {
+        title: 'Lahore Board Past Papers',
+        desc: 'Explore Punjab’s largest provincial board past papers.',
+        url: '/past-papers/punjab/lahore/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with the Aga Khan University Examination Board (AKU-EB). Syllabi, specification tables, exam schedules, and result procedures may change. Always verify critical information on examinationboard.aku.edu.',
+
+  faqs: {
+    title: 'AKU-EB Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about AKU-EB Paper I (MCQs) & Paper II (CRQs/ERQs), SLO cognitive levels, May/September sessions, and IBCC equivalence.',
+    items: [
+      {
+        q: 'What is AKU-EB and is it recognized by IBCC and Pakistani universities?',
+        a: 'Yes. Established in 2002 under Government of Pakistan Ordinance CXIV of 2002, the Aga Khan University Examination Board (AKU-EB) awards SSC and HSSC certificates fully recognized by IBCC and accepted across all Pakistani and international universities (including MDCAT/ECAT) without any equivalence deduction.'
+      },
+      {
+        q: 'What is the difference between AKU-EB Paper I and Paper II?',
+        a: 'Every AKU-EB theory examination splits into Paper I (optical-scanned Multiple Choice Questions) and Paper II (Constructed Response Questions—short structured answers—and Extended Response Questions—analytical/essay responses).'
+      },
+      {
+        q: 'Why do AKU-EB exams focus on SLOs and K:U:A cognitive levels?',
+        a: 'Instead of testing memorised lines from one textbook, AKU-EB designs every paper around official Syllabus Student Learning Outcomes (SLOs) weighted by Knowledge (K), Understanding (U), and Application (A).'
+      },
+      {
+        q: 'Where can I find SSC (9th–10th) and HSSC (11th–12th) AKU-EB past papers?',
+        a: 'Select SSC Part I (9th), SSC Part II (10th), HSSC Part I (11th), or HSSC Part II (12th) from the directory on this page and open your subject archive, or filter directly using the search bar.'
+      },
+      {
+        q: 'Which cities and provinces have AKU-EB affiliated schools?',
+        a: 'AKU-EB operates nationwide across more than 300 schools and colleges in Karachi, Interior Sindh, Gilgit-Baltistan, Chitral, Lahore, Rawalpindi, Islamabad, Multan, Faisalabad, Peshawar, and Quetta.'
+      },
+      {
+        q: 'What are AKU-EB May and September examination sessions?',
+        a: 'AKU-EB conducts its main annual exams in the May session and holds a second examination cycle in the September session for re-sit, supplementary, and grade-improvement candidates.'
+      },
+      {
+        q: 'Which textbooks should I study for AKU-EB exams?',
+        a: 'AKU-EB does not mandate a single textbook. Students can use any standard textbook (including AKU-EB recommended references, Sindh/Punjab/NBF books, or Cambridge-style reference texts) that thoroughly covers the official AKU-EB Subject Syllabus SLOs.'
+      },
+      {
+        q: 'Where is AKU-EB headquartered and how do I check official past papers and results?',
+        a: 'AKU-EB is headquartered at the IED-PDC Building, 1-5/B-VII, Federal B. Area, Karimabad, Karachi. Visit examinationboard.aku.edu for official syllabi, specification tables, exam schedules, and results, or call 021-36827011.'
+      },
+      {
+        q: 'Can I use BSEK/BIEK or FBISE past papers for AKU-EB preparation?',
+        a: 'FBISE SLO papers share some conceptual reasoning style, while BSEK/BIEK share no format similarity with AKU-EB—always prioritise authentic AKU-EB Paper I & Paper II archives and official AKU-EB Syllabi first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with AKU-EB?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with the Aga Khan University Examination Board. Always verify official syllabi and schedules on examinationboard.aku.edu.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Pakistan Examination Boards',
+    description: 'Browse Federal Board (FBISE) SLO papers or return to the complete Pakistan board directory.',
+    primaryText: 'Explore Federal Board (FBISE)',
+    primaryPath: 'past-papers/federal/fbise/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://examinationboard.aku.edu/#organization',
+    name: 'Aga Khan University Examination Board',
+    alternateName: ['AKU-EB', 'AKUEB', 'Aga Khan Board'],
+    foundingDate: '2002-11-08',
+    telephone: '+92-21-36827011',
+    email: 'examination.board@aku.edu',
+    url: 'https://examinationboard.aku.edu/',
+    sameAs: ['https://examinationboard.aku.edu/'],
+    streetAddress: 'Block I, 2nd Floor, IED-PDC, 1-5/B-VII, Federal B. Area, Karimabad',
+    locality: 'Karachi',
+    region: 'Sindh'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

@@ -1,0 +1,335 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import AuthorBox from './AuthorBox.astro';
+import PDFViewer from './PDFViewer.astro';
+import TuitionAd from './TuitionAd.astro';
+import FAQSection from './FAQSection.astro';
+import CTASection from './CTASection.astro';
+import RelatedLinks from './RelatedLinks.astro';
+
+const {
+  title,
+  description,
+  pageUrl,
+  className,
+  subject,
+  heading,
+  intro,
+  notificationNo = 'PECTAA/C&C Unit/2026/1238',
+  notificationDate = '6 November 2026',
+  session = '2026–27',
+  examYear = '2027',
+  pectaaUrl = 'https://pectaa.edu.pk/curriculum-compliance/',
+  pdfUrl = null,
+  authorName = 'TaleemMarkaz Academic Team',
+  authorRole = 'Academic Research & Review',
+  authorQualifications = 'Checked against the PECTAA notification',
+  authorUniversity = '',
+  authorInitials = 'TM',
+  publishedDate = 'November 2026',
+  updatedDate = 'November 19, 2026',
+  totalMarks,
+  objectiveMarks,
+  subjectiveMarks,
+  duration,
+  paperPattern = [],
+  paperPatternNote = '',
+  faqs = [],
+  relatedSchemes = [],
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const pagePath = new URL(pageUrl).pathname;
+const h1 = heading || `${className} ${subject} Pairing Scheme ${examYear} – Punjab Board`;
+
+const tocItems = [
+  { id: 'official-source', label: 'Official PECTAA Reference' },
+  { id: 'pairing-scheme', label: `${subject} Pairing Scheme ${examYear}` },
+  { id: 'paper-pattern', label: 'Paper Pattern' },
+  { id: 'book-contents', label: 'Book Contents (Chapter Names)' },
+  { id: 'smart-syllabus', label: 'Smart Syllabus' },
+  { id: 'faqs', label: 'FAQs' },
+  { id: 'related-schemes', label: `Other ${className} Schemes` },
+  { id: 'urdu-guidance', label: 'Urdu Guidance (اردو ہدایات)' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: h1,
+      description,
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: { '@type': 'Person', name: authorName, jobTitle: authorRole },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: `${className} ${subject} Pairing Scheme ${examYear}` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<Layout title={title} description={description} canonical={pageUrl} schema={schema}>
+  <style is:global>
+    html, body { overflow-x: hidden; max-width: 100%; }
+    :where(.scheme-content) h2 {
+      font-size: 1.5rem; line-height: 1.3; font-weight: 800; color: #0f172a;
+      margin-top: 0; margin-bottom: 1rem; padding-bottom: .7rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+    }
+    :where(.scheme-content) h3 { font-size: 1.1rem; line-height: 1.4; font-weight: 800; color: #0f172a; margin: 1.5rem 0 .7rem; }
+    :where(.scheme-content) p { line-height: 1.8; margin-bottom: 1rem; color: #334155; }
+    :where(.scheme-content) ul { padding-left: 1.3rem; margin: .8rem 0 1.2rem; list-style: disc; }
+    :where(.scheme-content) li { margin-bottom: .5rem; line-height: 1.7; color: #334155; }
+    .scheme-content section { scroll-margin-top: 6rem; }
+    .scheme-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .scheme-table th, .scheme-table td { padding: .8rem .9rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .scheme-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
+    .scheme-table tr:last-child td { border-bottom: 0; }
+    .scheme-table td:last-child, .scheme-table th:last-child { text-align: center; }
+    @media (max-width: 640px) {
+      :where(.scheme-content) h2 { font-size: 1.3rem; }
+      .scheme-table { font-size: .82rem; }
+      .scheme-table th, .scheme-table td { padding: .65rem .55rem; }
+    }
+  </style>
+
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Pairing Schemes', url: '/pairing-schemes/' },
+    { name: `${className} ${subject}`, url: pagePath },
+  ]} />
+
+  <!-- HERO -->
+  <header class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-3 py-1.5 text-xs font-bold text-blue-700 uppercase tracking-wider mb-5">
+        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+        PECTAA Notification · Session {session}
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">{h1}</h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-8">{intro}</p>
+      {totalMarks && (
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+            <div class="text-2xl font-extrabold text-blue-700">{totalMarks}</div>
+            <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Total Marks</div>
+          </div>
+          <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+            <div class="text-2xl font-extrabold text-blue-700">{objectiveMarks}</div>
+            <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Objective</div>
+          </div>
+          <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+            <div class="text-2xl font-extrabold text-blue-700">{subjectiveMarks}</div>
+            <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Subjective</div>
+          </div>
+          <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+            <div class="text-2xl font-extrabold text-blue-700">{duration}</div>
+            <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Duration</div>
+          </div>
+        </div>
+      )}
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <!-- 1. TABLE OF CONTENTS -->
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!border-0 !p-0 !mb-4 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        {tocItems.map((item, i) => (
+          <a href={`#${item.id}`} class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+            <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">{i + 1}</span>
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 2. PAGE AUTHOR / REVIEWER -->
+    <section id="page-author" class="mb-12">
+      <AuthorBox
+        name={authorName}
+        role={authorRole}
+        qualifications={authorQualifications}
+        university={authorUniversity}
+        initials={authorInitials}
+        theme="blue"
+        publishedDate={publishedDate}
+        updatedDate={updatedDate}
+      />
+    </section>
+
+    <!-- 3. OFFICIAL PECTAA REFERENCE + PDF -->
+    <section id="official-source" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </span>
+        Official PECTAA Reference
+      </h2>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">{notificationNo}</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">{notificationDate}</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual {examYear} · Session {session}</div>
+          </div>
+        </div>
+        <a href={pectaaUrl} target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      {pdfUrl && (
+        <PDFViewer
+          pdfUrl={pdfUrl}
+          title={`PECTAA ${className} Notification ${session} – ${subject}`}
+          downloadName={`pectaa-${className}-${subject}-notification.pdf`}
+        />
+      )}
+    </section>
+
+    <!-- 4. PAIRING SCHEME (subject-specific) -->
+    <section id="pairing-scheme" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </span>
+        {subject} Pairing Scheme {examYear}
+      </h2>
+      <slot name="pairing-scheme" />
+    </section>
+
+    <!-- 5. PAPER PATTERN (auto table) -->
+    <section id="paper-pattern" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        </span>
+        Paper Pattern {examYear}
+      </h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Paper Section</th><th>Marks</th><th>Time</th></tr></thead>
+          <tbody>
+            {paperPattern.map((row) => (
+              <tr>
+                <td class="font-medium text-slate-900">{row.section}</td>
+                <td>{row.marks}</td>
+                <td>{row.time}</td>
+              </tr>
+            ))}
+            <tr class="bg-slate-50 font-extrabold">
+              <td>Total</td>
+              <td class="text-blue-700">{totalMarks}</td>
+              <td>{duration}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      {paperPatternNote && (
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mt-4">
+          <p class="text-sm text-amber-900 mb-0"><strong>Important:</strong> {paperPatternNote}</p>
+        </div>
+      )}
+    </section>
+
+    <!-- 6. BOOK CONTENTS -->
+    <section id="book-contents" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </span>
+        Book Contents – Chapter Names
+      </h2>
+      <slot name="book-contents" />
+    </section>
+
+    <!-- 7. SMART SYLLABUS -->
+    <section id="smart-syllabus" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </span>
+        Smart Syllabus {examYear}
+      </h2>
+      <slot name="smart-syllabus" />
+    </section>
+
+    <!-- 8. TUITION AD -->
+    <TuitionAd subject={subject} classLevel={className} />
+
+    <!-- 9. FAQs -->
+    <FAQSection
+      faqs={faqs}
+      title={`${className} ${subject} Pairing Scheme – FAQs`}
+      subtitle={`Common questions about the ${examYear} Punjab Board ${subject} paper.`}
+    />
+
+    <!-- 10. RELATED PAGES (same class) -->
+    <section id="related-schemes" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+        </span>
+        Other {className} Pairing Schemes
+      </h2>
+      <RelatedLinks
+        title=""
+        links={relatedSchemes.map((s) => ({
+          title: s.name,
+          url: `/pairing-schemes/${s.slug}/`,
+          desc: s.description,
+          icon: s.icon,
+        }))}
+      />
+    </section>
+
+    <!-- 11. URDU GUIDANCE -->
+    <section id="urdu-guidance" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        </span>
+        Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span>
+      </h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <slot name="urdu-guidance" />
+      </div>
+    </section>
+  </main>
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

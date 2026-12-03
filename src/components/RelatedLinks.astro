@@ -1,0 +1,132 @@
+---
+const {
+  links = [],
+  title = 'Related Resources',
+  subtitle = '',
+  eyebrow = 'Keep Exploring'
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const formatUrl = (url = '/') => {
+  if (!url) return '#';
+  if (/^https?:\/\//i.test(url)) return url;
+
+  const cleanUrl = url.replace(/^\/+/, '');
+  return `${base}${cleanUrl}`;
+};
+
+const icons = {
+  math: 'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M15 7h.01M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
+  physics: 'M13 10V3L4 14h7v7l9-11h-7z',
+  chemistry: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z',
+  biology: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+  book: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+  islam: 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z',
+  computer: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+  pakistan: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  board: 'M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z',
+  scheme: 'M4 6h16M4 10h16M4 14h10M4 18h6',
+  default: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2'
+};
+
+const iconFor = (link) => {
+  if (link.icon) return link.icon;
+
+  const t = (link.title || '').toLowerCase();
+
+  if (t.includes('math')) return icons.math;
+  if (t.includes('physic')) return icons.physics;
+  if (t.includes('chem')) return icons.chemistry;
+  if (t.includes('bio')) return icons.biology;
+  if (t.includes('islam')) return icons.islam;
+  if (t.includes('computer')) return icons.computer;
+  if (t.includes('pakistan') || t.includes('pak stud')) return icons.pakistan;
+  if (t.includes('urdu') || t.includes('english')) return icons.book;
+  if (t.includes('pairing') || t.includes('scheme')) return icons.scheme;
+  if (t.includes('board') || t.includes('punjab') || t.includes('bise')) return icons.board;
+
+  return icons.default;
+};
+---
+
+{links.length > 0 && (
+  <section class="my-10" aria-labelledby="related-resources-heading">
+    <div class="mb-6 border-b border-slate-200 pb-4">
+      {eyebrow && (
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+          {eyebrow}
+        </p>
+      )}
+      <h2
+        id="related-resources-heading"
+        class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl"
+      >
+        {title}
+      </h2>
+      {subtitle && (
+        <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+          {subtitle}
+        </p>
+      )}
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {links.map((link) => (
+        <a
+          href={formatUrl(link.url)}
+          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/30 hover:shadow-md hover:shadow-blue-950/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d={iconFor(link)}
+                  />
+                </svg>
+              </span>
+
+              <svg
+                class="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </div>
+
+            <h3 class="mt-4 text-base font-extrabold leading-snug text-slate-950 transition-colors group-hover:text-blue-700">
+              {link.title}
+            </h3>
+
+            {link.desc && (
+              <p class="mt-1.5 text-sm leading-6 text-slate-600">
+                {link.desc}
+              </p>
+            )}
+          </div>
+
+          <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+            Explore
+            <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

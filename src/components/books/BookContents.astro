@@ -1,0 +1,59 @@
+---
+import type { BookChapter } from '@/data/textbooks/types';
+
+interface Props {
+  chapters: BookChapter[];
+  pageCount?: number;
+}
+
+const { chapters, pageCount } = Astro.props;
+---
+<section id="chapters" class="mb-12 scroll-mt-24">
+  <div class="mb-5 flex items-end justify-between border-b border-slate-200 pb-3">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Contents</p>
+      <h2 class="mt-1 text-2xl font-extrabold text-slate-950">
+        {chapters.length} Chapters{pageCount ? ` · ${pageCount} Pages` : ''}
+      </h2>
+    </div>
+  </div>
+
+  <ol class="space-y-3">
+    {chapters.map((ch) => (
+      <li class="rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-300">
+        <div class="flex items-start gap-4">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-sm font-extrabold text-blue-700">
+            {ch.number}
+          </span>
+          <div class="flex-1">
+            <h3 class="font-bold text-slate-950">
+              {ch.title}
+              {ch.titleUrdu && (
+                <span class="ml-2 font-urdu text-base text-slate-500" dir="rtl" lang="ur">{ch.titleUrdu}</span>
+              )}
+            </h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">{ch.description}</p>
+            {ch.learningObjectives.length > 0 && (
+              <div class="mt-3">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  After this chapter you will be able to:
+                </p>
+                <ul class="mt-1.5 space-y-1 text-sm text-slate-700">
+                  {ch.learningObjectives.map((obj) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-600"></span>
+                      {obj}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {ch.estimatedHours && (
+              <p class="mt-2 text-xs text-slate-500">Estimated study time: {ch.estimatedHours} hours</p>
+            )}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

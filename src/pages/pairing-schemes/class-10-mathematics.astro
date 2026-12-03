@@ -1,0 +1,591 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-10-mathematics/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALPs-Notification-14.11.2026-1257.pdf';
+
+const faqs = [
+  { q: 'What is the total marks of the Class 10 Mathematics paper in 2027?', a: 'The Class 10 Mathematics paper carries 75 marks: 15 objective marks and 60 subjective marks.' },
+  { q: 'How many MCQs are included in the 10th Class Maths paper?', a: 'There are 15 MCQs. Chapters 9, 11 and 12 carry two MCQs each, while the remaining chapters (1–8, 10) carry one MCQ each.' },
+  { q: 'How many short questions must students attempt?', a: 'Students must attempt six out of nine short questions in each of Q.2, Q.3 and Q.4. Each question carries 2 marks.' },
+  { q: 'How many long questions must students attempt?', a: 'Students must attempt two out of three long questions in Part II (Q.5–Q.7) and one out of two in Part III (Q.8–Q.9).' },
+  { q: 'Are all 12 chapters included in the examination?', a: 'Yes. All 12 chapters remain partially included. No complete Mathematics chapter has been removed, but selected topics, examples and exercise questions are excluded under the 2027 Smart Syllabus.' },
+  { q: 'Which chapters have two MCQs each?', a: 'Chapters 9 (Tangent and Angles of a Circle), 11 (Information Handling) and 12 (Probability) each contribute two MCQs.' },
+  { q: 'Does this scheme apply to all Punjab Boards?', a: 'Yes, the PECTAA notification is issued for implementation across all nine Punjab BISE boards for the 2027 annual examination.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 10 English', slug: 'class-10-english', description: 'English paper pattern and deleted units.' },
+  { name: 'Class 10 Urdu', slug: 'class-10-urdu', description: 'Urdu paper pattern and question distribution.' },
+  { name: 'Class 10 Physics', slug: 'class-10-physics', description: 'Physics examination structure and question distribution.' },
+  { name: 'Class 10 Chemistry', slug: 'class-10-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 10 Biology', slug: 'class-10-biology', description: 'Biology paper pattern and syllabus guidance.' },
+  { name: 'Class 10 Islamiat', slug: 'class-10-islamic-studies', description: 'Islamiat examination preparation.' },
+  { name: 'Class 10 Computer Science', slug: 'class-10-computer-science', description: 'Computer Science paper pattern.' },
+  { name: 'Class 10 Pakistan Studies', slug: 'class-10-pakistan-studies', description: 'Pak Studies pairing scheme.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 10 Mathematics Pairing Scheme 2027 Punjab Board',
+      description: 'Download the official Class 10 Mathematics Pairing Scheme 2027 for Punjab Board. Check chapter-wise MCQs, short questions, long question combinations, paper marks and smart preparation tips.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: {
+        '@type': 'Person',
+        name: 'Sir Naeem Khan',
+        jobTitle: 'Mathematics Specialist',
+        alumniOf: 'COMSATS University Islamabad',
+        url: 'https://taleemmarkaz.com/authors/'
+      },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: 'Class 10 Mathematics Pairing Scheme 2027' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' },
+        { '@type': 'ListItem', position: 3, name: 'Class 10 Mathematics', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Class 10 Mathematics Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Check the official Class 10 Mathematics Pairing Scheme 2027 for Punjab Boards, including MCQs, short and long questions, chapter-wise distribution, deleted topics and model paper."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <style is:global>
+    .scheme-content { overflow-wrap: anywhere; }
+    :where(.scheme-content) h2 { font-size: 1.55rem; line-height: 1.3; font-weight: 800; color: #0f172a; margin-top: 3rem; margin-bottom: 1rem; padding-bottom: .7rem; border-bottom: 1px solid #e2e8f0; }
+    :where(.scheme-content) h3 { font-size: 1.15rem; line-height: 1.4; font-weight: 800; color: #0f172a; margin-top: 1.8rem; margin-bottom: .7rem; }
+    :where(.scheme-content) p { line-height: 1.8; margin-bottom: 1rem; }
+    :where(.scheme-content) a { color: #2563eb; font-weight: 600; }
+    :where(.scheme-content) a:hover { text-decoration: underline; }
+    :where(.scheme-content) ul { padding-left: 1.3rem; margin: .8rem 0 1.2rem; list-style: disc; }
+    :where(.scheme-content) li { margin-bottom: .5rem; line-height: 1.7; }
+    .scheme-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .scheme-table th, .scheme-table td { padding: .85rem .9rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .scheme-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
+    .scheme-table tr:last-child td { border-bottom: 0; }
+    .scheme-table td:last-child, .scheme-table th:last-child { text-align: center; }
+    @media (max-width: 640px) {
+      :where(.scheme-content) h2 { font-size: 1.35rem; }
+      .scheme-table { font-size: .82rem; }
+      .scheme-table th, .scheme-table td { padding: .7rem .55rem; }
+    }
+  </style>
+
+  <!-- Breadcrumbs -->
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 10 Mathematics</li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-orange-50 border border-orange-200 px-3 py-1.5 text-xs font-bold text-orange-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 10 Mathematics Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-8">
+        Preparing for the 10th Class Mathematics examination in 2027? This guide explains the official Punjab Board paper pattern, marks distribution, MCQs, short questions, detailed long question combinations, and the complete smart syllabus (ALP) exclusions.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">
+          View Official PDF
+        </a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">
+          Explore Pairing Scheme
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">75</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Total Marks</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">15</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Objective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">60</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Subjective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">2.5 hrs</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Duration</div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox
+          name="Sir Naeem Khan"
+          role="Mathematics Specialist"
+          qualifications="BS Mathematics"
+          university="COMSATS University Islamabad"
+          initials="NK"
+          theme="blue"
+          publishedDate="November 2026"
+          updatedDate="November 19, 2026"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <!-- 1. TABLE OF CONTENTS -->
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!border-0 !p-0 !mb-4 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">1</span>
+          Official PECTAA Reference & PDF
+        </a>
+        <a href="#paper-pattern" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">2</span>
+          Paper Pattern
+        </a>
+        <a href="#pairing-scheme" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">3</span>
+          Question-Wise Pairing Scheme
+        </a>
+        <a href="#book-contents" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">4</span>
+          Book Contents (Chapter Names)
+        </a>
+        <a href="#smart-syllabus" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">5</span>
+          Smart Syllabus (ALP Deleted Content)
+        </a>
+        <a href="#urdu-guidance" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">6</span>
+          Urdu Guidance (اردو ہدایات)
+        </a>
+        <a href="#related-schemes" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">7</span>
+          Other Class 10 Schemes
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL PECTAA REFERENCE + PDF (AT THE BEGINNING) -->
+    <section id="official-pdf" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </span>
+        Official PECTAA Reference
+      </h2>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1257</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">14 November 2026</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div>
+          </div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      
+      <!-- PDF Viewer -->
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">PECTAA Grade 10 Notification 2026–27</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Includes ALP, pairing schemes and model papers.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Open PDF
+            </a>
+            <a href={pdfUrl} download class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 !text-slate-800 px-4 py-2.5 text-sm font-bold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+        <div class="w-full h-[520px] md:h-[640px] bg-slate-100">
+          <iframe src={`https://docs.google.com/gview?url=${encodeURIComponent(pdfUrl)}&embedded=true`} class="w-full h-full border-0" title="Official PECTAA Class 10 Mathematics pairing scheme PDF" loading="lazy"></iframe>
+        </div>
+        <div class="bg-slate-50 border-t border-slate-200 px-4 py-3">
+          <p class="text-xs text-slate-500 mb-0 text-center">
+            PDF not loading? <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 hover:underline">Open the official PDF directly in a new tab →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PAPER PATTERN -->
+    <section id="paper-pattern" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        </span>
+        Paper Pattern 2027
+      </h2>
+      <p class="mb-4">The Mathematics theory paper carries 75 marks. The objective section contains 15 marks, while the subjective section contains 60 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>Question</th><th>Description</th><th>Marks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-medium text-slate-900">Q.1</td><td>Objective MCQs (Attempt all 15)</td><td>15</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.2</td><td>Short questions (Attempt 6 out of 9)</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.3</td><td>Short questions (Attempt 6 out of 9)</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.4</td><td>Short questions (Attempt 6 out of 9)</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.5–Q.7</td><td>Long questions (Attempt 2 out of 3)</td><td>16</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.8–Q.9</td><td>Long questions (Attempt 1 out of 2)</td><td>8</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td class="text-blue-700">75</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mt-4">
+        <p class="text-sm text-amber-900 mb-0"><strong>Important:</strong> Each short question carries 2 marks. Each long question is divided into two parts, (a) and (b), carrying 4 marks each.</p>
+      </div>
+    </section>
+
+    <!-- 4. PAIRING SCHEME -->
+    <section id="pairing-scheme" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </span>
+        Mathematics Pairing Scheme 2027
+      </h2>
+
+      <h3>Q.1 – MCQs Distribution (15 Marks)</h3>
+      <p class="mb-4">There are 15 MCQs from all 12 chapters. Chapters 9, 11 and 12 contribute two MCQs each, while the remaining chapters contribute one each.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>MCQs</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 1 to 8</td><td>1 each</td><td>8</td></tr>
+            <tr><td>Chapter 9</td><td>2</td><td>2</td></tr>
+            <tr><td>Chapter 10</td><td>1</td><td>1</td></tr>
+            <tr><td>Chapter 11</td><td>2</td><td>2</td></tr>
+            <tr><td>Chapter 12</td><td>2</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>15</td><td>15</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.2, Q.3, Q.4 – Short Questions (36 Marks Total)</h3>
+      <p class="mb-4">Each question contains nine short questions. Students must attempt six, with each question carrying 2 marks. PECTAA requires at least two short questions from each chapter in the relevant group.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Chapter Distribution</th><th>Attempt</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q.2</td><td>Chapters 1, 2, 3 and 4</td><td>6 out of 9</td><td>12</td></tr>
+            <tr><td>Q.3</td><td>Chapters 5, 6, 7 and 8</td><td>6 out of 9</td><td>12</td></tr>
+            <tr><td>Q.4</td><td>Chapters 9, 10, 11 and 12</td><td>6 out of 9</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.5 to Q.9 – Long Questions (24 Marks Total)</h3>
+      <p class="mb-4">Each long question contains two parts, (a) and (b), carrying 4 marks each. Do not prepare only one chapter from each long-question pair; the alternative chapter is part of the official choice.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Part (a) – 4 marks</th><th>Part (b) – 4 marks</th><th class="!text-center">Selection</th></tr></thead>
+          <tbody>
+            <tr><td>Q.5</td><td>Chapter 1</td><td>Chapter 2</td><td rowspan="3" class="!text-center align-middle font-bold text-blue-700">Attempt 2 out of 3</td></tr>
+            <tr><td>Q.6</td><td>Chapter 3</td><td>Chapter 4</td></tr>
+            <tr><td>Q.7</td><td>Chapter 5</td><td>Chapter 7</td></tr>
+            <tr><td>Q.8</td><td>Chapter 6</td><td>Chapter 8 or Chapter 11</td><td rowspan="2" class="!text-center align-middle font-bold text-blue-700">Attempt 1 out of 2</td></tr>
+            <tr><td>Q.9</td><td>Chapter 10</td><td>Chapter 9 or Chapter 12</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. BOOK CONTENTS -->
+    <section id="book-contents" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </span>
+        Book Contents – Chapter Names
+      </h2>
+      <p class="mb-4">All 12 chapters remain partially examinable. No complete Mathematics chapter has been removed, but selected topics, examples and exercise questions have been excluded under the 2027 Smart Syllabus.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Chapter Name</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Complex Numbers</td></tr>
+            <tr><td>2</td><td>Quadratic Equations and Inequalities</td></tr>
+            <tr><td>3</td><td>Matrices and Determinants</td></tr>
+            <tr><td>4</td><td>Functions and Graphs</td></tr>
+            <tr><td>5</td><td>Algebraic Fractions</td></tr>
+            <tr><td>6</td><td>Vectors in Plane</td></tr>
+            <tr><td>7</td><td>Trigonometry</td></tr>
+            <tr><td>8</td><td>Chords and Arcs of a Circle</td></tr>
+            <tr><td>9</td><td>Tangent and Angles of a Circle</td></tr>
+            <tr><td>10</td><td>Practical Geometry of Circles</td></tr>
+            <tr><td>11</td><td>Information Handling</td></tr>
+            <tr><td>12</td><td>Probability</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. SMART SYLLABUS -->
+    <section id="smart-syllabus" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </span>
+        Smart Syllabus 2027 (ALP Deleted Content)
+      </h2>
+      <p class="mb-6">The following exclusions are listed in the Class 10 Mathematics ALP for 2027. Page numbers refer to the current textbook edition. Do not treat an entire exercise as deleted unless explicitly stated.</p>
+      
+      <div class="space-y-6">
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 1 – Complex Numbers</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Section 1.3.3: Properties of Complex Conjugate (Properties 1–4 with proofs).</li>
+            <li>• Examples 11–14, pages 11–13.</li>
+            <li>• Section 1.4.1: Properties of Modulus of a Complex Number (Properties 1–3 with proofs).</li>
+            <li>• Examples 15–16, pages 14–16.</li>
+            <li>• Exercise 1.3: Questions 2, 3 and 4, page 16.</li>
+            <li>• Section 1.6: Solution of Simultaneous Linear Equations with Complex Coefficients; Example 21, page 19.</li>
+            <li>• Exercise 1.4: Question 2 (complete), page 20.</li>
+            <li>• Review Exercise 1: Questions 5 and 8, page 21.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 2 – Quadratic Equations and Inequalities</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Section 2.1.1(d): Solution of quadratic equation by graphs; Example 5, pages 27–28.</li>
+            <li>• Exercise 2.1: Question 5, page 29.</li>
+            <li>• Section 2.2.3: Finding points of intersection graphically; Example 8, page 31.</li>
+            <li>• Exercise 2.2: Question 3, page 32.</li>
+            <li>• Examples 12 and 13, pages 35–36.</li>
+            <li>• Exercise 2.3: Questions 4, 8 and 9, page 36.</li>
+            <li>• Section 2.5: Solution of Quadratic Inequalities; Examples 16 and 17, pages 39–41.</li>
+            <li>• Exercise 2.5 (complete), page 41.</li>
+            <li>• Section 2.7: Applications of Quadratic Equation; Examples 19–21, pages 43–45.</li>
+            <li>• Exercise 2.7 (complete), page 45.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 3 – Matrices and Determinants</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Sections 3.4.2 and 3.4.3: Associative Law and Distributive Laws, pages 62–64.</li>
+            <li>• Exercise 3.4: Question 2 (ii, iii and v), page 65.</li>
+            <li>• Challenge, page 67.</li>
+            <li>• Exercise 3.5: Question 8, page 70.</li>
+            <li>• Section 3.7: Applications of Matrices; Examples 12 and 13, pages 75–77.</li>
+            <li>• Section 3.8: The Role of Mathematics in Scientific Theories, page 77.</li>
+            <li>• Exercise 3.6: Questions 3–9, pages 78–79.</li>
+            <li>• Review Exercise 3: Question 3 (iii, iv, v, viii), Questions 6, 7 and 8, page 80.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 4 – Functions and Graphs</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Section 4.5: Solving Real-life Problems Involving Function; Examples 15 and 16, pages 92–93.</li>
+            <li>• Section 4.6: Solving Real-life Problems Involving Absolute-Valued Function; Examples 17 and 18, page 93.</li>
+            <li>• Exercise 4.3 (complete), page 94.</li>
+            <li>• Review Exercise 4: Questions 9–11, page 96.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 5 – Algebraic Fractions</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Section 5.3: Type (ii) Exponential, Type (iii) Reciprocal and Type (iv) Equations.</li>
+            <li>• Examples 11–13, pages 103–106.</li>
+            <li>• Exercise 5.4: Question 1 (iv–xii), pages 106–107.</li>
+            <li>• Section 5.4: Real World Problems; Examples 14 and 15, pages 107–108.</li>
+            <li>• Exercise 5.5 (complete), pages 108–109.</li>
+            <li>• Review Exercise 5: Question 1 (vii, viii), Question 4 (iii–vii), Questions 5, 6 and 7, page 110.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 6 – Vectors in Plane</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Section 6.6: Translation by Vector; Example 9, pages 119–120.</li>
+            <li>• Section 6.7: Solution and Application of Geometric Problems; Examples 10–13, pages 120–122.</li>
+            <li>• Exercise 6.3 (complete), pages 122–123.</li>
+            <li>• Review Exercise 6: Question 1 (vii), Questions 6–10, page 124.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 7 – Trigonometry</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Section 7.3: Simple Trigonometric Problems in Three Dimensions; Examples 8 and 9, pages 134–135.</li>
+            <li>• Exercise 7.3: Questions 1–5, pages 136–137.</li>
+            <li>• Section 7.5: Three Figure Bearing; Examples 12–14, pages 138–139.</li>
+            <li>• Exercise 7.4 (complete), pages 139–140.</li>
+            <li>• Review Exercise 7: Question 1 (ix, x), Questions 4–7, page 142.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 8 – Chords and Arcs of a Circle</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Sections 8.1.6–8.1.9: Theorems on Congruent Arcs, Chords and Central Angles.</li>
+            <li>• Examples 8–11, pages 151–152.</li>
+            <li>• Exercise 8.2 (complete), page 153.</li>
+            <li>• Review Exercise 8: Questions 4–8, page 154.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 9 – Tangent and Angles of a Circle</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Exercise 9.1: Questions 4, 5, 9 and 10, page 160.</li>
+            <li>• Exercise 9.2: Questions 4–7, page 165.</li>
+            <li>• Review Exercise 9: Questions 4–7, pages 166–167.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 10 – Practical Geometry of Circles</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Section 10.1.4: Complete a Circle without Finding its Centre, pages 170–171.</li>
+            <li>• Exercise 10.1: Questions 4 and 7, page 171.</li>
+            <li>• Exercise 10.2: Questions 1–4, page 174.</li>
+            <li>• Review Exercise 10: Questions 5 and 6, page 175.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 11 – Information Handling</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Sections 11.1.1 and 11.1.2: Cumulative Frequency Polygon or Ogive and Steps for Construction, page 178.</li>
+            <li>• Examples 2 and 3, pages 179–181.</li>
+            <li>• Exercise 11.1: Questions 1, 2, 3, 5, 8 and 9, pages 186–187.</li>
+            <li>• Variance and Standard Deviation for Grouped Data; Example 11, page 191.</li>
+            <li>• Exercise 11.2: Questions 6, 7 and 10, and Question 13 (ii and iii), pages 193–194.</li>
+            <li>• Review Exercise 11: Questions 2, 4, 6 and 9, pages 194–195.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="!mt-0 text-lg font-bold text-slate-900 mb-3">Chapter 12 – Probability</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• Section 12.2(i): Addition Law for Non-Mutually Exclusive Events; Examples 8 and 10, pages 205–207.</li>
+            <li>• Exercise 12.2: Questions 1, 2, 7, 9, 13 and 14, pages 207–208.</li>
+            <li>• Section 12.3: Multiplication Law of Probability; Examples 11–13, pages 208–209.</li>
+            <li>• Exercise 12.3 (complete), page 210.</li>
+            <li>• Review Exercise 12: Questions 3–6, page 211.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TUITION AD -->
+    <TuitionAd subject="Mathematics" classLevel="Class 10" />
+
+    <!-- 8. URDU GUIDANCE -->
+    <section id="urdu-guidance" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        </span>
+        Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span>
+      </h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">جماعت دہم ریاضی کی تیاری کیسے کریں؟</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• تمام 12 ابواب کی تیاری کریں، کیونکہ کوئی باب مکمل طور پر حذف نہیں کیا گیا۔</li>
+          <li>• حذف شدہ مثالوں اور مشقوں کے سوالات کو اپنی کتاب میں نشان زد کریں۔</li>
+          <li>• مختصر سوالات کے تینوں گروپس (Q.2, Q.3, Q.4) تیار کریں۔</li>
+          <li>• لمبے سوالات میں Q.5 سے Q.9 تک کی pairing سمجھیں اور دونوں متبادل ابواب کی تیاری کریں۔</li>
+          <li>• چیپٹر 9، 11 اور 12 کے MCQs پر خصوصی توجہ دیں کیونکہ ان میں سے ہر ایک سے دو MCQs آتے ہیں۔</li>
+          <li>• فارمولوں، تھیورمز اور اہم تصورات کی الگ فہرست بنائیں اور روزانہ دہرائیں۔</li>
+          <li>• سرکاری ماڈل پیپر کو 2 گھنٹے 30 منٹ میں حل کرنے کی مشق کریں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RELATED SCHEMES -->
+    <div id="related-schemes">
+      <RelatedLinks
+        title="Other Class 10 Pairing Schemes"
+        links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))}
+      />
+    </div>
+
+    <!-- Source and accuracy -->
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 10 notification, No. PECTAA/C&C Unit/2026/1257, dated 14 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 10 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 10 Mathematics Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board Mathematics paper."
+  />
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

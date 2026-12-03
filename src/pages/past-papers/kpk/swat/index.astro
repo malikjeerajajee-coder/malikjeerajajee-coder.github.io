@@ -1,0 +1,460 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const matricSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Pashto',
+  'Civics',
+  'Education',
+  'Economics',
+  'Geography',
+  'Arabic',
+  'Persian',
+  'Islamic History',
+  'Home Economics',
+  'Health and Physical Education',
+  'Food and Nutrition',
+  'Agriculture',
+  'English Literature',
+  'Urdu Literature',
+  'Art and Model Drawing'
+];
+
+const intermediateSubjects = [
+  'Biology',
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Statistics',
+  'Economics',
+  'Computer Science',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Pashto',
+  'Geography',
+  'General History',
+  'Civics',
+  'Education',
+  'Psychology',
+  'Sociology',
+  'Philosophy',
+  'Logic',
+  'Archaeology',
+  'Library Science',
+  'Pakistani Culture',
+  'Arabic',
+  'Persian',
+  'English Advanced',
+  'Urdu Advance',
+  'Fine Arts',
+  'Health and Physical Education',
+  'Home Economics',
+  'Islamic Studies',
+  'Islamic History'
+];
+
+const board = {
+  pagePath: '/past-papers/kpk/swat/',
+  shortName: 'BISE Swat',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE Swat Past Papers – Class 9, 10, 1st Year and 2nd Year',
+  schemaDescription:
+    'Browse BISE Swat past papers for Class 9, 10, 1st Year and 2nd Year across Swat, Shangla, and Buner districts.',
+  classListName: 'BISE Swat past papers by class',
+
+  seo: {
+    title: 'BISE Swat Past Papers PDF | Class 9, 10, 1st & 2nd Year (BISESS)',
+    description:
+      'Browse BISE Swat past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Swat (Mingora/Saidu Sharif), Shangla & Buner SSC and HSSC board exams.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'KPK', url: '/past-papers/kpk/' },
+    { name: 'Swat Board', url: '/past-papers/kpk/swat/' }
+  ],
+
+  hero: {
+    badge: 'BISE Swat • Saidu Sharif, KPK',
+    h1Title: 'BISE Swat Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Swat Board previous examination papers for Matric (SSC) and Intermediate (HSSC) candidates across <strong>Swat, Shangla, and Buner</strong>. Practise KPTBB SLO-based MCQs and subjective board questions across Annual-I and Annual-II sessions.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Biology, Pashto, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Districts served', value: 'Swat, Shangla & Buner' },
+    { label: 'Curriculum', value: 'KPTBB (SLO Aligned)' },
+    { label: 'Established', value: '1992 (Kokarai, Saidu Sharif)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 English', class: 10, subject: 'English' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '12th Class Pakistan Studies', class: 12, subject: 'Pakistan Studies' }
+  ],
+
+  intro: {
+    eyebrow: 'Swat, Shangla & Buner Study Resources',
+    heading: 'BISE Swat Past Papers by Class & Subject',
+    summary:
+      'Established in 1992 and headquartered at Kokarai (Saidu Sharif), BISE Swat conducts Matric and Intermediate examinations under the Khyber Pakhtunkhwa Textbook Board (KPTBB) syllabus. Choose your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'Swat, Shangla & Buner coverage',
+        description:
+          'Covers all 17 tehsils across Swat Valley (Mingora, Matta, Kabal, Barikot, Bahrain), Shangla (Alpuri, Bisham, Puran), and Buner (Daggar, Totalai).'
+      },
+      {
+        title: 'KPTBB & Mutalia-e-Quran aligned',
+        description:
+          'Includes KPK compulsory papers such as Mutalia-e-Quran alongside Science, Computer Science, Commerce (ICom), Pashto, and Humanities electives.'
+      },
+      {
+        title: 'Clarifies Swat vs. Malakand & Chitral',
+        description:
+          'Helps northern KPK students verify whether their district falls under BISE Swat, BISE Malakand (Chakdara), or BISE Peshawar (Chitral).'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 Swat Board Past Papers',
+      description:
+        'Browse 9th class BISE Swat past papers for SSC Part I. Practise KPTBB Science and Arts papers across compulsory and elective subjects.',
+      compulsory: ['Urdu', 'English', 'Islamiyat', 'Mutalia-e-Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE Swat.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 Swat Board Past Papers',
+      description:
+        'Explore 10th class Swat Board past papers for SSC Part II, including Annual-I and Annual-II question sets aligned with the active Matric scheme.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE Swat.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: 'Class 11',
+      alternate: '1st Year',
+      level: 'HSSC Part I',
+      heading: 'Class 11 (1st Year) Swat Board Past Papers',
+      description:
+        'Browse 1st Year BISE Swat past papers for Intermediate Part I across FSc Pre-Medical, Pre-Engineering, ICS, ICom, and Humanities (FA) groups.',
+      compulsory: ['Urdu', 'English', 'Islamic Education', 'Mutalia-e-Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE Swat.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: 'Class 12',
+      alternate: '2nd Year',
+      level: 'HSSC Part II',
+      heading: 'Class 12 (2nd Year) Swat Board Past Papers',
+      description:
+        'Find 2nd Year Swat Board past papers for Intermediate Part II. Open your subject archive to practise conceptual short questions, numericals, and essays.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE Swat.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Regional Jurisdiction',
+    heading: 'About BISE Swat',
+    paragraphsHtml: [
+      'Established in <strong>1992</strong> after separating from BISE Peshawar, the Board of Intermediate and Secondary Education (BISE) Swat serves the eastern Malakand Division districts from its campus at <strong>Kokarai, Saidu Sharif, Swat</strong>.',
+      'Originally responsible for all of Malakand Division, BISE Swat’s jurisdiction narrowed in <strong>2003</strong> when BISE Malakand (Chakdara) was formed for Dir, Bajaur, and Malakand districts. Today, BISE Swat conducts Matric (SSC) and Intermediate (HSSC) examinations strictly for <strong>Swat, Shangla, and Buner</strong>.',
+      'Through <strong>bisess.edu.pk</strong>, BISE Swat provides digital roll number slips, online registration, result gazettes, model papers, and verification services for regular and private candidates across all valley and upper-valley tehsils.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, Swat' },
+      { label: 'Established', value: '1992' },
+      { label: 'Headquarters', value: 'Kokarai, Saidu Sharif, Swat' },
+      { label: 'Helpline & SMS', value: '0946-865671 • SMS: 9818 / 8333' },
+      { label: 'Official website', value: 'bisess.edu.pk' }
+    ],
+    table: {
+      title: 'Districts & Tehsils Covered Under BISE Swat',
+      subtitle: 'All three districts cover both Matric (SSC 9th–10th) and Intermediate (HSSC 11th–12th) examinations.',
+      badge: '3 Districts',
+      columns: {
+        col1: 'District',
+        col2: 'Tehsils & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Swat',
+          badge: 'HQ',
+          area: 'Mingora (Babuzai), Matta, Khwazakhela, Kabal, Charbagh, Barikot, Bahrain',
+          note: 'Board HQ at Kokarai, Saidu Sharif; covers all seven Swat valley tehsils up to Kalam/Bahrain.'
+        },
+        {
+          name: 'Shangla',
+          badge: null,
+          area: 'Alpuri, Bisham, Puran, Chakesar, Martung',
+          note: 'Full SSC & HSSC affiliation across all five Shangla tehsils.'
+        },
+        {
+          name: 'Buner',
+          badge: null,
+          area: 'Daggar, Totalai (Khudukhel), Gagra, Mandanr, Chagharzai',
+          note: 'Full SSC & HSSC affiliation across Buner District centres.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Northern KPK Board Boundaries',
+    title: 'BISE Swat vs. BISE Malakand vs. BISE Peshawar (Chitral)',
+    body: 'Although all belong to Malakand region, only Swat, Shangla, and Buner districts examine under BISE Swat (Saidu Sharif). Lower Dir, Upper Dir, Bajaur, and Malakand District examine under BISE Malakand (Chakdara, established in 2003), while Upper and Lower Chitral examine under BISE Peshawar. Always verify your roll number slip before selecting board-specific archives.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & KPK System',
+    heading: 'BISE Swat Paper Structure, Grading & Sessions',
+    subtitle:
+      'Understand how Section A/B/C splits, KPTBB SLO questions, and KPK’s grading rules apply across BISE Swat papers.',
+    cards: [
+      {
+        title: 'SSC / Matric (1,200 Marks & 40% Pass Rule)',
+        description:
+          'BISE Swat Matric papers split into Section A (Objective MCQs) and Sections B & C (Subjective short and long questions). Under KPK reforms, Matric follows a 1,200-mark scale (including Mutalia-e-Quran) and an A1–E grading system with a 40% minimum pass threshold.'
+      },
+      {
+        title: 'HSSC / Intermediate (FSc, ICS, ICom & FA)',
+        description:
+          'Intermediate exams test Section A (MCQs), Section B (conceptual short questions), and Section C (essay/numerical problems). Physics, Chemistry, Biology, and Computer Science include separate practical assessments.'
+      },
+      {
+        title: 'KPTBB Student Learning Outcomes (SLOs)',
+        description:
+          'Question papers align with Khyber Pakhtunkhwa Textbook Board (KPTBB) SLOs, placing emphasis on conceptual reasoning, definitions, derivations, and numerical problem-solving rather than verbatim textbook memorisation.'
+      },
+      {
+        title: 'Annual-I & Annual-II Sessions',
+        description:
+          'BISE Swat holds two regular examination cycles each year: Annual-I (main annual session) and Annual-II (second annual / supplementary session for reappear and improvement candidates), giving students two board paper sets every year.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use Swat Board Past Papers Effectively',
+    intro:
+      'Use BISE Swat previous papers alongside your prescribed KPTBB textbooks and board model papers to sharpen Section A MCQ speed and structured Section B & C answers.',
+    steps: [
+      {
+        title: 'Start with BISE Swat Annual-I & Annual-II papers',
+        text: 'Practise both Annual-I and Annual-II question papers from the past 5–10 years to see how KPTBB chapters are weighted across sections.'
+      },
+      {
+        title: 'Focus on Section B conceptual short questions',
+        text: 'Section B carries the largest share of written marks in KPK papers. Practise concise, point-wise explanations and textbook exercise variations.'
+      },
+      {
+        title: 'Time Section A (MCQs) strictly',
+        text: 'Section A objective papers are collected first. Practise finishing 12–18 MCQs accurately within 15–20 minutes.'
+      },
+      {
+        title: 'Cross-check older papers for Mutalia-e-Quran & syllabus updates',
+        text: 'Older 1,100-mark papers remain strong practice for Science, Maths, and English, provided you verify chapter changes and Mutalia-e-Quran marks against the current scheme.'
+      },
+      {
+        title: 'Write neat steps, units, and labelled diagrams',
+        text: 'In Physics, Chemistry, Biology, and Mathematics, clearly written formulas, SI units, and diagrams secure full step-by-step marks.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Confusing Swat with Malakand or Chitral boards',
+        text: 'Dir, Bajaur, and Malakand District examine under BISE Malakand, and Chitral under BISE Peshawar—only Swat, Shangla, and Buner examine under BISE Swat.'
+      },
+      {
+        title: 'Mixing Punjab or FBISE patterns with KPK papers',
+        text: 'BISE Swat follows KPTBB textbooks and KPK grading—prioritise BISE Swat and neighbouring KPK board papers over Punjab or FBISE guides.'
+      },
+      {
+        title: 'Skipping numericals and Section B short questions',
+        text: 'Focusing only on long essays leaves out conceptual short questions and numericals that decide top grades.'
+      },
+      {
+        title: 'Aiming close to the 40% pass threshold',
+        text: 'Under KPK’s 40% passing standard, leave yourself a comfortable margin in Mathematics, Physics, Chemistry, and English.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE Swat Official Website & Portals',
+    intro:
+      'Consult BISE Swat’s official portal for verified date sheets, roll number slips, result gazettes, model papers, and verification services.',
+    links: [
+      {
+        title: 'BISE Swat Official Website',
+        description: 'Official portal for results, date sheets, roll number slips, downloads, and notifications.',
+        url: 'https://www.bisess.edu.pk/'
+      },
+      {
+        title: 'BISE Peshawar (Mother Board) Reference',
+        description: 'Founding KPK board portal for shared provincial KPTBB syllabus context.',
+        url: 'https://www.bisep.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More KPK Board Past Papers',
+    subtitle: 'Browse previous examination papers from neighbouring Khyber Pakhtunkhwa BISE boards.',
+    links: [
+      {
+        title: 'All KPK Boards',
+        desc: 'Browse past papers across all Khyber Pakhtunkhwa BISE boards.',
+        url: '/past-papers/kpk/'
+      },
+      {
+        title: 'Malakand Board Past Papers',
+        desc: 'Explore neighbouring BISE Malakand papers for Dir, Bajaur & Malakand.',
+        url: '/past-papers/kpk/malakand/'
+      },
+      {
+        title: 'Abbottabad Board Past Papers',
+        desc: 'Browse BISE Abbottabad archives across all eight Hazara districts.',
+        url: '/past-papers/kpk/abbottabad/'
+      },
+      {
+        title: 'Peshawar Board Past Papers',
+        desc: 'Explore BISE Peshawar Matric and Intermediate subject archives.',
+        url: '/past-papers/kpk/peshawar/'
+      },
+      {
+        title: 'Mardan Board Past Papers',
+        desc: 'Browse BISE Mardan papers for Mardan, Swabi & Nowshera.',
+        url: '/past-papers/kpk/mardan/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE Swat. Examination schedules, grading schemes, syllabus updates, and result procedures may change. Always verify critical information on bisess.edu.pk.',
+
+  faqs: {
+    title: 'Swat Board Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BISE Swat districts (Swat, Shangla & Buner), BISE Malakand split, Annual-I/II exams, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BISE Swat?',
+        a: 'BISE Swat covers three districts in Khyber Pakhtunkhwa: Swat, Shangla, and Buner—including tehsils such as Mingora (Babuzai), Matta, Khwazakhela, Kabal, Charbagh, Barikot, Bahrain, Alpuri, Bisham, Puran, Chakesar, Daggar, and Totalai.'
+      },
+      {
+        q: 'Do Dir, Bajaur, or Chitral fall under BISE Swat?',
+        a: 'No. Lower Dir, Upper Dir, Bajaur, and Malakand District were separated into BISE Malakand (Chakdara) in 2003, while Upper and Lower Chitral fall under BISE Peshawar. BISE Swat covers Swat, Shangla, and Buner.'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE Swat past papers?',
+        a: 'Select Class 9 (SSC Part I) or Class 10 (SSC Part II) from the directory on this page and choose your subject. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year and 2nd Year Swat Board past papers available?',
+        a: 'Yes. Open Class 11 (1st Year / HSSC Part I) or Class 12 (2nd Year / HSSC Part II) to browse compulsory and elective subjects for FSc, ICS, ICom, and FA.'
+      },
+      {
+        q: 'When was BISE Swat established and where is its office?',
+        a: 'BISE Swat was established in 1992 (separated from BISE Peshawar). Its headquarters is located at Kokarai, Saidu Sharif, District Swat.'
+      },
+      {
+        q: 'What are Annual-I and Annual-II exams in BISE Swat?',
+        a: 'BISE Swat conducts two examination cycles every year: Annual-I (the regular annual session) and Annual-II (the second annual / supplementary session for reappear and marks improvement).'
+      },
+      {
+        q: 'How can I check official BISE Swat results, roll number slips, and notifications?',
+        a: 'Visit BISE Swat\'s official website at bisess.edu.pk for roll number slips, date sheets, and results. Candidates can also check results via SMS (type BISESS followed by space and Roll Number and send to 9818 or 8333—confirm the active code on your roll number slip) or call 0946-865671.'
+      },
+      {
+        q: 'Can I use Malakand or Mardan Board past papers for BISE Swat practice?',
+        a: 'Yes, as supplementary practice since KPK boards share KPTBB textbooks and SLO patterns—just prioritise BISE Swat\'s own Annual-I and Annual-II papers first.'
+      },
+      {
+        q: 'Do past papers guarantee exact questions in BISE Swat exams?',
+        a: 'No. Past papers help you understand paper structure, time management, and recurring KPTBB concepts, but examiners do not guarantee verbatim question repetition.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE Swat?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Swat. Always verify official admissions, date sheets, and results on bisess.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Past Papers',
+    description: 'Browse previous examination papers for other KPK boards or the full Pakistan board directory.',
+    primaryText: 'Explore KPK Boards',
+    primaryPath: 'past-papers/kpk/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://www.bisess.edu.pk/#organization',
+    name: 'Board of Intermediate and Secondary Education, Swat',
+    alternateName: ['BISE Swat', 'BISESS', 'BISE Saidu Sharif'],
+    foundingDate: '1992',
+    telephone: '+92-946-865671',
+    url: 'https://www.bisess.edu.pk/',
+    sameAs: ['https://www.bisess.edu.pk/'],
+    streetAddress: 'Kokarai, Saidu Sharif',
+    locality: 'Swat',
+    region: 'Khyber Pakhtunkhwa'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

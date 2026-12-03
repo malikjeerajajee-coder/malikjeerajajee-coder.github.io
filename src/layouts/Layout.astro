@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Sidebar from '../components/Sidebar.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const defaultCanonical = new URL(
+  Astro.url.pathname,
+  Astro.site ?? siteUrl
+).href;
+
+const {
+  title = 'TaleemMarkaz - Free Notes, Past Papers & Date Sheets 2027',
+  description = "Pakistan's premier free education portal. Download verified board exam notes, 10-year past papers, 2027 pairing schemes, and date sheets for Matric and Intermediate.",
+  canonical = defaultCanonical,
+  ogImage = `${siteUrl}/og-default.jpg`,
+  noindex = false,
+  schema = null
+} = Astro.props;
+
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+const globalSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EducationalOrganization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'TaleemMarkaz',
+      url: `${siteUrl}/`,
+      description: 'Independent educational resource platform for Pakistani Matric (SSC) and Intermediate (HSSC) students.'
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: 'TaleemMarkaz',
+      inLanguage: 'en-PK',
+      publisher: { '@id': `${siteUrl}/#organization` }
+    }
+  ]
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="robots" content={robotsContent}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Open Graph / WhatsApp / Social Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_PK">
+  <meta property="og:site_name" content="TaleemMarkaz">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Global & Page-Specific Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify(globalSchema)} />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <Header />
+
+  <div class="flex flex-grow max-w-[1600px] mx-auto w-full">
+    <Sidebar />
+    <main class="flex-grow min-w-0">
+      <slot />
+    </main>
+  </div>
+
+  <Footer />
+
+  <script>
+    function initSidebar() {
+      const menuButton = document.getElementById('menu-toggle');
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const closeButton = document.getElementById('sidebar-close');
+
+      if (!menuButton || !sidebar || !backdrop || menuButton.dataset.bound === 'true') {
+        return;
+      }
+
+      menuButton.dataset.bound = 'true';
+
+      const setSidebarOpen = (open) => {
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+        menuButton.setAttribute('aria-expanded', String(open));
+      };
+
+      const toggleSidebar = () => {
+        const isClosed = sidebar.classList.contains('-translate-x-full');
+        setSidebarOpen(isClosed);
+      };
+
+      menuButton.addEventListener('click', toggleSidebar);
+      backdrop.addEventListener('click', () => setSidebarOpen(false));
+      closeButton?.addEventListener('click', () => setSidebarOpen(false));
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !sidebar.classList.contains('-translate-x-full')) {
+          setSidebarOpen(false);
+          menuButton.focus();
+        }
+      });
+    }
+
+    initSidebar();
+    document.addEventListener('astro:page-load', initSidebar);
+  </script>
+</body>
+</html>

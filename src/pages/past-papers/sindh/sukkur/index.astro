@@ -1,0 +1,459 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const sscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Studies',
+  'General Science',
+  'General Mathematics',
+  'Civics',
+  'Economics',
+  'Geography',
+  'Islamic History',
+  'Islamic Studies',
+  'Arabic',
+  'Persian',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Home Economics',
+  'Health and Physical Education',
+  'Commercial Geography',
+  'Art and Model Drawing',
+  'Ethics'
+];
+
+const hsscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'Statistics',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Economics',
+  'Civics',
+  'Sociology',
+  'Psychology',
+  'Education',
+  'Geography',
+  'General History',
+  'Islamic History',
+  'Islamic Studies',
+  'Philosophy',
+  'Logic',
+  'Sindhi Elective',
+  'Arabic',
+  'Persian',
+  'English Literature',
+  'Urdu Literature',
+  'Fine Arts',
+  'Home Economics',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Health and Physical Education'
+];
+
+const board = {
+  pagePath: '/past-papers/sindh/sukkur/',
+  shortName: 'BISE Sukkur',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE Sukkur Past Papers – Class 9, 10, 1st Year and 2nd Year',
+  schemaDescription:
+    'Browse BISE Sukkur past papers for Class 9, 10, 1st Year (XI) and 2nd Year (XII) across Sukkur, Khairpur, and Ghotki districts in Upper Sindh.',
+  classListName: 'BISE Sukkur past papers by class',
+
+  seo: {
+    title: 'BISE Sukkur Past Papers PDF | Class 9, 10, 1st & 2nd Year (Sukkur Board)',
+    description:
+      'Browse BISE Sukkur past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Sukkur, Khairpur & Ghotki (Mirpur Mathelo/Daharki) SSC and HSC exams.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Sindh', url: '/past-papers/sindh/' },
+    { name: 'Sukkur Board', url: '/past-papers/sindh/sukkur/' }
+  ],
+
+  hero: {
+    badge: 'BISE Sukkur • Sukkur Division',
+    h1Title: 'BISE Sukkur Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Sukkur Board previous examination papers for Matric (SSC Part I &amp; II) and Intermediate (HSC Part I &amp; II) candidates across <strong>Sukkur, Khairpur, and Ghotki</strong>. Practise MCQs, short answers, and descriptive questions aligned with <strong>Sindh Textbook Board (STBB)</strong> curricula.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Sindhi, Accounting, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Jurisdiction', value: 'Sukkur, Khairpur & Ghotki' },
+    { label: 'Curriculum', value: 'STBB (Jamshoro)' },
+    { label: 'Established', value: '1979 (Airport Road HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 Sindhi', class: 10, subject: 'Sindhi' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '1st Year Accounting', class: 11, subject: 'Principles of Accounting' }
+  ],
+
+  intro: {
+    eyebrow: 'Upper Sindh Study Resources',
+    heading: 'BISE Sukkur Past Papers by Class & Subject',
+    summary:
+      'Established in 1979 and headquartered on Airport Road, Sukkur, BISE Sukkur conducts both Matric (SSC) and Intermediate (HSC) examinations across 18 talukas of Sukkur Division under the Sindh Textbook Board (STBB) syllabus. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'Sukkur, Khairpur & Ghotki coverage',
+        description:
+          'Covers candidates across all five talukas of Sukkur, eight talukas of Khairpur Mirs, and five talukas of Ghotki District.'
+      },
+      {
+        title: 'Both SSC & HSC under one board',
+        description:
+          'Conducts Class 9, Class 10, 1st Year (XI), and 2nd Year (XII) exams across Science, General, Pre-Medical, Pre-Engineering, Commerce, and Humanities.'
+      },
+      {
+        title: 'Clarifies Upper Sindh board splits',
+        description:
+          'Separates BISE Sukkur from BISE Larkana (Shikarpur, Jacobabad, Kambar, Kashmore) and BISE Shaheed Benazirabad (Naushahro Feroze).'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9 (IX)',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 Sukkur Board Past Papers',
+      description:
+        'Browse 9th class BISE Sukkur past papers for SSC Part I. Practise Science Group and General Group MCQs, short answers, and descriptive questions based on Sindh Textbook Board (STBB) books.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Islamiyat'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE Sukkur.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10 (X)',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 Sukkur Board Past Papers',
+      description:
+        'Explore 10th class Sukkur Board past papers for SSC Part II, covering Science and General Group theory papers alongside practical exam preparation.',
+      compulsory: ['English', 'Urdu', 'Sindhi', 'Pakistan Studies'],
+      subjects: sscSubjects,
+      electiveSubtitle: 'Science Group (Biology / Computer Studies) and General Group subjects under BISE Sukkur.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: '1st Year (XI)',
+      alternate: 'Class 11',
+      level: 'HSC Part I',
+      heading: '1st Year (Class 11) Sukkur Board Past Papers',
+      description:
+        'Browse 1st Year BISE Sukkur past papers for HSC Part I across Pre-Medical, Pre-Engineering, Science General (Computer Science), Commerce, and Humanities.',
+      compulsory: ['English', 'Urdu', 'Islamiyat'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE Sukkur.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: '2nd Year (XII)',
+      alternate: 'Class 12',
+      level: 'HSC Part II',
+      heading: '2nd Year (Class 12) Sukkur Board Past Papers',
+      description:
+        'Find 2nd Year Sukkur Board past papers for HSC Part II. Open your subject archive to practise objective MCQs, numericals, accounting problems, and essays.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities under BISE Sukkur.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Upper Sindh Jurisdiction',
+    heading: 'About BISE Sukkur',
+    paragraphsHtml: [
+      'Established in <strong>1979</strong> under the Sindh Boards of Intermediate and Secondary Education Ordinance (separated from BISE Hyderabad), the Board of Intermediate and Secondary Education (BISE) Sukkur is Upper Sindh’s principal examination authority.',
+      'Headquartered on <strong>Airport Road, Sukkur</strong>, BISE Sukkur originally served a broad northern Sindh territory before <strong>BISE Larkana (1995)</strong> and <strong>BISE Shaheed Benazirabad (2015)</strong> were formed. Today, BISE Sukkur’s jurisdiction covers <strong>three districts</strong>—<strong>Sukkur, Khairpur (Khairpur Mirs), and Ghotki</strong>—spanning 18 talukas.',
+      'Through <strong>bisesukkur.edu.pk</strong> and <strong>portal.bisesukkur.edu.pk</strong>, BISE Sukkur provides digital seat-number slips, online college/school registration, Gazette PDFs, model papers, and annual/supplementary result lookups.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, Sukkur' },
+      { label: 'Established', value: '1979' },
+      { label: 'Headquarters', value: 'Airport Road, Sukkur, Sindh' },
+      { label: 'Helpline & SMS', value: '071-9310602 / 9310604 • SMS: 8583' },
+      { label: 'Official website', value: 'bisesukkur.edu.pk' }
+    ],
+    table: {
+      title: 'Districts & Talukas Covered Under BISE Sukkur',
+      subtitle: 'All three districts cover both Matric (SSC 9th–10th) and Intermediate (HSC 11th–12th) examinations.',
+      badge: '3 Districts • 18 Talukas',
+      columns: {
+        col1: 'District',
+        col2: 'Talukas & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Sukkur',
+          badge: 'HQ',
+          area: 'Sukkur City, New Sukkur, Rohri, Pano Akil, Salehpat',
+          note: 'Board HQ on Airport Road; covers all five Sukkur talukas (note: Pano Akil Cantt also has FBISE-affiliated schools).'
+        },
+        {
+          name: 'Khairpur',
+          badge: null,
+          area: 'Khairpur Mirs, Gambat, Kingri, Kot Diji, Mirwah (Thari Mirwah), Nara, Sobho Dero, Faiz Ganj',
+          note: 'Full SSC & HSC affiliation across all eight Khairpur talukas.'
+        },
+        {
+          name: 'Ghotki',
+          badge: null,
+          area: 'Ghotki, Mirpur Mathelo, Daharki, Ubauro, Khangarh',
+          note: 'Full SSC & HSC affiliation across all five Ghotki talukas up to Sindh–Punjab border.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Upper Sindh Board Boundaries',
+    title: 'BISE Sukkur vs. Larkana, Shaheed Benazirabad & Pano Akil Cantt (FBISE)',
+    body: 'Students in Shikarpur, Jacobabad, Kambar Shahdadkot, and Kashmore examine under BISE Larkana (not BISE Sukkur), while Naushahro Feroze and Nawabshah examine under BISE Shaheed Benazirabad. Also note that some cantonment and forces schools in Pano Akil Cantt affiliate with FBISE Islamabad rather than BISE Sukkur—always verify your board on your seat-number slip.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & STBB Curriculum',
+    heading: 'BISE Sukkur Paper Structure, Passing Marks & Practicals',
+    subtitle:
+      'Understand how Section A/B/C splits, STBB textbooks, and practical assessments work in BISE Sukkur exams.',
+    cards: [
+      {
+        title: 'Section A (MCQs), Section B (Short) & Section C (Descriptive)',
+        description:
+          'BISE Sukkur theory papers combine Section A (Objective Multiple Choice Questions), Section B (Short-Answer Questions and numericals), and Section C (Detailed/Descriptive Questions) aligned with Sindh Universities & Boards guidelines.'
+      },
+      {
+        title: 'Sindh Textbook Board (STBB Jamshoro) Alignment',
+        description:
+          'Questions and Science/Computer practicals in Sindhi, English, and Urdu mediums are drawn directly from Sindh Textbook Board (STBB) Jamshoro textbooks.'
+      },
+      {
+        title: 'Science, Pre-Medical, Pre-Engineering, Commerce & Arts',
+        description:
+          'BISE Sukkur conducts Matric (Science & General Groups) alongside Intermediate (Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities) across annual and supplementary sessions.'
+      },
+      {
+        title: 'Practical & Viva Assessments',
+        description:
+          'Physics, Chemistry, Biology, and Computer Studies/Computer Science include separate practical exams following theory papers, requiring certified STBB practical journals and viva preparation.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use Sukkur Board Past Papers Effectively',
+    intro:
+      'Combine BISE Sukkur past 5–10 year papers with Sindh Textbook Board (Jamshoro) textbooks to build speed on MCQs and precision on short and descriptive answers.',
+    steps: [
+      {
+        title: 'Practise Section A MCQs directly from STBB textbooks',
+        text: 'BISE Sukkur objective MCQs test definitions, formulas, dates, and chapter-end exercises from Sindh Textbook Board books—read every chapter thoroughly before testing yourself.'
+      },
+      {
+        title: 'Drill Section B short answers & numericals',
+        text: 'In Physics, Chemistry, Biology, Mathematics, and Principles of Accounting, practise concise short answers, balanced chemical equations, and step-wise numericals under timed conditions.'
+      },
+      {
+        title: 'Give equal attention to Sindhi, Urdu, Islamiyat & Pakistan Studies',
+        text: 'Consistent high marks in compulsory papers—especially Sindhi (Salees/Normal), Urdu, and English—lift your total aggregate out of the borderline into A and A-1 grades.'
+      },
+      {
+        title: 'Prepare Science & Computer practical journals early',
+        text: 'Review practical procedures, circuit/microscope diagrams, titrations, and viva questions ahead of the post-theory practical schedule.'
+      },
+      {
+        title: 'Use Larkana or Hyderabad papers only as extra practice',
+        text: 'Other Sindh boards share STBB curricula and make helpful supplementary drills, but always prioritise BISE Sukkur’s own past papers first.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Using Punjab (Rahim Yar Khan / Bahawalpur) or FBISE papers',
+        text: 'Even though Ghotki/Ubauro border Rahim Yar Khan, BISE Sukkur follows Sindh Textbook Board (STBB) curricula—never confuse Punjab (PCTB) or FBISE papers with BISE Sukkur.'
+      },
+      {
+        title: 'Confusing Shikarpur or Naushahro Feroze with BISE Sukkur',
+        text: 'Shikarpur examines under BISE Larkana and Naushahro Feroze under BISE Shaheed Benazirabad; BISE Sukkur covers Sukkur, Khairpur, and Ghotki.'
+      },
+      {
+        title: 'Ignoring Sindhi compulsory preparation',
+        text: 'Many Science and Pre-Medical students lose easy aggregate marks by leaving Sindhi, Islamiyat, or Pakistan Studies until the last day.'
+      },
+      {
+        title: 'Relying on typo-filled solved guides without textbook checks',
+        text: 'Verify numerical calculations, chemical equations, and MCQ keys in commercial five-year books directly against your official STBB textbook.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE Sukkur Official Website & Student Portals',
+    intro:
+      'Consult BISE Sukkur’s official portal for verified date sheets, seat-number slips, Gazette PDF results, online registration, and board notifications.',
+    links: [
+      {
+        title: 'BISE Sukkur Official Website',
+        description: 'Official portal for SSC & HSC results, Gazette PDFs, date sheets, downloads, and announcements.',
+        url: 'https://www.bisesukkur.edu.pk/'
+      },
+      {
+        title: 'BISE Sukkur Online Portal',
+        description: 'Official institute registration, enrollment, and examination management portal.',
+        url: 'https://portal.bisesukkur.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Sindh Board Past Papers',
+    subtitle: 'Browse neighbouring Sindh BISE directories including Larkana, Shaheed Benazirabad, Hyderabad, and Karachi.',
+    links: [
+      {
+        title: 'All Sindh Boards',
+        desc: 'Browse past papers across all secondary and intermediate boards in Sindh.',
+        url: '/past-papers/sindh/'
+      },
+      {
+        title: 'Larkana Board Past Papers',
+        desc: 'Explore neighbouring BISE Larkana papers for Larkana, Shikarpur & Jacobabad.',
+        url: '/past-papers/sindh/larkana/'
+      },
+      {
+        title: 'Hyderabad Board Past Papers',
+        desc: 'Browse BISE Hyderabad Matric and Intermediate subject archives.',
+        url: '/past-papers/sindh/hyderabad/'
+      },
+      {
+        title: 'BSEK Karachi (9th & 10th)',
+        desc: 'Explore Karachi Matric Science and General Group past papers.',
+        url: '/past-papers/sindh/bsek/'
+      },
+      {
+        title: 'BIEK Karachi (11th & 12th)',
+        desc: 'Explore Karachi Intermediate Science, Commerce & Humanities papers.',
+        url: '/past-papers/sindh/biek/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE Sukkur. Examination schedules, paper patterns, passing rules, and result procedures may change. Always verify critical information on bisesukkur.edu.pk.',
+
+  faqs: {
+    title: 'Sukkur Board Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BISE Sukkur’s 3 districts (Sukkur, Khairpur & Ghotki), Matric & Intermediate classes, STBB syllabus, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BISE Sukkur?',
+        a: 'BISE Sukkur covers three districts of Sukkur Division in Upper Sindh: Sukkur, Khairpur (Khairpur Mirs), and Ghotki—spanning 18 talukas including Rohri, Pano Akil, Gambat, Kot Diji, Mirwah, Mirpur Mathelo, Daharki, and Ubauro.'
+      },
+      {
+        q: 'Do Shikarpur, Jacobabad, or Naushahro Feroze fall under BISE Sukkur?',
+        a: 'No. Shikarpur, Jacobabad, Kambar Shahdadkot, and Kashmore examine under BISE Larkana, while Naushahro Feroze examines under BISE Shaheed Benazirabad (Nawabshah). BISE Sukkur serves Sukkur, Khairpur, and Ghotki.'
+      },
+      {
+        q: 'Does BISE Sukkur conduct both Matric (9th–10th) and Intermediate (11th–12th)?',
+        a: 'Yes. BISE Sukkur conducts all four classes: SSC Part I (9th), SSC Part II (10th), HSC Part I (11th / 1st Year), and HSC Part II (12th / 2nd Year).'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE Sukkur past papers?',
+        a: 'Select Class 9 (IX) or Class 10 (X) from the directory on this page and open your subject archive. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year (XI) and 2nd Year (XII) Sukkur Board past papers available?',
+        a: 'Yes. Open 1st Year (XI) or 2nd Year (XII) to browse compulsory papers and Pre-Medical, Pre-Engineering, Computer Science, Commerce, and Humanities electives.'
+      },
+      {
+        q: 'When was BISE Sukkur established and where is its office?',
+        a: 'BISE Sukkur was established in 1979 (separated from BISE Hyderabad). Its headquarters is located on Airport Road, Sukkur, Sindh.'
+      },
+      {
+        q: 'How can I check official BISE Sukkur results, seat-number slips, and date sheets?',
+        a: 'Visit BISE Sukkur\'s official website at bisesukkur.edu.pk or portal.bisesukkur.edu.pk. Candidates can also check SMS alerts (historically 8583—verify the active code on your seat-number slip) or call 071-9310602 / 9310604.'
+      },
+      {
+        q: 'Which textbooks does BISE Sukkur follow?',
+        a: 'BISE Sukkur follows textbooks published by the Sindh Textbook Board (STBB), Jamshoro, across Sindhi, English, and Urdu mediums.'
+      },
+      {
+        q: 'Can I use Larkana or Hyderabad Board past papers for BISE Sukkur practice?',
+        a: 'Yes, as supplementary practice since Sindh boards share Sindh Textbook Board curricula—just prioritise BISE Sukkur\'s own past papers first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE Sukkur?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Sukkur. Always verify official admissions, date sheets, and results on bisesukkur.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Sindh Board Past Papers',
+    description: 'Browse previous examination papers for other Sindh boards or the full Pakistan board directory.',
+    primaryText: 'Explore Sindh Boards',
+    primaryPath: 'past-papers/sindh/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://www.bisesukkur.edu.pk/#organization',
+    name: 'Board of Intermediate and Secondary Education, Sukkur',
+    alternateName: ['BISE Sukkur', 'BISE SUK'],
+    foundingDate: '1979',
+    telephone: '+92-71-9310602',
+    email: 'info@bisesukkur.edu.pk',
+    url: 'https://www.bisesukkur.edu.pk/',
+    sameAs: ['https://www.bisesukkur.edu.pk/', 'https://portal.bisesukkur.edu.pk/'],
+    streetAddress: 'Airport Road',
+    locality: 'Sukkur',
+    region: 'Sindh'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

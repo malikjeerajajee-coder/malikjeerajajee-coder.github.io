@@ -1,0 +1,461 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const matricSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Pashto',
+  'Civics',
+  'Education',
+  'Economics',
+  'Geography',
+  'Arabic',
+  'Persian',
+  'Islamic History',
+  'Home Economics',
+  'Health and Physical Education',
+  'Food and Nutrition',
+  'Agriculture',
+  'English Literature',
+  'Urdu Literature',
+  'Art and Model Drawing'
+];
+
+const intermediateSubjects = [
+  'Biology',
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Statistics',
+  'Economics',
+  'Computer Science',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Pashto',
+  'Geography',
+  'General History',
+  'Civics',
+  'Education',
+  'Psychology',
+  'Sociology',
+  'Philosophy',
+  'Logic',
+  'Archaeology',
+  'Library Science',
+  'Pakistani Culture',
+  'Arabic',
+  'Persian',
+  'English Advanced',
+  'Urdu Advance',
+  'Fine Arts',
+  'Health and Physical Education',
+  'Home Economics',
+  'Islamic Studies',
+  'Islamic History'
+];
+
+const board = {
+  pagePath: '/past-papers/kpk/bannu/',
+  shortName: 'BISE Bannu',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE Bannu Past Papers – Class 9, 10, 1st Year and 2nd Year',
+  schemaDescription:
+    'Browse BISE Bannu past papers for Class 9, 10, 1st Year and 2nd Year across Bannu, Lakki Marwat, and North Waziristan.',
+  classListName: 'BISE Bannu past papers by class',
+
+  seo: {
+    title: 'BISE Bannu Past Papers PDF | Class 9, 10, 1st & 2nd Year (BISEB)',
+    description:
+      'Browse BISE Bannu past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Bannu, Lakki Marwat (Serai Naurang) & North Waziristan SSC/HSSC exams.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'KPK', url: '/past-papers/kpk/' },
+    { name: 'Bannu Board', url: '/past-papers/kpk/bannu/' }
+  ],
+
+  hero: {
+    badge: 'BISE Bannu • Bannu Division',
+    h1Title: 'BISE Bannu Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Bannu Board previous examination papers for Matric (SSC) and Intermediate (HSSC) candidates across <strong>Bannu, Lakki Marwat, and North Waziristan</strong>. Practise KPTBB SLO-based MCQs, subjective questions, and On-Screen Marking (OSM) e-Sheet formats across Annual-I and Annual-II sessions.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Biology, Pashto, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Jurisdiction', value: 'Bannu, Lakki & N. Waziristan' },
+    { label: 'Marking & Format', value: 'KPTBB SLO + OSM e-Sheets' },
+    { label: 'Established', value: '1 July 1990 (Township HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 English', class: 10, subject: 'English' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '12th Class Pakistan Studies', class: 12, subject: 'Pakistan Studies' }
+  ],
+
+  intro: {
+    eyebrow: 'Bannu, Lakki Marwat & North Waziristan Resources',
+    heading: 'BISE Bannu Past Papers by Class & Subject',
+    summary:
+      'Established on 1 July 1990 and headquartered in Phase-II Township, Bannu, BISE Bannu conducts Matric and Intermediate examinations across more than 700 public and private institutions under the KPTBB syllabus. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: '3-district regional coverage',
+        description:
+          'Serves candidates across Bannu, Lakki Marwat (including Serai Naurang), and merged North Waziristan (Miranshah, Mir Ali, Razmak).'
+      },
+      {
+        title: 'SLO & On-Screen Marking (OSM) ready',
+        description:
+          'Covers KPTBB SLO-based question formats along with BISE Bannu’s Class 9th & 10th On-Screen Marking e-Sheet model paper guidelines.'
+      },
+      {
+        title: 'Clarifies BISE Bannu vs. BISE D.I. Khan',
+        description:
+          'Separates BISE Bannu’s jurisdiction from BISE Dera Ismail Khan (which covers D.I. Khan, Tank, and South Waziristan).'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 Bannu Board Past Papers',
+      description:
+        'Browse 9th class BISE Bannu past papers for SSC Part I. Practise KPTBB Science and Arts papers across compulsory and elective subjects.',
+      compulsory: ['Urdu', 'English', 'Islamiyat', 'Mutalia-e-Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE Bannu.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 Bannu Board Past Papers',
+      description:
+        'Explore 10th class Bannu Board past papers for SSC Part II, including Annual-I and Annual-II question sets aligned with the active Matric scheme.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE Bannu.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: 'Class 11',
+      alternate: '1st Year',
+      level: 'HSSC Part I',
+      heading: 'Class 11 (1st Year) Bannu Board Past Papers',
+      description:
+        'Browse 1st Year BISE Bannu past papers for Intermediate Part I across FSc Pre-Medical, Pre-Engineering, ICS, ICom, and Humanities (FA) groups.',
+      compulsory: ['Urdu', 'English', 'Islamic Education', 'Mutalia-e-Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE Bannu.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: 'Class 12',
+      alternate: '2nd Year',
+      level: 'HSSC Part II',
+      heading: 'Class 12 (2nd Year) Bannu Board Past Papers',
+      description:
+        'Find 2nd Year Bannu Board past papers for Intermediate Part II. Open your subject archive to practise conceptual short questions, numericals, and essays.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE Bannu.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Regional Jurisdiction',
+    heading: 'About BISE Bannu',
+    paragraphsHtml: [
+      'Established on <strong>1 July 1990</strong> through the bifurcation of BISE Peshawar under the Provincial Board of Intermediate and Secondary Education Act 1990, BISE Bannu regulates Matric (SSC) and Intermediate (HSSC) education across more than 700 recognised institutions.',
+      'Initially headquartered at Govt. Comprehensive Higher Secondary School and later at Chambali Chowk, BISE Bannu now operates from its permanent campus in <strong>Phase-II Township, Bannu (28100)</strong>. While the board originally oversaw D.I. Khan, Tank, and South Waziristan as well, the creation of BISE Dera Ismail Khan focused BISE Bannu’s jurisdiction strictly on <strong>Bannu, Lakki Marwat, and North Waziristan</strong>.',
+      'BISE Bannu actively publishes <strong>SLO-based sample papers</strong> and <strong>e-Sheets for On-Screen Marking (OSM)</strong> on <strong>biseb.edu.pk</strong> alongside online admissions, registration, retotalling, and DMC search via <strong>portal.biseb.edu.pk</strong>.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, Bannu' },
+      { label: 'Established', value: '1 July 1990' },
+      { label: 'Headquarters', value: 'Phase-II Township, Bannu (28100)' },
+      { label: 'Helpline & SMS', value: '0928-633266 / 633170 • SMS: 9818' },
+      { label: 'Official website', value: 'biseb.edu.pk' }
+    ],
+    table: {
+      title: 'Districts & Tehsils Covered Under BISE Bannu',
+      subtitle: 'All three districts cover both Matric (SSC 9th–10th) and Intermediate (HSSC 11th–12th) examinations.',
+      badge: '3 Jurisdictions',
+      columns: {
+        col1: 'District',
+        col2: 'Tehsils & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Bannu',
+          badge: 'HQ',
+          area: 'Bannu, Domel, Kakki, Miryan, Bakka Khel, Wazir (former FR Bannu)',
+          note: 'Board HQ at Phase-II Township; covers all Bannu and former FR Bannu schools & colleges.'
+        },
+        {
+          name: 'Lakki Marwat',
+          badge: null,
+          area: 'Lakki Marwat, Serai Naurang, Ghazni Khel, Bettani (former FR Lakki)',
+          note: 'Full SSC & HSSC affiliation across Lakki Marwat and Serai Naurang tehsils.'
+        },
+        {
+          name: 'North Waziristan',
+          badge: 'Merged District',
+          area: 'Miranshah, Mir Ali, Razmak, Datta Khel, Dossali, Spinwam, Shawal, Shewa',
+          note: 'Merged tribal district affiliated directly with BISE Bannu (while South Waziristan falls under BISE D.I. Khan).'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Bannu vs. D.I. Khan Board Boundary',
+    title: 'North Waziristan vs. South Waziristan & Tank',
+    body: 'Before BISE Dera Ismail Khan was separated from BISE Bannu, all of southern KPK and both Waziristan regions were under Bannu. Today, BISE Bannu serves Bannu, Lakki Marwat, and North Waziristan (Miranshah, Mir Ali, Razmak)—whereas D.I. Khan, Tank, and South Waziristan examine under BISE D.I. Khan. Cadet College Razmak or garrison schools affiliated with FBISE should also confirm their board on their roll number slip.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & KPK System',
+    heading: 'BISE Bannu Paper Structure, OSM e-Sheets & Grading',
+    subtitle:
+      'Understand how Section A/B/C splits, On-Screen Marking (OSM) e-Sheets, and KPK’s 40% passing rule apply across BISE Bannu papers.',
+    cards: [
+      {
+        title: 'SSC / Matric (40% Pass Rule & 1,200 Scale)',
+        description:
+          'BISE Bannu Matric papers split into Section A (Objective MCQs) and Sections B & C (Subjective short and long questions). Under IBCC/KPK standards, students must score at least 40% per subject under the updated grading system.'
+      },
+      {
+        title: 'On-Screen Marking (OSM) & e-Sheet Format',
+        description:
+          'BISE Bannu has introduced Class 9th & 10th On-Screen Marking (OSM) model papers and structured e-Sheets—requiring candidates to write answers cleanly inside designated question boxes and margins so scanned sheets grade accurately.'
+      },
+      {
+        title: 'KPTBB Student Learning Outcomes (SLOs)',
+        description:
+          'BISE Bannu publishes dedicated SLO-based sample papers aligned with KPTBB textbooks, testing conceptual reasoning, definitions, and numerical steps rather than verbatim memorisation.'
+      },
+      {
+        title: 'Annual-I & Annual-II Sessions',
+        description:
+          'BISE Bannu holds two examination cycles each year: Annual-I (spring/summer main session) and Annual-II (autumn supplementary/improvement session), giving students two official question sets annually.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use Bannu Board Past Papers Effectively',
+    intro:
+      'Combine BISE Bannu previous papers with official SLO sample papers and On-Screen Marking (OSM) e-Sheet guidelines to maximise accuracy and presentation.',
+    steps: [
+      {
+        title: 'Practise writing within OSM e-Sheet boundaries',
+        text: 'Check BISE Bannu’s Class 9th & 10th e-Sheet model papers on biseb.edu.pk so you get used to answering each question neatly within its allotted space for scanned On-Screen Marking.'
+      },
+      {
+        title: 'Focus on SLO-based Section B short questions',
+        text: 'BISE Bannu tests KPTBB Student Learning Outcomes in Section B. Practise explaining scientific laws, definitions, and numerical steps concisely.'
+      },
+      {
+        title: 'Time Section A (MCQs) strictly',
+        text: 'Section A objective papers are collected first. Practise solving 12–18 MCQs accurately within 15–20 minutes using past Annual-I and Annual-II papers.'
+      },
+      {
+        title: 'Cross-check older papers for syllabus & marks updates',
+        text: 'Older 550-marks-per-part papers remain useful for Science, Maths, and English drills, provided you check active chapters and Mutalia-e-Quran requirements.'
+      },
+      {
+        title: 'Use Annual-II papers for timed self-tests',
+        text: 'Attempt complete Annual-II question papers under exam conditions before finals to build writing stamina and catch weak textbook chapters.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Writing outside e-Sheet question spaces',
+        text: 'In On-Screen Marking (OSM), examiners view cropped question regions—writing answers in the wrong question box or outside margins can cost marks.'
+      },
+      {
+        title: 'Confusing North and South Waziristan boards',
+        text: 'North Waziristan falls under BISE Bannu, while South Waziristan and Tank fall under BISE Dera Ismail Khan.'
+      },
+      {
+        title: 'Mixing Punjab or FBISE patterns with KPK papers',
+        text: 'BISE Bannu follows KPTBB textbooks and KPK grading—prioritise BISE Bannu and neighbouring KPK board papers over Punjab or FBISE guides.'
+      },
+      {
+        title: 'Aiming close to the 40% pass threshold',
+        text: 'Under IBCC/KPK’s 40% minimum pass requirement per subject, build a strong safety margin in Mathematics, Physics, Chemistry, and English.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE Bannu Official Website & Student Portals',
+    intro:
+      'Consult BISE Bannu’s official portals for verified date sheets, OSM e-Sheet model papers, roll number slips, online DMC searches, and retotalling forms.',
+    links: [
+      {
+        title: 'BISE Bannu Official Website',
+        description: 'Official portal for results, date sheets, OSM model papers, e-Sheets, and board notifications.',
+        url: 'https://www.biseb.edu.pk/'
+      },
+      {
+        title: 'BISE Bannu Online Services & DMC Portal',
+        description: 'Official student portal for online DMC lookup, admissions, registration, and retotalling.',
+        url: 'https://portal.biseb.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More KPK Board Past Papers',
+    subtitle: 'Browse previous examination papers from neighbouring Khyber Pakhtunkhwa BISE boards.',
+    links: [
+      {
+        title: 'All KPK Boards',
+        desc: 'Browse past papers across all Khyber Pakhtunkhwa BISE boards.',
+        url: '/past-papers/kpk/'
+      },
+      {
+        title: 'Kohat Board Past Papers',
+        desc: 'Explore neighbouring BISE Kohat papers for Kohat, Karak, Hangu & Kurram.',
+        url: '/past-papers/kpk/kohat/'
+      },
+      {
+        title: 'D.I. Khan Board Past Papers',
+        desc: 'Browse neighbouring BISE D.I. Khan archives for D.I. Khan, Tank & S. Waziristan.',
+        url: '/past-papers/kpk/di-khan/'
+      },
+      {
+        title: 'Peshawar Board Past Papers',
+        desc: 'Explore BISE Peshawar Matric and Intermediate subject archives.',
+        url: '/past-papers/kpk/peshawar/'
+      },
+      {
+        title: 'Mardan Board Past Papers',
+        desc: 'Browse BISE Mardan papers for Mardan, Swabi & Nowshera.',
+        url: '/past-papers/kpk/mardan/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE Bannu. Examination schedules, OSM e-Sheet formats, grading schemes, and result procedures may change. Always verify critical information on biseb.edu.pk.',
+
+  faqs: {
+    title: 'Bannu Board Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BISE Bannu districts (Bannu, Lakki Marwat & North Waziristan), OSM e-Sheets, Annual-I/II exams, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BISE Bannu?',
+        a: 'BISE Bannu covers three jurisdictions in southern Khyber Pakhtunkhwa: Bannu District (including Domel, Kakki, and former FR Bannu), Lakki Marwat District (including Serai Naurang and former FR Lakki), and merged North Waziristan District (Miranshah, Mir Ali, Razmak).'
+      },
+      {
+        q: 'Does North Waziristan fall under BISE Bannu or BISE D.I. Khan?',
+        a: 'North Waziristan falls under BISE Bannu, while South Waziristan and Tank fall under BISE Dera Ismail Khan (which was bifurcated from BISE Bannu).'
+      },
+      {
+        q: 'What are BISE Bannu e-Sheets and On-Screen Marking (OSM) model papers?',
+        a: 'BISE Bannu has introduced On-Screen Marking (OSM) for Class 9th and 10th exams and publishes sample OSM model papers and e-Sheets on biseb.edu.pk so students learn to write answers within designated page boxes.'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE Bannu past papers?',
+        a: 'Select Class 9 (SSC Part I) or Class 10 (SSC Part II) from the directory on this page and choose your subject. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year and 2nd Year Bannu Board past papers available?',
+        a: 'Yes. Open Class 11 (1st Year / HSSC Part I) or Class 12 (2nd Year / HSSC Part II) to browse compulsory and elective subjects for FSc, ICS, ICom, and FA.'
+      },
+      {
+        q: 'When was BISE Bannu established and where is its office?',
+        a: 'BISE Bannu was established on 1 July 1990 (bifurcated from BISE Peshawar). Its headquarters is located in Phase-II Township, Bannu (28100).'
+      },
+      {
+        q: 'What is the passing marks rule for BISE Bannu 2026 exams?',
+        a: 'Under the updated IBCC/KPK examination standards, students must score at least 40% passing marks in each subject.'
+      },
+      {
+        q: 'How can I check official BISE Bannu results, roll number slips, and notifications?',
+        a: 'Visit BISE Bannu\'s official website at biseb.edu.pk or portal.biseb.edu.pk for roll number slips, DMCs, and results. Candidates can also check results offline by sending their roll number via SMS to 9818, or call 0928-633266 / 633170.'
+      },
+      {
+        q: 'Can I use Kohat or D.I. Khan Board past papers for BISE Bannu practice?',
+        a: 'Yes, as supplementary practice since KPK boards share KPTBB textbooks and SLO patterns—just prioritise BISE Bannu\'s own Annual-I, Annual-II, and SLO sample papers first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE Bannu?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Bannu. Always verify official admissions, date sheets, and results on biseb.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Past Papers',
+    description: 'Browse previous examination papers for other KPK boards or the full Pakistan board directory.',
+    primaryText: 'Explore KPK Boards',
+    primaryPath: 'past-papers/kpk/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://www.biseb.edu.pk/#organization',
+    name: 'Board of Intermediate and Secondary Education, Bannu',
+    alternateName: ['BISE Bannu', 'BISEB', 'BISE Bannu Township'],
+    foundingDate: '1990-07-01',
+    telephone: '+92-928-633266',
+    email: 'info@biseb.edu.pk',
+    url: 'https://www.biseb.edu.pk/',
+    sameAs: ['https://www.biseb.edu.pk/', 'https://portal.biseb.edu.pk/'],
+    streetAddress: 'Phase-II Township',
+    locality: 'Bannu',
+    region: 'Khyber Pakhtunkhwa'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

@@ -1,0 +1,505 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-10-physics/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALPs-Notification-14.11.2026-1257.pdf';
+
+const faqs = [
+  { q: 'How many marks is the Class 10 Physics theory paper?', a: 'The Class 10 Physics theory paper carries 60 marks, comprising 12 objective marks and 48 subjective marks.' },
+  { q: 'How many MCQs are included?', a: 'There are 12 MCQs, with one MCQ coming from each of the 12 chapters.' },
+  { q: 'How many short questions must students attempt?', a: 'Students must attempt five out of eight short questions in each of Q.2, Q.3 and Q.4.' },
+  { q: 'How many detailed questions must students attempt?', a: 'Students must attempt any two out of three detailed questions (Q.5 to Q.7). Each carries 9 marks.' },
+  { q: 'Are all 12 chapters included in the examination?', a: 'Yes. All 12 chapters contribute to the paper, but selected topics and exercise questions have been excluded under the 2027 ALP.' },
+  { q: 'How many marks is the Physics practical examination?', a: 'The practical examination carries 30 marks and is assessed separately from the theory paper.' },
+  { q: 'Does this pairing scheme apply to all Punjab Boards?', a: 'Yes. It is notified for the nine Punjab BISE boards for the 2027 annual examination.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 10 Mathematics', slug: 'class-10-mathematics', description: 'Mathematics paper pattern and chapter-wise preparation.' },
+  { name: 'Class 10 English', slug: 'class-10-english', description: 'English paper pattern and deleted units.' },
+  { name: 'Class 10 Urdu', slug: 'class-10-urdu', description: 'Urdu paper pattern and question distribution.' },
+  { name: 'Class 10 Chemistry', slug: 'class-10-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 10 Biology', slug: 'class-10-biology', description: 'Biology paper pattern and syllabus guidance.' },
+  { name: 'Class 10 Islamiat', slug: 'class-10-islamic-studies', description: 'Islamiat examination preparation.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 10 Physics Pairing Scheme 2027 Punjab Board',
+      description: 'Download the official Class 10 Physics Pairing Scheme 2027 for Punjab Board. Check chapter-wise MCQs, short questions, long question combinations, paper marks and smart preparation tips.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: {
+        '@type': 'Person',
+        name: 'Sir Naeem Khan',
+        jobTitle: 'Physics Specialist',
+        alumniOf: 'COMSATS University Islamabad',
+        url: 'https://taleemmarkaz.com/authors/'
+      },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: 'Class 10 Physics Pairing Scheme 2027' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' },
+        { '@type': 'ListItem', position: 3, name: 'Class 10 Physics', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Class 10 Physics Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Check the official Class 10 Physics Pairing Scheme 2027 for Punjab Boards, including MCQs, short questions, long questions, chapter-wise distribution, deleted topics, practical syllabus and model paper."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <style is:global>
+    .scheme-content { overflow-wrap: anywhere; }
+    :where(.scheme-content) h2 { font-size: 1.55rem; line-height: 1.3; font-weight: 800; color: #0f172a; margin-top: 3rem; margin-bottom: 1rem; padding-bottom: .7rem; border-bottom: 1px solid #e2e8f0; }
+    :where(.scheme-content) h3 { font-size: 1.15rem; line-height: 1.4; font-weight: 800; color: #0f172a; margin-top: 1.8rem; margin-bottom: .7rem; }
+    :where(.scheme-content) p { line-height: 1.8; margin-bottom: 1rem; }
+    :where(.scheme-content) a { color: #2563eb; font-weight: 600; }
+    :where(.scheme-content) a:hover { text-decoration: underline; }
+    :where(.scheme-content) ul { padding-left: 1.3rem; margin: .8rem 0 1.2rem; list-style: disc; }
+    :where(.scheme-content) li { margin-bottom: .5rem; line-height: 1.7; }
+    .scheme-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .scheme-table th, .scheme-table td { padding: .85rem .9rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .scheme-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
+    .scheme-table tr:last-child td { border-bottom: 0; }
+    .scheme-table td:last-child, .scheme-table th:last-child { text-align: center; }
+    @media (max-width: 640px) {
+      :where(.scheme-content) h2 { font-size: 1.35rem; }
+      .scheme-table { font-size: .82rem; }
+      .scheme-table th, .scheme-table td { padding: .7rem .55rem; }
+    }
+  </style>
+
+  <!-- Breadcrumbs -->
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 10 Physics</li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-orange-50 border border-orange-200 px-3 py-1.5 text-xs font-bold text-orange-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 10 Physics Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-8">
+        Preparing for the 10th Class Physics examination in 2027? This guide explains the official Punjab Board paper pattern, marks distribution, MCQs, short questions, detailed question combinations, and the complete smart syllabus (ALP) exclusions.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">
+          View Official PDF
+        </a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">
+          Explore Pairing Scheme
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">60</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Theory Marks</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">12</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Objective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">48</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Subjective</div>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-blue-700">2 hrs</div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Duration</div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox
+          name="Sir Naeem Khan"
+          role="Physics Specialist"
+          qualifications="BS Physics"
+          university="COMSATS University Islamabad"
+          initials="NK"
+          theme="blue"
+          publishedDate="November 2026"
+          updatedDate="November 19, 2026"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <!-- 1. TABLE OF CONTENTS -->
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!border-0 !p-0 !mb-4 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">1</span>
+          Official PECTAA Reference & PDF
+        </a>
+        <a href="#paper-pattern" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">2</span>
+          Paper Pattern
+        </a>
+        <a href="#pairing-scheme" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">3</span>
+          Question-Wise Pairing Scheme
+        </a>
+        <a href="#book-contents" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">4</span>
+          Book Contents (Chapter Names)
+        </a>
+        <a href="#smart-syllabus" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">5</span>
+          Smart Syllabus (ALP Deleted Content)
+        </a>
+        <a href="#practical" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">6</span>
+          Practical Examination 2027
+        </a>
+        <a href="#urdu-guidance" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">7</span>
+          Urdu Guidance (اردو ہدایات)
+        </a>
+        <a href="#related-schemes" class="flex items-center gap-2 font-medium text-slate-600 hover:text-blue-700 group">
+          <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">8</span>
+          Other Class 10 Schemes
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL PECTAA REFERENCE + PDF (AT THE BEGINNING) -->
+    <section id="official-pdf" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </span>
+        Official PECTAA Reference
+      </h2>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1257</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">14 November 2026</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div>
+          </div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      <PDFViewer
+        pdfUrl={pdfUrl}
+        title="PECTAA Grade 10 Notification 2026–27 – Physics"
+        downloadName="pectaa-class-10-physics-2027.pdf"
+      />
+    </section>
+
+    <!-- 3. PAPER PATTERN -->
+    <section id="paper-pattern" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        </span>
+        Paper Pattern 2027
+      </h2>
+      <p class="mb-4">The Physics theory paper carries 60 marks. The objective section contains 12 marks, while the subjective section contains 48 marks. The practical examination (30 marks) is assessed separately.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>Question</th><th>Description</th><th>Attempt</th><th>Marks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-medium text-slate-900">Q.1</td><td>Objective MCQs</td><td>All 12</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.2</td><td>Short questions (Chapters 10–13)</td><td>5 out of 8</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.3</td><td>Short questions (Chapters 14–17)</td><td>5 out of 8</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.4</td><td>Short questions (Chapters 18–21)</td><td>5 out of 8</td><td>10</td></tr>
+            <tr><td class="font-medium text-slate-900">Q.5–Q.7</td><td>Detailed questions</td><td>2 out of 3</td><td>18</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td></td><td class="text-blue-700">60</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mt-4">
+        <p class="text-sm text-amber-900 mb-0"><strong>Important:</strong> Each short question carries 2 marks. Each detailed question carries 9 marks, divided into Part (a) [4 marks] and Part (b) [5 marks].</p>
+      </div>
+    </section>
+
+    <!-- 4. PAIRING SCHEME -->
+    <section id="pairing-scheme" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </span>
+        Physics Pairing Scheme 2027
+      </h2>
+
+      <h3>Q.1 – MCQs Distribution (12 Marks)</h3>
+      <p class="mb-4">There are 12 MCQs, with exactly one MCQ coming from each textbook chapter.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>MCQs</th><th>Marks</th></tr></thead>
+          <tbody>
+            {Array.from({ length: 12 }, (_, i) => i + 10).map((ch) => (
+              <tr><td>Chapter {ch}</td><td>1</td><td>1</td></tr>
+            ))}
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>12</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.2, Q.3, Q.4 – Short Questions (30 Marks Total)</h3>
+      <p class="mb-4">PECTAA has divided the 12 chapters into three groups. Each short question carries 2 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Chapters</th><th>Questions Provided</th><th>Attempt</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q.2</td><td>10, 11, 12, 13</td><td>2 from each = 8</td><td>5</td><td>10</td></tr>
+            <tr><td>Q.3</td><td>14, 15, 16, 17</td><td>2 from each = 8</td><td>5</td><td>10</td></tr>
+            <tr><td>Q.4</td><td>18, 19, 20, 21</td><td>2 from each = 8</td><td>5</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.5, Q.6, Q.7 – Detailed Questions (18 Marks Total)</h3>
+      <p class="mb-4">Students must attempt any two complete questions out of three. Each detailed question has two parts: Part (a) [4 marks] and Part (b) [5 marks]. Both parts cannot be from the same chapter.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Chapter Group</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q.5</td><td>Chapters 10, 11, 12 and 13</td><td>9</td></tr>
+            <tr><td>Q.6</td><td>Chapters 14, 15, 16 and 17</td><td>9</td></tr>
+            <tr><td>Q.7</td><td>Chapters 18, 19, 20 and 21</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. BOOK CONTENTS -->
+    <section id="book-contents" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </span>
+        Book Contents – Chapter Names
+      </h2>
+      <p class="mb-4">The new Punjab Physics textbook contains 12 chapters, numbered 10 to 21. All 12 chapters contribute to the examination.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Chapter Name</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>Thermal Physics</td></tr>
+            <tr><td>11</td><td>Transfer of Thermal Energy</td></tr>
+            <tr><td>12</td><td>Waves</td></tr>
+            <tr><td>13</td><td>Sound</td></tr>
+            <tr><td>14</td><td>Light</td></tr>
+            <tr><td>15</td><td>Electrostatics</td></tr>
+            <tr><td>16</td><td>Electricity</td></tr>
+            <tr><td>17</td><td>Electromagnetism</td></tr>
+            <tr><td>18</td><td>Electromagnetic Induction and Electromagnetic Waves</td></tr>
+            <tr><td>19</td><td>Electronics</td></tr>
+            <tr><td>20</td><td>Atomic and Nuclear Physics</td></tr>
+            <tr><td>21</td><td>Space and Environment</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. SMART SYLLABUS -->
+    <section id="smart-syllabus" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </span>
+        Smart Syllabus 2027 (ALP Deleted Content)
+      </h2>
+      <p class="mb-6">The following is the chapter-wise ALP information from the official PECTAA notification. Page numbers refer to the prescribed textbook.</p>
+      
+      <h3>Deleted Topics and Examples</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-8">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Deleted Topics / Examples</th></tr></thead>
+          <tbody>
+            <tr><td>10. Thermal Physics</td><td>10.2 Specific Heat Capacity; 10.4 Evaporation; 10.6 Superconductivity</td></tr>
+            <tr><td>11. Transfer of Thermal Energy</td><td>11.3 Heat Transfer through Radiation</td></tr>
+            <tr><td>12. Waves</td><td>12.4 Properties of Waves; 12.5 Seismic and Tsunami Waves</td></tr>
+            <tr><td>13. Sound</td><td>13.4 Reflection of Sound (Echo); Example 13.2; 13.5 Refraction and Diffraction of Sound; 13.7 Acoustic Protection of Buildings</td></tr>
+            <tr><td>14. Light</td><td>Refraction through Prism; Total Internal Reflection; Example 14.3; 14.3 Optical Fibre; 14.5 Optical Devices; 14.7 Gravitational Lens and Acoustic Lens; 14.8 Dispersion of Light by Prism</td></tr>
+            <tr><td>15. Electrostatics</td><td>15.3 Applications of Electrostatics; 15.6 Conduction of Electric Charges; 15.7 Accumulation of Charges</td></tr>
+            <tr><td>16. Electricity</td><td>16.4 Combination of Resistances; Example 16.2; 16.7 Resistor Colour Codes; 16.8 Common Use of Electricity; 16.10 Household Circuits and Safety Measures</td></tr>
+            <tr><td>17. Electromagnetism</td><td>17.4 Electric Motor; 17.5 Use of Magnetic Effects of Current</td></tr>
+            <tr><td>18. Electromagnetic Induction</td><td>18.2 A.C. Generator; 18.4 Deflection of Electron Beam; 18.5 Waveform on Oscilloscope; 18.6 Scattering of Light</td></tr>
+            <tr><td>19. Electronics</td><td>19.2 Analog and Digital Electronics; 19.3 Boolean Logic; 19.5 Applications of Logic Gates</td></tr>
+            <tr><td>20. Atomic and Nuclear Physics</td><td>20.1 Atomic Structure; 20.2 Atomic Nucleus; Example 20.1; 20.3 Isotopes; 20.5 Radioactive Decay; Example 20.2; 20.9 Effects and Uses of Nuclear Radiation</td></tr>
+            <tr><td>21. Space and Environment</td><td>21.1 Sun and Planetary Data</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Deleted Exercise Questions</h3>
+      <p class="mb-4 text-sm">The ALP excludes specific questions as well as topics. Students should follow the notification's exact wording.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Excluded Exercise Questions</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>MCQs 10.3–10.5; Short Answer 10.4; CRQs 10.2–10.3; Comprehensive Q 10.5; Numericals 10.5–10.6</td></tr>
+            <tr><td>11</td><td>MCQs 11.4, 11.5, 11.7; Short Answers 11.1 (radiation), 11.6, 11.7; CRQs 11.1, 11.2, 11.5; Comprehensive Qs 11.2, 11.4</td></tr>
+            <tr><td>12</td><td>MCQs 12.6–12.8; Short Answer 12.7; CRQs 12.1, 12.4, 12.5; Comprehensive Qs 12.4–12.5; Numericals 12.5–12.6</td></tr>
+            <tr><td>13</td><td>MCQs 13.2, 13.6; Short Answers 13.2, 13.4; CRQs 13.3, 13.5, 13.6; Comprehensive Qs 13.4, 13.5; Numericals 13.5, 13.6</td></tr>
+            <tr><td>14</td><td>MCQs 14.2, 14.3, 14.5, 14.6; Short Answer 14.3; CRQs 14.2–14.5; Comprehensive Qs 14.2–14.4; Numericals 14.2, 14.5, 14.6</td></tr>
+            <tr><td>15</td><td>MCQs 15.1, 15.2, 15.5; Short Answers 15.3, 15.4, 15.6, 15.7; CRQs 15.3, 15.5; Comprehensive Qs 15.4, 15.5; Numericals 15.5, 15.7</td></tr>
+            <tr><td>16</td><td>MCQ 16.6; Short Answer 16.5; CRQs 16.3–16.5; Comprehensive Q 16.4; Numericals 16.2, 16.3</td></tr>
+            <tr><td>17</td><td>MCQs 17.2, 17.3; Short Answers 17.3, 17.5; CRQs 17.2, 17.3</td></tr>
+            <tr><td>18</td><td>MCQs 18.2, 18.3; Short Answers 18.2–18.4; CRQ 18.3; Comprehensive Qs 18.3–18.5; Numericals 18.2, 18.5</td></tr>
+            <tr><td>19</td><td>MCQ 19.5; Short Answers 19.5–19.9; CRQs 19.3–19.5; Comprehensive Qs 19.3, 19.6</td></tr>
+            <tr><td>20</td><td>MCQs 20.1, 20.2, 20.7, 20.8; Short Answers 20.1, 20.2, 20.8; CRQs 20.1, 20.3, 20.4; Comprehensive Qs 20.1, 20.3, 20.4; Numericals 20.1, 20.3, 20.4, 20.7</td></tr>
+            <tr><td>21</td><td>MCQs 21.1, 21.2, 21.3, 21.5; Short Answers 21.1, 21.2, 21.6, 21.7; CRQs 21.1–21.3; Comprehensive Qs 21.1–21.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. PRACTICAL EXAMINATION -->
+    <section id="practical" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        </span>
+        Physics Practical Examination 2027
+      </h2>
+      <p class="mb-4">The practical examination is separate from the 60-mark theory paper. It carries 30 marks and has a duration of 2 hours.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Component</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>Grade 9 practical (one out of two)</td><td>12</td></tr>
+            <tr><td>Grade 10 practical (one out of two)</td><td>12</td></tr>
+            <tr><td>Practical notebook</td><td>3</td></tr>
+            <tr><td>Viva voce</td><td>3</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-red-50 border border-red-200 p-5">
+        <h3 class="!mt-0 text-red-950">Deleted Class 10 Practicals</h3>
+        <ul class="text-sm text-red-900 space-y-2 mt-3 list-disc pl-5">
+          <li>Determining the critical angle of glass using a semicircular slab.</li>
+          <li>Tracing a light ray through a glass prism and measuring its angle of deviation.</li>
+          <li>Studying resistors in a series circuit.</li>
+          <li>Studying resistors in a parallel circuit.</li>
+          <li>Setting up a burglar alarm using a NAND gate.</li>
+          <li>Making a fire alarm using a NOT gate.</li>
+          <li>Finding the specific heat of a solid by the method of mixtures.</li>
+          <li>Drawing a temperature-time graph while heating ice into water and then steam.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. TUITION AD -->
+    <TuitionAd subject="Physics" classLevel="Class 10" />
+
+    <!-- 9. URDU GUIDANCE -->
+    <section id="urdu-guidance" class="mb-14">
+      <h2>
+        <span class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        </span>
+        Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span>
+      </h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">جماعت دہم فزکس کے امتحان 2027 کی تیاری کیسے کریں؟</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• تمام 12 ابواب کے شامل نصاب موضوعات تیار کریں۔</li>
+          <li>• MCQs کے لیے ہر باب کے بنیادی تصورات، تعریفیں اور فارمولے پڑھیں۔</li>
+          <li>• مختصر سوالات کے تینوں گروپس (Q.2, Q.3, Q.4) الگ الگ تیار کریں۔</li>
+          <li>• لمبے سوالات کے لیے Q.5، Q.6 اور Q.7 کی pairing سمجھیں۔</li>
+          <li>• عددی سوالات (Numericals) کی باقاعدہ مشق کریں۔</li>
+          <li>• حذف شدہ موضوعات اور سوالات کو اپنی کتاب میں نشان زد کریں۔</li>
+          <li>• فزکس کے عملی امتحان کے لیے تجربات، عملی کاپی اور زبانی سوالات بھی تیار کریں۔</li>
+          <li>• سرکاری ماڈل پیپر دو گھنٹے میں حل کرنے کی مشق کریں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. RELATED SCHEMES -->
+    <div id="related-schemes">
+      <RelatedLinks
+        title="Other Class 10 Pairing Schemes"
+        links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))}
+      />
+    </div>
+
+    <!-- Source and accuracy -->
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 10 notification, No. PECTAA/C&C Unit/2026/1257, dated 14 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 10 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 10 Physics Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board Physics paper."
+  />
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

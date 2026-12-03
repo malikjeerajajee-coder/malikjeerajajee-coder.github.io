@@ -1,0 +1,478 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-9-english/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-9-Notification-06.11.2026-F.pdf';
+
+const faqs = [
+  { q: 'What is the total marks of the Class 9 English paper in 2027?', a: 'The Class 9 English theory paper carries 75 marks: 19 marks for objective questions (MCQs) and 56 marks for subjective questions.' },
+  { q: 'How much time is allowed for the 9th Class English examination?', a: 'The total examination duration is 2 hours and 30 minutes. The objective portion has 20 minutes, while the subjective portion has 2 hours and 10 minutes.' },
+  { q: 'Which English units are deleted from the 2027 Punjab Board examination?', a: 'Units 5, 8 and 10 are excluded under the notified Grade 9 English ALP. Students should also check the detailed deleted exercise questions and topics in the official notification.' },
+  { q: 'Which English units are included in the 2027 examination?', a: 'Units 1, 2, 3, 4, 6, 7, 9 and 11 remain in the prescribed examination coverage, subject to the specific exclusions and instructions in the official ALP document.' },
+  { q: 'How many MCQs are included in the Class 9 English paper?', a: 'There are 19 compulsory MCQs: 5 from correct verb forms, 4 from spellings, 5 from word meanings and 5 from grammar.' },
+  { q: 'How many short questions are included in Q.2?', a: 'Q.2 Part A offers five questions, of which students attempt three. Part B offers two questions, of which students attempt one. Part A questions carry 2 marks each and the Part B question carries 4 marks.' },
+  { q: 'Is the Class 9 English pairing scheme the same for all Punjab Boards?', a: 'The PECTAA notification is issued for implementation across Punjab. Students should still follow any subsequent official instructions or amendments issued by their respective board.' },
+  { q: 'Where can I download the official English pairing scheme PDF?', a: 'The English pairing scheme and model paper are included in PECTAA Notification No. PECTAA/C&C Unit/2026/1238. You can open or download the original PDF using the official-source links on this page.' },
+  { q: 'Does the model paper guarantee the questions in the annual examination?', a: 'No. A model paper illustrates the examination structure and question types. It does not guarantee the exact questions that will appear in the annual examination.' },
+  { q: 'Can I prepare English by studying only the pairing scheme?', a: 'No. Use the pairing scheme to understand the paper structure, but prepare all retained syllabus content, textbook exercises, grammar and writing skills.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 9 Urdu', slug: 'class-9-urdu', description: 'Urdu paper pattern and question distribution.' },
+  { name: 'Class 9 Mathematics', slug: 'class-9-mathematics', description: 'Mathematics chapter-wise marks distribution.' },
+  { name: 'Class 9 Physics', slug: 'class-9-physics', description: 'Physics question distribution and preparation.' },
+  { name: 'Class 9 Chemistry', slug: 'class-9-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 9 Biology', slug: 'class-9-biology', description: 'Biology paper pattern and syllabus guidance.' },
+  { name: 'Class 9 Islamiat', slug: 'class-9-islamic-studies', description: 'Islamiat examination preparation.' },
+  { name: 'Class 9 Computer Science', slug: 'class-9-computer-science', description: 'Computer Science paper pattern.' },
+  { name: 'Class 9 Pakistan Studies', slug: 'class-9-pakistan-studies', description: 'Pak Studies pairing scheme.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 9 English Pairing Scheme 2027 Punjab Board',
+      description: 'Download Class 9 English Pairing Scheme 2027 Punjab Board. Check the official 75-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: {
+        '@type': 'Person',
+        name: 'Sir Ikhlaq Qureshi',
+        jobTitle: 'English Language Specialist',
+        alumniOf: 'University of the Punjab',
+        url: 'https://taleemmarkaz.com/authors/'
+      },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: 'Class 9 English Pairing Scheme 2027' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' },
+        { '@type': 'ListItem', position: 3, name: 'Class 9 English', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="9th Class English Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Download 9th Class English Pairing Scheme 2027 for all Punjab Boards. Check the official PECTAA paper pattern, MCQs, short questions, deleted units, smart syllabus and model paper."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <style is:global>
+    .scheme-content { overflow-wrap: anywhere; }
+    :where(.scheme-content) h2 { font-size: 1.55rem; line-height: 1.3; font-weight: 800; color: #0f172a; margin-top: 3rem; margin-bottom: 1rem; padding-bottom: .7rem; border-bottom: 1px solid #e2e8f0; }
+    :where(.scheme-content) h3 { font-size: 1.15rem; line-height: 1.4; font-weight: 800; color: #0f172a; margin-top: 1.8rem; margin-bottom: .7rem; }
+    :where(.scheme-content) p { line-height: 1.8; margin-bottom: 1rem; }
+    :where(.scheme-content) a { color: #2563eb; font-weight: 600; }
+    :where(.scheme-content) a:hover { text-decoration: underline; }
+    :where(.scheme-content) ul { padding-left: 1.3rem; margin: .8rem 0 1.2rem; list-style: disc; }
+    :where(.scheme-content) li { margin-bottom: .5rem; line-height: 1.7; }
+    .scheme-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .scheme-table th, .scheme-table td { padding: .85rem .9rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .scheme-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
+    .scheme-table tr:last-child td { border-bottom: 0; }
+    .scheme-table td:last-child, .scheme-table th:last-child { text-align: center; }
+    @media (max-width: 640px) {
+      :where(.scheme-content) h2 { font-size: 1.35rem; }
+      .scheme-table { font-size: .82rem; }
+      .scheme-table th, .scheme-table td { padding: .7rem .55rem; }
+    }
+  </style>
+
+  <!-- Breadcrumbs -->
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 9 English</li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 9 English Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-7">
+        Students preparing for the 9th Class English examination 2027 can use this page to understand the latest Punjab Board paper pattern, question distribution and smart syllabus requirements, based on the official PECTAA notification.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">
+          View Official PDF
+        </a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">
+          Explore Pairing Scheme
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Total Marks</div>
+          <div class="text-2xl font-extrabold text-slate-900">75</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Objective</div>
+          <div class="text-2xl font-extrabold text-slate-900">19</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Subjective</div>
+          <div class="text-2xl font-extrabold text-slate-900">56</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Duration</div>
+          <div class="text-2xl font-extrabold text-slate-900">2.5 hrs</div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox
+          name="Sir Ikhlaq Qureshi"
+          role="English Language Specialist"
+          qualifications="BS English Literature"
+          university="University of the Punjab"
+          initials="IQ"
+          theme="blue"
+          publishedDate="November 2026"
+          updatedDate="November 19, 2026"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <!-- 1. TABLE OF CONTENTS -->
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!mt-0 !border-0 !p-0 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf">Official PDF (Model Paper)</a>
+        <a href="#quick-information">Quick information</a>
+        <a href="#deleted-units">Deleted units (Smart Syllabus)</a>
+        <a href="#paper-pattern">Complete paper pattern</a>
+        <a href="#pairing-scheme">Question-wise pairing scheme</a>
+        <a href="#book-contents">Book contents (Chapter names)</a>
+        <a href="#smart-syllabus">Smart syllabus 2027</a>
+        <a href="#urdu-guidance">Urdu Guidance (اردو ہدایات)</a>
+        <a href="#related-schemes">Other pairing schemes</a>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL PECTAA REFERENCE + PDF (AT THE BEGINNING) -->
+    <section id="official-pdf" class="mb-12">
+      <h2>Official Class 9 English Pairing Scheme PDF 2027</h2>
+      <p>
+        The official model paper and pairing scheme are included in the PECTAA Grade 9 notification. Preview the complete document below — the English pairing scheme and model paper are located in the English section of this document.
+      </p>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1238</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">6 November 2026</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div>
+          </div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      <PDFViewer
+        pdfUrl={pdfUrl}
+        title="PECTAA Grade 9 Notification 2026–27 – English"
+        downloadName="pectaa-class-9-english-2027.pdf"
+      />
+    </section>
+
+    <!-- 3. QUICK INFORMATION -->
+    <section id="quick-information">
+      <h2>Class 9 English Paper Pattern 2027 – Quick Information</h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <tbody>
+            <tr><th>Information</th><th>Details</th></tr>
+            <tr><td>Class</td><td>9th Class / SSC Part-I</td></tr>
+            <tr><td>Subject</td><td>English Compulsory</td></tr>
+            <tr><td>Board coverage</td><td>Punjab Boards</td></tr>
+            <tr><td>Academic session</td><td>2026–27</td></tr>
+            <tr><td>Annual examination</td><td>2027</td></tr>
+            <tr><td>Official authority</td><td>PECTAA</td></tr>
+            <tr><td>Notification number</td><td>PECTAA/C&C Unit/2026/1238</td></tr>
+            <tr><td>Notification date</td><td>6 November 2026</td></tr>
+            <tr><td>Total theory marks</td><td><strong>75</strong></td></tr>
+            <tr><td>Objective marks</td><td>19</td></tr>
+            <tr><td>Subjective marks</td><td>56</td></tr>
+            <tr><td>Objective duration</td><td>20 minutes</td></tr>
+            <tr><td>Subjective duration</td><td>2 hours 10 minutes</td></tr>
+            <tr><td>Total duration</td><td>2 hours 30 minutes</td></tr>
+            <tr><td>Deleted units</td><td>Units 5, 8, 10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-5 mt-5">
+        <h3 class="!mt-0 text-amber-950">Important instruction from PECTAA</h3>
+        <p class="text-sm text-amber-900 mb-0">Units 5, 8 and 10 are completely excluded from the 2027 English examination under the notified ALP. Students should also check the detailed deleted exercise questions and topics in the official notification.</p>
+      </div>
+    </section>
+
+    <!-- 4. DELETED UNITS (SMART SYLLABUS) -->
+    <section id="deleted-units">
+      <h2>Class 9 English Deleted Units – Smart Syllabus 2027</h2>
+      <p>PECTAA has excluded three complete textbook units from the Class 9 compulsory English textbook for the 2026–27 academic session. Students should not prepare these deleted units for the 2027 annual examination.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>No.</th><th>Deleted Unit</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Unit 5 – Women Empowerment through Entrepreneurship</td><td class="text-red-600 font-bold">DELETED</td></tr>
+            <tr><td>2</td><td>Unit 8 – The Impact of Globalisation on Culture and Economy</td><td class="text-red-600 font-bold">DELETED</td></tr>
+            <tr><td>3</td><td>Unit 10 – The Silent Predator and the Majestic Prey (Snow Leopard and Markhor)</td><td class="text-red-600 font-bold">DELETED</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-5 mt-5">
+        <h3 class="!mt-0 text-emerald-950">Units included in the examination</h3>
+        <p class="text-sm text-emerald-900 mb-0">Units 1, 2, 3, 4, 6, 7, 9 and 11 remain in the prescribed examination coverage, subject to the specific exclusions and instructions in the official ALP document.</p>
+      </div>
+    </section>
+
+    <!-- 5. PAPER PATTERN -->
+    <section id="paper-pattern">
+      <h2>Class 9 English Paper Pattern 2027 – Punjab Board</h2>
+      <p>The English compulsory paper for Class 9 carries 75 marks. It consists of two major sections: objective and subjective.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>Paper section</th><th>Marks</th><th>Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Objective (MCQs)</td><td>19</td><td>20 minutes</td></tr>
+            <tr><td>Subjective (Written)</td><td>56</td><td>2 hours 10 minutes</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>75</td><td>2 hours 30 minutes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. PAIRING SCHEME (QUESTION-WISE) -->
+    <section id="pairing-scheme">
+      <h2>Class 9 English Pairing Scheme 2027 – Question-Wise Details</h2>
+
+      <h3>Q.1 – Multiple Choice Questions (19 Marks)</h3>
+      <p>The objective section consists of 19 MCQs, carrying one mark each. The official distribution is divided into four parts:</p>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div class="bg-slate-100 px-4 py-3 font-bold text-slate-900 text-sm">Part A – Correct Forms of Verbs</div>
+          <table class="scheme-table">
+            <tbody>
+              <tr><td>Tenses, subject-verb agreement</td><td>5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div class="bg-slate-100 px-4 py-3 font-bold text-slate-900 text-sm">Part B – Correct Spellings</div>
+          <table class="scheme-table">
+            <tbody>
+              <tr><td>Vocabulary from textbook</td><td>4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div class="bg-slate-100 px-4 py-3 font-bold text-slate-900 text-sm">Part C – Meanings of Words</div>
+          <table class="scheme-table">
+            <tbody>
+              <tr><td>Underlined words in context</td><td>5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div class="bg-slate-100 px-4 py-3 font-bold text-slate-900 text-sm">Part D – Grammar-Based MCQs</div>
+          <table class="scheme-table">
+            <tbody>
+              <tr><td>Articles, prepositions, etc.</td><td>5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>Q.2 – Short Questions (10 Marks)</h3>
+      <p>Q.2 has two parts. Students attempt three questions from Part A and one question from Part B.</p>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h4 class="font-bold text-slate-900 mb-2">Part A – Attempt any 3 out of 5 (6 Marks)</h4>
+          <ul class="text-sm">
+            <li>Units 1, 2, 3, 4 and 6, together with Review-I (excluding deleted Unit 5).</li>
+            <li>Units 7 and 9, together with Review-II (excluding deleted Units 8 and 10).</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h4 class="font-bold text-slate-900 mb-2">Part B – Attempt any 1 out of 2 (4 Marks)</h4>
+          <ul class="text-sm">
+            <li>Unit 11 – The Dear Departed (play portion of Review-II).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Q.3 – Translation / Simple English (8 Marks)</h3>
+      <p>Students attempt any 2 paragraphs. Each paragraph carries 4 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Textbook coverage</th><th>Paragraph distribution</th></tr></thead>
+          <tbody>
+            <tr><td>Units 1, 2, 4 and 6</td><td>2 paragraphs</td></tr>
+            <tr><td>Unit 9</td><td>1 paragraph</td></tr>
+            <tr class="bg-slate-50 font-bold"><td>Attempt</td><td>Any 2 paragraphs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.4 – Poetry: Summary or Stanza Explanation (5 Marks)</h3>
+      <p>This question tests students' understanding of poetry. The question offers a choice between writing the summary of a poem and explaining a stanza from another poem with reference to its context.</p>
+
+      <h3>Q.5 – Words, Phrases and Idioms (5 Marks)</h3>
+      <p>Students are provided with eight words, phrases or idioms and must use any five correctly in their own sentences.</p>
+
+      <h3>Q.6 – Letter, Story or Dialogue Writing (8 Marks)</h3>
+      <p>This question is based on the prescribed English Grammar and Composition 9–10 book. Students are asked to write a letter, story or dialogue according to the choice in the examination paper.</p>
+
+      <h3>Q.7 – Reading Comprehension (10 Marks)</h3>
+      <p>Students read a passage and answer the questions given at its end. The question is based on English Grammar and Composition 9–10. The comprehension section contains five questions. Each answer carries 2 marks.</p>
+
+      <h3>Q.8 – Translation into English (5 Marks)</h3>
+      <p>Students are required to translate any five sentences into English. For candidates whose medium of examination is English, the alternative is to write a paragraph consisting of ten sentences on a given topic.</p>
+
+      <h3>Q.9 – Change of Voice (5 Marks)</h3>
+      <p>This question tests students' understanding of active and passive voice. Students must change the voice of the given sentences according to the instructions.</p>
+    </section>
+
+    <!-- 7. BOOK CONTENTS -->
+    <section id="book-contents">
+      <h2>Book Contents – Chapter Names</h2>
+      <p>The prescribed Class 9 English textbook contains 11 units. The unit titles below follow the official PCTB book:</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Unit</th><th>Unit Title</th><th class="!text-center">Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Our Cultural Heritage</td><td>Included</td></tr>
+            <tr><td>2</td><td>Patriotism</td><td>Included</td></tr>
+            <tr><td>3</td><td>Media and Its Impact</td><td>Included</td></tr>
+            <tr><td>4</td><td>Our Heritage</td><td>Included</td></tr>
+            <tr><td>5</td><td>Women Empowerment through Entrepreneurship</td><td class="text-red-600 font-bold">Deleted</td></tr>
+            <tr><td>6</td><td>Labour and Machinery</td><td>Included</td></tr>
+            <tr><td>7</td><td>Population Growth and Food Security</td><td>Included</td></tr>
+            <tr><td>8</td><td>The Impact of Globalisation on Culture and Economy</td><td class="text-red-600 font-bold">Deleted</td></tr>
+            <tr><td>9</td><td>Health and Diseases</td><td>Included</td></tr>
+            <tr><td>10</td><td>The Silent Predator and the Majestic Prey</td><td class="text-red-600 font-bold">Deleted</td></tr>
+            <tr><td>11</td><td>The Dear Departed (Play)</td><td>Included</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. SMART SYLLABUS -->
+    <section id="smart-syllabus">
+      <h2>Smart Syllabus 2027</h2>
+      <p>PECTAA has issued a reduced syllabus for English–9 for the 2027 annual examination. The notification specifies excluded units, topics, exercises and review-exercise questions. It does not mean that every remaining topic in a partly reduced unit has been deleted.</p>
+      <div class="rounded-xl bg-red-50 border border-red-200 p-5 mb-6">
+        <h3 class="!mt-0 text-red-950">Most important syllabus change: Units 5, 8 and 10</h3>
+        <p class="text-sm text-red-900 mb-0">These three complete units are excluded from the 2027 English examination. The other listed units are only partially reduced.</p>
+      </div>
+      <p>Students should prepare all retained textbook content, textbook exercises, grammar and writing skills. The official ALP also specifies particular excluded topics and exercise questions. Always consult the detailed official notification rather than assuming that every question from every retained unit is automatically included.</p>
+    </section>
+
+    <!-- 9. TUITION AD -->
+    <TuitionAd subject="English" classLevel="Class 9" />
+
+    <!-- 10. URDU GUIDANCE -->
+    <section id="urdu-guidance" class="mt-14">
+      <h2>Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span></h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">کلاس 9 انگریزی پیئرنگ سکیم 2027 – تیاری کی ہدایات</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• اس پیپر میں کل 75 نمبر ہیں جن میں 19 نمبر معروضی (MCQs) اور 56 نمبر سوالیہ (Subjective) ہیں۔</li>
+          <li>• معروضی حصے کو حل کرنے کے لیے 20 منٹ دیے جائیں گے۔</li>
+          <li>• تین یونٹس (5، 8 اور 10) سمارٹ سلیبس کے تحت حذف کر دیے گئے ہیں۔ ان یونٹس کی تیاری نہ کریں۔</li>
+          <li>• تمام شامل یونٹس (1، 2، 3، 4، 6، 7، 9 اور 11) کی تیاری کریں۔</li>
+          <li>• معروضی سوالات میں فعل کی درست شکلیں، ہجے، الفاظ کے معنی اور گرامر شامل ہیں۔</li>
+          <li>• مختصر سوالات، ترجمہ، نظم کی تشریح، الفاظ اور محاورات، مضمون نگاری، پڑھائی کی سمجھ، انگریزی میں ترجمہ اور آواز کی تبدیلی کی مشق کریں۔</li>
+          <li>• خط، کہانی اور مکالمہ دونوں کی تیاری کریں۔</li>
+          <li>• سرکاری ماڈل پیپر امتحانی حالات میں حل کریں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. RELATED SCHEMES -->
+    <div id="related-schemes">
+      <RelatedLinks
+        title="Other Class 9 Pairing Schemes"
+        links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))}
+      />
+    </div>
+
+    <!-- Source and accuracy -->
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 9 notification, No. PECTAA/C&C Unit/2026/1238, dated 6 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 9 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 9 English Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board English paper."
+  />
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

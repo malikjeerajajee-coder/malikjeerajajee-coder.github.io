@@ -1,0 +1,437 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const hsscSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'Statistics',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Economics',
+  'Civics',
+  'Sociology',
+  'Psychology',
+  'Education',
+  'Geography',
+  'General History',
+  'Islamic History',
+  'Islamic Studies',
+  'Philosophy',
+  'Logic',
+  'Sindhi Elective',
+  'Arabic',
+  'Persian',
+  'English Literature',
+  'Urdu Literature',
+  'Fine Arts',
+  'Home Economics',
+  'Food and Nutrition',
+  'Clothing and Textiles',
+  'Home Management',
+  'Child Development and Family Living',
+  'Applied Art',
+  'Health and Physical Education'
+];
+
+const board = {
+  pagePath: '/past-papers/sindh/biek/',
+  shortName: 'BIEK Karachi',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BIEK Karachi Past Papers – Class 11 (1st Year) & Class 12 (2nd Year)',
+  schemaDescription:
+    'Browse Board of Intermediate Education Karachi (BIEK) past papers for 1st Year (XI) and 2nd Year (XII) across Pre-Medical, Pre-Engineering, Science General, Commerce, Humanities, Home Economics, and Medical Technology.',
+  classListName: 'BIEK Karachi Intermediate past papers by class',
+
+  seo: {
+    title: 'BIEK Karachi Past Papers PDF | Class 11 (1st Year) & 12 (2nd Year) Papers',
+    description:
+      'Browse BIEK Karachi past papers for 1st Year (XI) and 2nd Year (XII) Pre-Medical, Pre-Engineering, Computer Science, Commerce & Humanities across all 7 Karachi districts.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'Sindh', url: '/past-papers/sindh/' },
+    { name: 'BIEK Karachi', url: '/past-papers/sindh/biek/' }
+  ],
+
+  hero: {
+    badge: 'BIEK Karachi • Intermediate (HSSC Part I & II)',
+    h1Title: 'BIEK Karachi Past Papers',
+    h1Highlight: '1st Year (XI) & 2nd Year (XII)',
+    leadHtml:
+      'Access Board of Intermediate Education Karachi (BIEK) previous examination papers for <strong>1st Year (Class XI / HSSC-I) and 2nd Year (Class XII / HSSC-II)</strong> across all <strong>seven Karachi districts</strong>. Practise Pre-Engineering, Pre-Medical, Science General, Commerce, Humanities, and Home Economics papers aligned with Sindh Textbook Board (STBB) curricula.',
+    actions: [
+      { label: 'Explore 1st Year (XI) Papers →', href: '#class-11' },
+      { label: 'Explore 2nd Year (XII) Papers', href: '#class-12' }
+    ],
+    searchPlaceholder: 'Filter Inter subjects (e.g. Physics, Accounting, Chemistry, Computer) — press /'
+  },
+
+  stats: [
+    { label: 'Exam levels', value: 'HSSC Part I & II (11th–12th)' },
+    { label: 'Jurisdiction', value: 'All 7 Karachi Districts' },
+    { label: 'Faculties covered', value: 'Science, Commerce, Arts & Tech' },
+    { label: 'Established', value: '1974 (North Nazimabad HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: '1st Year Physics', class: 11, subject: 'Physics' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '1st Year Principles of Accounting', class: 11, subject: 'Principles of Accounting' },
+    { label: '2nd Year Mathematics', class: 12, subject: 'Mathematics' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Computer Science', class: 12, subject: 'Computer Science' }
+  ],
+
+  intro: {
+    eyebrow: 'Karachi Intermediate Study Resources',
+    heading: 'BIEK Karachi Past Papers by Class & Stream',
+    summary:
+      'Established in 1974 under Sindh Act No. XX of 1974 and headquartered at Bakhtiyari Youth Center, North Nazimabad, BIEK conducts Intermediate (Class 11 & 12) examinations across Karachi. (Matric Class 9 & 10 exams in Karachi are managed separately by BSEK.)',
+    features: [
+      {
+        title: 'All 7 Karachi districts covered',
+        description:
+          'Serves regular and private Intermediate candidates across Karachi Central, East, West, South, Korangi, Malir, and Keamari.'
+      },
+      {
+        title: '7 Intermediate faculties & groups',
+        description:
+          'Supports Pre-Medical, Pre-Engineering, Science General (ICS), Commerce (Regular & Private), Humanities, Home Economics, and Medical Technology.'
+      },
+      {
+        title: 'STBB & BIEK Model Paper aligned',
+        description:
+          'Covers Section A MCQs, Section B short questions/numericals, Section C descriptive answers, and practicals based on Sindh Textbook Board books.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 11,
+      badge: '11',
+      title: '1st Year (XI)',
+      alternate: 'Class 11',
+      level: 'HSSC Part I',
+      heading: '1st Year (XI) BIEK Karachi Past Papers',
+      description:
+        'Browse 1st Year Karachi Board past papers for HSSC Part I across Pre-Medical, Pre-Engineering, Science General, Commerce, Humanities, and Home Economics.',
+      compulsory: ['English', 'Urdu', 'Islamiyat'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Science General, Commerce, and Humanities subjects under BIEK.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: '2nd Year (XII)',
+      alternate: 'Class 12',
+      level: 'HSSC Part II',
+      heading: '2nd Year (XII) BIEK Karachi Past Papers',
+      description:
+        'Explore 2nd Year Karachi Board past papers for HSSC Part II, covering theory papers, numericals, accounting problems, and practicals across all faculties.',
+      compulsory: ['English', 'Urdu', 'Pakistan Studies'],
+      subjects: hsscSubjects,
+      electiveSubtitle: 'Pre-Medical, Pre-Engineering, Science General, Commerce, and Humanities subjects under BIEK.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Karachi Jurisdiction',
+    heading: 'About BIEK (Board of Intermediate Education Karachi)',
+    paragraphsHtml: [
+      'Established in <strong>1974</strong> under the Sindh Boards of Intermediate and Secondary Education (Amendment) Act, 1974 (Act No. XX of 1974), the Board of Intermediate Education Karachi (BIEK) is dedicated exclusively to <strong>Higher Secondary / Intermediate (Class XI and Class XII)</strong> examinations in Karachi.',
+      'Headquartered at <strong>Bakhtiyari Youth Center (Sector 11-B), North Nazimabad, Karachi (74700)</strong>, BIEK oversees public and private intermediate colleges as well as private candidates across all <strong>seven Karachi districts</strong>: Central, East, West, South, Korangi, Malir, and Keamari.',
+      'BIEK conducts annual examinations across seven major faculties—<strong>Pre-Engineering, Pre-Medical, Science General (Computer Science), Commerce, Humanities, Home Economics, and Medical Technology</strong>—and manages online registration, admit cards, model papers, academic calendars, and result verification via <strong>biek.edu.pk</strong> and <strong>portal.biek.edu.pk</strong>.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate Education, Karachi (BIEK)' },
+      { label: 'Established', value: '1974 (Sindh Act No. XX of 1974)' },
+      { label: 'Classes managed', value: '1st Year (XI) & 2nd Year (XII) Only' },
+      { label: 'Headquarters', value: 'Bakhtiyari Youth Center, North Nazimabad, Karachi' },
+      { label: 'Helpline & SMS', value: '021-99260211 • info@biek.edu.pk • SMS: 8583 / 800294' },
+      { label: 'Official website', value: 'biek.edu.pk' }
+    ],
+    table: {
+      title: 'Karachi Districts & College Hubs Covered Under BIEK',
+      subtitle: 'BIEK manages HSSC Part I (1st Year) & HSSC Part II (2nd Year) across all seven districts of Karachi Division.',
+      badge: '7 Districts',
+      columns: {
+        col1: 'District',
+        col2: 'Major Towns & College Zones',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Karachi Central',
+          badge: 'HQ',
+          area: 'North Nazimabad, Nazimabad, Gulberg, Liaquatabad, New Karachi',
+          note: 'BIEK HQ at Bakhtiyari Youth Center (Sector 11-B, North Nazimabad); dense hub of science & commerce colleges.'
+        },
+        {
+          name: 'Karachi East',
+          badge: null,
+          area: 'Gulshan-e-Iqbal, Gulistan-e-Johar, Jamshed Town, Bahadurabad, PECHS',
+          note: 'Full HSSC Part I & II affiliation across Karachi East colleges.'
+        },
+        {
+          name: 'Karachi West',
+          badge: null,
+          area: 'Orangi Town, SITE, Manghopir, Mominabad',
+          note: 'Full HSSC Part I & II affiliation across Karachi West colleges.'
+        },
+        {
+          name: 'Karachi South',
+          badge: null,
+          area: 'Saddar, Clifton, DHA, Civil Lines, Garden, Lyari',
+          note: 'Covers BIEK colleges (including Saddar/Burns Road/Garden belt; note some DHA/Cantt colleges use AKU-EB, FBISE, or A-Levels).'
+        },
+        {
+          name: 'Korangi',
+          badge: null,
+          area: 'Korangi, Landhi, Shah Faisal Colony, Model Colony',
+          note: 'Full HSSC Part I & II affiliation across Korangi District colleges.'
+        },
+        {
+          name: 'Malir',
+          badge: null,
+          area: 'Malir, Bin Qasim, Gadap, Ibrahim Hyderi, Quaidabad',
+          note: 'Full HSSC Part I & II affiliation across Malir District colleges.'
+        },
+        {
+          name: 'Keamari',
+          badge: '7th District',
+          area: 'Keamari, Baldia Town, Mauripur, Harbour Belt',
+          note: 'Karachi’s 7th administrative district (carved from Karachi West); colleges examine under BIEK.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Karachi Board Distinction',
+    title: 'BIEK vs. BSEK vs. AKU-EB, FBISE & A-Levels in Karachi',
+    body: 'BIEK handles only Class 11 (1st Year) and Class 12 (2nd Year) in Karachi—whereas Class 9 and Class 10 (Matric) are handled separately by BSEK (Nazimabad Block-5). Also note that some Karachi institutions affiliate with Aga Khan University Examination Board (AKU-EB), Federal Board (FBISE, e.g., forces/cantonment colleges), or Cambridge A-Levels rather than BIEK. Always confirm BIEK on your admit card.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & STBB Curriculum',
+    heading: 'BIEK Karachi Paper Structure, Streams & Practicals',
+    subtitle:
+      'Understand how Section A/B/C splits, Science/Commerce paper styles, and STBB curricula work in BIEK Intermediate exams.',
+    cards: [
+      {
+        title: 'Section A (MCQs), Section B (Short) & Section C (Descriptive)',
+        description:
+          'BIEK theory papers follow a structured three-part format: Section A (Objective Multiple Choice Questions), Section B (Short-Answer Questions & numericals), and Section C (Detailed/Descriptive Questions) as defined in BIEK’s official Model Papers.'
+      },
+      {
+        title: 'Science & Computer Science Practicals',
+        description:
+          'Physics, Chemistry, Biology (Botany & Zoology), and Computer Science include separate practical examinations alongside 1st Year and 2nd Year theory papers.'
+      },
+      {
+        title: 'Major Commerce (Regular & Private) Stream',
+        description:
+          'Karachi has one of Pakistan’s largest Intermediate Commerce populations. BIEK Commerce past papers for Principles of Accounting, Economics, Commerce, Business Mathematics, Banking, and Commercial Geography are vital for problem-solving speed.'
+      },
+      {
+        title: 'Medical Technology & Home Economics Streams',
+        description:
+          'In addition to Pre-Medical, Pre-Engineering, Science General, and Humanities, BIEK uniquely administers Intermediate faculties in Home Economics and Medical Technology.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use BIEK Karachi Past Papers Effectively',
+    intro:
+      'Combine BIEK past 5–10 year papers with official BIEK Model Papers and Sindh Textbook Board (STBB) books to prepare for university entry tests (MDCAT, ECAT, IBA, KU) and board finals together.',
+    steps: [
+      {
+        title: 'Compare BIEK’s latest Model Papers with past papers',
+        text: 'Check BIEK’s official Model Papers on biek.edu.pk first so you know the exact MCQ percentage, Section B short-question count, and Section C choices for your subject.'
+      },
+      {
+        title: 'Drill Section A MCQs from Sindh Textbook lines',
+        text: 'BIEK objective MCQs frequently test subtle formulas, IUPAC/biological names, constants, and textbook definitions—pair past Section A papers with line-by-line STBB reading.'
+      },
+      {
+        title: 'Master step-wise numericals & Accounting formats',
+        text: 'In Physics, Chemistry, Mathematics, Statistics, and Principles of Accounting, clean working steps, correct formulas, units, and balanced ledger/journal columns protect full marks.'
+      },
+      {
+        title: 'Prepare Computer Science, Chemistry & Physics practicals early',
+        text: 'Review practical viva questions, titrations/salt analysis, circuit/optics diagrams, and programming outputs rather than leaving practicals until after theory ends.'
+      },
+      {
+        title: 'Don’t neglect English, Urdu, Islamiat & Pakistan Studies',
+        text: 'In HSSC-I and HSSC-II, high scores in compulsory papers push aggregate percentages into A-1 (80%+)—practise BIEK’s exact essay, summary, and reference-to-context patterns.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Studying Punjab (PCTB) or FBISE past papers for BIEK',
+        text: 'BIEK follows Sindh Textbook Board (Jamshoro) curricula and BIEK’s own paper layout—Punjab or FBISE papers differ in chapter structure, Commerce syllabi, and mark distribution.'
+      },
+      {
+        title: 'Confusing BIEK with BSEK when searching Matric papers',
+        text: 'BIEK handles only Class 11 and 12. For Class 9 and 10 in Karachi, always visit BSEK (Board of Secondary Education Karachi).'
+      },
+      {
+        title: 'Relying only on "Five-Year" solved guides blindly',
+        text: 'Commercial solved papers often contain numerical or MCQ typos—verify every calculation and definition against your official STBB textbook.'
+      },
+      {
+        title: 'Ignoring Section B short-answer choices and derivations',
+        text: 'Practising only major Section C essays can leave you stuck on Section B reasoning questions and mini-numericals.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BIEK Karachi Official Website & Student Portals',
+    intro:
+      'Consult BIEK’s official website and student portal for verified date sheets, admit cards, model papers, academic calendars, results, and certificate e-verification.',
+    links: [
+      {
+        title: 'BIEK Karachi Official Website',
+        description: 'Official portal for results, model papers, date sheets, notifications, and academic calendars.',
+        url: 'https://www.biek.edu.pk/'
+      },
+      {
+        title: 'BIEK Online Student & College Portal',
+        description: 'Official registration, college affiliation, admit card, and online services portal.',
+        url: 'https://portal.biek.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More Sindh & Karachi Board Resources',
+    subtitle: 'Browse Karachi Matric (BSEK) and neighbouring Sindh BISE past paper directories.',
+    links: [
+      {
+        title: 'BSEK Karachi (9th & 10th Matric)',
+        desc: 'Looking for Class 9 & 10 in Karachi? Visit Board of Secondary Education Karachi.',
+        url: '/past-papers/sindh/bsek/'
+      },
+      {
+        title: 'All Sindh Boards',
+        desc: 'Browse past papers across all secondary and intermediate boards in Sindh.',
+        url: '/past-papers/sindh/'
+      },
+      {
+        title: 'Hyderabad Board Past Papers',
+        desc: 'Explore BISE Hyderabad Matric and Intermediate subject archives.',
+        url: '/past-papers/sindh/hyderabad/'
+      },
+      {
+        title: 'Sukkur Board Past Papers',
+        desc: 'Browse BISE Sukkur previous papers for Class 9, 10, 11 & 12.',
+        url: '/past-papers/sindh/sukkur/'
+      },
+      {
+        title: 'Larkana Board Past Papers',
+        desc: 'Explore BISE Larkana Matric and Intermediate past paper collections.',
+        url: '/past-papers/sindh/larkana/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with the Board of Intermediate Education Karachi (BIEK). Examination schedules, model paper patterns, practical dates, and result procedures may change. Always verify critical information on biek.edu.pk.',
+
+  faqs: {
+    title: 'BIEK Karachi Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BIEK’s 7 Karachi districts, 1st Year & 2nd Year faculties, BSEK differences, Commerce/Science exams, and official portals.',
+    items: [
+      {
+        q: 'Which classes does BIEK Karachi conduct?',
+        a: 'BIEK (Board of Intermediate Education Karachi) conducts only Intermediate (1st Year / Class XI / HSSC Part I and 2nd Year / Class XII / HSSC Part II) examinations. Matric Class 9 and 10 exams in Karachi are conducted separately by BSEK.'
+      },
+      {
+        q: 'Which districts of Karachi come under BIEK?',
+        a: 'BIEK covers all seven administrative districts of Karachi Division: Karachi Central, Karachi East, Karachi West, Karachi South, Korangi, Malir, and Keamari.'
+      },
+      {
+        q: 'Which streams and faculties are covered by BIEK Karachi?',
+        a: 'BIEK conducts Intermediate exams across Pre-Medical, Pre-Engineering, Science General (Computer Science), Commerce (Regular & Private), Humanities (Regular & Private), Home Economics, and Medical Technology.'
+      },
+      {
+        q: 'Where can I find 1st Year (XI) and 2nd Year (XII) BIEK past papers?',
+        a: 'Select 1st Year (XI) or 2nd Year (XII) from the directory on this page and open your subject archive. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are Commerce and Humanities past papers available for BIEK Karachi?',
+        a: 'Yes. The directory includes compulsory papers (English, Urdu, Islamiyat in XI, Pakistan Studies in XII) alongside Commerce subjects (Principles of Accounting, Economics, Commerce, Business Mathematics, Banking, Commercial Geography) and Humanities electives.'
+      },
+      {
+        q: 'When was BIEK Karachi established and where is its office?',
+        a: 'BIEK was established in 1974 under Sindh Act No. XX of 1974. Its headquarters is located at Bakhtiyari Youth Center (Sector 11-B), North Nazimabad, Karachi.'
+      },
+      {
+        q: 'What is the difference between BIEK, AKU-EB, and FBISE in Karachi?',
+        a: 'BIEK is the provincial Sindh government Intermediate board for Karachi following Sindh Textbook Board (STBB) curricula. AKU-EB (Aga Khan University Examination Board) and FBISE (Federal Board, followed by certain DHA/Cantonment/forces colleges) are separate boards with different syllabi and exam patterns.'
+      },
+      {
+        q: 'How can I check official BIEK Karachi results, admit cards, and model papers?',
+        a: 'Visit BIEK\'s official website at biek.edu.pk or portal.biek.edu.pk (or use the BIEK Official mobile app). For SMS result checking, verify the active SMS code announced with results (historically 8583 / 800294), or call 021-99260211.'
+      },
+      {
+        q: 'Can I use Hyderabad or Sukkur Board past papers for BIEK practice?',
+        a: 'Yes, as supplementary practice since Sindh boards share Sindh Textbook Board (STBB) curricula—just prioritise BIEK Karachi\'s own Model Papers and past papers first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BIEK Karachi?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BIEK Karachi. Always verify official admissions, date sheets, and results on biek.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Sindh & Karachi Papers',
+    description: 'Looking for Karachi Class 9 & 10 Matric (BSEK) or other Sindh boards? Browse the full directories below.',
+    primaryText: 'Explore BSEK Karachi (Matric)',
+    primaryPath: 'past-papers/sindh/bsek/',
+    secondaryText: 'All Sindh Boards',
+    secondaryPath: 'past-papers/sindh/'
+  },
+
+  organization: {
+    id: 'https://www.biek.edu.pk/#organization',
+    name: 'Board of Intermediate Education, Karachi',
+    alternateName: ['BIEK', 'BIEK Karachi', 'BIE Karachi'],
+    foundingDate: '1974',
+    telephone: '+92-21-99260211',
+    email: 'info@biek.edu.pk',
+    url: 'https://www.biek.edu.pk/',
+    sameAs: ['https://www.biek.edu.pk/', 'https://portal.biek.edu.pk/'],
+    streetAddress: 'Bakhtiyari Youth Center, Sector 11-B, North Nazimabad',
+    locality: 'Karachi',
+    region: 'Sindh'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

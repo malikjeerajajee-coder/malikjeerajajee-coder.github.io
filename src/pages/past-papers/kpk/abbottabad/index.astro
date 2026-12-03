@@ -1,0 +1,490 @@
+---
+import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+
+const matricSubjects = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Computer Science',
+  'General Mathematics',
+  'General Science',
+  'Pashto',
+  'Civics',
+  'Education',
+  'Economics',
+  'Geography',
+  'Arabic',
+  'Persian',
+  'Islamic History',
+  'Home Economics',
+  'Health and Physical Education',
+  'Food and Nutrition',
+  'Agriculture',
+  'English Literature',
+  'Urdu Literature',
+  'Art and Model Drawing'
+];
+
+const intermediateSubjects = [
+  'Biology',
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Statistics',
+  'Economics',
+  'Computer Science',
+  'Principles of Accounting',
+  'Principles of Economics',
+  'Principles of Commerce',
+  'Business Mathematics',
+  'Commercial Geography',
+  'Banking',
+  'Pashto',
+  'Geography',
+  'General History',
+  'Civics',
+  'Education',
+  'Psychology',
+  'Sociology',
+  'Philosophy',
+  'Logic',
+  'Archaeology',
+  'Library Science',
+  'Pakistani Culture',
+  'Arabic',
+  'Persian',
+  'English Advanced',
+  'Urdu Advance',
+  'Fine Arts',
+  'Health and Physical Education',
+  'Home Economics',
+  'Islamic Studies',
+  'Islamic History'
+];
+
+const board = {
+  pagePath: '/past-papers/kpk/abbottabad/',
+  shortName: 'BISE Abbottabad',
+  publishedDate: '2026-11-22',
+  modifiedDate: '2026-11-22',
+  displayDate: '22 November 2026',
+  authorDisplayDate: '22 Nov 2026',
+  schemaName: 'BISE Abbottabad Past Papers – Class 9, 10, 1st Year and 2nd Year',
+  schemaDescription:
+    'Browse BISE Abbottabad past papers for Class 9, 10, 1st Year and 2nd Year across all eight Hazara Division districts: Abbottabad, Haripur, Mansehra, Battagram, Torghar, Upper Kohistan, Lower Kohistan, and Kolai-Palas.',
+  classListName: 'BISE Abbottabad past papers by class',
+
+  seo: {
+    title: 'BISE Abbottabad Past Papers PDF | Class 9, 10, 1st & 2nd Year (BISEATD)',
+    description:
+      'Browse BISE Abbottabad past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Abbottabad, Haripur, Mansehra, Battagram, Torghar & Kohistan SSC/HSSC exams.'
+  },
+
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Past Papers', url: '/past-papers/' },
+    { name: 'KPK', url: '/past-papers/kpk/' },
+    { name: 'Abbottabad Board', url: '/past-papers/kpk/abbottabad/' }
+  ],
+
+  hero: {
+    badge: 'BISE Abbottabad • Hazara Division',
+    h1Title: 'BISE Abbottabad Past Papers',
+    h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
+    leadHtml:
+      'Access Abbottabad Board previous examination papers for Matric (SSC) and Intermediate (HSSC) candidates across all <strong>eight Hazara Division districts</strong>—Abbottabad, Haripur, Mansehra, Battagram, Torghar, Upper Kohistan, Lower Kohistan, and Kolai-Palas. Practise KPTBB SLO-based MCQs and subjective board questions across Annual-I and Annual-II sessions.',
+    actions: [
+      { label: 'Explore Matric Past Papers →', href: '#class-9' },
+      { label: 'Explore Intermediate Papers', href: '#class-11' }
+    ],
+    searchPlaceholder: 'Filter subjects (e.g. Physics, Biology, Pashto, Accounting) — press /'
+  },
+
+  stats: [
+    { label: 'Classes covered', value: '4 (9th–12th)' },
+    { label: 'Districts served', value: '8 Hazara Districts' },
+    { label: 'Curriculum', value: 'KPTBB (SLO Aligned)' },
+    { label: 'Established', value: '1990 (Murree Road HQ)' }
+  ],
+
+  popularSubjects: [
+    { label: 'Class 9 Mathematics', class: 9, subject: 'Mathematics' },
+    { label: 'Class 10 Physics', class: 10, subject: 'Physics' },
+    { label: 'Class 10 English', class: 10, subject: 'English' },
+    { label: '1st Year Biology', class: 11, subject: 'Biology' },
+    { label: '2nd Year Chemistry', class: 12, subject: 'Chemistry' },
+    { label: '12th Class Pakistan Studies', class: 12, subject: 'Pakistan Studies' }
+  ],
+
+  intro: {
+    eyebrow: 'Hazara Division Study Resources',
+    heading: 'BISE Abbottabad Past Papers by Class & Subject',
+    summary:
+      'Founded in 1990 to serve the mountainous and valley districts of Hazara Division, BISE Abbottabad conducts SSC and HSSC board exams under the Khyber Pakhtunkhwa Textbook Board (KPTBB) syllabus. Select your class below to browse compulsory and elective archives.',
+    features: [
+      {
+        title: 'All 8 Hazara districts covered',
+        description:
+          'Serves candidates across Abbottabad, Haripur, Mansehra, Battagram, Torghar, and the three Kohistan districts (Upper, Lower, and Kolai-Palas).'
+      },
+      {
+        title: 'KPTBB & Mutalia-e-Quran aligned',
+        description:
+          'Includes KPK compulsory subjects such as Mutalia-e-Quran alongside Science, Computer Science, Commerce (ICom), and Humanities (FA) electives.'
+      },
+      {
+        title: 'Clear BISE vs. FBISE guidance',
+        description:
+          'Helps students in Abbottabad’s boarding and cantonment schools separate BISE Abbottabad (KPTBB) papers from Federal Board (FBISE) papers.'
+      }
+    ]
+  },
+
+  classes: [
+    {
+      number: 9,
+      badge: '09',
+      title: 'Class 9',
+      alternate: '9th Class',
+      level: 'SSC Part I',
+      heading: 'Class 9 Abbottabad Board Past Papers',
+      description:
+        'Browse 9th class BISE Abbottabad past papers for SSC Part I. Practise KPTBB Science and Arts papers across compulsory and elective subjects.',
+      compulsory: ['Urdu', 'English', 'Islamiyat', 'Mutalia-e-Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE Abbottabad.'
+    },
+    {
+      number: 10,
+      badge: '10',
+      title: 'Class 10',
+      alternate: '10th Class',
+      level: 'SSC Part II',
+      heading: 'Class 10 Abbottabad Board Past Papers',
+      description:
+        'Explore 10th class Abbottabad Board past papers for SSC Part II, including Annual-I and Annual-II question sets aligned with the active Matric scheme.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+      subjects: matricSubjects,
+      electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE Abbottabad.'
+    },
+    {
+      number: 11,
+      badge: '11',
+      title: 'Class 11',
+      alternate: '1st Year',
+      level: 'HSSC Part I',
+      heading: 'Class 11 (1st Year) Abbottabad Board Past Papers',
+      description:
+        'Browse 1st Year BISE Abbottabad past papers for Intermediate Part I across FSc Pre-Medical, Pre-Engineering, ICS, ICom, and Humanities (FA) groups.',
+      compulsory: ['Urdu', 'English', 'Islamic Education', 'Mutalia-e-Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE Abbottabad.'
+    },
+    {
+      number: 12,
+      badge: '12',
+      title: 'Class 12',
+      alternate: '2nd Year',
+      level: 'HSSC Part II',
+      heading: 'Class 12 (2nd Year) Abbottabad Board Past Papers',
+      description:
+        'Find 2nd Year Abbottabad Board past papers for Intermediate Part II. Open your subject archive to practise conceptual short questions, numericals, and essays.',
+      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
+      subjects: intermediateSubjects,
+      electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE Abbottabad.'
+    }
+  ],
+
+  about: {
+    eyebrow: 'Board Overview & Hazara Jurisdiction',
+    heading: 'About BISE Abbottabad',
+    paragraphsHtml: [
+      'Established in <strong>1990</strong> following the decentralisation of BISE Peshawar, the Board of Intermediate and Secondary Education (BISE) Abbottabad is the examining authority for Matric (SSC) and Intermediate (HSSC) education across Khyber Pakhtunkhwa’s Hazara Division.',
+      'Headquartered on <strong>Murree Road, Abbottabad</strong>, the board administers examinations across <strong>eight districts</strong>: Abbottabad, Haripur, Mansehra, Battagram, Torghar, Upper Kohistan, Lower Kohistan, and Kolai-Palas. Older portals often overlook Torghar (formed in 2011) and the three split Kohistan districts, all of which remain directly under BISE Abbottabad.',
+      'Because Hazara’s high-altitude areas—including Balakot, Kaghan, Allai, and Kohistan—face harsh winter conditions, BISE Abbottabad coordinates examination centres across valley and mountain tehsils while supporting digital roll number slips, online fee challans, and retotalling through <strong>biseatd.edu.pk</strong>.'
+    ],
+    facts: [
+      { label: 'Full name', value: 'Board of Intermediate and Secondary Education, Abbottabad' },
+      { label: 'Established', value: '1990' },
+      { label: 'Headquarters', value: 'Murree Road, Abbottabad' },
+      { label: 'Helpline & SMS', value: '0992-392014 • SMS: 8583 / 9818' },
+      { label: 'Official website', value: 'biseatd.edu.pk' }
+    ],
+    table: {
+      title: 'Districts & Tehsils Covered Under BISE Abbottabad',
+      subtitle: 'All eight Hazara Division districts cover both Matric (SSC 9th–10th) and Intermediate (HSSC 11th–12th) exams.',
+      badge: '8 Districts',
+      columns: {
+        col1: 'District',
+        col2: 'Tehsils & Major Towns',
+        col3: 'Jurisdiction & Notes'
+      },
+      rows: [
+        {
+          name: 'Abbottabad',
+          badge: 'HQ',
+          area: 'Abbottabad, Havelian, Lora, Lower Tanawal',
+          note: 'Board HQ on Murree Road; covers provincial schools & colleges (excludes FBISE-affiliated cantonment/garrison schools).'
+        },
+        {
+          name: 'Haripur',
+          badge: null,
+          area: 'Haripur, Ghazi, Khanpur',
+          note: 'Full SSC & HSSC affiliation across Haripur, Ghazi, and Hattar/Khanpur zones.'
+        },
+        {
+          name: 'Mansehra',
+          badge: null,
+          area: 'Mansehra, Balakot, Oghi, Baffa Pakhal, Darband',
+          note: 'Full SSC & HSSC affiliation from Mansehra valley to Kaghan/Balakot tehsils.'
+        },
+        {
+          name: 'Battagram',
+          badge: null,
+          area: 'Battagram, Allai',
+          note: 'Full SSC & HSSC affiliation across Battagram and Allai tehsils.'
+        },
+        {
+          name: 'Torghar',
+          badge: 'Included',
+          area: 'Judbah, Kandar Hassanzai',
+          note: 'Carved out in 2011 from Mansehra’s former tribal belt; examined under BISE Abbottabad.'
+        },
+        {
+          name: 'Upper Kohistan',
+          badge: 'Kohistan Split',
+          area: 'Dassu, Kandia, Harban Basha',
+          note: 'Separated from the former Kohistan District; affiliated directly with BISE Abbottabad.'
+        },
+        {
+          name: 'Lower Kohistan',
+          badge: 'Kohistan Split',
+          area: 'Pattan, Bankad, Ranolia',
+          note: 'Affiliated directly with BISE Abbottabad for Matric and Intermediate exams.'
+        },
+        {
+          name: 'Kolai-Palas Kohistan',
+          badge: 'Kohistan Split',
+          area: 'Palas, Kolai',
+          note: 'Newly formed Kohistan district examined directly under BISE Abbottabad.'
+        }
+      ]
+    }
+  },
+
+  callout: {
+    eyebrow: 'Important Note for Abbottabad & Haripur Students',
+    title: 'BISE Abbottabad vs. Federal Board (FBISE) in Abbottabad Cantt',
+    body: 'Abbottabad is known across Pakistan for its cantonment, military, and residential schools—many of which (including garrison and federal institutions in Abbottabad Cantt, Kakul, Havelian Cantt, and Ghazi/Tarbela) affiliate with FBISE Islamabad rather than BISE Abbottabad. Always confirm your board name on your registration slip or roll number slip before downloading past papers.'
+  },
+
+  examPattern: {
+    eyebrow: 'Exam Pattern & KPK System',
+    heading: 'BISE Abbottabad Paper Structure, Grading & Sessions',
+    subtitle:
+      'Understand how Section A/B/C splits, KPTBB SLO questions, and KPK’s grading rules apply across BISE Abbottabad papers.',
+    cards: [
+      {
+        title: 'SSC / Matric (1,200 Marks & 40% Pass Rule)',
+        description:
+          'BISE Abbottabad Matric papers split into Section A (Objective MCQs) and Sections B & C (Subjective short and long questions). Under KPK reforms, Matric follows a 1,200-mark scale (including Mutalia-e-Quran) and an A1–E grading system with a 40% minimum pass threshold.'
+      },
+      {
+        title: 'HSSC / Intermediate (FSc, ICS, ICom & FA)',
+        description:
+          'Intermediate exams test Section A (MCQs), Section B (conceptual short questions), and Section C (essay/numerical problems). Physics, Chemistry, Biology, and Computer Science include separate practical assessments.'
+      },
+      {
+        title: 'KPTBB Student Learning Outcomes (SLOs)',
+        description:
+          'Question papers follow Khyber Pakhtunkhwa Textbook Board (KPTBB) SLOs, placing stronger emphasis on conceptual definitions, derivations, and numerical problem-solving rather than pure memorisation.'
+      },
+      {
+        title: 'Annual-I & Annual-II Sessions',
+        description:
+          'BISE Abbottabad holds two regular examination cycles each year: Annual-I (spring/summer main session) and Annual-II (autumn supplementary/improvement session), giving students two fresh board papers annually.'
+      }
+    ]
+  },
+
+  guide: {
+    eyebrow: 'Student Preparation Guide',
+    heading: 'How to Use Abbottabad Board Past Papers Effectively',
+    intro:
+      'Use BISE Abbottabad previous papers alongside your prescribed KPTBB textbooks to build Section A MCQ speed and structured Section B & C answers.',
+    steps: [
+      {
+        title: 'Verify BISE Abbottabad vs. FBISE affiliation first',
+        text: 'Students in Abbottabad Cantt, Havelian Cantt, or Tarbela/Ghazi should check their registration card so they do not accidentally prepare from FBISE papers instead of BISE Abbottabad (KPTBB) papers.'
+      },
+      {
+        title: 'Target Section B conceptual short questions',
+        text: 'Section B carries the largest share of theory marks in KPK papers. Practise explaining laws, definitions, and numerical steps in clear, concise points.'
+      },
+      {
+        title: 'Time Section A (MCQs) strictly',
+        text: 'Section A objective papers are collected first. Practise solving 12–18 MCQs under a 15–20 minute timer using past Annual-I and Annual-II papers.'
+      },
+      {
+        title: 'Cross-check older papers for Mutalia-e-Quran & syllabus updates',
+        text: 'Older 1,100-mark papers remain great practice for Science, Maths, and English, but verify chapter exclusions and Mutalia-e-Quran marks against the active syllabus.'
+      },
+      {
+        title: 'Use Annual-II papers as timed mock tests',
+        text: 'Attempt complete Annual-II question papers under exam conditions two to three weeks before finals to catch weak chapters early.'
+      }
+    ],
+    mistakesHeading: 'Common mistakes to avoid',
+    mistakes: [
+      {
+        title: 'Mixing up FBISE and BISE Abbottabad papers',
+        text: 'Federal Board uses NBF/SLO federal blueprints and different paper formatting—only use BISE Abbottabad or KPK board papers if your school is affiliated with BISEATD.'
+      },
+      {
+        title: 'Overlooking Torghar or Kohistan board jurisdiction',
+        text: 'Schools across Torghar, Upper Kohistan, Lower Kohistan, and Kolai-Palas all examine under BISE Abbottabad.'
+      },
+      {
+        title: 'Skipping numericals and SI units',
+        text: 'In Physics, Chemistry, and Mathematics, missing formulas, substitutions, or SI units costs avoidable step marks.'
+      },
+      {
+        title: 'Aiming below the 40% subject threshold',
+        text: 'With KPK’s 40% passing standard and updated grading system, target strong margins in tough subjects like Maths, Physics, and English.'
+      }
+    ]
+  },
+
+  official: {
+    eyebrow: 'Official Reference',
+    heading: 'BISE Abbottabad Official Website & Portals',
+    intro:
+      'Consult BISE Abbottabad’s official website for verified date sheets, roll number slips, result gazettes, online challans, and retotalling notices.',
+    links: [
+      {
+        title: 'BISE Abbottabad Official Website',
+        description: 'Official portal for results, date sheets, roll number slips, downloads, and fee schedules.',
+        url: 'https://www.biseatd.edu.pk/'
+      },
+      {
+        title: 'BISE Peshawar (Mother Board) Reference',
+        description: 'Neighbouring KPK board portal for shared provincial KPTBB curriculum context.',
+        url: 'https://www.bisep.edu.pk/'
+      }
+    ]
+  },
+
+  related: {
+    title: 'Explore More KPK Board Past Papers',
+    subtitle: 'Browse previous examination papers from neighbouring Khyber Pakhtunkhwa BISE boards.',
+    links: [
+      {
+        title: 'All KPK Boards',
+        desc: 'Browse past papers across all Khyber Pakhtunkhwa BISE boards.',
+        url: '/past-papers/kpk/'
+      },
+      {
+        title: 'Peshawar Board Past Papers',
+        desc: 'Explore BISE Peshawar Matric and Intermediate subject archives.',
+        url: '/past-papers/kpk/peshawar/'
+      },
+      {
+        title: 'Mardan Board Past Papers',
+        desc: 'Browse neighbouring BISE Mardan papers for Mardan, Swabi & Nowshera.',
+        url: '/past-papers/kpk/mardan/'
+      },
+      {
+        title: 'Swat Board Past Papers',
+        desc: 'Explore BISE Swat past papers for Saidu Sharif and Shangla region.',
+        url: '/past-papers/kpk/swat/'
+      },
+      {
+        title: 'Malakand Board Past Papers',
+        desc: 'Browse BISE Malakand Matric and Intermediate subject archives.',
+        url: '/past-papers/kpk/malakand/'
+      },
+      {
+        title: 'All Pakistan Boards',
+        desc: 'Return to the complete national past papers directory across Pakistan.',
+        url: '/past-papers/'
+      }
+    ]
+  },
+
+  notice:
+    'TaleemMarkaz is an independent educational resource and is not officially affiliated with BISE Abbottabad. Examination schedules, grading schemes, syllabus updates, and result procedures may change. Always verify critical information on biseatd.edu.pk.',
+
+  faqs: {
+    title: 'Abbottabad Board Past Papers – Frequently Asked Questions',
+    subtitle:
+      'Answers about BISE Abbottabad’s 8 Hazara districts, FBISE vs BISEATD in Abbottabad Cantt, Annual-I/II exams, and official portals.',
+    items: [
+      {
+        q: 'Which districts come under BISE Abbottabad?',
+        a: 'BISE Abbottabad covers all eight districts of Hazara Division: Abbottabad, Haripur, Mansehra, Battagram, Torghar, Upper Kohistan, Lower Kohistan, and Kolai-Palas Kohistan.'
+      },
+      {
+        q: 'Do Torghar, Upper Kohistan, Lower Kohistan, and Kolai-Palas fall under BISE Abbottabad?',
+        a: 'Yes. Torghar (established in 2011) and all three Kohistan districts (Upper Kohistan, Lower Kohistan, and Kolai-Palas) examine directly under BISE Abbottabad for SSC and HSSC.'
+      },
+      {
+        q: 'What is the difference between BISE Abbottabad and Federal Board (FBISE) in Abbottabad?',
+        a: 'BISE Abbottabad is the provincial KPK board on Murree Road following KPTBB textbooks, whereas FBISE is the federal examination board in Islamabad followed by several cantonment, military, and garrison schools in Abbottabad and Haripur. Always check your roll number slip to confirm your board.'
+      },
+      {
+        q: 'Where can I find 9th and 10th class BISE Abbottabad past papers?',
+        a: 'Select Class 9 (SSC Part I) or Class 10 (SSC Part II) from the directory on this page and choose your subject. You can also filter directly by subject name using the search bar.'
+      },
+      {
+        q: 'Are 1st Year and 2nd Year Abbottabad Board past papers available?',
+        a: 'Yes. Open Class 11 (1st Year / HSSC Part I) or Class 12 (2nd Year / HSSC Part II) to browse compulsory and elective subjects for FSc, ICS, ICom, and FA.'
+      },
+      {
+        q: 'When was BISE Abbottabad established and where is its office?',
+        a: 'BISE Abbottabad was established in 1990 (separated from BISE Peshawar). Its headquarters is located on Murree Road, Abbottabad.'
+      },
+      {
+        q: 'What are Annual-I and Annual-II exams in BISE Abbottabad?',
+        a: 'BISE Abbottabad holds two exam cycles every year: Annual-I (the regular annual session) and Annual-II (the second annual / supplementary session for reappear and marks improvement).'
+      },
+      {
+        q: 'How can I check official BISE Abbottabad results, roll number slips, and notifications?',
+        a: 'Visit BISE Abbottabad\'s official website at biseatd.edu.pk for roll number slips, date sheets, and results. Candidates can also check SMS alerts (commonly 8583 or 9818—verify the active code on your roll number slip) or call 0992-392014.'
+      },
+      {
+        q: 'Can I use Peshawar or Mardan Board past papers for BISE Abbottabad practice?',
+        a: 'Yes, as supplementary practice since KPK boards share KPTBB textbooks and SLO patterns—just prioritise BISE Abbottabad\'s own Annual-I and Annual-II papers first.'
+      },
+      {
+        q: 'Is TaleemMarkaz affiliated with BISE Abbottabad?',
+        a: 'No. TaleemMarkaz is an independent educational resource platform and is not operated by or affiliated with BISE Abbottabad. Always verify official admissions, date sheets, and results on biseatd.edu.pk.'
+      }
+    ]
+  },
+
+  cta: {
+    title: 'Explore More Past Papers',
+    description: 'Browse previous examination papers for other KPK boards or the full Pakistan board directory.',
+    primaryText: 'Explore KPK Boards',
+    primaryPath: 'past-papers/kpk/',
+    secondaryText: 'All Pakistan Boards',
+    secondaryPath: 'past-papers/'
+  },
+
+  organization: {
+    id: 'https://www.biseatd.edu.pk/#organization',
+    name: 'Board of Intermediate and Secondary Education, Abbottabad',
+    alternateName: ['BISE Abbottabad', 'BISEATD', 'BISE ATD'],
+    foundingDate: '1990',
+    telephone: '+92-992-392014',
+    url: 'https://www.biseatd.edu.pk/',
+    sameAs: ['https://www.biseatd.edu.pk/'],
+    streetAddress: 'Murree Road',
+    locality: 'Abbottabad',
+    region: 'Khyber Pakhtunkhwa'
+  }
+};
+---
+
+<BoardPastPapersPage board={board} />

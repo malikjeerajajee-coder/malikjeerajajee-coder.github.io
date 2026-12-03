@@ -1,0 +1,188 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CTASection from '@/components/CTASection.astro';
+import TuitionAd from '@/components/TuitionAd.astro';
+import { TEXTBOOK_BOARDS, TEXTBOOK_GRADES } from '@/data/textbooks';
+import { getVerifiedBooksForBoard } from '@/data/textbooks/registry';
+import type { TextbookBook } from '@/data/textbooks/types';
+
+const siteUrl = 'https://taleemmarkaz.com';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const localUrl = (p = '') => `${base}${String(p).replace(/^\/+/, '')}`;
+
+export async function getStaticPaths() {
+  return TEXTBOOK_BOARDS
+    .map((board) => {
+      const books = getVerifiedBooksForBoard(board.slug);
+      return { params: { board: board.slug }, props: { board, books } };
+    })
+    .filter(({ props }) => props.books.length > 0);
+}
+
+const { board, books = [] } = Astro.props as {
+  board: (typeof TEXTBOOK_BOARDS)[number];
+  books: TextbookBook[];
+};
+
+const safeBooks = Array.isArray(books) ? books : [];
+
+const byGrade = TEXTBOOK_GRADES
+  .map((g) => ({
+    grade: g,
+    books: safeBooks
+      .filter((b) => b.gradeNumber === g.number)
+      .sort((a, b) => a.subjectSlug.localeCompare(b.subjectSlug))
+  }))
+  .filter((x) => x.books.length > 0);
+
+const pageUrl = `${siteUrl}/textbooks/${board.slug}/`;
+const title = `${board.shortName} Textbooks (2026–27) — Class 9, 10, 11 & 12 | TaleemMarkaz`;
+const description = `Browse all verified ${board.authorityAcronym} textbooks for Class 9–12, published by ${board.authorityName}. Free chapter lists, study guidance, and official e-book sources.`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: `${board.shortName} Textbooks`,
+      description,
+      inLanguage: ['en-PK', 'ur-PK'],
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Textbooks', item: `${siteUrl}/textbooks/` },
+        { '@type': 'ListItem', position: 3, name: board.shortName, item: pageUrl }
+      ]
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonical={pageUrl} schema={schema}>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Textbooks', url: '/textbooks/' },
+    { name: board.shortName, url: `/textbooks/${board.slug}/` }
+  ]} />
+
+  <section class="border-b border-slate-200 bg-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-6xl">
+      <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+        {board.authorityName} · Session 2026–27
+      </p>
+      <h1 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        {board.shortName} Textbooks
+        <span class="mt-2 block text-blue-700">Class 9, 10, 1st Year &amp; 2nd Year</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+        {board.description} Browse verified {board.authorityAcronym} books below — each page
+        includes the official chapter list, study guidance, and links to the authority's e-library.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a href={board.ebooksPortalUrl} target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 transition-colors hover:border-blue-400 hover:bg-blue-100">
+          Official E-Library
+          <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+        </a>
+        <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700">
+          {safeBooks.length} verified book{safeBooks.length === 1 ? '' : 's'}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 py-12">
+    <section class="mb-10">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Lead Academic Author"
+        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+        initials="MA"
+        theme="blue"
+        publishedDate="28 Nov 2026"
+        updatedDate="28 Nov 2026"
+        authorUrl={localUrl('authors/')}
+      />
+    </section>
+
+    {byGrade.map(({ grade, books: gradeBooks }) => (
+      <section id={`class-${grade.number}`} class="mb-12 scroll-mt-24">
+        <div class="mb-5 border-b border-slate-200 pb-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">{grade.level}</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-950">{grade.title} Textbooks</h2>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {gradeBooks.map((book) => (
+            <a
+              href={localUrl(`textbooks/${board.slug}/${book.slug}/`)}
+              class="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-300"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-700">
+                  {book.subjectSlug.replace(/-/g, ' ')}
+                </span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{book.medium} medium</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold leading-tight text-slate-950 group-hover:text-blue-700">
+                {book.title}
+              </h3>
+              <p class="mt-1 text-xs font-semibold text-slate-500">
+                {book.edition} · {book.publisher}
+              </p>
+              <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">
+                {book.overview ? book.overview.slice(0, 160) + '…' : ''}
+              </p>
+              <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                <span class="text-xs text-slate-500">{book.chapters.length} chapters</span>
+                <span class="inline-flex items-center gap-1 text-sm font-bold text-blue-700 group-hover:underline">
+                  View Book
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <RelatedLinks
+      title={`${board.shortName} Exam Resources`}
+      subtitle="Pair these textbooks with past papers and 2027 pairing schemes."
+      links={[
+        { title: 'Pairing Schemes 2027', desc: 'Chapter weightage and deleted topics.', url: '/pairing-schemes/' },
+        { title: 'Pakistan Board Past Papers', desc: 'All boards, Class 9–12.', url: '/past-papers/' },
+        { title: 'Date Sheets 2027', desc: 'Official board examination schedules.', url: '/date-sheets/' }
+      ]}
+    />
+
+    <p class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
+      <strong>Independent Platform Notice:</strong> TaleemMarkaz is not affiliated with {board.authorityName}.
+      Always verify editions and syllabus updates on {board.ebooksPortalUrl}.
+    </p>
+
+    <TuitionAd subject={`${board.shortName} Matric & Intermediate`} classLevel="Class 9–12" />
+  </div>
+
+  <CTASection
+    title={`Prepare for ${board.shortName} Board Exams`}
+    description="Combine these textbooks with official pairing schemes and past papers."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl={localUrl('pairing-schemes/')}
+    secondaryText="Explore Past Papers"
+    secondaryUrl={localUrl('past-papers/')}
+  />
+</Layout>

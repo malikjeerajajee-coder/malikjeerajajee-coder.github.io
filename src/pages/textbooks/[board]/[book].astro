@@ -1,0 +1,241 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import CTASection from '@/components/CTASection.astro';
+import TuitionAd from '@/components/TuitionAd.astro';
+import QuickAnswer from '@/components/QuickAnswer.astro';
+import MetaGrid from '@/components/MetaGrid.astro';
+import PDFViewer from '@/components/PDFViewer.astro';
+import ProseSection from '@/components/ProseSection.astro';
+import NumberedTips from '@/components/NumberedTips.astro';
+import SourcesList from '@/components/SourcesList.astro';
+import HubLink from '@/components/HubLink.astro';
+import PlatformNotice from '@/components/PlatformNotice.astro';
+import BookContents from '@/components/books/BookContents.astro';
+import { TEXTBOOK_BOARDS, TEXTBOOK_GRADES } from '@/data/textbooks';
+import { VERIFIED_BOOKS, getVerifiedBooksForBoard } from '@/data/textbooks/registry';
+import { assertValidBooks } from '@/data/textbooks/validation';
+import type { TextbookBook } from '@/data/textbooks/types';
+
+assertValidBooks(VERIFIED_BOOKS);
+
+const siteUrl = 'https://taleemmarkaz.com';
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const localUrl = (p = '') => `${base}${String(p).replace(/^\/+/, '')}`;
+
+export async function getStaticPaths() {
+  return VERIFIED_BOOKS.map((book) => ({
+    params: { board: book.boardSlug, book: book.slug },
+    props: { book }
+  }));
+}
+
+const { book } = Astro.props as { book: TextbookBook };
+const board = TEXTBOOK_BOARDS.find((b) => b.slug === book.boardSlug)!;
+const grade = TEXTBOOK_GRADES.find((g) => g.number === book.gradeNumber)!;
+const boardBookCount = getVerifiedBooksForBoard(board.slug).length;
+
+const pageUrl = `${siteUrl}/textbooks/${board.slug}/${book.slug}/`;
+
+const quickAnswer =
+  `${book.title} is the ${book.publisher} textbook prescribed for ${grade.title} (${grade.level}) ` +
+  `under ${board.authorityName}. ${book.pageCount ? `It runs ${book.pageCount} pages across ` : 'It covers '}` +
+  `${book.chapters.length} chapters in ${book.medium === 'urdu' ? 'Urdu' : book.medium === 'sindhi' ? 'Sindhi' : 'English'} medium, ` +
+  `valid for the ${book.validForYear ?? book.edition} academic session.`;
+
+const metaItems = [
+  { label: 'Board', value: board.shortName },
+  { label: 'Class', value: grade.title },
+  { label: 'Medium', value: book.medium.charAt(0).toUpperCase() + book.medium.slice(1) },
+  { label: 'Chapters', value: book.chapters.length },
+  { label: 'Pages', value: book.pageCount ?? undefined },
+  { label: 'Edition', value: book.edition },
+  { label: 'Publisher', value: book.publisher },
+  { label: 'Valid for', value: book.validForYear ?? book.publishYear },
+  { label: 'Book Author', value: book.bookAuthor },
+  { label: 'Reviewed by', value: book.reviewer }
+];
+
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Textbooks', url: '/textbooks/' },
+  { name: board.shortName, url: `/textbooks/${board.slug}/` },
+  { name: book.title, url: `/textbooks/${board.slug}/${book.slug}/` }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Book',
+      '@id': `${pageUrl}#book`,
+      name: book.title,
+      bookEdition: book.edition,
+      inLanguage: book.medium === 'urdu' ? 'ur-PK' : book.medium === 'sindhi' ? 'sd' : 'en-PK',
+      publisher: { '@type': 'Organization', name: book.publisher },
+      author: { '@type': 'Person', name: book.bookAuthor ?? book.author.name },
+      educationalLevel: grade.level,
+      numberOfPages: book.pageCount,
+      datePublished: book.publishYear
+    },
+    {
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline: book.seo.title,
+      about: { '@id': `${pageUrl}#book` },
+      datePublished: book.publishedDate,
+      dateModified: book.updatedDate,
+      author: { '@type': 'Person', name: book.author.name },
+      publisher: { '@id': `${siteUrl}/#organization` },
+      mainEntityOfPage: pageUrl
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbItems.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        item: `${siteUrl}${item.url}`
+      }))
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: book.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer }
+      }))
+    }
+  ]
+};
+---
+
+<Layout title={book.seo.title} description={book.seo.description} canonical={pageUrl} schema={schema}>
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <section class="border-b border-slate-200 bg-white px-4 py-12 md:py-14">
+    <div class="mx-auto max-w-6xl">
+      <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+        {grade.title} · {book.publisher} · {book.edition}
+      </p>
+      <h1 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-4xl">
+        {book.title} PDF
+        <span class="mt-2 block text-blue-700">Chapter List, Study Guide &amp; Download</span>
+      </h1>
+      <p class="mt-4 max-w-3xl text-base leading-7 text-slate-600">
+        {board.shortName} · {grade.level} · {book.validForYear ?? book.edition} session.
+        Read online, download the PDF, or browse the full chapter list below.
+      </p>
+
+      <div class="mt-6">
+        <MetaGrid items={metaItems} />
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        {book.pdfUrl ? (
+          <a href="#pdf" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+            Read Online
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13" />
+            </svg>
+          </a>
+        ) : (
+          <a href={board.ebooksPortalUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+            Find on {board.authorityAcronym} E-Library
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        )}
+        <a href={localUrl(`textbooks/${board.slug}/`)} class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+          All {board.shortName} Books
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 py-12">
+    <section class="mb-10">
+      <AuthorBox
+        name={book.author.name}
+        role={book.author.role}
+        qualifications={book.author.qualifications}
+        initials={book.author.initials}
+        theme="blue"
+        publishedDate={new Date(book.publishedDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })}
+        updatedDate={new Date(book.updatedDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })}
+        authorUrl={book.author.profileUrl}
+      />
+    </section>
+
+    <QuickAnswer text={quickAnswer} />
+
+    <PDFViewer
+      pdfUrl={book.pdfUrl}
+      title={book.title}
+      fallbackUrl={board.ebooksPortalUrl}
+      fallbackLabel={`View on ${board.authorityAcronym} E-Library`}
+    />
+
+    <ProseSection heading="Overview" content={book.overview} />
+
+    <BookContents chapters={book.chapters} pageCount={book.pageCount} />
+
+    <NumberedTips
+      tips={book.studyGuidance}
+      heading={`How to Study ${book.title} Effectively`}
+    />
+
+    <SourcesList sources={book.sources} />
+
+    <div class="mb-12">
+      <HubLink
+        href={localUrl(`textbooks/${board.slug}/`)}
+        label={`All ${board.shortName} Textbooks`}
+        description="Verified chapter lists, study tips, and official e-library links."
+        count={boardBookCount}
+        countLabel="book"
+      />
+    </div>
+
+    <RelatedLinks
+      title="Related Study Resources"
+      subtitle={`Additional resources for ${board.shortName} ${grade.title} students.`}
+      links={[
+        ...(book.relatedResources ?? []),
+        { title: `${board.shortName} Past Papers`, desc: `Previous board papers for ${grade.title}.`, url: '/past-papers/' },
+        { title: 'Pairing Schemes 2027', desc: 'Chapter weightage and ALP deleted topics.', url: '/pairing-schemes/' }
+      ]}
+    />
+
+    <PlatformNotice
+      orgName={board.authorityName}
+      verifyUrl={board.ebooksPortalUrl}
+      extraText={`Always verify the ${book.edition} edition and any syllabus updates.`}
+    />
+
+    <TuitionAd subject={book.title} classLevel={grade.title} />
+  </div>
+
+  <FAQSection
+    faqs={book.faqs.map((f) => ({ q: f.question, a: f.answer }))}
+    title={`${book.title} — FAQs`}
+    subtitle={`Common questions about the ${book.publisher} ${grade.title} textbook.`}
+  />
+
+  <CTASection
+    title={`Get Ready for ${board.shortName} ${grade.title} Exams`}
+    description="Pair this textbook with official past papers and 2027 pairing schemes."
+    primaryText="Explore Past Papers"
+    primaryUrl={localUrl('past-papers/')}
+    secondaryText="Explore Pairing Schemes"
+    secondaryUrl={localUrl('pairing-schemes/')}
+  />
+</Layout>
