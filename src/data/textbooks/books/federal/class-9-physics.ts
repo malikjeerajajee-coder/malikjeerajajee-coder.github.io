@@ -223,7 +223,7 @@ export const class9PhysicsFederal: TextbookBook = {
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes: [
     'The nine chapter titles follow the National Book Foundation Grade 9 Physics contents document.',
     'The current secondary Federal Board textbook listing identifies the English-medium NBF Physics book for the 2026–27 session.',

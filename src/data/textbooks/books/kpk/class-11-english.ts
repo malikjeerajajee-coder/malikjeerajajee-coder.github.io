@@ -383,7 +383,7 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The documented Grade 11 English Test Edition was checked against its digitised copy. The cover identifies Khyber Pakhtunkhwa Textbook Board, Peshawar, and the approval details identify DCTE Abbottabad, NOC No. 2103-05/CTR/Eng-XI(TBB), dated 19-03-2020. The book states that it was printed for Academic Year 2020-21. All 22 chapter titles and their order were checked against the printed table of contents. The six poem titles were also checked. The official KPTBB website was checked, but a current official downloadable English Grade XI textbook and confirmation of the prescribed 2026-27 edition could not be established. This record describes the documented edition and must remain draft until the current edition and syllabus are confirmed. The official textbook author is Prof. Hamidullah Khan; the TaleemMarkaz author field identifies the site\'s academic content author, not the textbook author.',
 

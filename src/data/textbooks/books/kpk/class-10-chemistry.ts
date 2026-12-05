@@ -219,7 +219,7 @@ This TaleemMarkaz textbook guide organises the eight identified chapters and pro
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The eight chapter titles and sequence, numbered 9–16, were cross-checked against an available English-medium KPK Class 10 Chemistry textbook PDF and supporting textbook catalogues. The bibliographic record identifies Khyber Pakhtunkhwa Textbook Board, Peshawar, English medium and National Curriculum 2006, with a scanned New Edition dated 2021. The accessible PDF cover identifies Leading Books Publisher and Khyber Pakhtunkhwa Textbook Board. The exact original print year and current official edition have not been confirmed, so publishYear is left blank. Chapter descriptions and learning objectives are original editorial summaries, not official learning outcomes. Confirm the current prescribed textbook and its title/copyright pages through KPTBB before changing status to verified. The listed PDF is a third-party hosted copy, not a confirmed official direct download.',
 

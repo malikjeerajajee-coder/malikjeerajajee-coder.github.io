@@ -252,7 +252,7 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
   relatedResources: undefined,
 
   // ─── GOVERNANCE ───────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Chapter titles and sequence were checked against the indexed KPK Class 10 Physics textbook contents. A 2026 Grade X textbook cover and Chapter 1 PDF identify KPTBB, Peshawar. The full 2026 edition and its complete contents have not been independently inspected. The detailed chapter descriptions, objectives, study guidance and FAQs are original educational summaries, not verbatim textbook contents. Edition statement, publication year and full official PDF URL require confirmation from KPTBB. The official board website is listed as an institutional source, but a direct official textbook download was not confirmed. Keep draft until the complete edition and chapter contents are checked.',

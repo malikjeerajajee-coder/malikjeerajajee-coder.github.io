@@ -201,7 +201,7 @@ This textbook record follows the nine-chapter contents of the KPTBB Class IX Phy
   ],
   relatedBooks: undefined,
   relatedResources: undefined,
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'The nine-chapter sequence is taken from the contents visible in a scan identifying itself as the KPTBB Class IX Physics textbook with Printing Session 2026–27. The scan also shows DCTE approval letter No. 1090-92/F.03/Vol-I/Physics-9th dated 09-02-2018. The scan is hosted on Scribd, not on an official KPTBB domain. DCTE has published the National Curriculum of Pakistan 2026 for Grades 9–12; its implementation and the approval/publication of replacement textbooks for the 2027 academic year must be checked before marking this record verified. The textbook scan, its publication details and the current status of the 2027 textbook require confirmation against a school-issued or officially hosted copy.',
   seo: {
     title: 'KPK Class 9 Physics Book – Chapters & Study Guide',

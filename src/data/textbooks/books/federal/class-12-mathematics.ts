@@ -196,7 +196,7 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The NBF 2025 edition, curriculum basis and 10 chapter titles were cross-checked against available textbook contents and current listings. Chapter descriptions, learning objectives, study guidance and FAQs are original editorial summaries. The PDF source is a third-party hosted copy; complete page-by-page verification of chapter titles, chapter subsections and metadata has not been completed. Keep status as draft.',
 

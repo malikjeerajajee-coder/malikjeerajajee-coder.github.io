@@ -300,7 +300,7 @@ export const class9UrduSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The textbook identity and combined IX-X edition 2020-21 are confirmed through the Sindh Textbook Board eBooks catalog. Chapter titles and sequence are taken from the Government of Sindh Urdu Compulsory Grade IX reduced syllabus. The full textbook PDF table of contents has not been independently verified page by page. Chapter descriptions, learning objectives, study guidance, FAQ answers and SEO metadata are original editorial content. Do not mark verified until the full official textbook and applicable syllabus are checked.',

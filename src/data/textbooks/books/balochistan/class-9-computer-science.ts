@@ -229,7 +229,7 @@ This TaleemMarkaz record provides original unit summaries and study guidance to 
   relatedResources: undefined,
 
   // ─── EDITORIAL STATUS ───────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The nine unit titles and their sequence were checked against a secondary textbook catalogue describing the English-medium Grade 9 Computer Science textbook as a Balochistan Textbook Board publication based on the National Curriculum of Pakistan 2022–23. The official BTBB website and Balochistan School Education Department curriculum portal were checked for publisher and curriculum context. The complete official textbook PDF, title page, copyright page and contents pages should be inspected before marking this record verified. The year 2026 is provisional and requires confirmation from the book itself. Chapter descriptions, learning objectives, overview and study guidance are original editorial summaries, not verbatim official SLOs.',

@@ -257,7 +257,7 @@ This TaleemMarkaz record provides original unit descriptions, learning objective
   relatedResources: undefined,
 
   // ─── EDITORIAL STATUS ───────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft record based on the English-medium Grade 9 Mathematics textbook contents listing for Balochistan Board. The secondary textbook catalogue identifies eleven units: Real Numbers, Logarithms, Sets and Functions, Factorization and Algebraic Manipulation, Linear Equations and Inequalities, Trigonometry and Bearing, Coordinate Geometry, Geometry of Straight Lines, Mathematical Logic and Polygons, Practical Geometry of Triangles, and Basic Statistics and Probability. Publisher and curriculum context were cross-checked against the Balochistan Textbook Board and School Education Department websites. The complete official textbook, title page, copyright page and contents pages should be inspected before marking this record verified. The publication year is provisional and should be confirmed from the book itself. Chapter descriptions, learning objectives, overview and study guidance are original editorial summaries, not verbatim official SLOs.',

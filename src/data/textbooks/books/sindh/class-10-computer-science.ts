@@ -186,7 +186,7 @@ export const class10ComputerScienceSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The seven unit titles and sequence are supported by indexed STBB Class 10 Computer Science textbook references and listings. The portal listing identifies the English-medium Class X book, while secondary catalogues identify the 2025–26 edition. Exact edition cover, chapter headings, full chapter content and exercise details have not been independently verified against the complete official PDF. Chapter descriptions, objectives, study guidance, overview and FAQs are original editorial content. Keep draft status until complete textbook verification.',

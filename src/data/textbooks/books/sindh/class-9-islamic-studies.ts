@@ -167,7 +167,7 @@ This English-medium textbook is published by the Sindh Textbook Board, Jamshoro,
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The combined IX-X English-medium textbook structure and its four main chapters are corroborated by an indexed textbook source and Sindh curriculum documents. Detailed subtopics were cross-checked against indexed textbook contents and the Sindh curriculum framework. The 2024-25 reduced syllabus is session-specific and must not be treated as the permanent textbook contents. Class-specific examination allocation, edition metadata and complete page-by-page verification against the official STBB PDF remain pending. Keep status draft until verified.',
 

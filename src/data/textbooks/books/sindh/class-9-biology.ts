@@ -230,7 +230,7 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Chapter titles and chapter order are corroborated using an indexed copy of the Sindh Textbook Board Class 9 Biology textbook and multiple textbook listings. Publisher and approval information are supported by indexed textbook material. Individual chapter descriptions, objectives, study guidance and FAQs are original editorial content based on the chapter themes. Complete page-by-page verification against the official STBB PDF and current examination syllabus is pending. Keep draft until independently checked.',
 

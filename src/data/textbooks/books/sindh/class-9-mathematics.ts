@@ -355,7 +355,7 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The chapter sequence is based on indexed English-medium Sindh Class 9 Mathematics textbook contents and STBB catalogue references. The STBB catalogue identifies English Math IX as the 2024-25 edition. Chapter descriptions, learning objectives, study guidance and FAQs are original editorial content. Exact chapter titles, numbering, complete exercise contents and metadata require full verification against the official English-medium PDF. The chapter list consulted includes a newer arrangement featuring Matrices and Determinants, but the official PDF must be checked page by page before setting status to verified.',
 

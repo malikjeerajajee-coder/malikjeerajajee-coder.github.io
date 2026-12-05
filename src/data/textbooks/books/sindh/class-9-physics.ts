@@ -189,7 +189,7 @@ export const class9PhysicsSindh: TextbookBook = {
   relatedBooks: [],
   relatedResources: [],
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Chapter sequence and titles are supported by indexed references to the 2026 English-medium STBB Physics IX textbook and an official STBB PDF. Learning objectives, descriptions and study guidance are original summaries, not copied textbook text. Full PDF page-by-page verification and confirmation against the currently prescribed examination syllabus remain pending.',

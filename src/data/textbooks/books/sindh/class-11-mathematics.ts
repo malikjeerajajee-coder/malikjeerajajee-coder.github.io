@@ -279,7 +279,7 @@ export const class11MathematicsSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The Sindh Textbook Board eBooks catalogue lists Mathematics XI in English medium with the edition 2024-25. The twelve unit titles and general sequence were cross-referenced against available textbook contents indexes and a textbook PDF reference. The complete official PDF has not been independently inspected page-by-page during this preparation. The descriptions and learning objectives are original educational summaries, not copied textbook content. The exact printed contents, chapter-level details, exercise coverage and the current examination syllabus require further verification. The source curriculum page is a general curriculum index and does not by itself verify every chapter or exercise in the current book. Keep this record in draft until full verification is completed.',

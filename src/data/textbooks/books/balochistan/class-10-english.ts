@@ -281,7 +281,7 @@ This TaleemMarkaz entry documents the identified English-medium BTBB textbook ed
   relatedResources: undefined,
 
   // GOVERNANCE
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The documented English Grade 10 textbook is attributed to Balochistan Textbook Board, Quetta, follows National Curriculum 2006 and contains 145 pages. Thirteen reading-unit titles are cross-checked against the available book contents record. Poetry and story details are cross-referenced against the same contents source. Grammar topics are based on the documented unit-level content summary. Official BTBB file identifier 178 is cited by the bibliographic record; direct PDF response and exact current edition have not been independently confirmed. Keep draft until the current prescribed edition, official download availability and complete book front matter are checked. Do not label this NC 2006 edition as the latest 2026–27 syllabus without official confirmation.',

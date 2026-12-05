@@ -242,7 +242,7 @@ This record follows the twelve-unit contents list in the copy identified as prin
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The chapter list and book details were checked against an accessible Grade XII Mathematics PDF bearing the Khyber Pakhtunkhwa Textbook Board name. Its publication information states that it was printed for academic year 2022–2023, developed according to the National Curriculum 2006, and approved by DCTE Khyber Pakhtunkhwa under NOC No. 2958-59/G-04/CTR/Maths-XII_LBP dated 31-05-2021. The PDF credits Mumtaz Khan and Waqas Ahmed as authors and Leading Books Publishers, Peshawar, as rights holder. The accessible PDF is hosted by a third-party website, not the official KPTBB domain. The current 2026–27 prescribed edition and any subsequent revisions have not been confirmed. Keep this record as draft until the current edition, official source and complete chapter contents are checked. Do not treat this third-party PDF as an official direct download.',

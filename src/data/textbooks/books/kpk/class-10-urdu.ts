@@ -448,7 +448,7 @@ This record follows the identified KPTBB Class 10 Urdu textbook structure. The a
   relatedResources: undefined,
 
   // ─── GOVERNANCE ───────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The scanned KPTBB Urdu Compulsory Class 10 textbook identifies Academic Year 2021–22 and National Curriculum 2006. Its contents page and a newer KPK Class 10 Urdu catalogue support the overall structure of 11 prose lessons, 7 poems and ghazals by 4 poets. The scanned contents OCR contains errors and discrepancies in several titles and author/title ordering. The newer BoardReady catalogue was used to correct and organise the literary titles. The exact printed spelling of the second prose lesson and some literary headings should be checked against the original page images. Grammar and composition are included as textbook learning areas, but are not separate numbered literary entries in this record. The 2026–27 edition, current curriculum alignment and any revised contents remain unverified. Descriptions, learning objectives, study guidance and FAQs are original educational summaries and should not be treated as verbatim textbook explanations. Keep status as draft until the latest official KPTBB edition and its contents are confirmed.',

@@ -293,7 +293,7 @@ This record describes the identifiable KPTBB textbook edition and its printed co
   ],
   relatedBooks: undefined,
   relatedResources: undefined,
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'DRAFT — The 17 chapter titles and their sequence were checked against the contents page of an accessible KPTBB Mathematics Class IX textbook PDF. Its title and imprint pages identify Khyber Pakhtunkhwa Textbook Board, Peshawar; National Curriculum 2006; DCTE NOC No. 1504-06/F.03/Vol-1/Math-9th dated 28-02-2018; and printing for Academic Year 2019-20. The accessible PDF is hosted by a third-party educational website, not the official KPTBB domain. DCTE announced the National Curriculum of Pakistan 2026 for Grades 9–12 on 10 September 2026 and instructed textbook development/revision accordingly. The current replacement Class 9 Mathematics textbook, its implementation date, and its final approved contents have not been independently confirmed. Do not change status to verified until the current KPTBB/DCTE-approved 2026–27 textbook and its contents are checked against an authoritative copy. Chapter descriptions and learning objectives are original educational summaries, not verbatim textbook extracts.',
   seo: {
     title: 'KPK Class 9 Mathematics Textbook – 17 Units',

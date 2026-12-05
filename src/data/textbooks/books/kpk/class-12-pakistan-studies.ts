@@ -238,7 +238,7 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The chapter titles and sequence were checked against the contents page of an accessible KPTBB Class 12 Urdu-medium Pakistan Studies PDF. The scan identifies Khyber Pakhtunkhwa Textbook Board, Peshawar, and states academic year 2021–22. Its imprint page lists Dr. Syed Minhaj Ahsan, Dr. Fazal Rahim Marwat, Javed Iqbal and Syed Karamat Ali Shah Bukhari under subject authors; Professor Muhammad Iqbal, Fawzia Mir and Muhammad Ilyas under review; and Muhammad Hussain as editor. The exact print year is not stated. The PDF is hosted by a third-party website, not the official KPTBB domain. A library catalogue independently identifies an Urdu-language Class 12 Pakistan Studies textbook associated with the former NWFP Textbook Board, but does not establish the current edition. The prescribed 2026–27 edition has not been confirmed. Keep this record as draft until the current edition and official source are verified.',

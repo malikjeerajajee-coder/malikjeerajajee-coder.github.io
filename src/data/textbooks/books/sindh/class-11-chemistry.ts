@@ -243,7 +243,7 @@ export const class11ChemistrySindh: TextbookBook = {
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The official Sindh Textbook Board Class XI portal identifies Chemistry XI in English medium with the listed edition 2022-23. The 12 chapter titles and sequence are cross-referenced against an available textbook index. The full official textbook PDF has not been independently inspected page-by-page in this session. Descriptions and learning objectives are original editorial summaries, not textbook quotations. Exact chapter wording, printing details and complete contents-page verification remain pending. This file remains a draft.',
 

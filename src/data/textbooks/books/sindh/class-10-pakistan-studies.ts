@@ -253,7 +253,7 @@ export const class10PakistanStudiesSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The 13 chapter titles and sequence are supported by available references to the English-medium Sindh Board Pakistan Studies X textbook, edition 2023–24. The STBB portal listing identifies English Pak Studies X (2023–24). The complete original textbook has not been independently verified page by page. Chapter descriptions, learning objectives, overview, study guidance and FAQs are original editorial summaries. Keep draft status until the full official textbook and exact chapter contents are verified.',

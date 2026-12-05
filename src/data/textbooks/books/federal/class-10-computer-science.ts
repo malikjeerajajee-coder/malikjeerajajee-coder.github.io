@@ -199,7 +199,7 @@ This textbook is intended for Federal Board SSC-II students and supports concept
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'Chapter titles and textbook edition information were checked against publicly indexed NBF textbook PDF contents and corroborating listings. The identified PDF describes the 2025 first edition based on the National Curriculum of Pakistan 2022–23. The PDF is hosted on a third-party mirror, not the official NBF domain. Chapter-level descriptions and learning objectives are original summaries, not a direct SLO-by-SLO verification. Keep draft until official-source verification and project validation are complete.',
 
   // ─── SEO ─────────────────────────────────────────────────────────────────

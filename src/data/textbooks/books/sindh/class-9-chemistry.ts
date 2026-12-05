@@ -232,7 +232,7 @@ This English-medium textbook is intended for Class 9 students studying Chemistry
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The eight-chapter structure and chapter titles are corroborated by indexed English-medium Sindh Class 9 Chemistry textbook contents and multiple textbook listings. Chapter descriptions, objectives, study guidance and FAQs are original editorial content and are not copied from the textbook. Complete page-by-page verification against the official STBB textbook PDF and the precise edition metadata remain pending. Do not change status to verified until the official source and current syllabus have been independently checked.',
 

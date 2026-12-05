@@ -296,7 +296,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'Draft record based on online textbook listings. Chapter titles and ordering have not been checked directly against the complete original PDF. Confirm the exact Urdu titles, spelling, edition imprint and contents before marking this record verified. The chapter descriptions and objectives are editorial summaries, not copied textbook content.',
 

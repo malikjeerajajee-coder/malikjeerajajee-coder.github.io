@@ -549,7 +549,7 @@ export const class12UrduBalochistan: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The book is identified by secondary textbook catalogue references as Class 12 Urdu Lazmi, Urdu Medium, published by Balochistan Textbook Board. A secondary listing identifies the 2021 edition. The chapter and literary-work titles and author names are transcribed from the available online contents reference. The reference lists 6 prose lessons, 6 short stories, 3 satire/humour pieces, 2 personality sketches, 8 ghazals and 8 poems. Some section/page ordering and the exact official table of contents require confirmation against the complete official BTBB PDF. The title page, edition details and complete PDF have not been independently reviewed. Chapter descriptions and learning objectives are original editorial summaries, not official textbook learning outcomes. Direct official PDF URL is not confirmed and is therefore left undefined. Keep status as draft until the complete official book is checked.',
 

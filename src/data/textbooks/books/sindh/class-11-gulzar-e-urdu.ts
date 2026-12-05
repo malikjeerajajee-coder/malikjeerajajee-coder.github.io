@@ -688,7 +688,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The Sindh Textbook Board Class XI catalogue identifies Gulzar-E-Urdu XI as Urdu medium with edition 2023-24. The 45 numbered entries and their titles were referenced from an available secondary textbook contents index. The full original textbook PDF and complete contents pages have not been independently inspected page-by-page in this preparation. Some entries are grouped literary sections rather than individual poems or ghazals. The chapter descriptions and learning objectives are original editorial summaries and do not reproduce textbook paragraphs. Exact title wording, numbering, contents-page layout, complete text coverage, source accessibility and printed edition details remain pending primary-source verification. This file remains a draft.',

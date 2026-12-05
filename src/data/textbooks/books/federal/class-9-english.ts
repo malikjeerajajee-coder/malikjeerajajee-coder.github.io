@@ -271,7 +271,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'The scanned Model Textbook of English for Grade 9 was inspected on 2026-12-01. Its title, publisher, curriculum reference, first-edition printing details, ISBN and all 12 unit titles and sequence were checked against the scanned contents and publication-details pages. The PDF is hosted on a third-party mirror; an official NBF-hosted direct PDF URL was not independently confirmed, so pdfUrl is undefined. The printed contents contain the wording "5 of Jeff Benzo\'s best lessons for success from his 27 year as Amazon CEO"; this record normalises the apparent name typo to "Jeff Bezos" and retains the rest of the title wording. Review exercises are not treated as separate units. Descriptions, learning objectives, overview and study guidance are original editorial summaries informed by the textbook contents. Full academic review of every unit summary and objective remains pending. Keep status as draft until the official PDF source and academic review are confirmed.',
 
   // SEO

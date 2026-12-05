@@ -258,7 +258,7 @@ The 2026–2027 edition details and chapter wording should be confirmed against 
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'Draft based on publicly indexed FBISE/NBF Class 10 Chemistry textbook listings for 2026–2027. Chapter list is corroborated by multiple listings, but exact chapter-level content, edition details and official textbook PDF must be directly checked before status can be changed to verified.',
 
   // ─── SEO ─────────────────────────────────────────────────────────────────

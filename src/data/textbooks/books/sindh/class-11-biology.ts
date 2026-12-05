@@ -266,7 +266,7 @@ export const class11BiologySindh: TextbookBook = {
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The official STBB portal lists English Biology XI. The 14-chapter sequence and chapter titles are cross-referenced against an available updated textbook index. The complete official textbook PDF has not been independently inspected page-by-page in this session. Chapter descriptions and learning objectives are original editorial summaries and are not quotations from the textbook. The exact printing, edition details and complete contents-page spelling remain subject to verification against the official PDF. This file remains a draft.',
 

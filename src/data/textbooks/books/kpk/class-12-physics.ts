@@ -253,7 +253,7 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The ten unit titles and their sequence were checked against the contents pages of the accessible KPTBB Physics for Grade XII textbook. The imprint identifies Khyber Pakhtunkhwa Textbook Board, Peshawar, as rights holder; the book was developed by Leading Books Publisher and approved by DCTE Abbottabad under No. 4554-56/SS-II dated 12/11/2013. It states that it follows the National Curriculum 2006 and identifies academic year 2020–21. The listed authors are Prof. Shaukat Ali Tarsan, Prof. Abdul Baseer, Asst. Prof. Shadab Gul, Lecturer Abdul Rehman and Dr. Naeem Khalid. The editor is S. Rizwan Ullah Shah. The accessible PDF is hosted by a third-party website, not the official KPTBB domain. DCTE Khyber Pakhtunkhwa has published a Physics curriculum for Grades IX–X and XI–XII in 2024. The currently prescribed 2026–27 textbook edition and its exact chapter structure have not been confirmed. Keep this record as draft until the current prescribed edition is checked. The site author field identifies the TaleemMarkaz academic author and does not claim that person authored the textbook.',

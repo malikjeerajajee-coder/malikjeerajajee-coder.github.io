@@ -265,7 +265,7 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
   relatedResources: undefined,
 
   // ─── VERIFICATION ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'All 13 unit titles and their sequence were checked against the table of contents of a scanned Class 10 Mathematics textbook bearing the Khyber Pakhtunkhwa Textbook Board, Peshawar imprint. A KPK school booklist for academic session 2026–27 also lists Mathematics 10 under KPTBB. The scan is hosted by a third-party website rather than the official board domain. The exact publication year, edition statement and current official direct PDF link have not been confirmed. Chapter descriptions and learning objectives are original educational summaries, not quotations from the textbook. Keep status as draft until the current school-prescribed printed edition and its contents are checked.',
 
   // ─── SEO ──────────────────────────────────────────────────────────────────

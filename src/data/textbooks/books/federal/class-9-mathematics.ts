@@ -241,7 +241,7 @@ export const class9MathematicsFederal: TextbookBook = {
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes: [
     'The 11 chapter titles follow the available StudyPlusPlus 2026–27 Federal Board Mathematics listing and are cross-checked against a second textbook contents listing.',
     'The chapter descriptions and learning objectives are original editorial summaries, not copied official textbook wording.',

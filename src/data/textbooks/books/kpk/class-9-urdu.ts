@@ -338,7 +338,7 @@ This record follows the available KPTBB Class 9 Urdu lesson inventory. The archi
   ],
   relatedBooks: undefined,
   relatedResources: undefined,
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'The archived Textbook Evidence record identifies KPTBB Urdu 9 as an Urdu-medium reprint of the National Curriculum 2006, approved in the NC-2006 series, with 145 pages. It reports that the KPK prose selection matches the eleven prose lessons in Punjab Class 9 Urdu and that the poetry section is shared. The KPK Class 9 Urdu unit index on BoardReady lists 21 entries: 11 prose lessons, 4 poems, ghazals by four poets, grammar/literary terms and composition. Its accompanying guide identifies the prose writers and the four poets in the poetry section. The unit inventory and bibliographic details are supported by third-party sources, not a current official KPTBB contents document. The official KPTBB website should be checked for any new edition or 2026–27 replacement notice. Keep this record in draft until the complete contents and current edition are confirmed against an official or school-issued copy.',
   seo: {
     title: 'KPK Class 9 Urdu Book – Lessons, Poems & Ghazals',

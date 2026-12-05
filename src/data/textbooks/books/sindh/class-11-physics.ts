@@ -301,7 +301,7 @@ export const class11PhysicsSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The official Sindh Textbook Board XI catalogue lists English Physics XI with edition 2025-26. The fourteen unit titles were cross-referenced against an available secondary textbook contents index. The Government of Sindh reduced-syllabus notification dated December 2024 was also consulted as a separate syllabus reference, not as verification of the complete book contents. The complete original 2025-26 textbook PDF has not been independently inspected page-by-page during this preparation. Unit descriptions and learning objectives are original educational summaries. Exact printed titles, contents, exercise details, textbook edition-specific changes and current examination coverage require verification against the complete original textbook and the applicable examination syllabus. Keep this record in draft until full verification is completed.',

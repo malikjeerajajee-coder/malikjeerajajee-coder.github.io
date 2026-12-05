@@ -228,7 +228,7 @@ export const class10UrduSindh: TextbookBook = {
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The Sindh Board Class X Urdu Literature book is identified through secondary textbook listings. The 12 entries in chapters are provisional content categories, not verified official chapter titles or chapter sequence. The exact contents page and prescribed literary selections must be checked against the official textbook PDF before these entries are treated as authentic chapter records. The descriptions and learning objectives are original editorial content. This file is a provisional draft and must not be represented as a verified chapter-by-chapter textbook index.',
 

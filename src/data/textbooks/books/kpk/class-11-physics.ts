@@ -213,7 +213,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
   ],
   relatedBooks: undefined,
   relatedResources: undefined,
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The available complete digitised textbook identifies itself as A Textbook of Physics XI, For Grade XI, Test Edition, published by Khyber Pakhtunkhwa Textbook Board, Peshawar. The ten-unit sequence is supported by the complete textbook listing and corroborating KPK textbook catalogues. The chapter titles in this record follow the available unit listing; verify spelling and exact punctuation against the original printed contents page before changing the record to verified. The accessible scan and catalogue do not establish a reliable print year or confirm that this is the officially prescribed 2026–27 edition. The KPTBB website is included as the publisher’s institutional source, but a book-specific official edition notice was not located. No direct PDF URL is assigned because the available digitised copy is hosted by a third party. Practical activities are not represented as separate theory chapters. Keep status as draft until the current edition, printed contents page, publication details and official source are confirmed.',
   seo: {

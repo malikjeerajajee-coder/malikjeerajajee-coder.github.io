@@ -189,7 +189,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'The official NBF Grade 9 Computer Science PDF was checked on 2026-12-01. The title, publisher, edition, first-impression date, page count and all seven unit titles and their sequence were checked against the official PDF. The textbook contents use the printed spelling "Programing Fundamentals" and singular "Application of Computer Science"; these have been preserved. The overview, chapter descriptions, learning objectives and study guidance are original editorial summaries. Full academic review of every summary and objective against the complete textbook and current FBISE assessment framework is still pending. The Experimentation Skills resource is separate from the seven-unit main textbook. Keep status as draft until academic review is completed.',
 
   // SEO

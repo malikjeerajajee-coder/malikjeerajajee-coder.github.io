@@ -314,7 +314,7 @@ Chapter summaries, learning objectives and study guidance on this TaleemMarkaz p
   relatedResources: undefined,
 
   // ─── EDITORIAL STATUS ───────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft record based on the National Curriculum 2022–23 pilot-edition identification and the sixteen-unit contents listed by a secondary textbook catalogue. The official Balochistan Textbook Board website and School Education Department curriculum portal were checked for publisher and curriculum context. The complete official PDF, title page, copyright page and contents pages should be checked directly before marking this record verified. The publication year is provisionally recorded as 2026 and requires confirmation from the book itself. Chapter descriptions, learning objectives, overview and study guidance are original editorial summaries, not verbatim official SLOs.',

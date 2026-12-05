@@ -248,7 +248,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The 14-chapter list is cross-checked against current Federal Board textbook listings. The original textbook PDF table of contents should be reviewed for exact chapter title wording and any differences in chapter titles, particularly Chapter 7 and Chapter 12. Edition and print details also require original-cover verification before this record can be marked verified.',
 

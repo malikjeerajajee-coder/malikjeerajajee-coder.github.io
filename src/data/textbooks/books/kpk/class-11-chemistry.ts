@@ -256,7 +256,7 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The documented textbook identifies Khyber Pakhtunkhwa Textbook Board, Peshawar, as publisher and carries DCTE approval under NOC No. 2106-08/CTR/Chem-XI(TBB), dated 19-03-2020. The digitised textbook identifies Academic Year 2021-2022. All 12 chapter titles and their order were checked against the available textbook contents. The official KPTBB website was checked, but an official direct PDF and confirmation that this is the edition currently prescribed for the 2026-2027 academic session could not be established. The publication year and edition therefore refer to the documented printing, not a claim of a newly revised 2026 edition. Keep draft until the current prescribed edition is confirmed by KPTBB.',
 

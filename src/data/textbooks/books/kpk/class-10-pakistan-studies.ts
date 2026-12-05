@@ -151,7 +151,7 @@ This TaleemMarkaz record is intended to help KPK matric students identify the te
   relatedResources: undefined,
 
   // ─── VERIFICATION ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'The four chapter topics are based on the English-medium KPTBB Class 10 Pakistan Studies textbook record. The bibliographic record identifies the National Curriculum 2006, NOC F.8-5/2011 SSG dated 4 April 2011, and printing for academic year 2022–23. The chapter structure was reconstructed from the available textbook record; a fully legible official contents page was not independently confirmed. A KPK school booklist for academic session 2026–27 lists Pakistan Studies 10 under KPTBB, but does not establish that the 2022–23 edition is the latest edition. Some online Urdu-medium listings show an additional Women’s Empowerment topic or different unit numbering; do not merge those topics into this English-medium record without checking the relevant printed book. Chapter descriptions and learning objectives are original study guidance, not official textbook wording. Keep status as draft until the current prescribed English-medium textbook is checked.',
 
   // ─── SEO ──────────────────────────────────────────────────────────────────

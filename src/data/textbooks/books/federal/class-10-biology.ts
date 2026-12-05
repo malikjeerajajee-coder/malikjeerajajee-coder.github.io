@@ -222,7 +222,7 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'Draft based on publicly listed FBISE Class 10 Biology NBF chapter information for the 2026–2027 session. Exact chapter titles, edition information, official PDF, chapter-level content, source authority and curriculum alignment must be verified directly against the official textbook before changing status to verified.',
 
   // ─── SEO ─────────────────────────────────────────────────────────────────

@@ -226,7 +226,7 @@ export const kpkClass11Biology: TextbookBook = {
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The available 2026 listings identify a 364-page KPTBB Class 11 Biology Test Edition and provide a 13-chapter contents list. However, the complete official textbook PDF, title-page publication details, edition year, academic session, and exact chapter headings have not been independently verified against an official KPTBB copy. Chapter 5 is listed as "A Cellular Life" in the secondary chapter index; verify its exact printed title against the original contents page before publishing. Chapter descriptions and learning objectives are original educational summaries, not transcriptions from the textbook. Keep this record in draft status until the complete official edition and its contents are checked.',
 

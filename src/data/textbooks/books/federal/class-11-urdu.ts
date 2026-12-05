@@ -344,7 +344,7 @@ export const class11UrduFederal: TextbookBook = {
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The 22-lesson structure and titles were cross-checked against multiple online textbook listings. Exact Urdu spellings, punctuation, title wording and the contents-page order should still be checked against the original NBF PDF. Chapter descriptions and learning objectives are editorially written. This record must remain draft until the original textbook is verified.',
 

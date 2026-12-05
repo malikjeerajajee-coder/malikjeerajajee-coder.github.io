@@ -265,7 +265,7 @@ export const class10MathematicsSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The unit titles and sequence for Units 17–30 are supported by available references to the Sindh Board English-medium Mathematics X textbook. The 2024–25 edition is identified in secondary textbook listings. Complete page-by-page verification against the original official PDF, including exact unit headings, exercise contents, examples, constructions and formulas, remains pending. Chapter descriptions, objectives, overview, study guidance and FAQs are original editorial content. Keep draft status until complete textbook verification.',

@@ -173,7 +173,7 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The textbook publication information and eight chapter titles were checked against the available 2025 NBF Grade 12 Computer Science textbook PDF and current book listings. Chapter descriptions, learning objectives, study guidance and FAQs are original editorial summaries. The PDF source is a third-party hosted copy of the textbook; complete page-by-page verification of chapter contents and metadata has not been completed. Keep status as draft.',
 

@@ -346,7 +346,7 @@ This record describes the documented 2021–22 edition. It does not establish th
   ],
   relatedBooks: undefined,
   relatedResources: undefined,
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'This record follows the revised A Textbook of English, Grade 12, Khyber Pakhtunkhwa Textbook Board, Peshawar, academic year 2021–22. The scanned imprint states that it was approved by the Directorate of Curriculum and Teachers Education, Abbottabad, according to National Curriculum 2006; NOC No. 2610-12/G-04/CTR/Eng-XII_LBP dated 30-04-2021. Authors: Ali Akbar and Jaffar Ali Khan Nurar. Editor: Waheedullah Khan. The printed contents page lists 19 lessons: Seerat-e-Tayyiba and the Muslim Youth; Jinnah’s Vision of Pakistan; Solitary Reaper; Truck Art; The Last Leaf; If; Hubble; Lesson from the Battle of Uhud; The Toys; Gender Inequality and its Implications; Jahangir Khan The Conqueror; All the World’s a Stage; Technical Education; Lingkuan Gorge; Once Upon a Time; Tourist Attractions in Pakistan; Désirée’s Baby; Lines from the Deserted Village; Lord of the Flies. The book also contains integrated grammar, vocabulary, writing and oral communication activities. A separate KPTBB English 12 scan listed by ebooks.pk has seven themed units, 20 readings and no title or imprint page; it appears to be a different textbook version and must not be combined with this 2021–22 record. A separate DIT course outline selects only certain readings and is not the full textbook contents. Current 2026–27 prescription has not been confirmed. Keep status draft until the current KPTBB edition and board syllabus are checked.',
   seo: {

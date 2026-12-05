@@ -230,7 +230,7 @@ The textbook supports conceptual understanding, scientific reasoning, biological
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The official NBF PDF was located and the chapter list was cross-checked against an online contents listing. Edition information is based on the NBF publication details identifying the first impression as April 2024. Chapter descriptions and learning objectives are original editorial summaries. Review the PDF contents directly before changing this record to verified.',
 

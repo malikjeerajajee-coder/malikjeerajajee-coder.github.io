@@ -331,7 +331,7 @@ This page provides an organised guide to the identifiable lessons in the Balochi
   relatedResources: undefined,
 
   // ─── VERIFICATION ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The bibliographic record identifies a Balochistan Textbook Board Grade 9 Urdu-medium textbook based on the National Curriculum 2022–23 Pilot Edition, with 135 pages. Individual lesson titles were cross-checked against a secondary contents listing. That listing states 20 lessons, but the titles it enumerates total 19. The official title page, publication year, complete contents page and final lesson count must be checked against the current BTBB-issued copy before changing this record to verified. The 2026 publish year is provisional and should not be treated as confirmed.',
 

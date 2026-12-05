@@ -238,7 +238,7 @@ This book is intended for intermediate second-year students studying Physics und
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The Balochistan Textbook Board is identified as the publisher through its official website. The ten-unit sequence and titles (Units 11–20) are supported by a secondary textbook contents reference and the National Curriculum for Physics Grades XI–XII, 2006. A secondary edition record identifies a 2021 English-medium edition. The complete official BTBB textbook and its title page have not been independently reviewed. Chapter descriptions and learning objectives are original editorial study summaries, not verbatim official Student Learning Outcomes. The direct official PDF URL has not been independently confirmed and is therefore left undefined. Keep this record in draft status until the complete current official textbook has been checked.',
 

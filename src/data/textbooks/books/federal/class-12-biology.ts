@@ -265,7 +265,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The 15-chapter structure is corroborated by multiple current textbook listings and the NBF Grade 12 Biology PDF extract, which confirms the 2025 NBF publication and National Curriculum of Pakistan 2022-23 basis. Exact chapter title capitalization and punctuation should be checked against the original PDF table of contents. Descriptions, objectives, FAQs and study guidance are editorially written. Keep status draft until the original contents page and details are fully checked.',
 

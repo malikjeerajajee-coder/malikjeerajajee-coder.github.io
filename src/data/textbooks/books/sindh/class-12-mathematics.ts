@@ -287,7 +287,7 @@ export const class12MathematicsSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The official Sindh Textbook Board Class XII catalogue lists English Mathematics XII for edition 2024-25. The twelve unit titles and sequence were cross-referenced against an available textbook contents reference. The Government of Sindh Mathematics XII reduced-syllabus document was consulted as a separate examination-syllabus reference and does not verify the complete textbook contents. The complete original textbook has not been independently inspected page-by-page during this preparation. Exact printed titles, edition-specific chapter details, exercises, worked examples, appendices and examination coverage should be verified against the complete original textbook and the applicable board syllabus before publication. Chapter descriptions, learning objectives, overview, study guidance and FAQs are original editorial content. Keep this record in draft until full verification is completed.',

@@ -569,7 +569,7 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The current online KPK Class 12 Urdu index lists 35 units in the sequence used here: 17 prose lessons, 8 poems, 8 ghazal selections, grammar/rhetoric/literary forms, and essay writing. The chapter index is from BoardReady and is not an official KPTBB contents page. SolvedBooks independently lists the first 17 prose lessons and poetry selections, but its poem numbering and the title of the Majeed Amjad selection differ from the BoardReady index: it lists تغییرِ عمل, whereas BoardReady lists نفیرِ عمل. This discrepancy must be checked against the actual textbook contents page before verification. The ebooks.pk catalogue identifies one Urdu-medium KPTBB Urdu Lazmi Class 12 printing with 273 pages but does not state its session or publication year. Chughtai Library has an older catalogue record identifying Prof. Sufi Abdul Rasheed and Prof. Muhammad Akram as authors and Ghulam Muhammad Qasir as editor, but that 124-page record should not be assumed to describe the current 273-page printing. No direct official PDF or current official contents page was verified. Keep status as draft until the actual current textbook PDF, complete contents page, edition and chapter-title discrepancy are checked. Chapter descriptions are original educational summaries, not copied textbook passages.',

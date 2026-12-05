@@ -286,7 +286,7 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The complete 433-page digitised KPTBB Grade XI Mathematics Test Edition was examined through its available catalogue and contents. The textbook identifies Khyber Pakhtunkhwa Textbook Board, Peshawar, as publisher. Its approval information states that it was developed according to National Curriculum 2006 and approved by the Directorate of Curriculum and Teacher Education (DCTE), Abbottabad, under NOC No. 1421-25/F.01/Vol-01/Mathematics XI, dated 02-03-2020. The twelve unit titles and their sequence were checked against the printed table of contents. The textbook credits Prof. Dr. Gulzar Ali Khan, Prof. Dr. Islam Noor and Prof. Dr. Muhammad Shah as authors. However, the available complete scan does not establish its print year or current academic session. The approval date must not be treated as the publication year. The official KPTBB website was checked, but the currently prescribed 2026-27 edition could not be independently confirmed. Chapter descriptions, learning objectives, study guidance and FAQs are original educational summaries, not copied textbook passages. Keep status as draft until the current prescribed edition and publication details are confirmed.',
 

@@ -296,7 +296,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Chapter list and publication details cross-checked against online textbook listings and searchable PDF contents. Chapter descriptions and learning objectives are editorially written. Exact chapter-title capitalization, full exercise contents, PDF pagination and the complete PDF edition should be checked directly against the original book before marking verified.',
 

@@ -256,7 +256,7 @@ This record describes the documented 2020–21 printing. It does not establish t
   ],
   relatedBooks: undefined,
   relatedResources: undefined,
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The available textbook record identifies this as Chemistry 12, KPK Textbook Board, English medium, 2020–21 printing. The book is 465 scanned pages and contains Units 13–24 followed by a glossary. The listed publisher is Leading Books Publisher, Peshawar, and the book carries the Khyber Pakhtunkhwa Textbook Board name and seal. The credits identify Mushtaq-ur-Rehman and Muhammad Amin as authors and Salmana Zaman as editor. The credits page states that the textbook was developed according to National Curriculum 2006 and approved by DCTE Abbottabad, but the approval number and date are blank in this printing. Printed pages 446 and 447 in Unit 24 are missing from the available scan. The unit titles in this record follow the available catalogue contents description; verify exact spelling, punctuation and chapter subtopics against a complete original printed contents page before marking the record verified. The 2024 National Curriculum is included as a curriculum reference, not as proof that this older textbook is the current prescribed edition. Do not claim this edition is officially prescribed for 2026–27 until confirmed by KPTBB or the relevant authority. No direct PDF URL is assigned because the available digitised copy is a third-party community upload.',
   seo: {

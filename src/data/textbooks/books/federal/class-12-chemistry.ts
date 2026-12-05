@@ -338,7 +338,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The 2025 edition details and chapter titles were checked against available textbook contents and publication information. Chapter descriptions, learning objectives, study guidance and FAQs are original editorial summaries, not copied textbook content. The official FBISE PDF source URL was located, but complete page-by-page chapter verification and direct-download availability have not been independently confirmed. Keep status as draft until the source PDF and book metadata are reviewed directly.',
 

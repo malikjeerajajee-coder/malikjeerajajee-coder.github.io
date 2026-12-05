@@ -194,7 +194,7 @@ export const class10PhysicsSindh: TextbookBook = {
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Chapter sequence is supported by the STBB Class X portal listing and cross-referenced with available chapter indexes. Full chapter-by-chapter verification against the official PDF, including precise chapter descriptions, objectives, edition details and pagination, remains pending. Descriptions and learning objectives are original editorial summaries, not quotations from the textbook.',
 

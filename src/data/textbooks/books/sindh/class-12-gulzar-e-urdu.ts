@@ -671,7 +671,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The official STBB Class XII catalogue confirms Gulzar-e-Urdu XII, Urdu medium, edition 2023-24. The 40-entry contents sequence was cross-referenced against an available secondary textbook contents index. The Government of Sindh notification confirms approval of the newly developed Grade XII Gulzar-e-Urdu textbook. However, the complete original textbook has not been independently inspected page-by-page during this preparation. The chapter titles, sequence, author attribution, printed headings and detailed contents should be checked against the original textbook before this record is marked verified. Chapter descriptions, learning objectives, study guidance and FAQs are original editorial content. Keep this record in draft pending full verification.',

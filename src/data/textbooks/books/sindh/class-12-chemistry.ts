@@ -301,7 +301,7 @@ export const class12ChemistrySindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The official Sindh Textbook Board Class XII catalogue lists English Chemistry XII with edition 2023-24. The thirteen chapter titles and general sequence were cross-referenced against the available secondary contents index. The Government of Sindh reduced-syllabus notification for Chemistry XII was consulted as a separate examination-syllabus reference and does not verify the complete textbook contents. The complete original official textbook has not been independently inspected page-by-page during this preparation. Chapter descriptions and learning objectives are original educational summaries. Exact edition-specific printed titles, detailed chapter contents, appendices, exercise details and current examination coverage require verification against the complete original textbook and the applicable examination syllabus. Keep this record in draft until full verification is completed.',

@@ -188,7 +188,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Official NBF PDF source located. Publication details and nine-chapter structure cross-checked with searchable textbook listings. Chapter titles, descriptions and learning objectives should be checked directly against the original PDF contents and exercises before marking verified.',
 

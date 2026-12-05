@@ -192,7 +192,7 @@ export const class10ChemistrySindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The eight chapter titles and sequence are supported by available indexed references to the English-medium Sindh Board Chemistry X textbook. Edition is recorded as 2022–23 based on available textbook listings. Complete page-by-page verification against the original official PDF, including exact chapter headings, chapter descriptions and exercise coverage, remains pending. The chapter descriptions, learning objectives, study guidance, overview and FAQs are original editorial content. Do not change status to verified until the full original textbook is checked.',

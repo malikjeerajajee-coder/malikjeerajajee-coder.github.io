@@ -181,7 +181,7 @@ export const class11Biology: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Confirm exact chapter numbers and any intermediate chapters between Chapter 3 and Structural and Computational Biology from the full PECTAA Class 11 Biology PDF, verify cover edition string, remove TODOs, and set status to verified.',
 

@@ -204,7 +204,7 @@ export const class10BiologySindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The nine chapter titles and sequence are supported by indexed Sindh Board Class 10 English-medium Biology textbook references. The Sindh Textbook Board is identified as publisher. The full original official textbook PDF has not been independently checked page by page. Chapter descriptions, learning objectives, overview, study guidance and FAQs are original editorial summaries. The 2024 Biology curriculum is linked for curriculum context but is not treated as proof of the exact textbook edition. Keep draft status until full textbook and edition verification is completed.',

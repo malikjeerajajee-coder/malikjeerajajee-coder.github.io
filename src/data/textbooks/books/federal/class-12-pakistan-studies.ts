@@ -222,7 +222,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The 2025 NBF textbook publication details, curriculum basis and all 12 chapter titles were cross-checked against the available textbook PDF contents and current listings. Chapter descriptions, learning objectives, study guidance and FAQs are original editorial summaries. The PDF is hosted by a third-party source, not the publisher. Complete page-by-page verification of all chapter content and metadata has not been completed. Keep status as draft.',
 

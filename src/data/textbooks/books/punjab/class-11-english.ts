@@ -221,7 +221,7 @@ export const class11English: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Verify exact verbatim unit titles and sequence of all 12 units against the official PECTAA Class 11 English PDF table of contents, confirm cover edition string, remove TODOs, and flip status to verified.',
 

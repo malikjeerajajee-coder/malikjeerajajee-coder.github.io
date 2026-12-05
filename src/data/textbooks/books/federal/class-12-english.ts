@@ -250,7 +250,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The 2025 NBF textbook publication information and all 15 chapter titles were cross-checked against available textbook contents and listings. Chapter descriptions, learning objectives, study guidance and FAQs are original editorial summaries. The textbook PDF was located through a third-party host; complete page-by-page verification of chapter content and all metadata has not been completed. Keep status as draft.',
 

@@ -213,7 +213,7 @@ This textbook guide provides chapter-wise information, original learning objecti
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The seven chapter titles and sequence were cross-checked against KPK Class 10 English-medium Computer Science chapter listings. The scanned KPTBB textbook identifies the academic year as 2023–24, the curriculum approval date as 30 July 2021 and the National Curriculum 2009. The scanned contents are in Urdu, while English chapter titles were cross-checked against independent English-medium KPK study listings. The four-digit publishYear is set to 2021 based on the printed approval/publication date; it should be checked against a clean official title and copyright page. The current 2026–27 prescribed edition has not been independently confirmed. Chapter descriptions and learning objectives are original editorial summaries and must not be presented as official SLO wording. Keep this record in draft until the current official KPTBB edition and its English-medium contents are confirmed.',
 

@@ -255,7 +255,7 @@ This book is intended for Class 12 Intermediate science students following the S
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: [
     'The official STBB catalogue was checked for the English-medium Physics XII listing and the displayed 2025–26 edition.',

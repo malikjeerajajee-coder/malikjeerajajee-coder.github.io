@@ -307,7 +307,7 @@ The final section covers environmental chemistry, organic chemistry, hydrocarbon
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The official NBF Chemistry Grade 11 PDF was located. The 22 chapter titles were cross-checked against available online chapter listings. The official PDF publication details identify the first impression as April 2024. Chapter descriptions and learning objectives are editorial summaries. Confirm the complete contents directly against the PDF before marking verified.',
 

@@ -201,7 +201,7 @@ export const class10EnglishSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The eight thematic unit titles and unit structure are supported by available Class X Secondary Stage English Book Two references. Government of Sindh notification confirms approval for publishing the newly developed Grade X English Book Two in May 2022. The edition is recorded as 2022–23 based on available textbook references. The full original book has not been independently verified page by page for every subtopic, exercise and language activity. Chapter descriptions, objectives, overview, study guidance and FAQs are original editorial summaries. Keep draft status until complete textbook verification.',

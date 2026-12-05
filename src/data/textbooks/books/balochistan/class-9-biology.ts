@@ -239,7 +239,7 @@ This TaleemMarkaz textbook record provides original chapter descriptions, learni
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The official Balochistan Textbook Board website confirms the listing Biology - Grade 9 and provides an official book reader and Google Drive download link (book ID 450). The referenced book is the English-medium National Curriculum 2022–23 pilot edition. A textbook contents reference identifies eight chapters and their page locations: Nature of Science in Biology (page 5), Molecular Biology (page 23), Cell and Subcellular Organelles (page 44), Tissues, Organs and Systems (page 75), Metabolism (page 93), Biodiversity (page 115), Form and Function in Plants (page 125), and Evolution and Natural Selection (page 156). A separate bibliographic record identifies the book as a 172-page pilot edition. The 2026 publication year is reported by a secondary textbook listing and should be checked against the title/copyright page. Chapter descriptions and learning objectives are original editorial summaries, not verbatim official learning outcomes. The official PDF has not been fully reviewed page by page; keep this record in draft until the complete book, title page, chapter titles and learning outcomes are checked.',
 

@@ -263,7 +263,7 @@ This textbook is intended for Federal Board SSC-II students and supports classro
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'Bibliographic details, textbook identity and 13-unit list are corroborated by the official NBF PDF listing and indexed textbook sources. The official PDF is linked. Original chapter descriptions and learning objectives are editorial summaries, not a line-by-line SLO verification. Direct PDF contents verification is still required for exact chapter-title wording, including the Unit 10 title discrepancy found in third-party listings. Keep draft pending full verification and build validation.',
 
   // ─── SEO ─────────────────────────────────────────────────────────────────

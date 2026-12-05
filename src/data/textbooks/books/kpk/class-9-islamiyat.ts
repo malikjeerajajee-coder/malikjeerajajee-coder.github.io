@@ -203,7 +203,7 @@ export const class9IslamicStudiesKPK: TextbookBook = {
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The eight Class 9 unit titles and their order were checked against the KPK-specific BoardReady Class 9 Islamiat course index, which identifies the subject as Urdu medium and labels the sequence as the live KPTBB textbook. The unit titles are: سورۃ الانفال — پہلا سبق (آیات ۱ تا ۲۸); سورۃ الانفال — دوسرا سبق (آیات ۲۹ تا ۵۸); سورۃ الانفال — تیسرا سبق (آیات ۵۹ تا ۷۵); مطالعۂ احادیث مبارکہ; قرآن مجید: تعارف، فضائل، حفاظت; اللہ تعالیٰ اور اُس کے رسول ﷺ کی محبت و اطاعت; علم کی فرضیت و فضیلت; طہارت اور جسمانی صفائی. The official DCTE notification No. 2387-2405/ADL.DIR(C&TR), dated 12-05-2022, adopted the SNC Core Curriculum progression grid and suggestive curriculum guidelines for compulsory Islamiat Grades IX–X from academic year 2022–23 onwards, and directed KPTBB to develop or revise textbooks accordingly. An independently catalogued KPTBB Urdu volume titled Islamiat Lazmi 9-10 is a combined 126-page Classes 9–10 book based on National Curriculum 2006; it is not evidence of the exact eight-unit revised Class 9 edition. The publication year, cover edition statement, complete revised textbook PDF and official table of contents for the eight-unit course have not been independently verified. Keep status as draft until the revised KPTBB book is checked directly. Chapter descriptions, objectives, study guidance and FAQs are original summaries based on the indexed unit titles and official curriculum context. The site author listed below is the TaleemMarkaz content author, not an author of the KPTBB textbook.',

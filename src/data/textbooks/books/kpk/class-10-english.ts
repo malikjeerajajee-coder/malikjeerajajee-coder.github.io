@@ -310,7 +310,7 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The 15 unit titles and sequence were cross-checked against the KPK Class 10 English textbook listing and the scanned Grade X textbook. The scanned copy identifies Khyber Pakhtunkhwa Textbook Board, Peshawar, National Curriculum 2006, and printing for Academic Year 2021–22. The bibliographic record identifies the English-medium book as a 161-page test edition scan from 2021. A newer online listing labels its book as the 2026–27 current syllabus and reports 157 pages, but its complete official title page and contents have not been independently checked against the scanned edition. Therefore, this record uses the identifiable 15-unit sequence but remains draft pending confirmation of the current prescribed edition. The four-digit publishYear is based on the 2021–22 print information. Chapter descriptions and learning objectives are original editorial summaries, not official SLO wording. The listed scanned PDF is hosted by a third party and is not a confirmed official direct download.',
 

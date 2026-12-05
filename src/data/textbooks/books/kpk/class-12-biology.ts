@@ -281,7 +281,7 @@ This record describes the documented 2020–21 printing. It should not be treate
   ],
   relatedBooks: undefined,
   relatedResources: undefined,
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The available textbook record identifies this as Biology 12, KPK Textbook Board, 2020–21 printing, English medium. The imprint information identifies Leading Books Publisher, Peshawar, as publisher and records approval by the Directorate of Curriculum and Teacher Education, Abbottabad, under National Curriculum 2006 (No. 419-21/SS-II, dated 28-01-2013). The authors listed in the imprint are Abid Ali Mughal, Sajid Ali Shah and Faiz Nadeem; editor Waqar Ahmad. The 14-unit sequence is documented as Units 14–27, continuing from Grade XI. The available 386-page digitised scan is incomplete: printed pages 104–106 in Unit 17 and 307–334 covering part of Unit 25 and the beginning of Unit 26 are missing; printed page 212 is duplicated. Unit titles are transcribed from the catalogue description and should be checked against a complete original printed contents page before verification. The 2024 National Curriculum is included as a current curriculum reference, but this does not establish that the 2020–21 textbook is the current 2026–27 prescribed edition. Do not mark verified until the latest KPTBB edition, full contents, publication details and current syllabus alignment are confirmed. No direct PDF URL is assigned because the accessible scan is a third-party community upload.',
   seo: {

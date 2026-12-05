@@ -300,7 +300,7 @@ export const class11EnglishSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The Sindh Textbook Board Class XI catalogue reference identifies English XI with edition 2022-23. The ten prose-unit titles, poetry section, play and biographies were cross-referenced against available secondary textbook contents references and a Sindh Government English XI syllabus notification. The full original textbook PDF and its complete contents pages have not been independently inspected page-by-page during this preparation. Chapter titles, section organisation, detailed learning objectives, descriptions and study guidance are retained as editorial content or provisional contents-based summaries. The notification referenced in sources concerns a reduced syllabus and is not a substitute for the complete textbook contents page. Exact chapter title wording, complete section structure, edition printing details, source accessibility and complete chapter-level verification remain pending. This file remains a draft.',

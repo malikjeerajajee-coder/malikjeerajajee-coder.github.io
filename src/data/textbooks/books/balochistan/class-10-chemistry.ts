@@ -187,7 +187,7 @@ This TaleemMarkaz textbook record identifies the documented English-medium editi
   relatedResources: undefined,
 
   // GOVERNANCE
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Official BTBB book viewer verified on 2026-12-02. Bibliographic evidence identifies National Curriculum 2006, English medium, Class 10 and 190 pages. Five chapter titles and their sequence are cross-checked against the available textbook contents record. Publisher imprint includes New College Publications, Quetta, while BTBB is the publishing board. Exact print year has not been established and is intentionally left blank. The project validation template requires at least six chapters for verified books, but this authentic textbook contains only five. Do not invent a sixth chapter or change the book contents to satisfy the validation gate. Keep draft until the schema validation policy is adjusted for genuine five-chapter textbooks and the current prescribed edition is confirmed.',

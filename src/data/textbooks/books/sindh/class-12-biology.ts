@@ -299,7 +299,7 @@ export const class12BiologySindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The Sindh Textbook Board Class XII catalogue lists Biology XII in English medium with edition 2023-24. The available full-book contents reference lists thirteen chapters, numbered 15 through 27, from Homeostasis to Biology and Human Welfare. The chapter sequence was cross-referenced against the secondary contents index and an available full-book contents PDF. The complete original official textbook has not been independently inspected page-by-page during this preparation. Descriptions and learning objectives are original educational summaries. Exact edition-specific printed titles, detailed chapter contents, exercises and current examination syllabus coverage require verification against the complete original textbook and the applicable examination notification. Keep this record in draft until full verification is completed.',

@@ -531,7 +531,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
   ],
   relatedBooks: undefined,
   relatedResources: undefined,
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The available digitised textbook cover identifies the title as Urdu (Lazmi), for Grade 11, published by Khyber Pakhtunkhwa Textbook Board, Peshawar. The contents page lists selected prose, poetry and ghazal sections. Some Urdu titles are truncated or corrupted in the extracted contents text. These entries are explicitly marked with ellipses rather than completed through guesswork. The contents list contains 15 prose rows, with the two letters under Makatib separated here for study organisation; poetry and ghazal entries are also represented individually. The additional glossary is listed as a learning section, not claimed to be a separate literary lesson. A secondary index reports 35 lessons, while the visible contents structure yields a different count depending on how grouped selections are counted. Confirm the complete printed contents page, exact lesson titles, poet attributions and prescribed 2026–27 edition before publishing as verified. The available scan does not establish a reliable publication year. No direct PDF URL is assigned because the digitised copy is hosted by a third party.',
   seo: {

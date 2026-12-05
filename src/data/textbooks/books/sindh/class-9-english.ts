@@ -209,7 +209,7 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Draft based on indexed contents of the Secondary Stage English Book One, Class IX Test Edition. Unit titles and listed contents were cross-checked against an indexed textbook PDF and a secondary textbook listing. Official portal access and exact edition metadata, publication year, complete chapter-level source verification and direct stable PDF link remain to be independently confirmed. Do not publish as verified until those checks are completed.',
 

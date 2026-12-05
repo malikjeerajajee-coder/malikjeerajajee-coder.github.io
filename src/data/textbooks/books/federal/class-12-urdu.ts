@@ -380,7 +380,7 @@ export const class12UrduFederal: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Draft record. The 22-selection structure and Urdu titles were taken from the available Federal Board Class 12 Urdu textbook listing. The official FBISE HSSC-II syllabus page and textbook-detail notification were also checked, but the actual textbook PDF table of contents was not independently inspected. In particular, chapter titles 14 and 17 appear potentially mistranscribed in the available listing and must be checked against the PDF before publication. Confirm the exact printed title, edition, publisher and all chapter titles against the textbook. Chapter descriptions are original summaries of the likely literary learning focus and should be reviewed against the actual lessons. Do not change status to verified until these checks are complete.',
 

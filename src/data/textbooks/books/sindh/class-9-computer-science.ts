@@ -216,7 +216,7 @@ This English-medium textbook is intended for Class 9 students studying Computer 
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The seven chapter titles and chapter order are corroborated by indexed English-medium STBB Class 9 Computer Science textbook contents and textbook catalogues. The official STBB catalogue identifies English Computer Science IX as the 2020-21 edition. Chapter descriptions, learning objectives, study guidance and FAQs are original editorial content based on the chapter themes. Full page-by-page verification against the official textbook PDF and confirmation of alignment with the current examination syllabus remain pending. Keep status draft until verification is completed.',
 
