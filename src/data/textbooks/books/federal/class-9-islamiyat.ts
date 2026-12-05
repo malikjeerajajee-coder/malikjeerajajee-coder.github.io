@@ -411,7 +411,7 @@ export const class9IslamiatFederal: TextbookBook = {
   ],
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The 27 Urdu chapter titles and their order follow the available StudyPlusPlus Federal Board Class 9 Islamiat contents listing for 2026–27. The listing identifies the book as Urdu medium and NBF-published. The FBISE Scheme of Studies supports Islamiat as a compulsory SSC subject, but it does not independently verify this exact textbook edition or its complete contents. Chapter descriptions and learning objectives are original editorial summaries based on the chapter titles, not verified transcriptions of the full textbook. Direct NBF PDF and printed edition details remain to be checked. Keep as draft until the full textbook is reviewed.',

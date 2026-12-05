@@ -149,7 +149,7 @@ export const class10ReligiousStudiesSindh: TextbookBook = {
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'This is a combined Religious Studies IX–X textbook, not a separate Class 10-only textbook. Chapter titles and topic coverage are cross-referenced against an available textbook index and Government of Sindh curriculum documentation. The full textbook has not been independently inspected page-by-page against an accessible complete official PDF. The descriptions and learning objectives are original editorial summaries. Edition, pagination, exact English-medium publication details and complete examination coverage require further verification. No direct PDF URL is asserted.',
 

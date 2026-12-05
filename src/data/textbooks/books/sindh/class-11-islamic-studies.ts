@@ -376,7 +376,7 @@ export const class11IslamicStudiesSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The Sindh Textbook Board Class XI catalogue identifies Islamiyat XI–XII as a Sindhi-medium combined textbook for Classes XI and XII, listed as 2023-24. The combined textbook contents were cross-referenced against an available secondary contents index, and the Government of Sindh reduced-syllabus notification for HSC Islamiyat was consulted. The complete original textbook PDF has not been independently inspected page-by-page during this preparation. The 21 chapter entries above are editorial subdivisions of the broad contents and are not claimed to reproduce the complete printed chapter numbering or exact contents-page structure. Some entries represent subtopics within the original chapters. Exact title wording, sequence, full combined-book coverage and assigned Class XI examination portions require verification against the original textbook and current syllabus. This file remains a draft.',

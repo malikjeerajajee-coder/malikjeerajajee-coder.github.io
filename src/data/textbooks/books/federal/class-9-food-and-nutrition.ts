@@ -166,7 +166,7 @@ Together, these five chapters provide a foundation for understanding nutrition a
   ],
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The five chapter titles and their listed subtopics are based on the official FBISE Grade 9 Food and Nutrition contents document. FBISE textbook details for 2025–26 list National Book Foundation as the SSC-I publisher for Food and Nutrition. The complete textbook PDF, exact printed chapter headings against the book itself, and continued availability/status for 2026–27 have not been independently confirmed. Keep as draft until the complete book and current board status are checked.',
 

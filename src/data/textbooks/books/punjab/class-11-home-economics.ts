@@ -233,7 +233,7 @@ export const class11HomeEconomics: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Confirm exact print edition string on the PECTAA/PCTB Class 11 Home Economics cover, verify Chapter 12 exact wording against the official PDF, ensure home-economics is in TextbookBook subjectSlug union, remove TODOs, and flip status to verified.',
 

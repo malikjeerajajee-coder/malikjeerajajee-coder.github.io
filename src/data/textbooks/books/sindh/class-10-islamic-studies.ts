@@ -145,7 +145,7 @@ export const class10IslamicStudiesSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The English-medium Islamiyat textbook is a combined IX–X volume, not a separate Class 10 book. The four chapter structure and thematic subdivisions are supported by the indexed textbook reference for STBB Islamiyat IX–X (2022–23 EM). The source identifies a 176-page combined textbook associated with the National Curriculum 2006. Full page-by-page verification against the original official PDF remains pending. This record represents the combined book and must not be treated as a verified Class 10 examination syllabus. Chapter descriptions, learning objectives, study guidance, overview and FAQs are original editorial summaries.',

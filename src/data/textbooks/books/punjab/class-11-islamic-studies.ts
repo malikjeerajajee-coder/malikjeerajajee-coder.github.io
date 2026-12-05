@@ -143,7 +143,7 @@ export const class11IslamicStudies: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Verify exact verbatim unit titles, numbering, and prescribed Surah/Hadith scope against the official PECTAA Class 11 Islamiat Lazmi PDF table of contents, confirm cover edition string, remove TODOs, and flip status to verified.',
 

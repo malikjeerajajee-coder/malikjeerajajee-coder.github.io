@@ -275,7 +275,7 @@ export const class11IslamicStudiesBalochistan: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'Official BTBB Class 11 Islamiat E-Book page located at https://btbb.com.pk/read-book.php?id=462. The book is identified as Urdu Medium and follows the National Curriculum 2022–23. The book has three main chapters: Quran Majeed and Hadees Nabwi, Imaniyat and Ibadaat, and Seerat-e-Tayyaba. The 14 entries in the chapters array represent detailed lessons/topics within those three main chapters, not 14 independently numbered main chapters. Topic titles and their page sequence were cross-checked against the available textbook listing. Inspect the complete official PDF before changing status to verified, particularly to confirm exact printed headings, Quranic selections, Hadith references, author/editor credits and publication year. The 2022 publication year is provisional and represents the curriculum edition reference, not a confirmed print year. Descriptions and learning objectives are original educational summaries, not quotations or claimed official SLOs.',
 

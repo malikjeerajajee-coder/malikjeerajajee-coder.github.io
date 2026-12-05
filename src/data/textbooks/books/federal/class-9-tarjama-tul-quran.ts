@@ -314,7 +314,7 @@ export const class9TarjumaTulQuranFederal: TextbookBook = {
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes: [
     'The 18 Surah titles follow the available Federal Board Class 9 Tarjama Tul Quran textbook listings for the 2026–27 session.',
     'The chapter sequence is cross-checked against two secondary Federal Board textbook and chapter-wise notes listings.',

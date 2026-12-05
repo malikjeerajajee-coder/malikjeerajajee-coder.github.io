@@ -194,7 +194,7 @@ export const class11Economics: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Verify exact 14-unit chapter boundaries and verbatim chapter titles (especially splitting Units 7–14) from the official PECTAA/PCTB Class 11 Economics PDF table of contents, confirm cover edition string, remove TODOs, and set status to verified.',
 

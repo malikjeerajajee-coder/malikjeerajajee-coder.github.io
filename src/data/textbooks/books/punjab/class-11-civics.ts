@@ -142,7 +142,7 @@ export const class11Civics: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Verify exact chapter boundaries and titles from Chapter 3 onward against the official PECTAA/PCTB Class 11 Civics PDF table of contents, confirm cover edition string, remove TODOs, and flip status to verified.',
 

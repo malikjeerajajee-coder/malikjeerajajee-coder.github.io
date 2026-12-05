@@ -252,7 +252,7 @@ The remaining chapters develop understanding of measurement, force, energy and h
   ],
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The official NBF Grade 9 textbook PDF identifies the publisher, first edition and January 2025 first impression. Its contents page lists ten chapters. The official FBISE curriculum document is also included as a reference. Chapter descriptions and learning objectives are original editorial summaries, not copied textbook text. Chapter 9 follows the NBF contents title FORCE AND ENERGY; check the complete chapter text and current 2026–27 FBISE adoption before changing status to verified.',

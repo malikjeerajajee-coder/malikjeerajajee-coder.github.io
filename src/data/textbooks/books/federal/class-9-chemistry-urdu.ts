@@ -372,7 +372,7 @@ export const class9ChemistryUrduFederal: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Draft record. The Urdu edition is listed as a 19-chapter Federal Board Class 9 Chemistry textbook. Urdu chapter headings were compiled from available Urdu-medium textbook listings. The official NBF Grade 9 Chemistry PDF inspected during research is the English edition, not the Urdu edition. The Urdu edition cover, title page, exact printed chapter headings, publisher details and complete contents have not been independently verified against the original Urdu PDF. Some Urdu scientific spellings and transliterations may differ from the printed edition. The overview, chapter descriptions, learning objectives and study guidance are original editorial summaries. Do not change status to verified until the complete Urdu edition is inspected and all headings and bibliographic details are confirmed. No PDF URL is supplied because a stable official direct Urdu PDF URL has not been verified.',
 

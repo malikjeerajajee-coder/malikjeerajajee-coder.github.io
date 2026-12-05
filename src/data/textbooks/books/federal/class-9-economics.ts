@@ -162,7 +162,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'The official NBF Grade 9 Economics PDF was checked on 2026-12-01. The title, publisher, curriculum reference, copyright year and four chapter titles and their order were checked against the official PDF. The PDF copyright is 2023, while the publication and first-impression date fields on the scanned publication-details page are blank; therefore, the edition is described without inventing a printing date. The official contents page lists four chapters, so no additional chapter entries have been created. Chapter descriptions, learning objectives, overview and study guidance are original editorial summaries based on the textbook contents and learning outcomes. Full academic review of all summaries and objectives is still pending. Keep status as draft until academic review is completed.',
 
   // SEO

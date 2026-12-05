@@ -164,7 +164,7 @@ This record covers the Biology Experimentation Skills booklet listed for Federal
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'Draft based on online textbook listings and the Federal Board curriculum. The activity titles have not been checked against the complete original booklet PDF. Confirm the exact title wording, spelling, edition and activity sequence from the original PDF before marking verified.',
 

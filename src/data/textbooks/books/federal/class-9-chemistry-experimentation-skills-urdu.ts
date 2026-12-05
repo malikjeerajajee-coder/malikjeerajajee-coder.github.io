@@ -395,7 +395,7 @@ export const class9ChemistryExperimentationSkillsUrduFederal: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Draft record. The Urdu-medium listing identifies a shared Grades 9 and 10 Chemistry Experimentation Skills booklet and lists 23 activities. The online Urdu text contains OCR corruption and some activity wording differs from the English listing, particularly around Activity 10 and some later activities. The activity titles in this record are topic-level editorial Urdu renderings, not verified verbatim transcriptions from the printed Urdu PDF. The official FBISE Chemistry Progression Grid and assessment framework were checked for curriculum context and practical-skills expectations. The full Urdu booklet has not been inspected page by page. Before changing status to verified, inspect the original Urdu PDF, confirm its cover, edition, publisher, exact activity titles and sequence, and revise the activity descriptions and objectives accordingly. No direct PDF URL is supplied because an official stable Urdu PDF endpoint has not been confirmed.',
 

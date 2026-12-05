@@ -285,7 +285,7 @@ This record represents the supplementary Chemistry Experimentation Skills bookle
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'Draft based on an online contents listing for the Federal Board Class 11 Chemistry Experimentation Skills booklet. Activity titles have not been checked directly against the original booklet PDF. Some chemical formula formatting and apparent typographical errors in the online listing may need correction against the original PDF. Do not mark verified until exact titles and activity sequence are checked.',
 

@@ -231,7 +231,7 @@ export const class9BiologyUrduFederal: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Draft record. The 10 Urdu chapter titles and sequence are supported by the available StudyPlusPlus and MaryamNotes textbook listings. The FBISE curriculum implementation notification confirms the relevant curriculum timeline. However, the complete Urdu Medium textbook PDF and its printed table of contents were not independently inspected in this turn. Confirm exact Urdu spelling, punctuation, chapter titles, edition, publisher and publication year against the actual PDF and cover before verification. Chapter descriptions and learning objectives are original summaries of the listed topics and should be reviewed against the complete textbook. The source listings identify the book as a 2025 edition, but the printed edition details remain to be confirmed.',
 

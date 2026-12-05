@@ -3,8 +3,8 @@ import type { TextbookBook } from '../../types';
 export const class12PhysicsSindh: TextbookBook = {
   slug: 'class-12-physics',
   boardSlug: 'sindh',
-  grade: 12,
-  subject: 'physics',
+  gradeNumber: 12,
+  subjectSlug: 'physics',
   title: 'Physics XII',
   edition: '2025–26',
   medium: 'English',

@@ -80,6 +80,36 @@ import { class10GeneralScienceKpk } from './books/kpk/class-10-general-science';
 import { class10IslamiyatCompulsoryKpk } from './books/kpk/class-10-islamiyat';
 import { class10MathematicsKpk } from './books/kpk/class-10-mathematics';
 import { class10PakistanStudiesKpk } from './books/kpk/class-10-pakistan-studies';
+import { kpkClass10PhysicalEducation } from './books/kpk/class-10-physical-education';
+import { kpkClass10Physics } from './books/kpk/class-10-physics';
+import { kpkClass10MutalaQuranHakeem } from './books/kpk/class-10-tarjama-tul-quran';
+import { kpkClass10Urdu } from './books/kpk/class-10-urdu';
+import { kpkClass11Biology } from './books/kpk/class-11-biology';
+import { class11ChemistryKPK } from './books/kpk/class-11-chemistry';
+import { class11EnglishKPK } from './books/kpk/class-11-english';
+import { class11IslamicStudiesKPK } from './books/kpk/class-11-islamiyat';
+import { class11MathematicsKPK } from './books/kpk/class-11-mathematics';
+import { class11PhysicsKPK } from './books/kpk/class-11-physics';
+import { class11UrduKPK } from './books/kpk/class-11-urdu';
+import { class12BiologyKPK } from './books/kpk/class-12-biology';
+import { class12ChemistryKPK } from './books/kpk/class-12-chemistry';
+import { class12EnglishKPK } from './books/kpk/class-12-english';
+import { class12MathematicsKPK } from './books/kpk/class-12-mathematics';
+import { class12PakistanStudiesKPK } from './books/kpk/class-12-pakistan-studies';
+import { class12PhysicsKPK } from './books/kpk/class-12-physics';
+import { class12UrduKPK } from './books/kpk/class-12-urdu';
+import { class9BiologyKPK } from './books/kpk/class-9-biology';
+import { class9ChemistryKPK } from './books/kpk/class-9-chemistry';
+import { class9ComputerScienceKPK } from './books/kpk/class-9-computer-science';
+import { class9EnglishKPK } from './books/kpk/class-9-english';
+import { class9GeneralScienceKPK } from './books/kpk/class-9-general-science';
+import { class9IslamicStudiesKPK } from './books/kpk/class-9-islamiyat';
+import { class9MathematicsKPK } from './books/kpk/class-9-mathematics';
+import { class9PakistanStudiesKPK } from './books/kpk/class-9-pakistan-studies';
+import { class9PhysicalEducationKPK } from './books/kpk/class-9-physical-education';
+import { class9PhysicsKPK } from './books/kpk/class-9-physics';
+import { class9TarjumaTulQuranKPK } from './books/kpk/class-9-tarjama-tul-quran';
+import { class9UrduKPK } from './books/kpk/class-9-urdu';
 import { class10Biology } from './books/punjab/class-10-biology';
 import { punjabClass10Uchemistry } from './books/punjab/class-10-chemistry';
 import { class10ComputerScience } from './books/punjab/class-10-computer-science';
@@ -260,6 +290,36 @@ export const ALL_BOOKS: TextbookBook[] = [
   class10IslamiyatCompulsoryKpk,
   class10MathematicsKpk,
   class10PakistanStudiesKpk,
+  kpkClass10PhysicalEducation,
+  kpkClass10Physics,
+  kpkClass10MutalaQuranHakeem,
+  kpkClass10Urdu,
+  kpkClass11Biology,
+  class11ChemistryKPK,
+  class11EnglishKPK,
+  class11IslamicStudiesKPK,
+  class11MathematicsKPK,
+  class11PhysicsKPK,
+  class11UrduKPK,
+  class12BiologyKPK,
+  class12ChemistryKPK,
+  class12EnglishKPK,
+  class12MathematicsKPK,
+  class12PakistanStudiesKPK,
+  class12PhysicsKPK,
+  class12UrduKPK,
+  class9BiologyKPK,
+  class9ChemistryKPK,
+  class9ComputerScienceKPK,
+  class9EnglishKPK,
+  class9GeneralScienceKPK,
+  class9IslamicStudiesKPK,
+  class9MathematicsKPK,
+  class9PakistanStudiesKPK,
+  class9PhysicalEducationKPK,
+  class9PhysicsKPK,
+  class9TarjumaTulQuranKPK,
+  class9UrduKPK,
   class10Biology,
   punjabClass10Uchemistry,
   class10ComputerScience,

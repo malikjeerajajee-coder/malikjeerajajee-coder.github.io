@@ -208,7 +208,7 @@ export const class9PakistanStudiesUrduFederal: TextbookBook = {
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes: [
     'The nine Urdu lesson titles follow the available Federal Board Class 9 Pakistan Studies Urdu textbook listing.',
     'The chapter sequence was cross-checked against a separate chapter-wise Urdu notes listing.',

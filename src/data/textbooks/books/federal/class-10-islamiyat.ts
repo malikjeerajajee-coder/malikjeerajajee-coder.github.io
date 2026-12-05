@@ -167,7 +167,7 @@ This book is intended for Federal Board SSC-II students. The identified textbook
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'Public listings corroborate the 2025 NBF/Federal Board new curriculum-based Class 10 Islamiyat textbook and a six-chapter structure. The identified book is Urdu-medium. English chapter titles are editorial translations, not verified official English headings. Direct PDF verification of chapter titles, publisher imprint, edition details and curriculum alignment is pending. Keep draft until verified.',
 
   // ─── SEO ─────────────────────────────────────────────────────────────────

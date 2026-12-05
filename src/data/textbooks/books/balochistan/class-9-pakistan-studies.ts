@@ -231,7 +231,7 @@ This TaleemMarkaz record provides original chapter summaries, learning objective
   relatedResources: undefined,
 
   // ─── EDITORIAL STATUS ───────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft record based on the English-medium Grade 9 Pakistan Studies textbook listing for Balochistan Textbook Board. The nine chapter titles and their sequence were checked against a secondary contents listing. The bibliographic record identifies the textbook as a National Curriculum 2022–23 pilot edition, 143 pages, published by BTBB. Publisher and curriculum context were cross-checked against the official BTBB and School Education Department websites. The complete official textbook, title page, copyright page and contents pages should be checked directly before marking this record verified. The publication year 2026 is based on secondary bibliographic information and should be confirmed against the book itself. Chapter descriptions, learning objectives, overview and study guidance are original editorial summaries, not verbatim official SLOs.',

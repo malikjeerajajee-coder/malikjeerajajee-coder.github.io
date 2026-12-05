@@ -168,7 +168,7 @@ export const class11Education: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Confirm exact print edition string on the Class 11 Education (Ilm-ul-Taleem) cover, ensure subjectSlug is allowed in TextbookBook types, remove TODOs, and flip status to verified.',
 

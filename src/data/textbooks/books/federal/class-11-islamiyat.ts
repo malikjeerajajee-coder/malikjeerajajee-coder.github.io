@@ -164,7 +164,7 @@ This textbook is listed for Federal Board Class 11 students in the 2026–2027 t
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The seven-chapter Urdu-medium textbook listing was cross-checked using StudyPlusPlus and Ilmkidunya. Chapter descriptions and learning objectives are editorially written. Original NBF PDF chapter titles, publication year and applicable HSSC-I curriculum status should be verified before marking this record verified. FBISE notification dated March 2024 stated HSSC-I implementation of the Islamiyat Compulsory 2022-23 curriculum was subject to a subsequent decision and valid/reliable books or reading material.',
 

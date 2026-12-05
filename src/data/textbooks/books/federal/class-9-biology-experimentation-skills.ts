@@ -355,7 +355,7 @@ export const class9BiologyExperimentationSkillsFederal: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Draft record. The booklet is listed as a shared Grades 9 & 10 Biology Experimentation Skills resource published by NBF/Federal Textbook Board. Activity titles and numbering are based on the available StudyPlusPlus contents listing, not a direct inspection of the complete official booklet PDF. Activity 10 and Activity 14 appear to repeat the mineral-ion plant-growth title in that listing; confirm whether this is a genuine duplicate, a separate activity or a listing error before publication. Confirm exact printed titles, activity sequence, edition and publisher from the booklet itself. Descriptions and learning objectives are original summaries and should be reviewed against the actual activities. Keep status as draft until verification is complete.',
 

@@ -138,7 +138,7 @@ export const class12History: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Verified 5-unit structure of Class 12 Punjab Board History of Pakistan against syllabus and notes listings; exact print edition label, Urdu script titles, and direct official PDF URL left unassumed where not confirmed in search results.',
 

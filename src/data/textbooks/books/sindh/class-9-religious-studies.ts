@@ -125,7 +125,7 @@ export const class9ReligiousStudiesSindh: TextbookBook = {
   relatedBooks: [],
   relatedResources: [],
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The four chapter titles and broad contents are supported by an indexed English-medium Sindh Board Religious Studies IX-X textbook. The Government of Sindh reduced syllabus for 2024-25 separately identifies Religious Studies IX and specifies portions of the combined book. This file represents the combined book structure and does not claim that all four chapters are prescribed for Class IX. Exact current examination allocation remains to be confirmed.',

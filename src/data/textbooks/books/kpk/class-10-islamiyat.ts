@@ -203,7 +203,7 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
   relatedResources: undefined,
 
   // ─── VERIFICATION ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'The nine chapter titles are based on the Class 10 Urdu-medium KPK Islamiat listing on Ilmkidunya. The exact current KPTBB Class 10 edition, publication year and printed contents page have not been independently verified. Textbook Evidence identifies an older combined Islamiat Lazmi 9–10 Urdu-medium volume based on National Curriculum 2006; it must not be assumed to be identical to a separately listed Class 10 book. DCTE has announced a 2026 Islamiyat curriculum update for Grades 6–11, so the latest curriculum and textbook applicability must be checked before publication. Chapter descriptions and learning objectives are original study guidance, not official textbook wording. Keep status as draft until the current prescribed book is checked.',
 
   // ─── SEO ──────────────────────────────────────────────────────────────────

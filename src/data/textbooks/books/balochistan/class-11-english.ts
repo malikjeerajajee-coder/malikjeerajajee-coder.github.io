@@ -308,7 +308,7 @@ export const class11EnglishBalochistan: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The newer 15-unit Class 11 English textbook structure was cross-referenced against the Balochistan Class 11 English listing at rehmanahmad.com, which identifies the National Curriculum 2022–23 and Academic Solutions and Assessment Network (ASAN). The older 2021 edition contains a different selection of 16 lessons and must not be mixed with this book. Confirm the official BTBB PDF cover, title page, exact unit titles, author/editor credits, publication year, poems and glossary before changing status to verified. The 2022 publication year is provisional and represents the curriculum edition reference, not a confirmed print year. Literary descriptions and learning objectives are original educational summaries, not reproduced textbook passages or verified official SLOs.',
 

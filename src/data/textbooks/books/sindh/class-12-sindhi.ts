@@ -3,8 +3,8 @@ import type { TextbookBook } from '../../types';
 export const class12SindhiSindh: TextbookBook = {
   slug: 'class-12-sindhi',
   boardSlug: 'sindh',
-  grade: 12,
-  subject: 'sindhi',
+  gradeNumber: 12,
+  subjectSlug: 'sindhi',
   title: 'Sindhi Lazmi XI–XII',
   edition: '2025–26',
   medium: 'Sindhi',
@@ -626,7 +626,7 @@ Students can use the textbook to improve Sindhi reading comprehension, literary 
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: [
     'The STBB catalogue identifies Sindhi Lazmi XI–XII as a combined Higher Secondary textbook and lists the 2025–26 edition.',

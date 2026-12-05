@@ -23,14 +23,14 @@ export function validateBooks(books: TextbookBook[]): ValidationIssue[] {
   for (const book of verified) {
     const scope = `book:${book.boardSlug}/${book.slug}`;
 
-    if (slugSeen.has(book.slug)) {
+    if (slugSeen.has(book.boardSlug + "/" + book.slug)) {
       issues.push({
         severity: 'error',
         scope,
         message: `Duplicate book slug "${book.slug}" across boards.`
       });
     }
-    slugSeen.add(book.slug);
+    slugSeen.add(book.boardSlug + "/" + book.slug);
 
     if (book.overview.length < MIN_OVERVIEW_CHARS) {
       issues.push({

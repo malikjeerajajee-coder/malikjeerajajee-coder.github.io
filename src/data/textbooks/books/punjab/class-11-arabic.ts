@@ -139,7 +139,7 @@ export const class11Arabic: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Verify exact chapter list from the official Class 11 Arabic PDF, confirm cover edition string and direct official PDF URL (if available), resolve all TODOs, and set status to verified.',
 

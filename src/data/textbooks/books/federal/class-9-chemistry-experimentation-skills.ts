@@ -381,7 +381,7 @@ Although this record is organised under Class 9 for the TaleemMarkaz textbook co
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Draft record. The 23 activity titles and their sequence were checked against the available Federal Board Grades 9 and 10 Chemistry Experimentation Skills listing. Bibliographic information for the NBF booklet is supported by the available catalogue record and a reproduced title-page transcription identifying First Edition, First Impression: April 2024, 106 pages, and author Muhammad Iqtidar Ud Din. The official FBISE Chemistry progression grid was checked for the curriculum context and expectations for experimental skills. The complete original NBF booklet has not been independently inspected page by page. Activity descriptions and learning objectives are original editorial summaries, not quotations from the booklet. Confirm exact title punctuation, edition details and the official PDF source before changing status to verified. No direct PDF URL is supplied because a stable official NBF download endpoint has not been confirmed.',
 

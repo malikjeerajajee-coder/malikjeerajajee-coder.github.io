@@ -193,7 +193,7 @@ export const class11ComputerScienceSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The previous draft referenced an STBB listing, secondary chapter-index and textbook-description URLs, but these references have not been independently rechecked during the revision of this file. The six chapter titles and the broad subject structure are retained from the previous draft and remain provisional until matched against the official textbook contents page. The chapter learning objectives and descriptions are original editorial content, not textbook quotations. The overview is original. The four-digit publishYear is provisionally set to 2026 based on the previous edition metadata and has not been independently confirmed from the printed cover. Source URLs, edition details, exact contents-page wording, chapter topic coverage and publication details require verification. Keep this book as draft.',

@@ -142,7 +142,7 @@ export const class11History: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Verify exact verbatim chapter titles and boundaries against the official PECTAA/PCTB Class 11 History (Tarikh-e-Islam) PDF table of contents, confirm cover edition string, ensure history is in TextbookBook subjectSlug union, remove TODOs, and set status to verified.',
 

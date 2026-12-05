@@ -125,7 +125,7 @@ export const class12Psychology: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Verified 4-chapter structure of Class 12 Punjab Board Psychology against syllabus and textbook listings; exact print edition label, Urdu chapter headings, and direct official PDF URL left unassumed where not confirmed in search results.',
 

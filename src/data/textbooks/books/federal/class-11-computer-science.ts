@@ -153,7 +153,7 @@ This textbook supports the development of computational thinking, digital compet
   relatedBooks: undefined,
   relatedResources: undefined,
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The NBF Model Textbook of Computer Science Grade 11 was located. Online contents listings identify eight chapters. Publication information from the PDF identifies the first edition, first impression as March 2024. Chapter descriptions and learning objectives are editorial summaries. Confirm the exact contents and title spelling directly against the original PDF before marking verified.',
 

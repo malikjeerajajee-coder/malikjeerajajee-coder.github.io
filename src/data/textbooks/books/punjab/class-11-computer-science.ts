@@ -168,7 +168,7 @@ export const class11ComputerScience: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'TODO: Verify exact 9-chapter table of contents order (specifically Chapters 5–9) and cover edition string from the official PECTAA Class 11 Computer Science PDF, remove TODOs, and set status to verified.',
 

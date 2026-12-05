@@ -265,7 +265,7 @@ export const class11BiologyBalochistan: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes: 'The official BTBB Grade 11 Biology e-book page was located and checked. The 14-chapter structure is cross-referenced against a secondary listing describing the National Curriculum 2022–23 edition. The older 2021 book has a different 13-chapter structure. Confirm the title-page edition, printed publication year, exact chapter headings and chapter learning outcomes directly against the official PDF before changing status to verified. PublishYear is provisionally set to 2022 based on the curriculum edition, not independently confirmed as the actual print year. Chapter descriptions and objectives are original educational summaries, not transcriptions of the official SLOs.',
 

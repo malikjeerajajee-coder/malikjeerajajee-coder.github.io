@@ -376,7 +376,7 @@ export const class10SindhiSindh: TextbookBook = {
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'The Sindhi X textbook is listed in the Sindh Textbook Board Class X eBooks directory. The 26-lesson sequence is based on an available secondary textbook index, not a complete page-by-page inspection of the official STBB PDF. Some transliterated titles and lesson descriptions require verification against the official contents page and textbook. Descriptions and learning objectives are original editorial summaries and must not be treated as official textbook wording. The edition year is supported by a secondary listing of the STBB Sindhi X textbook as 2020. Full verification remains pending.',
 

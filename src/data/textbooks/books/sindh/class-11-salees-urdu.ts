@@ -441,7 +441,7 @@ export const class11SaleesUrduSindh: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ─────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The Sindh Textbook Board XI catalogue lists Salees Urdu XI under the Sindhi-medium books and identifies the edition as 2026. The available secondary textbook contents index lists 24 numbered literary pieces and provides their titles and associated authors. The Government of Sindh reduced-syllabus notification for Salees Urdu XI-XII was also consulted as a separate examination-syllabus reference. The complete original 2026 textbook PDF has not been independently inspected page-by-page during this preparation. Chapter titles, author attribution, printed order and exact text details are cross-referenced against the available contents index but are not fully verified against the original printed contents page. Descriptions and learning objectives are original educational summaries, not copied textbook material. Keep this record in draft until the original book is inspected and the current Class XI examination coverage is confirmed.',

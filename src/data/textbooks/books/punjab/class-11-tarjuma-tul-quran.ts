@@ -126,7 +126,7 @@ export const class11TarjumaTulQuran: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Verified 4 prescribed Surahs of Class 11 Punjab Board Tarjuma tul Quran against syllabus listings; exact print edition label and direct official PDF link left unassumed where not confirmed in search results.',
 

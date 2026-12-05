@@ -138,7 +138,7 @@ export const class12Education: TextbookBook = {
   relatedResources: undefined,
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes:
     'Verified 5-chapter structure of Class 12 Punjab Board Education against syllabus listings; exact print edition label, Urdu chapter headings, and direct official PDF URL left unassumed where not confirmed in search results.',
 

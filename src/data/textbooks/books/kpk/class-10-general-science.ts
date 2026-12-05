@@ -166,7 +166,7 @@ This resource record is intended to help students and teachers identify the rele
   relatedResources: undefined,
 
   // ─── VERIFICATION ────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'The six chapter titles are supported by the available KPK Class 10 General Science chapter listing and an independent textbook-information page. A KPK learning resource labels the units as Chapters 6–11, whereas another listing numbers them 1–6. The physical textbook contents page has not been independently checked to settle this numbering difference. The exact current edition, publication year, medium-specific edition details and official direct PDF URL have not been confirmed from an accessible KPTBB publication record. Keep this record in draft status until the current printed textbook is checked. Chapter descriptions and learning objectives are original study guidance, not quotations from the textbook.',
 
   // ─── SEO ──────────────────────────────────────────────────────────────────

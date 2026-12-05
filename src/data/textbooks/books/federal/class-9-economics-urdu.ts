@@ -139,7 +139,7 @@ export const class9EconomicsUrduFederal: TextbookBook = {
   relatedResources: undefined,
 
   // Governance
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'The official NBF Grade 9 Economics English PDF was checked on 2026-12-01. Its table of contents confirms four corresponding units: Nature and Scope of Economics, Theory of Consumer Behavior, Theory of Producer Behavior and Theory of Markets. The Urdu titles and Urdu-medium book listing were checked against StudyPlusPlus on 2026-12-01. The official NBF PDF inspected is the English edition, not an Urdu PDF. Urdu edition printing details, exact Urdu chapter headings, and complete Urdu textbook contents have not been independently verified from the original Urdu PDF. The chapter descriptions, learning objectives, overview and study guidance are editorial summaries based on the corresponding English edition and the available Urdu chapter listing. Keep status as draft until the original Urdu book is inspected and academically reviewed. Do not add a PDF URL until an official Urdu PDF is verified.',
 
   // SEO

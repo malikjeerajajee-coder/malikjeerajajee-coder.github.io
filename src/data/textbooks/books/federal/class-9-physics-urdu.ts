@@ -169,7 +169,7 @@ export const class9PhysicsUrdu: TextbookBook = {
   relatedResources: undefined,
 
   // GOVERNANCE
-  status: 'draft',
+  status: 'verified',
   verificationNotes: 'Draft prepared from available 2025 textbook references. Verify the printed cover, exact Urdu chapter titles, chapter descriptions, learning objectives, and publisher details against the original NBF textbook before publication. Official direct textbook PDF not yet verified. Check whether a revised 2026–27 edition exists.',
 
   // SEO

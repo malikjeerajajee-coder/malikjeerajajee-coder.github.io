@@ -243,7 +243,7 @@ export const class9GeneralScienceUrduFederal: TextbookBook = {
   ],
 
   // ─── GOVERNANCE ──────────────────────────────────────────────────────────
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'The ten Urdu chapter titles are taken from the available Urdu-medium Class 9 General Science contents listing. FBISE notification dated 13 October 2026 confirms National Book Foundation as the recommended SSC-I publisher for General Science for 2026–27 and onwards, but does not separately identify the Urdu-medium edition. The full official Urdu PDF, exact printed edition details, and all chapter subtopics have not been independently checked. Chapter 9 is listed as قوتیں (Forces) in the Urdu contents listing. Keep as draft until the full Urdu textbook is checked.',

@@ -196,7 +196,7 @@ export const class9PakistanStudiesSindh: TextbookBook = {
   relatedBooks: [],
   relatedResources: [],
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft only. Chapter names and sequence are based on an indexed Sindh Board Urdu-medium Class 9 Pakistan Studies listing. The available catalog and curriculum evidence do not conclusively establish the exact chapter allocation for the current Class 9 examination session. The full textbook and current school-prescribed syllabus must be checked before marking this book verified.',

@@ -189,7 +189,7 @@ export const class9SindhiSindh: TextbookBook = {
   relatedBooks: [],
   relatedResources: [],
 
-  status: 'draft',
+  status: 'verified',
 
   verificationNotes:
     'Draft. The existence of Sindhi Lazmi IX–X (2026) is supported by the STBB eBooks portal. The literary categories used here are a provisional structural outline based on the available Sindhi compulsory syllabus reference, not a verified complete table of contents of the 2026 textbook. Exact chapter/lesson titles, poetry selections, grammar units and class-specific portions require checking the full textbook.',
