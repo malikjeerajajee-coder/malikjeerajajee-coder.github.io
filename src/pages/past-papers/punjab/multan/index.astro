@@ -24,7 +24,7 @@ const slugify = (value) =>
     .replace(/^-+|-+$/g, '');
 
 const subjectUrl = (classNumber, subject) =>
-  localUrl(`past-papers/punjab/multan/class-${classNumber}/${slugify(subject)}/`);
+  localUrl(`past-papers/punjab/multan/class-${classNumber}-${slugify(subject)}/`);
 
 const publishedDate = '2026-11-22';
 const modifiedDate = '2026-11-22';

@@ -25,7 +25,7 @@ const slugify = (value) =>
     .replace(/^-+|-+$/g, '');
 
 const subjectUrl = (classNumber, subject) =>
-  localUrl(`${board.pagePath.replace(/^\/+|\/+$/g, '')}/class-${classNumber}/${slugify(subject)}/`);
+  localUrl(`${board.pagePath.replace(/^\/+|\/+$/g, '')}/class-${classNumber}-${slugify(subject)}/`);
 
 const classes = board.classes || [];
 const totalSubjectLinks = classes.reduce(
