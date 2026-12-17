@@ -10,14 +10,14 @@ export const fbiseClass12Pakstudies: PastPaperSubject = {
   classNumber: 12,
   className: "Class 12",
   classLevel: "HSSC Part II",
-  subjectSlug: "pakstudies",
+  subjectSlug: "pakistan-studies",
   subjectName: "Pakistan Studies",
   subjectNameUrdu: "مطالعہ پاکستان",
   paperCategory: "compulsory",
   streamsApplicable: ["Pre-Medical", "Pre-Engineering", "Humanities", "General Science"],
   examYear: 2026,
   examSession: "Annual 2026",
-  pagePath: "/past-papers/federal/fbise/class-12-pakstudies/",
+  pagePath: "/past-papers/federal/fbise/class-12-pakistan-studies/",
 
   // SECTION 2 — METADATA
   publishedDate: "2026-12-11",
@@ -47,7 +47,7 @@ export const fbiseClass12Pakstudies: PastPaperSubject = {
     { name: "FBISE", url: "/past-papers/federal/fbise/" },
     {
       name: "Class 12 Pakistan Studies",
-      url: "/past-papers/federal/fbise/class-12-pakstudies/"
+      url: "/past-papers/federal/fbise/class-12-pakistan-studies/"
     }
   ],
 
@@ -387,7 +387,7 @@ export const fbiseClass12Pakstudies: PastPaperSubject = {
     ],
     intent: "informational",
     canonical:
-      "https://taleemmarkaz.com/past-papers/federal/fbise/class-12-pakstudies/",
+      "https://taleemmarkaz.com/past-papers/federal/fbise/class-12-pakistan-studies/",
     language: "en-PK",
     geoRegion: "PK-IS",
     geoPlacename: "Islamabad, Pakistan",

@@ -165,8 +165,8 @@ const quickAnswerQuestion = `What is the ${paper.boardShort} ${paper.className} 
     <MetaGrid items={[
       { label: 'Total papers', value: String(paper.archiveStats.totalPapers) },
       { label: 'Years', value: `${paper.archiveStats.yearsCovered.from}–${paper.archiveStats.yearsCovered.to}` },
-      { label: 'Sessions', value: paper.archiveStats.sessions.join(', ') },
-      { label: 'Mediums', value: paper.archiveStats.mediumsAvailable.join(', ') },
+      { label: 'Sessions', value: (paper.archiveStats.sessions ?? []).join(', ') || 'TBD' },
+      { label: 'Mediums', value: (paper.archiveStats.mediumsAvailable ?? []).join(', ') || 'TBD' },
       { label: 'Total marks', value: String(paper.archiveStats.totalMarks) },
       { label: 'Pass %', value: `${paper.archiveStats.passPercentage}%` }
     ]} />
@@ -175,7 +175,7 @@ const quickAnswerQuestion = `What is the ${paper.boardShort} ${paper.className} 
 
   <!-- Examination Overview -->
   <section>
-    <ProseSection heading={paper.examinationOverview.heading} content={paper.examinationOverview.paragraphsHtml.join("\n\n")} />
+    <ProseSection heading={paper.examinationOverview.heading} content={(paper.examinationOverview.paragraphsHtml ?? []).join("\n\n") || "Overview pending."} />
     {paper.examinationOverview.keyPoints.length > 0 && (
       <div class="mt-6"><MetaGrid items={paper.examinationOverview.keyPoints} /></div>
     )}

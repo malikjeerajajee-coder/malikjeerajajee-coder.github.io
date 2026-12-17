@@ -1,0 +1,90 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { VERIFIED_PAST_PAPERS } from '@/data/past-papers/registry';
+
+const siteUrl = 'https://taleemmarkaz.com';
+
+// Bake the list of boards that have verified papers so the client script
+// only shows "under construction" for real boards — not typos.
+const validBoards = [...new Set(VERIFIED_PAST_PAPERS.map((p) => `${p.region}/${p.boardSlug}`))];
+
+// Map "region/board" -> board short name for nicer display
+const boardNames: Record<string, string> = {};
+for (const p of VERIFIED_PAST_PAPERS) {
+  boardNames[`${p.region}/${p.boardSlug}`] = p.boardShort;
+}
+---
+
+<Layout
+  title="Page Not Found | TaleemMarkaz"
+  description="This page isn't available yet. Browse our available past papers, textbooks, and study guides."
+  canonical={`${siteUrl}/404/`}
+  noindex={true}
+>
+  <div class="mx-auto max-w-2xl px-4 py-20 text-center">
+
+    <!-- Default 404 -->
+    <div id="general-404">
+      <p class="text-7xl font-extrabold text-slate-900 mb-4">404</p>
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-4">Page Not Found</h1>
+      <p class="text-slate-600 mb-8">
+        The page you're looking for doesn't exist or has moved. Try one of these:
+      </p>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <a href="/" class="px-5 py-2.5 bg-slate-900 text-white rounded-lg font-semibold text-sm">Home</a>
+        <a href="/past-papers/" class="px-5 py-2.5 border border-slate-300 text-slate-900 rounded-lg font-semibold text-sm">Past Papers</a>
+        <a href="/textbooks/" class="px-5 py-2.5 border border-slate-300 text-slate-900 rounded-lg font-semibold text-sm">Textbooks</a>
+      </div>
+    </div>
+
+    <!-- Under construction (shown for missing past-paper pages) -->
+    <div id="under-construction" class="hidden">
+      <div class="inline-block bg-amber-50 border border-amber-200 text-amber-700 text-sm font-semibold px-3 py-1 rounded-full mb-6">
+        Page Coming Soon
+      </div>
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-4">
+        <span id="class-name">This</span> <span id="subject-name">page</span> Past Papers
+      </h1>
+      <p class="text-slate-600 mb-6">
+        We're actively building past paper pages for <strong id="board-name">this board</strong>.
+        This page isn't ready yet — but more are on the way.
+      </p>
+      <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 mb-8 text-left">
+        <p class="text-sm text-slate-700"><strong>What you can do now:</strong></p>
+        <ul class="mt-2 text-sm text-slate-600 list-disc pl-5 space-y-1">
+          <li>Browse other subjects from the same board</li>
+          <li>Check textbooks and pairing schemes for this subject</li>
+          <li>Come back soon — pages are added regularly</li>
+        </ul>
+      </div>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <a id="board-link" href="/past-papers/" class="px-5 py-2.5 bg-slate-900 text-white rounded-lg font-semibold text-sm">Browse This Board</a>
+        <a href="/textbooks/" class="px-5 py-2.5 border border-slate-300 text-slate-900 rounded-lg font-semibold text-sm">Textbooks</a>
+        <a href="/past-papers/" class="px-5 py-2.5 border border-slate-300 text-slate-900 rounded-lg font-semibold text-sm">All Past Papers</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script define:vars={{ validBoards, boardNames }}>
+    const path = window.location.pathname;
+    const match = path.match(/^\/past-papers\/([^/]+)\/([^/]+)\/class-(\d+)-(.+?)\/?$/);
+    if (match) {
+      const [, region, board, cls, subject] = match;
+      const key = region + '/' + board;
+      if (validBoards.includes(key)) {
+        const titleCase = (s) => s.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        document.getElementById('general-404')?.classList.add('hidden');
+        document.getElementById('under-construction')?.classList.remove('hidden');
+
+        const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setText('board-name', boardNames[key] || titleCase(board));
+        setText('class-name', 'Class ' + cls);
+        setText('subject-name', titleCase(subject));
+
+        const link = document.getElementById('board-link');
+        if (link) link.setAttribute('href', '/past-papers/' + region + '/' + board + '/');
+      }
+    }
+  </script>
+</Layout>

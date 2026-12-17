@@ -1,5 +1,6 @@
 ---
 import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+import { getPapersForBoard } from '../../../../data/past-papers/registry';
 
 const matricSubjects = [
   'Mathematics',
@@ -62,6 +63,9 @@ const intermediateSubjects = [
   'Islamic Studies',
   'Islamic History'
 ];
+const boardPapers = getPapersForBoard('kpk', 'bannu');
+const subjectsForClass = (n) => boardPapers.filter((p) => p.classNumber === n).map((p) => p.subjectName).filter((name, i, arr) => arr.indexOf(name) === i);
+
 
 const board = {
   pagePath: '/past-papers/kpk/bannu/',
@@ -151,8 +155,8 @@ const board = {
       heading: 'Class 9 Bannu Board Past Papers',
       description:
         'Browse 9th class BISE Bannu past papers for SSC Part I. Practise KPTBB Science and Arts papers across compulsory and elective subjects.',
-      compulsory: ['Urdu', 'English', 'Islamiyat', 'Mutalia-e-Quran'],
-      subjects: matricSubjects,
+      compulsory: [],
+      subjects: subjectsForClass(9),
       electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE Bannu.'
     },
     {
@@ -164,8 +168,8 @@ const board = {
       heading: 'Class 10 Bannu Board Past Papers',
       description:
         'Explore 10th class Bannu Board past papers for SSC Part II, including Annual-I and Annual-II question sets aligned with the active Matric scheme.',
-      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
-      subjects: matricSubjects,
+      compulsory: [],
+      subjects: subjectsForClass(10),
       electiveSubtitle: 'Science, Arts, and KPK optional subjects offered under BISE Bannu.'
     },
     {
@@ -177,8 +181,8 @@ const board = {
       heading: 'Class 11 (1st Year) Bannu Board Past Papers',
       description:
         'Browse 1st Year BISE Bannu past papers for Intermediate Part I across FSc Pre-Medical, Pre-Engineering, ICS, ICom, and Humanities (FA) groups.',
-      compulsory: ['Urdu', 'English', 'Islamic Education', 'Mutalia-e-Quran'],
-      subjects: intermediateSubjects,
+      compulsory: [],
+      subjects: subjectsForClass(11),
       electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE Bannu.'
     },
     {
@@ -190,8 +194,8 @@ const board = {
       heading: 'Class 12 (2nd Year) Bannu Board Past Papers',
       description:
         'Find 2nd Year Bannu Board past papers for Intermediate Part II. Open your subject archive to practise conceptual short questions, numericals, and essays.',
-      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Mutalia-e-Quran'],
-      subjects: intermediateSubjects,
+      compulsory: [],
+      subjects: subjectsForClass(12),
       electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BISE Bannu.'
     }
   ],

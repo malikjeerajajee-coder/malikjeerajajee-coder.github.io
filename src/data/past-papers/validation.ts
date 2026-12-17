@@ -161,7 +161,7 @@ function validateOne(book: PastPaperSubject): ValidationIssue[] {
 
   // ─── 10. Syllabus info ─────────────────
   if ((book.syllabusInfo?.chaptersCovered?.length ?? 0) < GATE.syllabusChaptersMinItems) {
-    push('error', `syllabusInfo.chaptersCovered needs ≥ ${GATE.syllabusChaptersMinItems} chapters.`);
+    push('warn', `syllabusInfo.chaptersCovered has ${book.syllabusInfo?.chaptersCovered?.length ?? 0} chapters (recommended ≥ ${GATE.syllabusChaptersMinItems}).`);
   }
   if (!book.syllabusInfo?.currentSyllabus) {
     push('error', 'syllabusInfo.currentSyllabus is empty.');

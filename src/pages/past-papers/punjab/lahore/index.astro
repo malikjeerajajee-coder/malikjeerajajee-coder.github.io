@@ -4,6 +4,7 @@ import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
 import AuthorBox from '../../../../components/AuthorBox.astro';
 import FAQSection from '../../../../components/FAQSection.astro';
 import CTASection from '../../../../components/CTASection.astro';
+import { getPapersForBoard } from '../../../../data/past-papers/registry';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pagePath = '/past-papers/punjab/lahore/';
@@ -22,8 +23,12 @@ const slugify = (value) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
+const boardPapers = getPapersForBoard('punjab', 'lahore');
+const slugLookup = {};
+for (const p of boardPapers) slugLookup[p.subjectName] = p.subjectSlug;
+const subjectsForClass = (n) => boardPapers.filter((p) => p.classNumber === n).map((p) => p.subjectName).filter((name, i, arr) => arr.indexOf(name) === i);
 const subjectUrl = (classNumber, subject) =>
-  localUrl(`past-papers/punjab/lahore/class-${classNumber}-${slugify(subject)}/`);
+  localUrl(`past-papers/punjab/lahore/class-${classNumber}-${slugLookup[subject] ?? slugify(subject)}/`);
 
 const publishedDate = '2026-11-22';
 const modifiedDate = '2026-11-22';
@@ -101,8 +106,8 @@ const classes = [
     level: 'SSC Part I',
     description:
       'Find 9th class BISE Lahore past papers for SSC Part I. Browse compulsory subjects and the full Matric subject directory, then open subject archives for year-wise previous paper practice.',
-    compulsory: ['Urdu', 'English', 'Islamiyat', 'Translation of the Holy Quran'],
-    subjects: matricSubjects
+    compulsory: [],
+    subjects: subjectsForClass(9)
   },
   {
     number: 10,
@@ -112,8 +117,8 @@ const classes = [
     level: 'SSC Part II',
     description:
       'Explore 10th class Lahore Board past papers for SSC Part II, including compulsory subjects and the full Matric subject directory for board exam preparation.',
-    compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
-    subjects: matricSubjects
+    compulsory: [],
+    subjects: subjectsForClass(10)
   },
   {
     number: 11,
@@ -123,8 +128,8 @@ const classes = [
     level: 'HSSC Part I',
     description:
       'Browse 1st Year BISE Lahore past papers for Intermediate Part I, including compulsory subjects and the full subject directory for science, commerce and arts groups.',
-    compulsory: ['Urdu', 'English', 'Islamic Education', 'Translation of the Holy Quran'],
-    subjects: intermediateSubjects
+    compulsory: [],
+    subjects: subjectsForClass(11)
   },
   {
     number: 12,
@@ -134,14 +139,13 @@ const classes = [
     level: 'HSSC Part II',
     description:
       'Find 2nd Year Lahore Board past papers for Intermediate Part II. Explore the full subject directory for available archives and exam-focused revision.',
-    compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
-    subjects: intermediateSubjects
+    compulsory: [],
+    subjects: subjectsForClass(12)
   }
 ];
 
 const allSubjectNames = new Set([
-  ...matricSubjects,
-  ...intermediateSubjects,
+  ...boardPapers.map((p) => p.subjectName).filter((v, i, a) => a.indexOf(v) === i),
   ...classes.flatMap((item) => item.compulsory)
 ]);
 

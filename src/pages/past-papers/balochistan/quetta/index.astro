@@ -1,5 +1,6 @@
 ---
 import BoardPastPapersPage from '../../../../components/BoardPastPapersPage.astro';
+import { getPapersForBoard } from '../../../../data/past-papers/registry';
 
 const matricSubjects = [
   'Mathematics',
@@ -64,6 +65,9 @@ const intermediateSubjects = [
   'Health and Physical Education',
   'Home Economics'
 ];
+const boardPapers = getPapersForBoard('balochistan', 'quetta');
+const subjectsForClass = (n) => boardPapers.filter((p) => p.classNumber === n).map((p) => p.subjectName).filter((name, i, arr) => arr.indexOf(name) === i);
+
 
 const board = {
   pagePath: '/past-papers/balochistan/quetta/',
@@ -153,8 +157,8 @@ const board = {
       heading: 'Class 9 Balochistan Board (BBISE Quetta) Past Papers',
       description:
         'Browse 9th class BBISE Quetta past papers for SSC Part I. Practise Science and General Group MCQs, short answers, and long questions based on Balochistan Textbook Board (BTBB) books.',
-      compulsory: ['Urdu', 'English', 'Islamiyat', 'Translation of the Holy Quran'],
-      subjects: matricSubjects,
+      compulsory: [],
+      subjects: subjectsForClass(9),
       electiveSubtitle: 'Science, Arts, and regional languages (Balochi, Brahui, Pashto) under BBISE Quetta.'
     },
     {
@@ -166,8 +170,8 @@ const board = {
       heading: 'Class 10 Balochistan Board (BBISE Quetta) Past Papers',
       description:
         'Explore 10th class Balochistan Board past papers for SSC Part II across Annual and Supplementary sessions, including Science practical prep.',
-      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
-      subjects: matricSubjects,
+      compulsory: [],
+      subjects: subjectsForClass(10),
       electiveSubtitle: 'Science, Arts, and regional languages (Balochi, Brahui, Pashto) under BBISE Quetta.'
     },
     {
@@ -179,8 +183,8 @@ const board = {
       heading: '1st Year (Class 11) Balochistan Board Past Papers',
       description:
         'Browse 1st Year BBISE Quetta past papers for HSSC Part I across FSc Pre-Medical, Pre-Engineering, Computer Science (ICS), ICom, and Humanities.',
-      compulsory: ['Urdu', 'English', 'Islamic Education', 'Translation of the Holy Quran'],
-      subjects: intermediateSubjects,
+      compulsory: [],
+      subjects: subjectsForClass(11),
       electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BBISE Quetta.'
     },
     {
@@ -192,8 +196,8 @@ const board = {
       heading: '2nd Year (Class 12) Balochistan Board Past Papers',
       description:
         'Find 2nd Year Balochistan Board past papers for HSSC Part II. Open your subject archive to practise objective MCQs, numericals, and descriptive questions.',
-      compulsory: ['Urdu', 'English', 'Pakistan Studies', 'Translation of the Holy Quran'],
-      subjects: intermediateSubjects,
+      compulsory: [],
+      subjects: subjectsForClass(12),
       electiveSubtitle: 'FSc, ICS, Commerce (ICom), and Humanities subjects under BBISE Quetta.'
     }
   ],
