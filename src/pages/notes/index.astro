@@ -1,0 +1,253 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import CTASection from '@/components/CTASection.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/notes/`;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Chapter Notes', url: '/notes/' },
+];
+
+const classes = [
+  { number: 9, title: 'Class 9', level: 'Matric Part I', subtitle: 'SSC Part I — 9th Class', href: '/notes/class-9/' },
+  { number: 10, title: 'Class 10', level: 'Matric Part II', subtitle: 'SSC Part II — 10th Class', href: '/notes/class-10/' },
+  { number: 11, title: '1st Year', level: 'HSSC Part I', subtitle: 'Intermediate Part 1 — Class 11', href: '/notes/class-11/' },
+  { number: 12, title: '2nd Year', level: 'HSSC Part II', subtitle: 'Intermediate Part 2 — Class 12', href: '/notes/class-12/' },
+];
+
+const boards = [
+  { name: 'Punjab Board', href: '/notes/punjab/', subtitle: 'All 9 Punjab BISEs (Lahore, Rawalpindi, Faisalabad, …)' },
+  { name: 'Federal Board', href: '/notes/federal/', subtitle: 'FBISE Islamabad — NCP/SLO aligned' },
+  { name: 'Sindh Board', href: '/notes/sindh/', subtitle: 'Karachi (BSEK/BIEK) and 6 other Sindh BISEs' },
+  { name: 'KPK Board', href: '/notes/kpk/', subtitle: 'Peshawar, Mardan, Swat and 5 other KPK BISEs' },
+  { name: 'Balochistan Board', href: '/notes/balochistan/', subtitle: 'BBISE Quetta — Winter & Summer zones' },
+  { name: 'AJK Board', href: '/notes/ajk/', subtitle: 'BISE AJK Mirpur — all 10 AJK districts' },
+];
+
+const subjects = [
+  { name: 'Physics', href: '/notes/physics/' },
+  { name: 'Chemistry', href: '/notes/chemistry/' },
+  { name: 'Biology', href: '/notes/biology/' },
+  { name: 'Mathematics', href: '/notes/mathematics/' },
+  { name: 'Computer Science', href: '/notes/computer-science/' },
+  { name: 'English', href: '/notes/english/' },
+  { name: 'Urdu', href: '/notes/urdu/' },
+  { name: 'Islamic Studies', href: '/notes/islamic-studies/' },
+  { name: 'Pakistan Studies', href: '/notes/pakistan-studies/' },
+  { name: 'Tarjuma-tul-Quran', href: '/notes/tarjuma-tul-quran/' },
+  { name: 'General Science', href: '/notes/general-science/' },
+  { name: 'General Mathematics', href: '/notes/general-mathematics/' },
+];
+
+const features = [
+  {
+    title: 'Chapter-wise structure',
+    desc: 'Every note page is organised by the exact chapter list from the official PECTAA / FBISE / STBB / KPTBB / BTBB / AJKTB textbook — same order, same titles.',
+  },
+  {
+    title: 'Solved exercises',
+    desc: 'Full solutions to every textbook exercise, worked step-by-step with formulas, units, and intermediate calculations shown.',
+  },
+  {
+    title: 'Important definitions',
+    desc: 'Every term that has appeared in past board papers, defined in the same wording markschemes expect — not paraphrased.',
+  },
+  {
+    title: 'MCQs with answers',
+    desc: 'Objective-type questions sorted by chapter, with the correct answer and a one-line explanation for each.',
+  },
+  {
+    title: 'Short & long questions',
+    desc: 'Chapter-specific short-answer and long-answer banks, with model answers structured to fit the board paper markscheme.',
+  },
+  {
+    title: 'Verified sources',
+    desc: 'Every note page cites the official textbook edition and any board notifications used — no invented facts or unverified chapters.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'What are TaleemMarkaz chapter notes?',
+    a: 'TaleemMarkaz chapter notes are free, board-aligned study notes for Pakistani Matric (Class 9–10) and Intermediate (Class 11–12) students. Each page covers one subject for one class on one board, chapter by chapter, with solved exercises, definitions, MCQs, and question banks.',
+  },
+  {
+    q: 'When will the notes pages be available?',
+    a: 'Notes pages are being built progressively — we add new subjects and boards every week. The full set covers all 6 major Pakistani boards (Punjab, Federal, Sindh, KPK, Balochistan, AJK), 4 classes, and 12 core subjects. Bookmark your subject page and check back, or subscribe via the contact page.',
+  },
+  {
+    q: 'Are these notes aligned with the current syllabus?',
+    a: 'Yes. Every note page tracks the current PECTAA / FBISE / STBB / KPTBB / BTBB / AJKTB textbook — including the 2026–27 revised editions. Where Smart Syllabus (ALP) exclusions apply, we mark excluded chapters separately.',
+  },
+  {
+    q: 'Do the notes replace the textbook?',
+    a: 'No. Notes are a study companion — they help you revise faster, understand difficult concepts, and practise board-style questions. The prescribed textbook remains the authoritative source, and you should always study the full chapter from the textbook before relying on notes alone.',
+  },
+  {
+    q: 'Which boards are covered?',
+    a: 'All 6 major Pakistani examination boards: Punjab (9 BISEs), Federal (FBISE), Sindh (STBB + 7 BISEs), KPK (8 BISEs), Balochistan (BBISE Quetta), and AJK (BISE Mirpur). Each board has its own textbook and pairing scheme, so notes are board-specific.',
+  },
+  {
+    q: 'Are the notes free?',
+    a: 'Yes — every page on TaleemMarkaz is completely free. No sign-up, no login, no paywall. We believe every Pakistani student deserves free access to quality board-aligned study material.',
+  },
+];
+
+const relatedLinks = [
+  {
+    title: 'All Textbooks',
+    description: 'Verified PECTAA, NBF, STBB, KPTBB, BTBB, and AJKTB textbook guides with chapter lists.',
+    url: '/textbooks/',
+  },
+  {
+    title: 'All Past Papers',
+    description: 'Board-wise, class-wise, subject-wise past paper archives for 6 boards.',
+    url: '/past-papers/',
+  },
+  {
+    title: 'Pairing Schemes',
+    description: 'Chapter-wise marks distribution and paper-pattern blueprints for 2027 exams.',
+    url: '/pairing-schemes/',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title="Chapter Notes for Class 9–12 — Pakistani Board Students | TaleemMarkaz"
+  description="Free chapter-wise notes for Pakistani Matric and Intermediate students. Solved exercises, important definitions, MCQs, and short/long questions for Punjab, Federal, Sindh, KPK, Balochistan and AJK boards."
+  canonical={pageUrl}
+  schema={faqSchema}
+>
+
+<Breadcrumbs items={breadcrumbs} />
+
+<section class="bg-white border-b border-slate-200 pb-16 pt-8 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <div class="inline-block bg-blue-50 border border-blue-100 text-blue-700 text-sm font-semibold px-3 py-1 rounded-full mb-6">
+      Chapter-wise Notes for Pakistani Boards
+    </div>
+    <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+      Free Chapter Notes for<br class="hidden sm:inline" /> Class 9–12
+    </h1>
+    <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+      Solved exercises, important definitions, MCQs, and short/long question banks — organised by
+      chapter, aligned with the current PECTAA, FBISE, STBB, KPTBB, BTBB, and AJKTB textbooks.
+    </p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="#browse-by-class" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-semibold text-sm">
+        Browse by Class →
+      </a>
+      <a href="#browse-by-subject" class="px-5 py-2.5 border border-slate-300 text-slate-900 hover:bg-slate-50 rounded-lg font-semibold text-sm">
+        Browse by Subject
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+  <!-- Coming Soon notice -->
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+    <p class="text-sm font-bold text-amber-800 mb-1">Notes pages are under active construction</p>
+    <p class="text-sm text-amber-700">
+      We're building notes chapter-by-chapter for every subject and board. New pages go live every week.
+      If the subject you need isn't ready yet, the link will show a "coming soon" page — bookmark it and check back.
+    </p>
+  </div>
+
+  <!-- Browse by Class -->
+  <section id="browse-by-class">
+    <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Browse by Class</h2>
+    <p class="text-slate-600 mb-6">Select your class to see all subjects available for it.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {classes.map((c) => (
+        <a href={c.href} class="block bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-6 transition-colors group">
+          <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-lg mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            {c.number}
+          </div>
+          <p class="font-extrabold text-slate-900 text-lg">{c.title}</p>
+          <p class="text-xs font-semibold text-blue-600 mt-1">{c.level}</p>
+          <p class="text-sm text-slate-500 mt-2">{c.subtitle}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Browse by Board -->
+  <section id="browse-by-board">
+    <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Browse by Board</h2>
+    <p class="text-slate-600 mb-6">Each board uses a different textbook — pick your board to see the right notes.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {boards.map((b) => (
+        <a href={b.href} class="block bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-5 transition-colors">
+          <p class="font-extrabold text-slate-900">{b.name}</p>
+          <p class="text-xs text-slate-500 mt-1">{b.subtitle}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Browse by Subject -->
+  <section id="browse-by-subject">
+    <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Browse by Subject</h2>
+    <p class="text-slate-600 mb-6">Core subjects covered across Matric and Intermediate.</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+      {subjects.map((s) => (
+        <a href={s.href} class="block bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-400 rounded-lg px-4 py-3 text-sm font-semibold text-slate-800 hover:text-blue-700 transition-colors text-center">
+          {s.name}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- What's in each note page -->
+  <section>
+    <h2 class="text-2xl font-extrabold text-slate-900 mb-2">What's inside every note page</h2>
+    <p class="text-slate-600 mb-6">Every page follows the same structure so you always know what to expect.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {features.map((f) => (
+        <div class="bg-white border border-slate-200 rounded-xl p-5">
+          <h3 class="font-extrabold text-slate-900 mb-2">{f.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">{f.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FAQSection
+    title="Frequently Asked Questions"
+    subtitle="Common questions about TaleemMarkaz chapter notes."
+    faqs={faqs}
+  />
+
+  <!-- Related -->
+  <RelatedLinks title="Related Resources" links={relatedLinks} />
+
+  <!-- CTA -->
+  <CTASection
+    title="Looking for past papers or textbooks?"
+    description="Browse board-wise past paper archives, verified textbook guides, and pairing schemes — all free."
+    primaryText="Past Papers"
+    primaryPath="/past-papers/"
+    secondaryText="Textbooks"
+    secondaryPath="/textbooks/"
+  />
+
+</div>
+</Layout>

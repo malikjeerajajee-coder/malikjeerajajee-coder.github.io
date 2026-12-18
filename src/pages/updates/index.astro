@@ -1,0 +1,201 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import {
+  SORTED_UPDATES,
+  CATEGORY_LABELS,
+  CATEGORY_COLORS,
+  groupUpdatesByMonth,
+} from '@/data/updates';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/updates/`;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Updates', url: '/updates/' },
+];
+
+const categories = ['content', 'news', 'correction'] as const;
+const groups = groupUpdatesByMonth(SORTED_UPDATES);
+
+const latestDate = SORTED_UPDATES[0]?.date ?? '2026-12-18';
+
+// ─── Schema: Blog with BlogPosting entries ───────────────
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Blog',
+      '@id': `${pageUrl}#blog`,
+      name: 'TaleemMarkaz Updates & Exam News',
+      description:
+        'Every new past paper, textbook, notes page, and Pakistani board exam notification — sorted by date.',
+      url: pageUrl,
+      dateModified: latestDate,
+      publisher: { '@id': `${siteUrl}/#organization` },
+      inLanguage: 'en-PK',
+      blogPost: SORTED_UPDATES.map((u) => ({
+        '@type': 'BlogPosting',
+        '@id': `${pageUrl}#${u.slug}`,
+        headline: u.title,
+        description: u.description,
+        datePublished: u.date,
+        dateModified: u.date,
+        url: `${pageUrl}#${u.slug}`,
+        author: { '@id': `${siteUrl}/#person-malik` },
+        publisher: { '@id': `${siteUrl}/#organization` },
+        articleSection: CATEGORY_LABELS[u.category],
+        keywords: u.tags?.join(', ') ?? undefined,
+        inLanguage: 'en-PK',
+      })),
+    }
+  ],
+};
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+const formatDay = (iso: string) =>
+  String(new Date(iso).getDate()).padStart(2, '0');
+const formatMonthShort = (iso: string) =>
+  new Date(iso).toLocaleString('en-US', { month: 'short' }).toUpperCase();
+---
+
+<Layout
+  title="Updates & Exam News — New Past Papers, Textbooks & Notes | TaleemMarkaz"
+  description={`Latest content updates and Pakistani board exam news — ${SORTED_UPDATES.length} updates logged. Track every new past paper, textbook, and notes page added to TaleemMarkaz.`}
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="bg-white border-b border-slate-200 pb-12 pt-6 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-block bg-blue-50 border border-blue-100 text-blue-700 text-sm font-semibold px-3 py-1 rounded-full mb-5">
+        {SORTED_UPDATES.length} updates logged
+      </div>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+        Updates & Exam News
+      </h1>
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+        Every new past paper, textbook, and notes page — plus Pakistani board exam notifications. Sorted by date.
+      </p>
+      <p class="text-xs text-slate-500 mt-4">
+        <time datetime={latestDate}>Last updated: {formatDate(latestDate)}</time>
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10">
+
+    <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter updates by category">
+      <button type="button" data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-900 text-white">All</button>
+      {categories.map((c) => (
+        <button type="button" data-filter={c} class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-slate-400">
+          {CATEGORY_LABELS[c]}
+        </button>
+      ))}
+    </div>
+
+    <div id="updates-timeline" class="space-y-12">
+      {groups.map((group) => (
+        <section data-month={group.key}>
+          <div class="flex items-center gap-3 mb-5">
+            <h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">{group.label}</h2>
+            <span class="text-xs text-slate-400">
+              {group.items.length} {group.items.length === 1 ? 'update' : 'updates'}
+            </span>
+            <div class="flex-grow h-px bg-slate-200"></div>
+          </div>
+
+          <div class="space-y-4">
+            {group.items.map((u) => {
+              const colors = CATEGORY_COLORS[u.category];
+              return (
+                <article id={u.slug} data-category={u.category} class="update-item bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition-colors scroll-mt-24">
+                  <div class="flex gap-4">
+                    <div class="flex flex-col items-center shrink-0 w-14">
+                      <time datetime={u.date} class="contents">
+                        <span class="text-2xl font-extrabold text-slate-900 leading-none">{formatDay(u.date)}</span>
+                        <span class="text-[10px] font-bold tracking-wider text-slate-500 mt-1">{formatMonthShort(u.date)}</span>
+                      </time>
+                    </div>
+                    <div class="flex-grow min-w-0">
+                      <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class={`inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${colors.bg} ${colors.text} ${colors.border}`}>
+                          {CATEGORY_LABELS[u.category]}
+                        </span>
+                        <time datetime={u.date} class="text-xs text-slate-400">{formatDate(u.date)}</time>
+                      </div>
+                      <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-1.5">{u.title}</h3>
+                      <p class="text-sm text-slate-600 leading-relaxed">{u.description}</p>
+                      {u.link && (
+                        <a href={u.link} class="inline-block mt-3 text-sm font-semibold text-blue-600 hover:underline">
+                          Read more →
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div id="updates-empty" class="hidden text-center py-16">
+      <p class="text-slate-500 text-sm">No updates match this category yet.</p>
+    </div>
+
+  </div>
+
+  <script>
+    function initUpdateFilter() {
+      const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+      const items = document.querySelectorAll<HTMLElement>('.update-item');
+      const months = document.querySelectorAll<HTMLElement>('#updates-timeline > section');
+      const empty = document.getElementById('updates-empty');
+      const timeline = document.getElementById('updates-timeline');
+      if (!buttons.length || buttons[0].dataset.bound === 'true') return;
+      buttons.forEach((b) => (b.dataset.bound = 'true'));
+
+      const setActive = (active: HTMLButtonElement) => {
+        buttons.forEach((b) => {
+          if (b === active) {
+            b.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:border-slate-400');
+            b.classList.add('bg-slate-900', 'text-white');
+          } else {
+            b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:border-slate-400');
+            b.classList.remove('bg-slate-900', 'text-white');
+          }
+        });
+      };
+
+      const apply = (category: string) => {
+        let totalShown = 0;
+        items.forEach((el) => {
+          const match = category === 'all' || el.dataset.category === category;
+          el.classList.toggle('hidden', !match);
+          if (match) totalShown++;
+        });
+        months.forEach((section) => {
+          const hasVisible = section.querySelector('.update-item:not(.hidden)');
+          section.classList.toggle('hidden', !hasVisible);
+        });
+        if (timeline) timeline.classList.toggle('hidden', totalShown === 0);
+        if (empty) empty.classList.toggle('hidden', totalShown !== 0);
+      };
+
+      buttons.forEach((b) => {
+        b.addEventListener('click', () => {
+          setActive(b);
+          apply(b.dataset.filter || 'all');
+        });
+      });
+    }
+
+    initUpdateFilter();
+    document.addEventListener('astro:page-load', initUpdateFilter);
+  </script>
+</Layout>
