@@ -1,0 +1,50 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Balance</label><input id="cc-bal" type="number" value="100000" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">APR (%)</label><input id="cc-apr" type="number" step="0.01" value="36" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Monthly payment</label><input id="cc-pay" type="number" value="5000" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+  </div>
+  <button id="cc-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Calculate</button>
+  <div class="mt-6 grid gap-3 sm:grid-cols-3">
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">Months to payoff</p><p id="cc-months" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Total interest</p><p id="cc-int" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Total paid</p><p id="cc-total" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+  </div>
+</div>
+<script>
+  function initCC() {
+    const btn = document.getElementById('cc-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    const fmt = (n: number) => n.toLocaleString('en-PK', { maximumFractionDigits: 0 });
+    btn.addEventListener('click', () => {
+      const bal = +((document.getElementById('cc-bal') as HTMLInputElement).value) || 0;
+      const apr = (+((document.getElementById('cc-apr') as HTMLInputElement).value) || 0) / 100 / 12;
+      const pay = +((document.getElementById('cc-pay') as HTMLInputElement).value) || 0;
+      if (bal <= 0 || pay <= 0) return;
+      let b = bal, months = 0, interest = 0, total = 0;
+      while (b > 0.005 && months < 1200) {
+        const i = b * apr;
+        interest += i;
+        let p = pay - i;
+        if (p <= 0) { months = Infinity; break; }
+        if (p > b) p = b;
+        b -= p;
+        total += pay;
+        months++;
+      }
+      if (months === Infinity) {
+        (document.getElementById('cc-months') as HTMLElement).textContent = 'Never';
+      } else {
+        (document.getElementById('cc-months') as HTMLElement).textContent = String(months);
+      }
+      (document.getElementById('cc-int') as HTMLElement).textContent = fmt(interest);
+      (document.getElementById('cc-total') as HTMLElement).textContent = fmt(total);
+    });
+    btn.click();
+  }
+  initCC();
+  document.addEventListener('astro:page-load', initCC);
+</script>

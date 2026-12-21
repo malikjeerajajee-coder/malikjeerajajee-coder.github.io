@@ -1,0 +1,205 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import CTASection from '@/components/CTASection.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import { BOARD_HUBS, REGIONS } from '@/data/past-papers/boards';
+import { VERIFIED_PAST_PAPERS, getPapersForBoard } from '@/data/past-papers/registry';
+
+const siteUrl = 'https://taleemmarkaz.com';
+
+export async function getStaticPaths() {
+  return BOARD_HUBS.map((board) => ({ params: { board: board.slug }, props: { board } }));
+}
+
+const { board } = Astro.props as { board: (typeof BOARD_HUBS)[number] };
+const pageUrl = `${siteUrl}/boards/${board.slug}/`;
+
+const region = REGIONS.find((r) => r.slug === board.region)!;
+const boardsInRegion = region.boards;
+const pathSegments = board.pastPaperPath.split('/').filter(Boolean);
+const totalPapers = pathSegments.length >= 4
+  ? getPapersForBoard(pathSegments[1], pathSegments[2]).length
+  : VERIFIED_PAST_PAPERS.filter((p) => p.region === board.region).length;
+
+const faqs = [
+  {
+    q: `Which board is ${board.shortName}?`,
+    a: `${board.name} — ${board.description}`
+  },
+  {
+    q: `Where can I find ${board.shortName} past papers?`,
+    a: `Open the TaleemMarkaz past papers directory for ${board.shortName}. It lists Class 9, Class 10, 1st Year and 2nd Year subjects, and verified archives open normally.`
+  },
+  {
+    q: `Does ${board.shortName} have textbooks on TaleemMarkaz?`,
+    a: board.textbooksPath
+      ? `Yes. The textbooks library lists verified ${board.shortName} books with chapter lists, editions and study guidance.`
+      : `Textbooks for ${board.shortName} are being added. In the meantime, use the pairing schemes and past paper directories.`
+  },
+  {
+    q: 'Is TaleemMarkaz an official board website?',
+    a: 'No. TaleemMarkaz is an independent platform. Confirm all official dates, fees, syllabi and results on the official board website.'
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: `${board.name} – Study Resources for Classes 9–12`,
+      description: board.description,
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: board.shortName, item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title={`${board.shortName} Past Papers, Textbooks & Pairing Schemes | TaleemMarkaz`}
+  description={`${board.description} Free past papers, textbooks and pairing schemes for Class 9–12.`}
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: board.shortName, url: `/boards/${board.slug}/` }
+  ]} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        Board Resource Hub
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        {board.shortName}
+        <span class="mt-2 block text-blue-700">Past Papers, Textbooks &amp; Pairing Schemes</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">{board.description}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={board.pastPaperPath} class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+          Past Papers
+        </a>
+        {board.textbooksPath && (
+          <a href={board.textbooksPath} class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+            Textbooks
+          </a>
+        )}
+        <a href="/pairing-schemes/" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+          Pairing Schemes
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <section class="mb-10">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Lead Academic Author"
+        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+        initials="MA"
+        theme="blue"
+        publishedDate="20 November 2026"
+        updatedDate="20 December 2026"
+        authorUrl="/authors/"
+      />
+    </section>
+
+    <section class="mb-12 grid gap-4 md:grid-cols-3">
+      <a href={board.pastPaperPath} class="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30">
+        <h2 class="text-lg font-extrabold text-slate-950 group-hover:text-blue-700">{board.shortName} Past Papers</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          {totalPapers > 0
+            ? `${totalPapers} verified subject archives are online, organised by class and subject.`
+            : 'Open the board directory to browse Class 9, Class 10, 1st Year and 2nd Year subjects.'}
+        </p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">Open past papers →</span>
+      </a>
+      <a href={board.textbooksPath || '/textbooks/'} class="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30">
+        <h2 class="text-lg font-extrabold text-slate-950 group-hover:text-blue-700">{board.shortName} Textbooks</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          {board.textbooksPath
+            ? 'Verified textbooks with chapter lists, editions, and study guidance.'
+            : 'Browse the full Pakistan textbooks library while this board is being added.'}
+        </p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">Browse textbooks →</span>
+      </a>
+      <a href="/pairing-schemes/" class="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30">
+        <h2 class="text-lg font-extrabold text-slate-950 group-hover:text-blue-700">Pairing Schemes 2027</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-600">
+          Chapter-wise marks distribution and paper patterns for Class 9–12.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">View pairing schemes →</span>
+      </a>
+    </section>
+
+    {boardsInRegion.length > 1 && (
+      <section class="mb-12">
+        <div class="mb-5 border-b border-slate-200 pb-3">
+          <h2 class="text-2xl font-extrabold text-slate-950">Other {region.name} Boards</h2>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {boardsInRegion.filter((b) => b.slug !== `${board.region}/${board.pastPaperPath.split('/').filter(Boolean).pop()}`).map((b) => (
+            <a href={`/past-papers/${b.slug}/`} class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-700">
+              {b.name}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="mb-12 rounded-2xl border border-blue-200 bg-blue-50/70 p-5 md:p-6">
+      <h2 class="text-lg font-extrabold text-slate-950">Official {board.shortName} Website</h2>
+      <p class="mt-2 text-sm leading-6 text-slate-700">
+        Confirm exam schedules, date sheets, result notifications and syllabus updates on the official board website.
+      </p>
+      <a href={board.officialUrl} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+        Visit official website
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7v7m-1-6L10 14m-7-1v8h8" /></svg>
+      </a>
+    </section>
+
+    <RelatedLinks
+      title="Explore More"
+      links={[
+        { title: 'All Pakistan Boards', description: 'Past paper directories for all boards.', url: '/past-papers/' },
+        { title: 'Date Sheets 2027', description: 'How to find the official exam schedule for your board.', url: '/date-sheets/' },
+        { title: 'Result Gazettes', description: 'Where to check official board results and gazettes.', url: '/result-gazettes/' }
+      ]}
+    />
+  </div>
+
+  <FAQSection faqs={faqs} title={`${board.shortName} – FAQs`} subtitle={`Common questions about ${board.name} resources.`} />
+  <CTASection
+    title={`Prepare for ${board.shortName} Exams`}
+    description="Use past papers with your textbook and the current pairing scheme."
+    primaryText="Explore Past Papers"
+    primaryUrl={board.pastPaperPath}
+    secondaryText="All Textbooks"
+    secondaryUrl="/textbooks/"
+  />
+</Layout>

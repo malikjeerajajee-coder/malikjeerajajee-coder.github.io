@@ -1,0 +1,219 @@
+---
+// GPA Calculator – Pakistani university scales with credit hours.
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="mb-4 flex flex-wrap items-center gap-3">
+    <label class="text-sm font-bold text-slate-700">University / scale</label>
+    <select id="gpa-scale-select" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+      <option value="hec">HEC recommended 4.0</option>
+      <option value="fast">FAST-NUCES</option>
+      <option value="nust">NUST</option>
+      <option value="lums">LUMS</option>
+      <option value="comsats">COMSATS</option>
+      <option value="uet">UET Lahore</option>
+      <option value="pu">University of the Punjab</option>
+      <option value="qau">QAU</option>
+      <option value="ned">NED University</option>
+      <option value="giki">GIKI</option>
+      <option value="iba">IBA Karachi</option>
+      <option value="air">Air University</option>
+      <option value="umt">UMT</option>
+      <option value="ucp">UCP</option>
+      <option value="bahria">Bahria University</option>
+      <option value="uol">University of Lahore</option>
+      <option value="generic">Generic 4.0 (A+ 4.3)</option>
+    </select>
+  </div>
+
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <h2 class="text-lg font-extrabold text-slate-950">Your courses</h2>
+    <button id="gpa-add" type="button" class="rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      + Add course
+    </button>
+  </div>
+
+  <div class="hidden gap-3 px-1 pb-2 text-xs font-bold uppercase tracking-wider text-slate-500 sm:grid sm:grid-cols-[1fr_150px_110px_40px]">
+    <span>Course name (optional)</span>
+    <span>Grade</span>
+    <span>Credit hours</span>
+    <span class="sr-only">Remove</span>
+  </div>
+
+  <div id="gpa-rows" class="space-y-3"></div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="gpa-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Calculate GPA
+    </button>
+    <button id="gpa-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="gpa-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="gpa-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <div class="grid gap-5 sm:grid-cols-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Semester GPA</p>
+          <p id="gpa-value" class="mt-1 text-4xl font-extrabold text-blue-900">0.00</p>
+          <p id="gpa-scale" class="mt-1 text-sm font-semibold text-blue-800"></p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Total credit hours</p>
+          <p id="gpa-credits" class="mt-1 text-4xl font-extrabold text-blue-900">0</p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Quality points</p>
+          <p id="gpa-points" class="mt-1 text-4xl font-extrabold text-blue-900">0</p>
+        </div>
+      </div>
+      <p id="gpa-steps" class="mt-4 text-sm leading-6 text-blue-800"></p>
+    </div>
+  </div>
+
+  <p class="mt-4 text-xs leading-5 text-slate-500">
+    Pick your university to use its grade point table. Many universities use relative grading, so percentage cutoffs can change by cohort. Always confirm with your prospectus.
+  </p>
+</div>
+
+<script>
+  const SCALES: Record<string, [string, number][]> = {
+    hec: [['A', 4.0], ['A−', 3.67], ['B+', 3.33], ['B', 3.0], ['B−', 2.67], ['C+', 2.33], ['C', 2.0], ['C−', 1.67], ['D+', 1.33], ['D', 1.0], ['F', 0.0]],
+    fast: [['A+', 4.0], ['A', 4.0], ['A−', 3.67], ['B+', 3.33], ['B', 3.0], ['B−', 2.67], ['C+', 2.33], ['C', 2.0], ['C−', 1.67], ['D+', 1.33], ['D', 1.0], ['F', 0.0]],
+    nust: [['A', 4.0], ['B+', 3.5], ['B', 3.0], ['C+', 2.5], ['C', 2.0], ['D+', 1.5], ['D', 1.0], ['F', 0.0]],
+    lums: [['A+', 4.0], ['A', 4.0], ['A−', 3.7], ['B+', 3.3], ['B', 3.0], ['B−', 2.7], ['C+', 2.3], ['C', 2.0], ['C−', 1.7], ['D', 1.0], ['F', 0.0]],
+    comsats: [['A', 4.0], ['A−', 3.66], ['B+', 3.33], ['B', 3.0], ['B−', 2.66], ['C+', 2.33], ['C', 2.0], ['C−', 1.66], ['D+', 1.30], ['D', 1.0], ['F', 0.0]],
+    uet: [['A+', 4.0], ['A', 4.0], ['A−', 3.7], ['B+', 3.3], ['B', 3.0], ['B−', 2.7], ['C+', 2.3], ['C', 2.0], ['C−', 1.7], ['D+', 1.3], ['D', 1.0], ['F', 0.0]],
+    pu: [['A', 4.0], ['A−', 3.7], ['B+', 3.3], ['B', 3.0], ['B−', 2.7], ['C+', 2.3], ['C', 2.0], ['C−', 1.7], ['D', 1.0], ['F', 0.0]],
+    qau: [['A', 4.0], ['A−', 3.8], ['B+', 3.5], ['B', 3.0], ['B−', 2.8], ['C+', 2.5], ['C', 2.0], ['D', 1.0], ['F', 0.0]],
+    ned: [['A+', 4.0], ['A', 4.0], ['A−', 3.7], ['B+', 3.4], ['B', 3.0], ['B−', 2.7], ['C+', 2.4], ['C', 2.0], ['C−', 1.7], ['D+', 1.4], ['D', 1.0], ['F', 0.0]],
+    giki: [['A', 4.0], ['A−', 3.67], ['B+', 3.33], ['B', 3.0], ['B−', 2.67], ['C+', 2.33], ['C', 2.0], ['C−', 1.67], ['D+', 1.33], ['D', 1.0], ['F', 0.0]],
+    iba: [['A', 4.0], ['A−', 3.67], ['B+', 3.33], ['B', 3.0], ['B−', 2.67], ['C+', 2.33], ['C', 2.0], ['C−', 1.67], ['F', 0.0]],
+    air: [['A', 4.0], ['A−', 3.67], ['B+', 3.33], ['B', 3.0], ['B−', 2.67], ['C+', 2.33], ['C', 2.0], ['C−', 1.67], ['D', 1.0], ['F', 0.0]],
+    umt: [['A+', 4.0], ['A', 4.0], ['A−', 3.7], ['B+', 3.3], ['B', 3.0], ['B−', 2.7], ['C+', 2.3], ['C', 2.0], ['C−', 1.7], ['D', 1.0], ['F', 0.0]],
+    ucp: [['A', 4.0], ['A−', 3.67], ['B+', 3.33], ['B', 3.0], ['B−', 2.67], ['C+', 2.33], ['C', 2.0], ['C−', 1.67], ['D+', 1.33], ['D', 1.0], ['F', 0.0]],
+    bahria: [['A', 4.0], ['A−', 3.67], ['B+', 3.33], ['B', 3.0], ['B−', 2.67], ['C+', 2.33], ['C', 2.0], ['C−', 1.67], ['D+', 1.33], ['D', 1.0], ['F', 0.0]],
+    uol: [['A', 4.0], ['A−', 3.75], ['B+', 3.5], ['B', 3.0], ['C+', 2.5], ['C', 2.0], ['D+', 1.5], ['D', 1.0], ['F', 0.0]],
+    generic: [['A+', 4.3], ['A', 4.0], ['A−', 3.7], ['B+', 3.3], ['B', 3.0], ['B−', 2.7], ['C+', 2.3], ['C', 2.0], ['C−', 1.7], ['D+', 1.3], ['D', 1.0], ['F', 0.0]]
+  };
+
+  function initGpaCalculator() {
+    const rowsEl = document.getElementById('gpa-rows');
+    const addBtn = document.getElementById('gpa-add');
+    const calcBtn = document.getElementById('gpa-calc');
+    const resetBtn = document.getElementById('gpa-reset');
+    const result = document.getElementById('gpa-result');
+    const errorEl = document.getElementById('gpa-error');
+    const scaleSelect = document.getElementById('gpa-scale-select') as HTMLSelectElement;
+    if (!rowsEl || !addBtn || !calcBtn || !result || !errorEl || !scaleSelect) return;
+    if (calcBtn.dataset.bound === 'true') return;
+    calcBtn.dataset.bound = 'true';
+
+    const pointOf = (letter: string) => {
+      const scale = SCALES[scaleSelect.value] || SCALES.hec;
+      return scale.find(([g]) => g === letter)?.[1] ?? 0;
+    };
+
+    let rowCount = 0;
+    const inputCls = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200';
+
+    const gradeOptions = () => {
+      const scale = SCALES[scaleSelect.value] || SCALES.hec;
+      return scale.map(([g, p]) => `<option value="${g}">${g} (${p.toFixed(2)})</option>`).join('');
+    };
+
+    const addRow = (course = '', grade = '', credits = '3') => {
+      rowCount++;
+      const scale = SCALES[scaleSelect.value] || SCALES.hec;
+      const defaultGrade = grade || scale[0][0];
+      const row = document.createElement('div');
+      row.className = 'gpa-row grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[1fr_150px_110px_40px] sm:items-center sm:border-0 sm:bg-transparent sm:p-0';
+      row.dataset.row = String(rowCount);
+      row.innerHTML = `
+        <input type="text" class="gpa-course ${inputCls}" placeholder="e.g. Physics" aria-label="Course name" value="${course}" />
+        <select class="gpa-grade ${inputCls}" aria-label="Grade">${gradeOptions()}</select>
+        <input type="number" inputmode="decimal" min="0" step="any" class="gpa-credit ${inputCls}" placeholder="Credits" aria-label="Credit hours" value="${credits}" />
+        <button type="button" class="gpa-remove flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-500 hover:border-red-300 hover:text-red-600" aria-label="Remove course" title="Remove course">✕</button>
+      `;
+      const sel = row.querySelector('.gpa-grade') as HTMLSelectElement;
+      sel.value = defaultGrade;
+      row.querySelector('.gpa-remove')?.addEventListener('click', () => {
+        if (rowsEl.querySelectorAll('.gpa-row').length > 1) row.remove();
+      });
+      rowsEl.appendChild(row);
+    };
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+    const fmt = (n: number) => (Math.round(n * 100) / 100).toLocaleString('en-PK', { maximumFractionDigits: 2 });
+
+    const calculate = () => {
+      const rows = Array.from(rowsEl.querySelectorAll<HTMLElement>('.gpa-row'));
+      let totalCredits = 0;
+      let totalPoints = 0;
+      let count = 0;
+
+      for (const row of rows) {
+        const grade = (row.querySelector('.gpa-grade') as HTMLSelectElement).value;
+        const creditRaw = (row.querySelector('.gpa-credit') as HTMLInputElement).value;
+        const credits = Number(creditRaw);
+        if (creditRaw.trim() === '') continue;
+        if (!Number.isFinite(credits) || credits <= 0) {
+          return showError('Each course needs credit hours more than 0. Remove empty rows or enter valid credits.');
+        }
+        const gp = pointOf(grade);
+        totalCredits += credits;
+        totalPoints += gp * credits;
+        count++;
+      }
+
+      if (count === 0) return showError('Add at least one course with a grade and credit hours.');
+      if (totalCredits <= 0) return showError('Total credit hours must be more than 0.');
+
+      errorEl.classList.add('hidden');
+      const gpa = totalPoints / totalCredits;
+      (document.getElementById('gpa-value') as HTMLElement).textContent = gpa.toFixed(2);
+      (document.getElementById('gpa-scale') as HTMLElement).textContent = `out of ${SCALES[scaleSelect.value][0][1].toFixed(2)} (${count} course${count > 1 ? 's' : ''})`;
+      (document.getElementById('gpa-credits') as HTMLElement).textContent = fmt(totalCredits);
+      (document.getElementById('gpa-points') as HTMLElement).textContent = fmt(totalPoints);
+      (document.getElementById('gpa-steps') as HTMLElement).textContent =
+        `GPA = quality points ÷ credit hours = ${fmt(totalPoints)} ÷ ${fmt(totalCredits)} = ${gpa.toFixed(2)}.`;
+      result.classList.remove('hidden');
+    };
+
+    const refreshGrades = () => {
+      const sel = gradeOptions();
+      rowsEl.querySelectorAll<HTMLSelectElement>('.gpa-grade').forEach((s) => {
+        const prev = s.value;
+        s.innerHTML = sel;
+        if (Array.from(s.options).some((o) => o.value === prev)) s.value = prev;
+        else s.selectedIndex = 0;
+      });
+    };
+
+    addBtn.addEventListener('click', () => addRow());
+    calcBtn.addEventListener('click', calculate);
+    scaleSelect.addEventListener('change', refreshGrades);
+    resetBtn?.addEventListener('click', () => {
+      rowsEl.innerHTML = '';
+      rowCount = 0;
+      addRow('', '', '3');
+      addRow('', '', '3');
+      addRow('', '', '3');
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+    });
+
+    addRow('', '', '3');
+    addRow('', '', '3');
+    addRow('', '', '3');
+  }
+
+  initGpaCalculator();
+  document.addEventListener('astro:page-load', initGpaCalculator);
+</script>

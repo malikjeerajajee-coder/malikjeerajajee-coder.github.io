@@ -1,0 +1,48 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <button id="wm-start" type="button" class="rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Start test</button>
+  <button id="wm-stop" type="button" class="ml-2 rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-slate-700 hover:border-blue-400">Stop</button>
+  <p id="wm-status" class="mt-3 text-sm text-slate-600"></p>
+  <video id="wm-video" autoplay playsinline muted class="mt-4 w-full max-w-md rounded-lg border border-slate-200 bg-black"></video>
+  <div class="mt-3"><p class="text-sm font-bold text-slate-700">Audio level</p><progress id="wm-audio" value="0" max="100" class="w-full"></progress></div>
+</div>
+<script>
+  let stream: MediaStream | null = null;
+  let audioCtx: AudioContext | null = null;
+  let raf = 0;
+  function initWM() {
+    const startBtn = document.getElementById('wm-start');
+    if (!startBtn || startBtn.dataset.bound === 'true') return;
+    startBtn.dataset.bound = 'true';
+    startBtn.addEventListener('click', async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        const video = document.getElementById('wm-video') as HTMLVideoElement;
+        video.srcObject = stream;
+        (document.getElementById('wm-status') as HTMLElement).textContent = 'Camera and mic active. Nothing is recorded.';
+        // audio meter
+        audioCtx = new AudioContext();
+        const source = audioCtx.createMediaStreamSource(stream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const prog = document.getElementById('wm-audio') as HTMLProgressElement;
+        const tick = () => { analyser.getByteFrequencyData(data); const avg = data.reduce((a, b) => a + b, 0) / data.length; prog.value = Math.min(100, avg * 2); raf = requestAnimationFrame(tick); };
+        tick();
+      } catch (e) {
+        (document.getElementById('wm-status') as HTMLElement).textContent = 'Error: ' + (e as Error).message;
+      }
+    });
+    (document.getElementById('wm-stop') as HTMLElement).addEventListener('click', () => {
+      if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+      if (audioCtx) { audioCtx.close(); audioCtx = null; }
+      cancelAnimationFrame(raf);
+      (document.getElementById('wm-video') as HTMLVideoElement).srcObject = null;
+      (document.getElementById('wm-status') as HTMLElement).textContent = 'Stopped.';
+    });
+  }
+  initWM();
+  document.addEventListener('astro:page-load', initWM);
+</script>

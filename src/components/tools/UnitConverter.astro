@@ -1,0 +1,226 @@
+---
+// Unit Converter – length, mass, temperature, area, volume, speed and time.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label for="uc-cat" class="mb-1.5 block text-sm font-bold text-slate-700">Unit type</label>
+      <select id="uc-cat"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+        <option value="length">Length</option>
+        <option value="mass">Mass / Weight</option>
+        <option value="temperature">Temperature</option>
+        <option value="area">Area</option>
+        <option value="volume">Volume</option>
+        <option value="speed">Speed</option>
+        <option value="time">Time</option>
+      </select>
+    </div>
+    <div>
+      <label for="uc-value" class="mb-1.5 block text-sm font-bold text-slate-700">Value</label>
+      <input id="uc-value" type="number" inputmode="decimal" step="any" value="1" placeholder="e.g. 5"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div class="flex items-end">
+      <button id="uc-swap" type="button" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+        ⇄ Swap units
+      </button>
+    </div>
+    <div>
+      <label for="uc-from" class="mb-1.5 block text-sm font-bold text-slate-700">From</label>
+      <select id="uc-from"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"></select>
+    </div>
+    <div>
+      <label for="uc-to" class="mb-1.5 block text-sm font-bold text-slate-700">To</label>
+      <select id="uc-to"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"></select>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="uc-convert" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Convert
+    </button>
+    <button id="uc-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="uc-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="uc-result" class="mt-6" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Result</p>
+      <p id="uc-answer" class="mt-1 break-words text-3xl font-extrabold text-blue-950 md:text-4xl">1 m = 1 m</p>
+      <p id="uc-factor" class="mt-3 text-sm leading-6 text-blue-800"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initUnitConverter() {
+    const catEl = document.getElementById('uc-cat') as HTMLSelectElement | null;
+    const valueEl = document.getElementById('uc-value') as HTMLInputElement | null;
+    const fromEl = document.getElementById('uc-from') as HTMLSelectElement | null;
+    const toEl = document.getElementById('uc-to') as HTMLSelectElement | null;
+    const swapBtn = document.getElementById('uc-swap');
+    const convertBtn = document.getElementById('uc-convert');
+    const resetBtn = document.getElementById('uc-reset');
+    const errorEl = document.getElementById('uc-error');
+    if (!catEl || !valueEl || !fromEl || !toEl || !convertBtn || !errorEl) return;
+    if (convertBtn.dataset.bound === 'true') return;
+    convertBtn.dataset.bound = 'true';
+
+    // factor = how many base units in 1 of this unit
+    const tables: Record<string, { name: string; units: [string, number][]; defaultFrom: number; defaultTo: number }> = {
+      length: {
+        name: 'Length',
+        units: [
+          ['Millimetre (mm)', 0.001], ['Centimetre (cm)', 0.01], ['Metre (m)', 1], ['Kilometre (km)', 1000],
+          ['Inch (in)', 0.0254], ['Foot (ft)', 0.3048], ['Yard (yd)', 0.9144], ['Mile (mi)', 1609.344]
+        ],
+        defaultFrom: 2, defaultTo: 5
+      },
+      mass: {
+        name: 'Mass / Weight',
+        units: [
+          ['Milligram (mg)', 0.000001], ['Gram (g)', 0.001], ['Kilogram (kg)', 1], ['Tonne (t)', 1000],
+          ['Pound (lb)', 0.45359237], ['Ounce (oz)', 0.028349523125]
+        ],
+        defaultFrom: 2, defaultTo: 4
+      },
+      temperature: {
+        name: 'Temperature',
+        units: [['Celsius (°C)', 1], ['Fahrenheit (°F)', 1], ['Kelvin (K)', 1]],
+        defaultFrom: 0, defaultTo: 1
+      },
+      area: {
+        name: 'Area',
+        units: [
+          ['Square millimetre (mm²)', 0.000001], ['Square centimetre (cm²)', 0.0001], ['Square metre (m²)', 1],
+          ['Square kilometre (km²)', 1000000], ['Hectare (ha)', 10000], ['Square foot (ft²)', 0.09290304],
+          ['Square yard (yd²)', 0.83612736], ['Acre', 4046.8564224], ['Marla (Punjab)', 25.29285264],
+          ['Kanal', 505.8570528], ['Square mile (mi²)', 2589988.110336]
+        ],
+        defaultFrom: 2, defaultTo: 5
+      },
+      volume: {
+        name: 'Volume',
+        units: [
+          ['Millilitre (mL)', 0.001], ['Litre (L)', 1], ['Cubic metre (m³)', 1000], ['Cubic centimetre (cm³)', 0.001],
+          ['Teaspoon (US)', 0.0049289216], ['Tablespoon (US)', 0.0147867648], ['Fluid ounce (US)', 0.0295735296],
+          ['Cup (US)', 0.2365882365], ['Gallon (US)', 3.785411784], ['Gallon (UK)', 4.54609]
+        ],
+        defaultFrom: 1, defaultTo: 8
+      },
+      speed: {
+        name: 'Speed',
+        units: [
+          ['Metre per second (m/s)', 1], ['Kilometre per hour (km/h)', 0.2777777778], ['Mile per hour (mph)', 0.44704],
+          ['Foot per second (ft/s)', 0.3048], ['Knot (kn)', 0.5144444444]
+        ],
+        defaultFrom: 1, defaultTo: 0
+      },
+      time: {
+        name: 'Time',
+        units: [
+          ['Second (s)', 1], ['Minute (min)', 60], ['Hour (h)', 3600], ['Day', 86400],
+          ['Week', 604800], ['Month (30 days)', 2592000], ['Year (365 days)', 31536000]
+        ],
+        defaultFrom: 2, defaultTo: 1
+      }
+    };
+
+    const fmt = (n: number) => {
+      if (!Number.isFinite(n)) return '–';
+      const abs = Math.abs(n);
+      if (abs !== 0 && (abs < 1e-6 || abs >= 1e12)) return n.toExponential(6);
+      const r = Math.round(n * 1e8) / 1e8;
+      return r.toLocaleString('en-PK', { maximumFractionDigits: 8 });
+    };
+    const shortLabel = (s: string) => {
+      const m = s.match(/\(([^)]+)\)/);
+      return m ? m[1] : s;
+    };
+
+    const toKelvin = (v: number, u: string) => (u === 'Celsius (°C)' ? v + 273.15 : u === 'Fahrenheit (°F)' ? ((v - 32) * 5) / 9 + 273.15 : v);
+    const fromKelvin = (k: number, u: string) => (u === 'Celsius (°C)' ? k - 273.15 : u === 'Fahrenheit (°F)' ? ((k - 273.15) * 9) / 5 + 32 : k);
+
+    const fillUnits = () => {
+      const t = tables[catEl.value];
+      const opts = t.units.map(([label]) => `<option value="${label}">${label}</option>`).join('');
+      fromEl.innerHTML = opts;
+      toEl.innerHTML = opts;
+      fromEl.selectedIndex = t.defaultFrom;
+      toEl.selectedIndex = t.defaultTo;
+    };
+
+    const convert = () => {
+      const t = tables[catEl.value];
+      const raw = valueEl.value.trim();
+      errorEl.classList.add('hidden');
+      const val = Number(raw);
+      if (raw === '' || !Number.isFinite(val)) {
+        errorEl.textContent = 'Enter a number to convert.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      const from = fromEl.value;
+      const to = toEl.value;
+      let out: number;
+      let factorText = '';
+
+      if (catEl.value === 'temperature') {
+        const k = toKelvin(val, from);
+        if (k < 0) {
+          errorEl.textContent = 'That temperature is below absolute zero (0 K). Enter a higher value.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        out = fromKelvin(k, to);
+        factorText = from === to
+          ? 'Same unit, so the value does not change.'
+          : `Formula used: ${from} → Kelvin → ${to}.`;
+      } else {
+        const fFrom = t.units.find(([l]) => l === from)?.[1] ?? 1;
+        const fTo = t.units.find(([l]) => l === to)?.[1] ?? 1;
+        out = (val * fFrom) / fTo;
+        const one = fFrom / fTo;
+        factorText = from === to
+          ? 'Same unit, so the value does not change.'
+          : `Conversion factor: 1 ${shortLabel(from)} = ${fmt(one)} ${shortLabel(to)}.`;
+      }
+
+      (document.getElementById('uc-answer') as HTMLElement).textContent =
+        `${fmt(val)} ${shortLabel(from)} = ${fmt(out)} ${shortLabel(to)}`;
+      (document.getElementById('uc-factor') as HTMLElement).textContent = factorText;
+    };
+
+    catEl.addEventListener('change', () => { fillUnits(); convert(); });
+    convertBtn.addEventListener('click', convert);
+    valueEl.addEventListener('input', convert);
+    fromEl.addEventListener('change', convert);
+    toEl.addEventListener('change', convert);
+    valueEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') convert(); });
+    swapBtn?.addEventListener('click', () => {
+      const a = fromEl.selectedIndex;
+      fromEl.selectedIndex = toEl.selectedIndex;
+      toEl.selectedIndex = a;
+      convert();
+    });
+    resetBtn?.addEventListener('click', () => {
+      valueEl.value = '1';
+      fillUnits();
+      errorEl.classList.add('hidden');
+      convert();
+    });
+
+    fillUnits();
+    convert();
+  }
+
+  initUnitConverter();
+  document.addEventListener('astro:page-load', initUnitConverter);
+</script>

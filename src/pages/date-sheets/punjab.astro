@@ -1,0 +1,259 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/date-sheets/punjab/`;
+
+const confirmed = [
+  { item: 'SSC Part-II (Class 10) annual exams start', value: 'Tuesday, 16 March 2027', status: 'Confirmed (PBCC)' },
+  { item: 'Class 10 result announcement', value: 'Monday, 20 July 2027', status: 'Confirmed (PBCC)' },
+  { item: 'Admission forms – single fee', value: 'Until Friday, 11 December 2026', status: 'Confirmed' },
+  { item: 'Admission forms – double fee', value: 'Saturday, 12 – Monday, 28 December 2026', status: 'Confirmed' },
+  { item: 'Admission forms – triple fee', value: 'Tuesday, 29 December 2026 – Monday, 11 January 2027', status: 'Confirmed' },
+];
+
+const pending = [
+  { item: 'SSC Part-I (Class 9) exam start date', status: 'Not announced' },
+  { item: 'Subject-wise (paper-by-paper) date sheet', status: 'Not released yet' },
+  { item: 'Intermediate (Class 11 & 12) exam dates', status: 'Not announced' },
+  { item: 'Roll number slips', status: 'Awaiting official information' },
+];
+
+const boards = [
+  'BISE Lahore', 'BISE Gujranwala', 'BISE Rawalpindi', 'BISE Faisalabad',
+  'BISE Multan', 'BISE Sargodha', 'BISE Bahawalpur', 'BISE Dera Ghazi Khan', 'BISE Sahiwal',
+];
+
+const officialSources = [
+  { name: 'Punjab Boards Committee of Chairpersons (PBCC)', url: 'https://hed.punjab.gov.pk/boards', note: 'Official notification dated 10 November 2026' },
+  { name: 'BISE Lahore', url: 'https://biselahore.com/', note: 'Admission schedule PDF published' },
+  { name: 'BISE Gujranwala', url: 'https://bisegrw.edu.pk/', note: 'Official board portal' },
+  { name: 'BISE Rawalpindi', url: 'https://biserwp.edu.pk/', note: 'Official board portal' },
+  { name: 'BISE Faisalabad', url: 'https://bisefsd.edu.pk/', note: 'Official board portal' },
+  { name: 'BISE Multan', url: 'https://bisemultan.edu.pk/', note: 'Official board portal' },
+  { name: 'BISE Sargodha', url: 'https://bisesargodha.edu.pk/', note: 'Official board portal' },
+  { name: 'BISE Bahawalpur', url: 'https://bisebwp.edu.pk/', note: 'Official board portal' },
+  { name: 'BISE Dera Ghazi Khan', url: 'https://bisedgk.edu.pk/', note: 'Official board portal' },
+  { name: 'BISE Sahiwal', url: 'https://biseshw.edu.pk/', note: 'Official board portal' },
+];
+
+const faqs = [
+  {
+    q: 'When do Punjab Board Class 10 exams start in 2027?',
+    a: 'The Punjab Boards Committee of Chairpersons (PBCC) notification dated 10 November 2026 fixes Tuesday, 16 March 2027 as the start date for SSC Part-II (Class 10) annual exams across all nine Punjab boards. The result is scheduled for 20 July 2027.'
+  },
+  {
+    q: 'Is the Class 9 (SSC Part-I) 2027 exam date announced?',
+    a: 'No. The PBCC notification only fixes the Class 10 start date. The Class 9 exam date is not announced yet and is expected to be released separately by the boards.'
+  },
+  {
+    q: 'Is the subject-wise (paper-by-paper) date sheet released?',
+    a: 'No. No subject-wise date sheet has been published yet. Boards usually release it a few weeks before the first paper. Any full date sheet circulating on social media before the boards publish it is unofficial.'
+  },
+  {
+    q: 'What are the admission form deadlines for 2027?',
+    a: 'Single fee until 11 December 2026, double fee from 12 to 28 December 2026, and triple fee from 29 December 2026 to 11 January 2027. Some boards add a daily fine after the triple-fee date.'
+  },
+  {
+    q: 'Does the same schedule apply to all nine Punjab boards?',
+    a: 'Yes. The PBCC schedule applies to all nine Punjab BISE boards: Lahore, Gujranwala, Rawalpindi, Faisalabad, Multan, Sargodha, Bahawalpur, Dera Ghazi Khan and Sahiwal.'
+  },
+  {
+    q: 'Where can I download the official date sheet PDF?',
+    a: 'From your own board website. TaleemMarkaz does not issue date sheets. Check your board portal (links below) and your roll number slip for the final paper dates.'
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Punjab Board Date Sheet 2027 – Class 10 Exams from 16 March',
+      description: 'Officially announced Punjab Board 2027 date sheet details: Class 10 exams start 16 March 2027, result 20 July 2027, admission form deadlines, and links to all nine BISE portals.',
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Date Sheets', item: `${siteUrl}/date-sheets/` },
+        { '@type': 'ListItem', position: 3, name: 'Punjab Board', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Punjab Board Date Sheet 2027 – Class 10 Exams from 16 March | TaleemMarkaz"
+  description="Punjab Board 2027 date sheet: Class 10 annual exams start 16 March 2027, result 20 July 2027. Admission form deadlines, pending announcements and official board portal links."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Date Sheets', url: '/date-sheets/' },
+    { name: 'Punjab Board', url: '/date-sheets/punjab/' }
+  ]} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        Official Schedule · 2027 Session
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        Punjab Board Date Sheet 2027
+        <span class="mt-2 block text-blue-700">Matric &amp; Intermediate Exam Schedules</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+        Only the Class 10 (SSC Part-II) start date and the admission form deadlines are confirmed so far. Class 9 and Intermediate schedules are still awaited. Always confirm on your board portal.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <section class="mb-10">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Lead Academic Author"
+        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+        initials="MA"
+        theme="blue"
+        publishedDate="21 December 2026"
+        updatedDate="21 December 2026"
+        authorUrl="/authors/"
+      />
+    </section>
+
+    <section class="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+      <p class="text-sm font-bold text-amber-900">Independent platform notice</p>
+      <p class="mt-1 text-sm leading-6 text-amber-800">
+        TaleemMarkaz does not issue date sheets. Exam dates can change. Always confirm the final schedule on your board's official website or official notification.
+      </p>
+    </section>
+
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">Confirmed Schedule (PBCC Notification, 10 Nov 2026)</h2>
+        <p class="mt-2 text-sm text-slate-600">Applies to all nine Punjab BISE boards.</p>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
+              <tr>
+                <th scope="col" class="px-5 py-3">Item</th>
+                <th scope="col" class="px-5 py-3">Date</th>
+                <th scope="col" class="px-5 py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              {confirmed.map((r) => (
+                <tr class="hover:bg-slate-50/80">
+                  <td class="px-5 py-3 font-semibold text-slate-900">{r.item}</td>
+                  <td class="px-5 py-3">{r.value}</td>
+                  <td class="px-5 py-3">
+                    <span class="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">{r.status}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">Still Pending / Not Announced</h2>
+        <p class="mt-2 text-sm text-slate-600">Do not trust unofficial dates shared for these.</p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {pending.map((r) => (
+          <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+            <span class="text-sm font-semibold text-slate-700">{r.item}</span>
+            <span class="inline-block rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700">{r.status}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">All Nine Punjab Boards</h2>
+        <p class="mt-2 text-sm text-slate-600">The same PBCC schedule applies to all nine boards.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {boards.map((b) => (
+          <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700">{b}</span>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">Official Source Links</h2>
+        <p class="mt-2 text-sm text-slate-600">Confirm the final schedule on your board portal.</p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {officialSources.map((s) => (
+          <a
+            href={s.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800"
+          >
+            <span>
+              {s.name}
+              <span class="block text-xs font-normal text-slate-500">{s.note}</span>
+            </span>
+            <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7v7m-1-6L10 14m-7-1v8h8" />
+            </svg>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <RelatedLinks
+      title="Prepare Alongside Your Date Sheet"
+      links={[
+        { title: 'Past Papers', description: 'Practise with previous board papers before each exam day.', url: '/past-papers/' },
+        { title: 'Pairing Schemes 2027', description: 'See chapter-wise marks distribution for your subjects.', url: '/pairing-schemes/' },
+        { title: 'Textbooks', description: 'Open your prescribed textbook chapter list and study guide.', url: '/textbooks/' },
+        { title: 'Guess Papers', description: 'Understand how to use supplementary revision material safely.', url: '/guess-papers/' },
+        { title: 'Result Gazettes', description: 'Learn where to check official results after the exams.', url: '/result-gazettes/' },
+        { title: 'All Boards', description: 'Browse study resources for every Pakistani board.', url: '/boards/punjab-board/' }
+      ]}
+    />
+  </div>
+
+  <FAQSection faqs={faqs} title="Punjab Board Date Sheet 2027 – FAQs" subtitle="Common questions about the Punjab 2027 exam schedule." />
+  <CTASection
+    title="Start Practising Today"
+    description="Pair your schedule with past papers, textbooks and pairing schemes."
+    primaryText="Past Papers"
+    primaryUrl="/past-papers/"
+    secondaryText="Pairing Schemes"
+    secondaryUrl="/pairing-schemes/"
+  />
+</Layout>

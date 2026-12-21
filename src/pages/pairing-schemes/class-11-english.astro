@@ -1,0 +1,367 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-11-english/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11.pdf';
+
+const faqs = [
+  { q: 'How many marks is the Class 11 English paper in 2027?', a: 'The paper carries 100 marks: 20 marks objective (30 minutes) and 80 marks subjective (2 hours 30 minutes).' },
+  { q: 'Which English units are deleted for Class 11 in 2027?', a: 'Four units are excluded: Unit 4 (Team Moon), Unit 7 (What You Do is What You Are), Unit 9 (Freedom - poem) and Unit 12 (The Impact of AI on Society, Human Relationships, and Ethics). These units must not appear in the paper.' },
+  { q: 'How many MCQs are included in the objective part?', a: 'The objective part has 20 MCQs: 8 synonyms + 3 MCQs from Units 1, 2, 5, 8, 10; 3 synonyms + 2 MCQs from Units 3, 6, 11, 13; 2 synonyms from Unit 14; and 5 verb-form MCQs.' },
+  { q: 'How many short questions are in Q.2, Q.3 and Q.4?', a: 'Q.2: attempt any 7 out of 10 (Units 1, 2, 5, 8, 10). Q.3: attempt any 5 out of 8 (Units 3, 6, 11, 13). Q.4: attempt any 3 out of 5 (Unit 14). Each short question carries 2 marks.' },
+  { q: 'What is included in Q.5, Q.6 and Q.7?', a: 'Q.5 is a letter or application (10 marks). Q.6 is a story (10 marks). Q.7 has three parts: stanza explanation (5), punctuation (5) and pair of words (5 marks).' },
+  { q: 'What is Q.8?', a: 'Q.8 is translation of an English paragraph into Urdu (15 marks). Foreign and English medium candidates may write an essay on a given topic instead.' },
+  { q: 'Does the model paper guarantee the exam questions?', a: 'No. The model paper shows the structure and question types. It does not guarantee the exact questions in the annual examination.' },
+  { q: 'Where can I download the official English pairing scheme PDF?', a: 'The official pairing scheme and model paper are in PECTAA Notification No. 1239 (6 November 2026). Use the PDF viewer on this page.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 11 Mathematics', slug: 'class-11-mathematics', description: 'Mathematics paper pattern and pairing scheme.' },
+  { name: 'Class 11 Physics', slug: 'class-11-physics', description: 'Physics question distribution and preparation.' },
+  { name: 'Class 11 Chemistry', slug: 'class-11-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 11 Biology', slug: 'class-11-biology', description: 'Biology paper pattern and smart syllabus.' },
+  { name: 'Class 11 Computer Science', slug: 'class-11-computer-science', description: 'Computer Science paper pattern.' },
+  { name: 'Class 11 Urdu', slug: 'class-11-urdu', description: 'Urdu paper pattern and question distribution.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 11 English Pairing Scheme 2027 Punjab Board',
+      description: 'Download Class 11 English Pairing Scheme 2027 Punjab Board. Check the official 100-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: { '@type': 'Organization', name: 'TaleemMarkaz Academic Team', url: 'https://taleemmarkaz.com/' },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: 'Class 11 English Pairing Scheme 2027' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' },
+        { '@type': 'ListItem', position: 3, name: 'Class 11 English', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Class 11 English Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Download Class 11 English Pairing Scheme 2027 Punjab Board. Check the official 100-mark paper pattern, MCQs, short questions, deleted units, model paper and PECTAA PDF."
+  canonical={pageUrl}
+  schema={schema}
+>
+
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 11 English</li>
+    </ol>
+  </nav>
+
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 11 English Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-7">
+        Students preparing for the 11th Class English examination 2027 can use this page to understand the latest Punjab Board paper pattern, question distribution, smart syllabus exclusions and model paper, based on the official PECTAA notification.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">
+          View Official PDF
+        </a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">
+          Explore Pairing Scheme
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Total Marks</div>
+          <div class="text-2xl font-extrabold text-slate-900">100</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Objective</div>
+          <div class="text-2xl font-extrabold text-slate-900">20</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Subjective</div>
+          <div class="text-2xl font-extrabold text-slate-900">80</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Duration</div>
+          <div class="text-2xl font-extrabold text-slate-900">3 hrs</div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox
+          name="TaleemMarkaz Academic Team"
+          role="Academic Research & Review"
+          qualifications="Checked against the official PECTAA notification"
+          initials="TM"
+          theme="blue"
+          publishedDate="November 2026"
+          updatedDate="November 2026"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!mt-0 !border-0 !p-0 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf">Official PDF (Model Paper)</a>
+        <a href="#quick-information">Quick information</a>
+        <a href="#deleted-units">Deleted units (Smart Syllabus)</a>
+        <a href="#paper-pattern">Complete paper pattern</a>
+        <a href="#pairing-scheme">Question-wise pairing scheme</a>
+        <a href="#smart-syllabus">Smart syllabus 2027</a>
+        <a href="#urdu-guidance">Urdu Guidance (اردو ہدایات)</a>
+        <a href="#related-schemes">Other pairing schemes</a>
+      </div>
+    </section>
+
+    <section id="official-pdf" class="mb-12">
+      <h2>Official Class 11 English Pairing Scheme PDF 2027</h2>
+      <p>
+        The official model paper and pairing scheme are included in the PECTAA Grade 11 notification. Preview the complete document below — the English pairing scheme, smart syllabus and model paper are located in the English section of this document.
+      </p>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1239</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">6 November 2026</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div>
+          </div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      <PDFViewer
+        pdfUrl={pdfUrl}
+        title="PECTAA Grade 11 Notification 2026–27 – English"
+        downloadName="pectaa-class-11-english-2027.pdf"
+      />
+    </section>
+
+    <section id="quick-information">
+      <h2>Class 11 English Paper Pattern 2027 – Quick Information</h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <tbody>
+            <tr><th>Information</th><th>Details</th></tr>
+            <tr><td>Class</td><td>11th Class / Intermediate Part-I</td></tr>
+            <tr><td>Subject</td><td>English Compulsory</td></tr>
+            <tr><td>Board coverage</td><td>Punjab Boards</td></tr>
+            <tr><td>Academic session</td><td>2026–27</td></tr>
+            <tr><td>Annual examination</td><td>2027</td></tr>
+            <tr><td>Official authority</td><td>PECTAA</td></tr>
+            <tr><td>Notification number</td><td>PECTAA/C&C Unit/2026/1239</td></tr>
+            <tr><td>Notification date</td><td>6 November 2026</td></tr>
+            <tr><td>Total theory marks</td><td><strong>100</strong></td></tr>
+            <tr><td>Objective marks</td><td>20</td></tr>
+            <tr><td>Subjective marks</td><td>80</td></tr>
+            <tr><td>Objective duration</td><td>30 minutes</td></tr>
+            <tr><td>Subjective duration</td><td>2 hours 30 minutes</td></tr>
+            <tr><td>Total duration</td><td>3 hours</td></tr>
+            <tr><td>Deleted units</td><td>Units 4, 7, 9, 12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-5 mt-5">
+        <h3 class="!mt-0 text-amber-950">Important instruction from PECTAA</h3>
+        <p class="text-sm text-amber-900 mb-0">Four units are completely excluded from the Class 11 English examination under the notified ALP. No objective, subjective or other question from these units may appear in the paper. Teachers must not teach these units.</p>
+      </div>
+    </section>
+
+    <section id="deleted-units">
+      <h2>Class 11 English Deleted Units – Smart Syllabus 2027</h2>
+      <p>PECTAA has excluded four complete units from the Class 11 compulsory English textbook for the 2026–27 academic session. Students should not prepare these deleted units for the 2027 annual examination.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>No.</th><th>Deleted Unit</th><th>Pages</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Unit 4 – Team Moon</td><td>42 to 55</td><td class="text-red-600 font-bold">DELETED</td></tr>
+            <tr><td>2</td><td>Unit 7 – What You Do is What You Are</td><td>82 to 94</td><td class="text-red-600 font-bold">DELETED</td></tr>
+            <tr><td>3</td><td>Unit 9 – Freedom (Poem)</td><td>105 to 113</td><td class="text-red-600 font-bold">DELETED</td></tr>
+            <tr><td>4</td><td>Unit 12 – The Impact of AI on Society, Human Relationships, and Ethics</td><td>131 to 138</td><td class="text-red-600 font-bold">DELETED</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-5 mt-5">
+        <h3 class="!mt-0 text-emerald-950">Units included in the examination</h3>
+        <p class="text-sm text-emerald-900 mb-0">Units 1, 2, 3, 5, 6, 8, 10, 11, 13 and 14 remain in the prescribed examination coverage, subject to the specific exclusions and instructions in the official ALP document.</p>
+      </div>
+    </section>
+
+    <section id="paper-pattern">
+      <h2>Class 11 English Paper Pattern 2027 – Punjab Board</h2>
+      <p>The English compulsory paper for Class 11 carries 100 marks. It consists of two major sections: objective and subjective.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>Paper section</th><th>Marks</th><th>Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Objective (MCQs)</td><td>20</td><td>30 minutes</td></tr>
+            <tr><td>Subjective (Written)</td><td>80</td><td>2 hours 30 minutes</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>100</td><td>3 hours</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pairing-scheme">
+      <h2>Class 11 English Pairing Scheme 2027 – Question-Wise Details</h2>
+
+      <h3>Q.1 – Multiple Choice Questions (20 Marks)</h3>
+      <p>The objective section consists of 20 MCQs, carrying one mark each. The official distribution is:</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Content taken from</th><th>Items</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>Units 1, 2, 5, 8, 10</td><td>5 synonyms + 3 MCQs</td><td>8</td></tr>
+            <tr><td>Units 3, 6, 11, 13</td><td>3 synonyms + 2 MCQs</td><td>5</td></tr>
+            <tr><td>Unit 14</td><td>2 synonyms</td><td>2</td></tr>
+            <tr><td>Units 1, 2, 3, 5, 6, 8, 10, 11, 13, 14</td><td>5 MCQs (correct form of verb)</td><td>5</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td>20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.2 – Short Questions (14 Marks)</h3>
+      <p>Attempt any 7 out of 10 short questions from Units 1, 2, 5, 8 and 10. Each carries 2 marks.</p>
+
+      <h3>Q.3 – Short Questions (10 Marks)</h3>
+      <p>Attempt any 5 out of 8 short questions from Units 3, 6, 11 and 13. Each carries 2 marks.</p>
+
+      <h3>Q.4 – Short Questions (6 Marks)</h3>
+      <p>Attempt any 3 out of 5 short questions from Unit 14. Each carries 2 marks.</p>
+
+      <h3>Q.5 – Letter or Application (10 Marks)</h3>
+      <p>Write a letter or an application from English Grammar and Composition 11-12 by PECTAA. There is a choice between letter and application.</p>
+
+      <h3>Q.6 – Story (10 Marks)</h3>
+      <p>Write a story from the given two topics.</p>
+
+      <h3>Q.7 – Stanza Explanation, Punctuation and Pair of Words (15 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Part</th><th>Content</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>(a)</td><td>Explanation of stanza from Units 3, 6, 11, 13</td><td>5</td></tr>
+            <tr><td>(b)</td><td>Punctuation from Units 1, 2, 5, 8, 10</td><td>5</td></tr>
+            <tr><td>(c)</td><td>Pair of words (use 5 out of 8) from English Grammar and Composition 11-12</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q.8 – Translation / Essay (15 Marks)</h3>
+      <p>Translate an English paragraph into Urdu (Units 1, 2, 5, 8, 10). Foreign and English medium candidates may write an essay on a given topic instead.</p>
+    </section>
+
+    <section id="smart-syllabus">
+      <h2>Smart Syllabus 2027</h2>
+      <p>PECTAA has issued a reduced syllabus for English–11 for the 2027 annual examination. Four complete units are excluded. The other units are fully included. Students should prepare all retained textbook content, grammar and writing skills.</p>
+      <div class="rounded-xl bg-red-50 border border-red-200 p-5 mb-6">
+        <h3 class="!mt-0 text-red-950">Most important syllabus change: Units 4, 7, 9, 12</h3>
+        <p class="text-sm text-red-900 mb-0">These four complete units are excluded from the 2027 English examination. No question from them may appear in the paper.</p>
+      </div>
+    </section>
+
+    <TuitionAd subject="English" classLevel="Class 11" />
+
+    <section id="urdu-guidance" class="mt-14">
+      <h2>Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span></h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">کلاس 11 انگریزی پیئرنگ سکیم 2027 – تیاری کی ہدایات</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• اس پیپر میں کل 100 نمبر ہیں جن میں 20 نمبر معروضی (MCQs) اور 80 نمبر سوالیہ (Subjective) ہیں۔</li>
+          <li>• معروضی حصے کو حل کرنے کے لیے 30 منٹ اور سوالیہ حصے کے لیے 2 گھنٹے 30 منٹ دیے جائیں گے۔</li>
+          <li>• چار یونٹس (4، 7، 9 اور 12) سمارٹ سلیبس کے تحت حذف کر دیے گئے ہیں۔ ان کی تیاری نہ کریں۔</li>
+          <li>• شامل یونٹس (1، 2، 3، 5، 6، 8، 10، 11، 13 اور 14) کی تیاری کریں۔</li>
+          <li>• معروضی سوالات میں مترادف، MCQs اور فعل کی درست شکلیں شامل ہیں۔</li>
+          <li>• مختصر سوالات، خط/درخواست، کہانی، نظم کی تشریح، رموزِ اوقاف، الفاظ کے جوڑے، ترجمہ اور مضمون کی مشق کریں۔</li>
+          <li>• سرکاری ماڈل پیپر امتحانی حالات میں حل کریں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-schemes">
+      <RelatedLinks
+        title="Other Class 11 Pairing Schemes"
+        links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))}
+      />
+    </div>
+
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 11 notification, No. PECTAA/C&C Unit/2026/1239, dated 6 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions. The official model paper is included in the PDF above.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 11 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 11 English Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board English paper."
+  />
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

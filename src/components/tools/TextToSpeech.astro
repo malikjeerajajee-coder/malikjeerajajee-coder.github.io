@@ -1,0 +1,44 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <textarea id="tts-text" rows="6" placeholder="Type or paste text to read aloud…" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"></textarea>
+  <div class="mt-3 grid gap-4 sm:grid-cols-3">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Voice</label><select id="tts-voice" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"></select></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Rate</label><input id="tts-rate" type="range" min="0.5" max="2" step="0.1" value="1" class="w-full" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Pitch</label><input id="tts-pitch" type="range" min="0.5" max="2" step="0.1" value="1" class="w-full" /></div>
+  </div>
+  <div class="mt-4 flex gap-2">
+    <button id="tts-play" type="button" class="rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Play</button>
+    <button id="tts-stop" type="button" class="rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-slate-700 hover:border-blue-400">Stop</button>
+  </div>
+  <p id="tts-status" class="mt-3 text-sm text-slate-600"></p>
+</div>
+<script>
+  function initTTS() {
+    const playBtn = document.getElementById('tts-play');
+    if (!playBtn || playBtn.dataset.bound === 'true') return;
+    playBtn.dataset.bound = 'true';
+    const synth = window.speechSynthesis;
+    const voiceSel = document.getElementById('tts-voice') as HTMLSelectElement;
+    function loadVoices() { voiceSel.innerHTML = ''; synth.getVoices().forEach((v, i) => { const o = new Option(v.name, String(i)); voiceSel.add(o); }); }
+    loadVoices();
+    if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
+    playBtn.addEventListener('click', () => {
+      const text = (document.getElementById('tts-text') as HTMLTextAreaElement).value.trim();
+      if (!text) return;
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = synth.getVoices();
+      const idx = +voiceSel.value;
+      if (voices[idx]) u.voice = voices[idx];
+      u.rate = +((document.getElementById('tts-rate') as HTMLInputElement).value);
+      u.pitch = +((document.getElementById('tts-pitch') as HTMLInputElement).value);
+      u.onend = () => { (document.getElementById('tts-status') as HTMLElement).textContent = 'Finished.'; };
+      synth.speak(u);
+      (document.getElementById('tts-status') as HTMLElement).textContent = 'Speaking...';
+    });
+    (document.getElementById('tts-stop') as HTMLElement).addEventListener('click', () => { synth.cancel(); (document.getElementById('tts-status') as HTMLElement).textContent = 'Stopped.'; });
+  }
+  initTTS();
+  document.addEventListener('astro:page-load', initTTS);
+</script>

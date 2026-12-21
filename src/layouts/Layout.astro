@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/scheme.css';
 import 'katex/dist/katex.min.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -16,8 +17,10 @@ const {
   description = "Pakistan's premier free education portal. Download verified board exam notes, 10-year past papers, 2027 pairing schemes, and date sheets for Matric and Intermediate.",
   canonical = defaultCanonical,
   ogImage = `${siteUrl}/og-default.jpg`,
+  ogImageAlt = 'TaleemMarkaz – free notes, past papers and textbooks for Pakistani board students',
   noindex = false,
-  schema = null
+  schema = null,
+  type = 'website'
 } = Astro.props;
 
 const robotsContent = noindex
@@ -46,33 +49,40 @@ const globalSchema = {
 };
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-PK">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
   <title>{title}</title>
   <meta name="description" content={description}>
   <meta name="robots" content={robotsContent}>
   <link rel="canonical" href={canonical}>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/favicon.svg">
 
   <!-- RSS Feed Auto-Discovery -->
   <link rel="alternate" type="application/rss+xml" title="TaleemMarkaz Updates" href="/updates/rss.xml" />
 
   <!-- Open Graph / WhatsApp / Social Previews -->
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={type}>
   <meta property="og:locale" content="en_PK">
   <meta property="og:site_name" content="TaleemMarkaz">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
+  <meta property="og:image:alt" content={ogImageAlt}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={ogImage}>
+  <meta name="twitter:image:alt" content={ogImageAlt}>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,11 +95,15 @@ const globalSchema = {
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
 
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-blue-700 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white">
+    Skip to main content
+  </a>
+
   <Header />
 
   <div class="flex flex-grow max-w-[1600px] mx-auto w-full">
     <Sidebar />
-    <main class="flex-grow min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow min-w-0 focus:outline-none">
       <slot />
     </main>
   </div>
@@ -135,5 +149,6 @@ const globalSchema = {
     initSidebar();
     document.addEventListener('astro:page-load', initSidebar);
   </script>
+
 </body>
 </html>

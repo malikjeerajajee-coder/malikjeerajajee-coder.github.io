@@ -1,0 +1,151 @@
+---
+// Age Calculator – exact age in years, months and days.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="age-dob" class="mb-1.5 block text-sm font-bold text-slate-700">Date of birth</label>
+      <input id="age-dob" type="date"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="age-asof" class="mb-1.5 block text-sm font-bold text-slate-700">Age as on (leave empty for today)</label>
+      <input id="age-asof" type="date"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="age-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Calculate age
+    </button>
+    <button id="age-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="age-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="age-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Exact age</p>
+      <p id="age-main" class="mt-1 text-3xl font-extrabold leading-tight text-blue-950 md:text-4xl"></p>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Total days</p>
+          <p id="age-days" class="mt-1 text-xl font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Weeks + days</p>
+          <p id="age-weeks" class="mt-1 text-xl font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Total hours</p>
+          <p id="age-hours" class="mt-1 text-xl font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Born on</p>
+          <p id="age-weekday" class="mt-1 text-xl font-extrabold text-blue-900">–</p>
+        </div>
+      </div>
+      <p id="age-birthday" class="mt-4 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm font-semibold leading-6 text-blue-900"></p>
+    </div>
+  </div>
+
+  <p class="mt-4 text-xs leading-5 text-slate-500">Your date of birth stays in your browser. It is not sent or saved anywhere.</p>
+</div>
+
+<script>
+  function initAgeCalculator() {
+    const dobEl = document.getElementById('age-dob') as HTMLInputElement | null;
+    const asofEl = document.getElementById('age-asof') as HTMLInputElement | null;
+    const calcBtn = document.getElementById('age-calc');
+    const resetBtn = document.getElementById('age-reset');
+    const result = document.getElementById('age-result');
+    const errorEl = document.getElementById('age-error');
+    if (!dobEl || !asofEl || !calcBtn || !result || !errorEl) return;
+    if (calcBtn.dataset.bound === 'true') return;
+    calcBtn.dataset.bound = 'true';
+
+    const DAY = 86400000;
+    const parse = (v: string) => {
+      const [y, m, d] = v.split('-').map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d);
+    };
+    const fmt = (n: number) => Math.round(n).toLocaleString('en-PK');
+    const fmtDate = (d: Date) =>
+      d.toLocaleDateString('en-PK', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const calculate = () => {
+      const dob = parse(dobEl.value);
+      if (!dob) return showError('Enter your date of birth.');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const asof = asofEl.value ? parse(asofEl.value) : today;
+      if (!asof) return showError('Enter a valid "Age as on" date.');
+      if (dob > asof) return showError('Date of birth cannot be after the "Age as on" date.');
+      if (dob.getFullYear() < 1900) return showError('Enter a date of birth after 1900.');
+
+      let y = asof.getFullYear() - dob.getFullYear();
+      let m = asof.getMonth() - dob.getMonth();
+      let d = asof.getDate() - dob.getDate();
+      if (d < 0) {
+        m--;
+        const daysInPrevMonth = new Date(asof.getFullYear(), asof.getMonth(), 0).getDate();
+        d += daysInPrevMonth;
+      }
+      if (m < 0) {
+        y--;
+        m += 12;
+      }
+
+      const totalDays = Math.round((asof.getTime() - dob.getTime()) / DAY);
+      const weeks = Math.floor(totalDays / 7);
+      const remDays = totalDays % 7;
+
+      // Next birthday after the "as on" date
+      let next = new Date(asof.getFullYear(), dob.getMonth(), dob.getDate());
+      if (next < asof) next = new Date(asof.getFullYear() + 1, dob.getMonth(), dob.getDate());
+      // Handle 29 Feb in a non-leap year: move to 1 March
+      if (dob.getMonth() === 1 && dob.getDate() === 29 && next.getMonth() !== 1) {
+        next = new Date(next.getFullYear(), 2, 1);
+      }
+      const daysToBirthday = Math.round((next.getTime() - asof.getTime()) / DAY);
+
+      errorEl.classList.add('hidden');
+      (document.getElementById('age-main') as HTMLElement).textContent =
+        `${y} year${y === 1 ? '' : 's'}, ${m} month${m === 1 ? '' : 's'}, ${d} day${d === 1 ? '' : 's'}`;
+      (document.getElementById('age-days') as HTMLElement).textContent = `${fmt(totalDays)} days`;
+      (document.getElementById('age-weeks') as HTMLElement).textContent = `${fmt(weeks)}w ${remDays}d`;
+      (document.getElementById('age-hours') as HTMLElement).textContent = `${fmt(totalDays * 24)} hours`;
+      (document.getElementById('age-weekday') as HTMLElement).textContent =
+        dob.toLocaleDateString('en-PK', { weekday: 'long' });
+      (document.getElementById('age-birthday') as HTMLElement).textContent =
+        daysToBirthday === 0
+          ? `Today is your birthday. Happy birthday! 🎉`
+          : `Next birthday: ${fmtDate(next)} (${fmt(daysToBirthday)} day${daysToBirthday === 1 ? '' : 's'} to go).`;
+      result.classList.remove('hidden');
+    };
+
+    calcBtn.addEventListener('click', calculate);
+    asofEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    resetBtn?.addEventListener('click', () => {
+      dobEl.value = '';
+      asofEl.value = '';
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+      dobEl.focus();
+    });
+  }
+
+  initAgeCalculator();
+  document.addEventListener('astro:page-load', initAgeCalculator);
+</script>

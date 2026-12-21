@@ -1,0 +1,80 @@
+---
+// Mortgage & Amortization Calculator
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <label class="mb-1.5 block text-sm font-bold text-slate-700">Loan amount</label>
+      <input id="mg-amount" type="number" value="3000000" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-bold text-slate-700">Annual interest rate (%)</label>
+      <input id="mg-rate" type="number" step="0.01" value="12" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-bold text-slate-700">Loan term (years)</label>
+      <input id="mg-years" type="number" value="20" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label class="mb-1.5 block text-sm font-bold text-slate-700">Extra monthly payment</label>
+      <input id="mg-extra" type="number" value="0" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+    </div>
+  </div>
+  <button id="mg-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Calculate</button>
+
+  <div id="mg-result" class="mt-6 grid gap-3 sm:grid-cols-3">
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">Monthly payment</p><p id="mg-monthly" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Total interest</p><p id="mg-interest" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Total paid</p><p id="mg-total" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+  </div>
+
+  <div class="mt-6 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-100"><tr><th class="px-3 py-2 text-left">Month</th><th class="px-3 py-2 text-right">Payment</th><th class="px-3 py-2 text-right">Principal</th><th class="px-3 py-2 text-right">Interest</th><th class="px-3 py-2 text-right">Balance</th></tr></thead>
+      <tbody id="mg-table" class="divide-y divide-slate-100"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function initMortgage() {
+    const btn = document.getElementById('mg-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    const fmt = (n: number) => n.toLocaleString('en-PK', { maximumFractionDigits: 0 });
+    btn.addEventListener('click', () => {
+      const P = +((document.getElementById('mg-amount') as HTMLInputElement).value) || 0;
+      const annual = +((document.getElementById('mg-rate') as HTMLInputElement).value) || 0;
+      const years = +((document.getElementById('mg-years') as HTMLInputElement).value) || 0;
+      const extra = +((document.getElementById('mg-extra') as HTMLInputElement).value) || 0;
+      const r = annual / 100 / 12;
+      const n = years * 12;
+      if (P <= 0 || n <= 0) return;
+      const monthly = r === 0 ? P / n : P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      let balance = P;
+      let totalInterest = 0;
+      let totalPaid = 0;
+      const rows: string[] = [];
+      for (let i = 1; i <= n && balance > 0.005; i++) {
+        const interest = balance * r;
+        let principal = monthly - interest + extra;
+        if (principal > balance) principal = balance;
+        const payment = principal + interest;
+        balance -= principal;
+        if (balance < 0) balance = 0;
+        totalInterest += interest;
+        totalPaid += payment;
+        if (i <= 12 || i === n || i % 12 === 0) {
+          rows.push(`<tr><td class="px-3 py-1.5">${i}</td><td class="px-3 py-1.5 text-right">${fmt(payment)}</td><td class="px-3 py-1.5 text-right">${fmt(principal)}</td><td class="px-3 py-1.5 text-right">${fmt(interest)}</td><td class="px-3 py-1.5 text-right">${fmt(balance)}</td></tr>`);
+        }
+      }
+      (document.getElementById('mg-monthly') as HTMLElement).textContent = fmt(monthly + extra);
+      (document.getElementById('mg-interest') as HTMLElement).textContent = fmt(totalInterest);
+      (document.getElementById('mg-total') as HTMLElement).textContent = fmt(totalPaid);
+      (document.getElementById('mg-table') as HTMLElement).innerHTML = rows.join('');
+    });
+    btn.click();
+  }
+  initMortgage();
+  document.addEventListener('astro:page-load', initMortgage);
+</script>

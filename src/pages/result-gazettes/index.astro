@@ -1,0 +1,212 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import CTASection from '@/components/CTASection.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import { REGIONS } from '@/data/past-papers/boards';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/result-gazettes/`;
+
+const officialPortals = [
+  { name: 'FBISE – Federal Board Results', url: 'https://fbise.edu.pk/' },
+  { name: 'Punjab HED – Boards Directory', url: 'https://hed.punjab.gov.pk/boards' },
+  { name: 'Sindh Education – Board Links', url: 'https://rsusindh.gov.pk/important-links.php' },
+  { name: 'KPK Education Department', url: 'https://kpese.gov.pk/' },
+  { name: 'BBISE Quetta', url: 'https://bbiseqta.edu.pk/' },
+  { name: 'AJK BISE Mirpur', url: 'https://ajkbise.net/' }
+];
+
+const steps = [
+  { title: 'Find your roll number', text: 'Keep your roll number slip ready. You need the roll number and usually your date of birth or student name.' },
+  { title: 'Open your board portal', text: 'Use the official board website or the result link issued in the board notification.' },
+  { title: 'Select class and exam session', text: 'Choose SSC or HSSC, and the correct session — Annual, Supplementary or Second Annual.' },
+  { title: 'Download the gazette PDF', text: 'Board gazettes list result status for all candidates. Save the PDF for your records.' }
+];
+
+const faqs = [
+  {
+    q: 'Where can I check my Matric or Intermediate result?',
+    a: 'Each board publishes results on its official website. Select your board from the list on this page, open the official portal, and enter your roll number.'
+  },
+  {
+    q: 'What is a result gazette?',
+    a: 'A result gazette is the official board document that lists the result status of candidates for an examination session. Boards usually publish it as a PDF after declaring the result.'
+  },
+  {
+    q: 'Does TaleemMarkaz host result gazette PDFs?',
+    a: 'No. TaleemMarkaz is an independent study platform. Official results and gazettes are published by the examination boards on their own websites.'
+  },
+  {
+    q: 'What should I do if my result shows an error?',
+    a: 'Contact your examination board directly with your roll number and result details. Only the board can correct official records.'
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Result Gazettes – Check BISE Results & Gazette PDFs',
+      description: 'Find official board result portals for Matric and Intermediate students in Pakistan. Learn how to check your result and download the gazette PDF.',
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Result Gazettes', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Result Gazettes – Check Matric & Intermediate Board Results | TaleemMarkaz"
+  description="Find official BISE result portals for Matric and Intermediate students in Pakistan. Learn how to check your result and download the official gazette PDF."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Result Gazettes', url: '/result-gazettes/' }
+  ]} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        Official Result Portals
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        Result Gazettes
+        <span class="mt-2 block text-blue-700">Matric &amp; Intermediate Board Results</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+        Results and gazette PDFs are published by each examination board. Pick your board, open the official portal, and check your result with your roll number.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#portals" class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+          Official Result Portals
+        </a>
+        <a href="#boards" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+          Browse Boards
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <section class="mb-10">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Lead Academic Author"
+        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+        initials="MA"
+        theme="blue"
+        publishedDate="20 November 2026"
+        updatedDate="20 December 2026"
+        authorUrl="/authors/"
+      />
+    </section>
+
+    <section class="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+      <p class="text-sm font-bold text-amber-900">Independent platform notice</p>
+      <p class="mt-1 text-sm leading-6 text-amber-800">
+        TaleemMarkaz does not publish official results or gazettes. Always use your board's official website or notification for final result status.
+      </p>
+    </section>
+
+    <section id="portals" class="mb-14 scroll-mt-24">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">Official Result Portals</h2>
+        <p class="mt-2 text-sm text-slate-600">Open the official examination authority website to check your result.</p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {officialPortals.map((portal) => (
+          <a
+            href={portal.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800"
+          >
+            <span>{portal.name}</span>
+            <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7v7m-1-6L10 14m-7-1v8h8" />
+            </svg>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="boards" class="mb-14 scroll-mt-24">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">Boards &amp; Study Resources</h2>
+        <p class="mt-2 text-sm text-slate-600">Open a board directory for its past papers, textbooks and official links.</p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {REGIONS.map((region) => (
+          <a
+            href={`/past-papers/${region.slug}/`}
+            class="group rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-400 hover:bg-blue-50/30"
+          >
+            <p class="font-bold text-slate-900 group-hover:text-blue-700">{region.name}</p>
+            <p class="mt-1 text-xs text-slate-500">{region.boards.length} {region.boards.length === 1 ? 'board' : 'boards'}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">How to Check Your Result</h2>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {steps.map((step, i) => (
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <span class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-sm font-extrabold text-white">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="font-bold text-slate-950">{step.title}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-slate-600">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <RelatedLinks
+      title="More Study Resources"
+      links={[
+        { title: 'Past Papers', description: 'Practice with previous board papers.', url: '/past-papers/' },
+        { title: 'Date Sheets 2027', description: 'Check official exam schedules.', url: '/date-sheets/' },
+        { title: 'Pairing Schemes 2027', description: 'See chapter-wise marks distribution.', url: '/pairing-schemes/' }
+      ]}
+    />
+  </div>
+
+  <FAQSection faqs={faqs} title="Result Gazettes – FAQs" subtitle="Common questions about board results and gazettes." />
+  <CTASection
+    title="Plan Your Next Attempt"
+    description="Use past papers, textbooks and pairing schemes to prepare for your next exam."
+    primaryText="Browse Past Papers"
+    primaryUrl="/past-papers/"
+    secondaryText="Textbooks"
+    secondaryUrl="/textbooks/"
+  />
+</Layout>

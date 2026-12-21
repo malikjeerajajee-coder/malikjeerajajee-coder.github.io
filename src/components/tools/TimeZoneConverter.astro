@@ -1,0 +1,48 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Date & time</label><input id="tz-dt" type="datetime-local" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">From zone</label>
+      <select id="tz-from" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"></select>
+    </div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">To zone</label>
+      <select id="tz-to" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"></select>
+    </div>
+  </div>
+  <button id="tz-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Convert</button>
+  <div class="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">Result</p><p id="tz-res" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+</div>
+<script>
+  const ZONES = ['UTC','Asia/Karachi','Asia/Dubai','Asia/Kolkata','Europe/London','Europe/Paris','America/New_York','America/Chicago','America/Los_Angeles','Asia/Tokyo','Australia/Sydney','Asia/Singapore'];
+  function initTZ() {
+    const btn = document.getElementById('tz-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    const fromSel = document.getElementById('tz-from') as HTMLSelectElement;
+    const toSel = document.getElementById('tz-to') as HTMLSelectElement;
+    ZONES.forEach((z) => { fromSel.add(new Option(z, z)); toSel.add(new Option(z, z)); });
+    fromSel.value = 'Asia/Karachi'; toSel.value = 'UTC';
+    const dtInput = document.getElementById('tz-dt') as HTMLInputElement;
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    dtInput.value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const offsetOf = (zone: string, d: Date) => {
+      const utcStr = d.toLocaleString('en-US', { timeZone: 'UTC' });
+      const zoneStr = d.toLocaleString('en-US', { timeZone: zone });
+      return new Date(zoneStr).getTime() - new Date(utcStr).getTime();
+    };
+    btn.addEventListener('click', () => {
+      const dt = dtInput.value;
+      if (!dt) return;
+      const from = fromSel.value; const to = toSel.value;
+      const local = new Date(dt);
+      const utcMs = local.getTime() - offsetOf(from, local);
+      const target = new Date(utcMs + offsetOf(to, new Date(utcMs)));
+      (document.getElementById('tz-res') as HTMLElement).textContent = target.toLocaleString('en-US', { timeZone: to, dateStyle: 'medium', timeStyle: 'short' });
+    });
+    btn.click();
+  }
+  initTZ();
+  document.addEventListener('astro:page-load', initTZ);
+</script>

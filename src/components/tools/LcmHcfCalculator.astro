@@ -1,0 +1,154 @@
+---
+// LCM and HCF Calculator – with prime factorisation steps.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div>
+    <label for="lh-numbers" class="mb-1.5 block text-sm font-bold text-slate-700">Enter numbers (separate with commas or spaces)</label>
+    <input id="lh-numbers" type="text" inputmode="numeric" value="12, 18" placeholder="e.g. 12, 18, 30"
+      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="lh-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Find LCM and HCF
+    </button>
+    <button id="lh-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="lh-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="lh-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">LCM (Least Common Multiple)</p>
+          <p id="lh-lcm" class="mt-1 break-words text-4xl font-extrabold text-blue-950">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">HCF / GCD (Highest Common Factor)</p>
+          <p id="lh-hcf" class="mt-1 break-words text-4xl font-extrabold text-blue-950">–</p>
+        </div>
+      </div>
+      <div id="lh-steps" class="mt-4 space-y-2 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm leading-6 text-blue-900"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initLcmHcf() {
+    const inputEl = document.getElementById('lh-numbers') as HTMLInputElement | null;
+    const btn = document.getElementById('lh-calc');
+    const resetBtn = document.getElementById('lh-reset');
+    const result = document.getElementById('lh-result');
+    const errorEl = document.getElementById('lh-error');
+    if (!inputEl || !btn || !result || !errorEl) return;
+    if (btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    const gcd2 = (a: number, b: number): number => {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { const t = b; b = a % b; a = t; }
+      return a;
+    };
+    const lcm2 = (a: number, b: number) => Math.abs((a / gcd2(a, b)) * b);
+    const fmt = (n: number) => n.toLocaleString('en-PK', { maximumFractionDigits: 0 });
+    const sup = (e: number) => {
+      const map: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      return String(e).split('').map((c) => map[c] || c).join('');
+    };
+    const factorise = (n: number): [number, number][] => {
+      const factors: [number, number][] = [];
+      let x = n;
+      for (let p = 2; p * p <= x; p++) {
+        if (x % p === 0) {
+          let e = 0;
+          while (x % p === 0) { x /= p; e++; }
+          factors.push([p, e]);
+        }
+      }
+      if (x > 1) factors.push([x, 1]);
+      return factors;
+    };
+    const factorsText = (f: [number, number][]) =>
+      f.map(([p, e]) => (e === 1 ? `${p}` : `${p}${sup(e)}`)).join(' × ');
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const calculate = () => {
+      const parts = inputEl.value.split(/[\s,;]+/).filter(Boolean);
+      if (parts.length < 2) return showError('Enter at least two whole numbers, for example 12, 18.');
+      if (parts.length > 10) return showError('Enter up to 10 numbers at a time.');
+      const nums: number[] = [];
+      for (const p of parts) {
+        if (!/^\d+$/.test(p)) return showError('Use positive whole numbers only. Do not type decimals, letters or minus signs.');
+        const n = Number(p);
+        if (n < 1) return showError('Zero is not allowed. Enter positive whole numbers.');
+        if (n > 1000000000) return showError('Use numbers up to 1,000,000,000.');
+        nums.push(n);
+      }
+
+      let lcm = nums[0];
+      let hcf = nums[0];
+      for (let i = 1; i < nums.length; i++) {
+        lcm = lcm2(lcm, nums[i]);
+        hcf = gcd2(hcf, nums[i]);
+      }
+
+      const facts = nums.map((n) => factorise(n));
+      const primes = new Set<number>();
+      facts.forEach((f) => f.forEach(([p]) => primes.add(p)));
+      const sortedPrimes = Array.from(primes).sort((a, b) => a - b);
+
+      const lcmParts: string[] = [];
+      const hcfParts: string[] = [];
+      for (const p of sortedPrimes) {
+        const exps = facts.map((f) => f.find(([q]) => q === p)?.[1] ?? 0);
+        const maxE = Math.max(...exps);
+        const minE = Math.min(...exps);
+        if (maxE > 0) lcmParts.push(maxE === 1 ? `${p}` : `${p}${sup(maxE)}`);
+        if (minE > 0) hcfParts.push(minE === 1 ? `${p}` : `${p}${sup(minE)}`);
+      }
+
+      errorEl.classList.add('hidden');
+      (document.getElementById('lh-lcm') as HTMLElement).textContent = fmt(lcm);
+      (document.getElementById('lh-hcf') as HTMLElement).textContent = fmt(hcf);
+
+      const stepsEl = document.getElementById('lh-steps') as HTMLElement;
+      let html = '<p><strong>Prime factorisation:</strong></p><ul class="list-disc space-y-1 pl-5">';
+      nums.forEach((n, i) => {
+        const t = factorsText(facts[i]);
+        html += `<li>${fmt(n)} = ${t === '' ? '1' : t}</li>`;
+      });
+      html += '</ul>';
+      html += `<p><strong>HCF</strong> = product of the common primes with the lowest power = ${hcfParts.length ? hcfParts.join(' × ') : '1'} = ${fmt(hcf)}.</p>`;
+      if (hcf === 1) html += '<p>The numbers have no common prime factor, so they are co-prime.</p>';
+      html += `<p><strong>LCM</strong> = product of every prime with the highest power = ${lcmParts.join(' × ')} = ${fmt(lcm)}.</p>`;
+      if (nums.length === 2) {
+        html += `<p><strong>Check:</strong> HCF × LCM = ${fmt(hcf)} × ${fmt(lcm)} = ${fmt(hcf * lcm)}, and ${fmt(nums[0])} × ${fmt(nums[1])} = ${fmt(nums[0] * nums[1])}.</p>`;
+      }
+      stepsEl.innerHTML = html;
+      result.classList.remove('hidden');
+    };
+
+    btn.addEventListener('click', calculate);
+    inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    resetBtn?.addEventListener('click', () => {
+      inputEl.value = '12, 18';
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+      inputEl.focus();
+    });
+
+    calculate();
+  }
+
+  initLcmHcf();
+  document.addEventListener('astro:page-load', initLcmHcf);
+</script>

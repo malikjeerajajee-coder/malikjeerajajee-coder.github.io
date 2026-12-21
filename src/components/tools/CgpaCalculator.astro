@@ -1,0 +1,142 @@
+---
+// CGPA Calculator – combine old CGPA with a new semester.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <h2 class="mb-4 text-lg font-extrabold text-slate-950">Your record so far</h2>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="cg-old-cgpa" class="mb-1.5 block text-sm font-bold text-slate-700">Current CGPA</label>
+      <input id="cg-old-cgpa" type="number" inputmode="decimal" min="0" max="5" step="any" placeholder="e.g. 3.20"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="cg-old-credits" class="mb-1.5 block text-sm font-bold text-slate-700">Total credit hours completed</label>
+      <input id="cg-old-credits" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 60"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+  </div>
+
+  <h2 class="mb-4 mt-6 text-lg font-extrabold text-slate-950">New semester</h2>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="cg-new-gpa" class="mb-1.5 block text-sm font-bold text-slate-700">Semester GPA</label>
+      <input id="cg-new-gpa" type="number" inputmode="decimal" min="0" max="5" step="any" placeholder="e.g. 3.60"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="cg-new-credits" class="mb-1.5 block text-sm font-bold text-slate-700">Semester credit hours</label>
+      <input id="cg-new-credits" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 15"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="cg-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Calculate new CGPA
+    </button>
+    <button id="cg-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="cg-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="cg-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <div class="grid gap-5 sm:grid-cols-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">New CGPA</p>
+          <p id="cg-value" class="mt-1 text-4xl font-extrabold text-blue-900">0.00</p>
+          <p id="cg-change" class="mt-1 text-sm font-semibold text-blue-800"></p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Total credit hours</p>
+          <p id="cg-total-credits" class="mt-1 text-4xl font-extrabold text-blue-900">0</p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Total quality points</p>
+          <p id="cg-total-points" class="mt-1 text-4xl font-extrabold text-blue-900">0</p>
+        </div>
+      </div>
+      <p id="cg-steps" class="mt-4 text-sm leading-6 text-blue-800"></p>
+    </div>
+  </div>
+
+  <p class="mt-4 text-xs leading-5 text-slate-500">
+    Enter both GPAs on the same scale (for example both out of 4.0). Check your university rules for repeated courses.
+  </p>
+</div>
+
+<script>
+  function initCgpaCalculator() {
+    const oldCgpaEl = document.getElementById('cg-old-cgpa') as HTMLInputElement | null;
+    const oldCreditsEl = document.getElementById('cg-old-credits') as HTMLInputElement | null;
+    const newGpaEl = document.getElementById('cg-new-gpa') as HTMLInputElement | null;
+    const newCreditsEl = document.getElementById('cg-new-credits') as HTMLInputElement | null;
+    const calcBtn = document.getElementById('cg-calc');
+    const resetBtn = document.getElementById('cg-reset');
+    const result = document.getElementById('cg-result');
+    const errorEl = document.getElementById('cg-error');
+    if (!oldCgpaEl || !oldCreditsEl || !newGpaEl || !newCreditsEl || !calcBtn || !result || !errorEl) return;
+    if (calcBtn.dataset.bound === 'true') return;
+    calcBtn.dataset.bound = 'true';
+
+    const fmt = (n: number) => (Math.round(n * 100) / 100).toLocaleString('en-PK', { maximumFractionDigits: 2 });
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const calculate = () => {
+      const oldCgpa = Number(oldCgpaEl.value);
+      const oldCredits = Number(oldCreditsEl.value);
+      const newGpa = Number(newGpaEl.value);
+      const newCredits = Number(newCreditsEl.value);
+
+      if ([oldCgpaEl, oldCreditsEl, newGpaEl, newCreditsEl].some((el) => el.value.trim() === '')) {
+        return showError('Fill in all four boxes.');
+      }
+      if ([oldCgpa, oldCredits, newGpa, newCredits].some((n) => !Number.isFinite(n))) {
+        return showError('Enter numbers only.');
+      }
+      if (oldCgpa < 0 || oldCgpa > 5 || newGpa < 0 || newGpa > 5) {
+        return showError('GPA or CGPA must be between 0 and 5.');
+      }
+      if (oldCredits < 0 || newCredits < 0) return showError('Credit hours cannot be negative.');
+      if (oldCredits + newCredits <= 0) return showError('Total credit hours must be more than 0.');
+
+      errorEl.classList.add('hidden');
+      const oldPoints = oldCgpa * oldCredits;
+      const newPoints = newGpa * newCredits;
+      const totalPoints = oldPoints + newPoints;
+      const totalCredits = oldCredits + newCredits;
+      const cgpa = totalPoints / totalCredits;
+      const change = cgpa - oldCgpa;
+
+      (document.getElementById('cg-value') as HTMLElement).textContent = cgpa.toFixed(2);
+      (document.getElementById('cg-change') as HTMLElement).textContent =
+        `${change >= 0 ? '▲ +' : '▼ '}${change.toFixed(2)} from ${oldCgpa.toFixed(2)}`;
+      (document.getElementById('cg-total-credits') as HTMLElement).textContent = fmt(totalCredits);
+      (document.getElementById('cg-total-points') as HTMLElement).textContent = fmt(totalPoints);
+      (document.getElementById('cg-steps') as HTMLElement).textContent =
+        `Old quality points = ${oldCgpa.toFixed(2)} × ${fmt(oldCredits)} = ${fmt(oldPoints)}. ` +
+        `New quality points = ${newGpa.toFixed(2)} × ${fmt(newCredits)} = ${fmt(newPoints)}. ` +
+        `New CGPA = ${fmt(totalPoints)} ÷ ${fmt(totalCredits)} = ${cgpa.toFixed(2)}.`;
+      result.classList.remove('hidden');
+    };
+
+    calcBtn.addEventListener('click', calculate);
+    newCreditsEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    resetBtn?.addEventListener('click', () => {
+      [oldCgpaEl, oldCreditsEl, newGpaEl, newCreditsEl].forEach((el) => { el.value = ''; });
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+      oldCgpaEl.focus();
+    });
+  }
+
+  initCgpaCalculator();
+  document.addEventListener('astro:page-load', initCgpaCalculator);
+</script>

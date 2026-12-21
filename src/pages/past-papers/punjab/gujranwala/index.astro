@@ -5,7 +5,7 @@ import AuthorBox from '../../../../components/AuthorBox.astro';
 import RelatedLinks from '../../../../components/RelatedLinks.astro';
 import FAQSection from '../../../../components/FAQSection.astro';
 import CTASection from '../../../../components/CTASection.astro';
-import { getPapersForBoard } from '../../../../data/past-papers/registry';
+import { getPapersForBoard, VERIFIED_PAST_PAPERS } from '../../../../data/past-papers/registry';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pagePath = '/past-papers/punjab/gujranwala/';
@@ -30,6 +30,11 @@ for (const p of boardPapers) slugLookup[p.subjectName] = p.subjectSlug;
 const subjectsForClass = (n) => boardPapers.filter((p) => p.classNumber === n).map((p) => p.subjectName).filter((name, i, arr) => arr.indexOf(name) === i);
 const subjectUrl = (classNumber, subject) =>
   localUrl(`past-papers/punjab/gujranwala/class-${classNumber}-${slugLookup[subject] ?? slugify(subject)}/`);
+
+const verifiedSubjectPaths = new Set(VERIFIED_PAST_PAPERS.map((p) => p.pagePath));
+const hasSubjectPage = (classNumber, subject) =>
+  verifiedSubjectPaths.has(`/past-papers/punjab/gujranwala/class-${classNumber}-${slugify(subject)}/`) ||
+  VERIFIED_PAST_PAPERS.some((p) => p.pagePath.startsWith('/past-papers/punjab/gujranwala/') && p.classNumber === classNumber && (p.subjectName === subject || p.subjectSlug === slugify(subject)));
 
 const publishedDate = '2026-11-22';
 const modifiedDate = '2026-11-22';
@@ -604,13 +609,19 @@ const relatedLinks = [
         <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Popular:</span>
 
-          {popularSubjects.map((item) => (
+          {popularSubjects.filter((item) => hasSubjectPage(item.class, item.subject)).map((item) => (
             <a
               href={subjectUrl(item.class, item.subject)}
               class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               {item.label}
             </a>
+          ))}
+          {popularSubjects.filter((item) => !hasSubjectPage(item.class, item.subject)).map((item) => (
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-500">
+              {item.label}
+              <span class="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">Soon</span>
+            </span>
           ))}
         </div>
       </div>
@@ -756,38 +767,42 @@ const relatedLinks = [
           <ul class="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={`${item.title} compulsory subjects`}>
             {item.compulsory.map((subject) => (
               <li>
-                <a
-                  href={subjectUrl(item.number, subject)}
-                  data-subject-link
-                  data-name={subject}
-                  class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                >
-                  <span
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
-                    aria-hidden="true"
+                {hasSubjectPage(item.number, subject) ? (
+  <a
+                    href={subjectUrl(item.number, subject)}
+                    data-subject-link
+                    data-name={subject}
+                    class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                   >
-                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fill-rule="evenodd"
-                        d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
-                        clip-rule="evenodd"
-                      />
+                    <span
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
+                      aria-hidden="true"
+                    >
+                      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                          fill-rule="evenodd"
+                          d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </span>
+  
+                    <span class="min-w-0 flex-1 truncate">{subject}</span>
+  
+                    <svg
+                      class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
-                  </span>
-
-                  <span class="min-w-0 flex-1 truncate">{subject}</span>
-
-                  <svg
-                    class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </a>
+                  </a>
+) : (
+  <span data-subject-link data-name={subject} class="flex min-h-12 items-center gap-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm font-semibold text-slate-500"><span class="min-w-0 flex-1 truncate">{subject}</span><span class="shrink-0 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">Soon</span></span>
+)}
               </li>
             ))}
           </ul>
@@ -811,38 +826,42 @@ const relatedLinks = [
           <ul class="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={`${item.title} elective subjects`}>
             {item.subjects.map((subject) => (
               <li>
-                <a
-                  href={subjectUrl(item.number, subject)}
-                  data-subject-link
-                  data-name={subject}
-                  class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                >
-                  <span
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
-                    aria-hidden="true"
+                {hasSubjectPage(item.number, subject) ? (
+  <a
+                    href={subjectUrl(item.number, subject)}
+                    data-subject-link
+                    data-name={subject}
+                    class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                   >
-                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fill-rule="evenodd"
-                        d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
-                        clip-rule="evenodd"
-                      />
+                    <span
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-blue-700"
+                      aria-hidden="true"
+                    >
+                      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                          fill-rule="evenodd"
+                          d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </span>
+  
+                    <span class="min-w-0 flex-1 truncate">{subject}</span>
+  
+                    <svg
+                      class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
-                  </span>
-
-                  <span class="min-w-0 flex-1 truncate">{subject}</span>
-
-                  <svg
-                    class="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-600"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </a>
+                  </a>
+) : (
+  <span data-subject-link data-name={subject} class="flex min-h-12 items-center gap-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm font-semibold text-slate-500"><span class="min-w-0 flex-1 truncate">{subject}</span><span class="shrink-0 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">Soon</span></span>
+)}
               </li>
             ))}
           </ul>

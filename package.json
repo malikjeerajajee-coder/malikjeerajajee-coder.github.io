@@ -20,7 +20,11 @@
     "astro-robots-txt": "^1.0.0",
     "astro-seo": "^1.2.0",
     "astro-seo-schema": "^7.0.1",
-    "katex": "^0.19.1"
+    "heic2any": "^0.0.4",
+    "jsbarcode": "^3.12.3",
+    "katex": "^0.19.1",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4"
   },
   "optionalDependencies": {
     "lightningcss-linux-arm64-musl": "^1.33.0"

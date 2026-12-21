@@ -1,0 +1,143 @@
+---
+// Average, Median, Mode and Range calculator.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <label for="avg-numbers" class="mb-1.5 block text-sm font-bold text-slate-700">Enter your numbers (separate with commas, spaces or new lines)</label>
+  <textarea id="avg-numbers" rows="3" placeholder="e.g. 45, 60, 60, 70, 85"
+    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">45, 60, 60, 70, 85</textarea>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="avg-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Calculate
+    </button>
+    <button id="avg-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="avg-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="avg-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Mean (average)</p>
+          <p id="avg-mean" class="mt-1 break-words text-3xl font-extrabold text-blue-950">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Median</p>
+          <p id="avg-median" class="mt-1 break-words text-3xl font-extrabold text-blue-950">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Mode</p>
+          <p id="avg-mode" class="mt-1 break-words text-3xl font-extrabold text-blue-950">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Range</p>
+          <p id="avg-range" class="mt-1 break-words text-3xl font-extrabold text-blue-950">–</p>
+        </div>
+      </div>
+      <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Count &amp; sum</p>
+          <p id="avg-count" class="mt-1 text-base font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Smallest &amp; largest</p>
+          <p id="avg-minmax" class="mt-1 text-base font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Sorted list</p>
+          <p id="avg-sorted" class="mt-1 break-words text-base font-extrabold text-blue-900">–</p>
+        </div>
+      </div>
+      <div id="avg-steps" class="mt-4 space-y-1 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm leading-6 text-blue-900"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initAverageCalculator() {
+    const inputEl = document.getElementById('avg-numbers') as HTMLTextAreaElement | null;
+    const btn = document.getElementById('avg-calc');
+    const resetBtn = document.getElementById('avg-reset');
+    const result = document.getElementById('avg-result');
+    const errorEl = document.getElementById('avg-error');
+    if (!inputEl || !btn || !result || !errorEl) return;
+    if (btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    const fmt = (n: number) => {
+      const r = Math.round(n * 10000) / 10000;
+      return (Object.is(r, -0) ? 0 : r).toLocaleString('en-PK', { maximumFractionDigits: 4 });
+    };
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const calculate = () => {
+      const parts = inputEl.value.split(/[\s,;]+/).filter(Boolean);
+      if (parts.length === 0) return showError('Enter at least one number.');
+      if (parts.length > 5000) return showError('Enter fewer numbers (up to 5000).');
+      const nums: number[] = [];
+      for (const p of parts) {
+        const n = Number(p);
+        if (!Number.isFinite(n)) return showError(`"${p}" is not a number. Use digits, decimals and a minus sign only.`);
+        nums.push(n);
+      }
+
+      const count = nums.length;
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const mean = sum / count;
+      const sorted = [...nums].sort((a, b) => a - b);
+      const mid = Math.floor(count / 2);
+      const median = count % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+
+      const freq = new Map<number, number>();
+      for (const n of nums) freq.set(n, (freq.get(n) ?? 0) + 1);
+      const maxFreq = Math.max(...freq.values());
+      const modes = maxFreq > 1 ? Array.from(freq.entries()).filter(([, f]) => f === maxFreq).map(([n]) => n).sort((a, b) => a - b) : [];
+      const range = sorted[count - 1] - sorted[0];
+
+      errorEl.classList.add('hidden');
+      (document.getElementById('avg-mean') as HTMLElement).textContent = fmt(mean);
+      (document.getElementById('avg-median') as HTMLElement).textContent = fmt(median);
+      (document.getElementById('avg-mode') as HTMLElement).textContent = modes.length ? modes.map(fmt).join(', ') : 'No mode';
+      (document.getElementById('avg-range') as HTMLElement).textContent = fmt(range);
+      (document.getElementById('avg-count') as HTMLElement).textContent = `${count} number${count > 1 ? 's' : ''}, sum = ${fmt(sum)}`;
+      (document.getElementById('avg-minmax') as HTMLElement).textContent = `${fmt(sorted[0])} and ${fmt(sorted[count - 1])}`;
+      (document.getElementById('avg-sorted') as HTMLElement).textContent =
+        sorted.length > 40 ? `${sorted.slice(0, 40).map(fmt).join(', ')} …` : sorted.map(fmt).join(', ');
+
+      const stepsEl = document.getElementById('avg-steps') as HTMLElement;
+      let html =
+        `<p><strong>Mean:</strong> sum ÷ count = ${fmt(sum)} ÷ ${count} = ${fmt(mean)}.</p>` +
+        `<p><strong>Median:</strong> ${count % 2 === 1 ? `the middle value of ${count} sorted numbers is ${fmt(median)}` : `the average of the two middle numbers, ${fmt(sorted[mid - 1])} and ${fmt(sorted[mid])}, is ${fmt(median)}`}.</p>`;
+      if (modes.length) {
+        html += `<p><strong>Mode:</strong> ${modes.map(fmt).join(', ')} appear${modes.length === 1 ? 's' : ''} most often (${maxFreq} times).</p>`;
+      } else {
+        html += '<p><strong>Mode:</strong> every number appears once, so there is no mode.</p>';
+      }
+      html += `<p><strong>Range:</strong> largest − smallest = ${fmt(sorted[count - 1])} − ${fmt(sorted[0])} = ${fmt(range)}.</p>`;
+      stepsEl.innerHTML = html;
+      result.classList.remove('hidden');
+    };
+
+    btn.addEventListener('click', calculate);
+    inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) calculate(); });
+    resetBtn?.addEventListener('click', () => {
+      inputEl.value = '';
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+      inputEl.focus();
+    });
+
+    calculate();
+  }
+
+  initAverageCalculator();
+  document.addEventListener('astro:page-load', initAverageCalculator);
+</script>

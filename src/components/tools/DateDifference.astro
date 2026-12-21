@@ -1,0 +1,154 @@
+---
+// Date Difference Calculator – days, weeks, working days and calendar breakdown.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="dd-start" class="mb-1.5 block text-sm font-bold text-slate-700">Start date</label>
+      <input id="dd-start" type="date"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="dd-end" class="mb-1.5 block text-sm font-bold text-slate-700">End date</label>
+      <input id="dd-end" type="date"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+  </div>
+
+  <label class="mt-4 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-slate-700">
+    <input id="dd-include" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-blue-500" />
+    Include the end date in the count
+  </label>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="dd-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Calculate difference
+    </button>
+    <button id="dd-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="dd-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="dd-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Total days</p>
+      <p id="dd-days" class="mt-1 text-4xl font-extrabold text-blue-950 md:text-5xl"></p>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Weeks + days</p>
+          <p id="dd-weeks" class="mt-1 text-xl font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Working days (Mon–Fri)</p>
+          <p id="dd-working" class="mt-1 text-xl font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Months + days</p>
+          <p id="dd-months" class="mt-1 text-xl font-extrabold text-blue-900">–</p>
+        </div>
+      </div>
+      <p id="dd-steps" class="mt-4 text-sm leading-6 text-blue-800"></p>
+    </div>
+  </div>
+
+  <p class="mt-4 text-xs leading-5 text-slate-500">
+    Working days count Monday to Friday only. Public and local holidays are not counted.
+  </p>
+</div>
+
+<script>
+  function initDateDifference() {
+    const startEl = document.getElementById('dd-start') as HTMLInputElement | null;
+    const endEl = document.getElementById('dd-end') as HTMLInputElement | null;
+    const includeEl = document.getElementById('dd-include') as HTMLInputElement | null;
+    const calcBtn = document.getElementById('dd-calc');
+    const resetBtn = document.getElementById('dd-reset');
+    const result = document.getElementById('dd-result');
+    const errorEl = document.getElementById('dd-error');
+    if (!startEl || !endEl || !includeEl || !calcBtn || !result || !errorEl) return;
+    if (calcBtn.dataset.bound === 'true') return;
+    calcBtn.dataset.bound = 'true';
+
+    const DAY = 86400000;
+    const parse = (v: string) => {
+      const [y, m, d] = v.split('-').map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d);
+    };
+    const fmt = (n: number) => Math.round(n).toLocaleString('en-PK');
+    const fmtDate = (d: Date) =>
+      d.toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const calculate = () => {
+      const start = parse(startEl.value);
+      const end = parse(endEl.value);
+      if (!start || !end) return showError('Pick both a start date and an end date.');
+      if (end < start) return showError('The end date must be on or after the start date.');
+
+      const include = includeEl.checked;
+      let totalDays = Math.round((end.getTime() - start.getTime()) / DAY);
+      if (include) totalDays += 1;
+
+      // working days
+      let working = 0;
+      const endExclusive = include ? new Date(end.getFullYear(), end.getMonth(), end.getDate() + 1) : end;
+      const cursor = new Date(start.getTime());
+      let guard = 0;
+      while (cursor < endExclusive && guard < 200000) {
+        const dow = cursor.getDay();
+        if (dow !== 0 && dow !== 6) working++;
+        cursor.setDate(cursor.getDate() + 1);
+        guard++;
+      }
+
+      // calendar months + days
+      const endForBreak = include ? new Date(end.getFullYear(), end.getMonth(), end.getDate() + 1) : end;
+      let y = endForBreak.getFullYear() - start.getFullYear();
+      let m = endForBreak.getMonth() - start.getMonth();
+      let d = endForBreak.getDate() - start.getDate();
+      if (d < 0) {
+        m--;
+        const daysInPrev = new Date(endForBreak.getFullYear(), endForBreak.getMonth(), 0).getDate();
+        d += daysInPrev;
+      }
+      if (m < 0) { y--; m += 12; }
+      const totalMonths = y * 12 + m;
+
+      errorEl.classList.add('hidden');
+      (document.getElementById('dd-days') as HTMLElement).textContent = `${fmt(totalDays)} day${totalDays === 1 ? '' : 's'}`;
+      (document.getElementById('dd-weeks') as HTMLElement).textContent = `${fmt(Math.floor(totalDays / 7))} weeks, ${totalDays % 7} days`;
+      (document.getElementById('dd-working') as HTMLElement).textContent = `${fmt(working)} days`;
+      (document.getElementById('dd-months') as HTMLElement).textContent =
+        totalMonths > 0 ? `${fmt(totalMonths)} month${totalMonths === 1 ? '' : 's'}, ${d} day${d === 1 ? '' : 's'}` : `${d} day${d === 1 ? '' : 's'}`;
+      (document.getElementById('dd-steps') as HTMLElement).textContent =
+        `From ${fmtDate(start)} to ${fmtDate(end)}${include ? ' (end date included)' : ''}: ` +
+        `${fmt(Math.round((end.getTime() - start.getTime()) / DAY))} days between the dates` +
+        `${include ? ', plus 1 for the end date' : ''} = ${fmt(totalDays)} days. ` +
+        `${fmt(Math.round(totalDays * 24))} hours, ${fmt(totalDays * 24 * 60)} minutes.`;
+      result.classList.remove('hidden');
+    };
+
+    calcBtn.addEventListener('click', calculate);
+    endEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    resetBtn?.addEventListener('click', () => {
+      startEl.value = '';
+      endEl.value = '';
+      includeEl.checked = false;
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+      startEl.focus();
+    });
+  }
+
+  initDateDifference();
+  document.addEventListener('astro:page-load', initDateDifference);
+</script>

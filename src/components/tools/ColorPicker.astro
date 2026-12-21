@@ -1,0 +1,39 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="flex flex-wrap items-center gap-4">
+    <input id="cp-picker" type="color" value="#3b82f6" class="h-16 w-24 cursor-pointer rounded-lg border border-slate-300" />
+    <input id="cp-hex" type="text" value="#3b82f6" class="w-40 rounded-xl border border-slate-300 px-4 py-2.5 font-mono text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+  </div>
+  <div class="mt-4 grid gap-3 sm:grid-cols-3">
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">RGB</p><p id="cp-rgb" class="mt-1 font-mono text-lg font-extrabold text-slate-900">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">HSL</p><p id="cp-hsl" class="mt-1 font-mono text-lg font-extrabold text-slate-900">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">HEX</p><p id="cp-hexout" class="mt-1 font-mono text-lg font-extrabold text-slate-900">—</p></div>
+  </div>
+</div>
+<script>
+  function hexToRgb(hex: string) { const r = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex); if (!r) return null; return { r: parseInt(r[1], 16), g: parseInt(r[2], 16), b: parseInt(r[3], 16) }; }
+  function rgbToHsl(r: number, g: number, b: number) { r /= 255; g /= 255; b /= 255; const max = Math.max(r, g, b), min = Math.min(r, g, b); let h = 0, s = 0; const l = (max + min) / 2; if (max !== min) { const d = max - min; s = l > 0.5 ? d / (2 - max - min) : d / (max + min); switch (max) { case r: h = (g - b) / d + (g < b ? 6 : 0); break; case g: h = (b - r) / d + 2; break; case b: h = (r - g) / d + 4; break; } h /= 6; } return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) }; }
+  function initCP() {
+    const picker = document.getElementById('cp-picker') as HTMLInputElement;
+    const hexIn = document.getElementById('cp-hex') as HTMLInputElement;
+    if (!picker || picker.dataset.bound === 'true') return;
+    picker.dataset.bound = 'true';
+    const update = (hex: string) => {
+      if (!/^#?[0-9a-f]{6}$/i.test(hex)) return;
+      const h = hex.startsWith('#') ? hex : '#' + hex;
+      const rgb = hexToRgb(h);
+      if (!rgb) return;
+      const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+      (document.getElementById('cp-rgb') as HTMLElement).textContent = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+      (document.getElementById('cp-hsl') as HTMLElement).textContent = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+      (document.getElementById('cp-hexout') as HTMLElement).textContent = h;
+      picker.value = h; hexIn.value = h;
+    };
+    picker.addEventListener('input', () => update(picker.value));
+    hexIn.addEventListener('input', () => update(hexIn.value));
+    update('#3b82f6');
+  }
+  initCP();
+  document.addEventListener('astro:page-load', initCP);
+</script>

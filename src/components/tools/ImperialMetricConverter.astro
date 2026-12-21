@@ -1,0 +1,38 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Value</label><input id="im-val" type="number" value="1" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">From</label>
+      <select id="im-from" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+        <option value="in">inch</option><option value="ft">foot</option><option value="mi">mile</option><option value="lb">pound</option><option value="oz">ounce</option><option value="gal">US gallon</option><option value="cm">cm</option><option value="m">meter</option><option value="km">km</option><option value="kg">kg</option><option value="g">gram</option><option value="l">liter</option>
+      </select>
+    </div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">To</label>
+      <select id="im-to" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+        <option value="cm">cm</option><option value="m">meter</option><option value="km">km</option><option value="kg">kg</option><option value="g">gram</option><option value="l">liter</option><option value="in">inch</option><option value="ft">foot</option><option value="mi">mile</option><option value="lb">pound</option><option value="oz">ounce</option><option value="gal">US gallon</option>
+      </select>
+    </div>
+  </div>
+  <button id="im-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Convert</button>
+  <div class="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">Result</p><p id="im-res" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+</div>
+<script>
+  const IM: Record<string, number> = { in: 0.0254, ft: 0.3048, mi: 1609.344, lb: 0.453592, oz: 0.0283495, gal: 3.78541, cm: 0.01, m: 1, km: 1000, kg: 1, g: 0.001, l: 1 };
+  // normalize to meters or kg or liters? Use base units per dimension group.
+  function initIM() {
+    const btn = document.getElementById('im-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      const v = +((document.getElementById('im-val') as HTMLInputElement).value) || 0;
+      const from = (document.getElementById('im-from') as HTMLSelectElement).value;
+      const to = (document.getElementById('im-to') as HTMLSelectElement).value;
+      const result = v * IM[from] / IM[to];
+      (document.getElementById('im-res') as HTMLElement).textContent = result.toLocaleString('en-PK', { maximumFractionDigits: 6 }) + ' ' + to;
+    });
+    btn.click();
+  }
+  initIM();
+  document.addEventListener('astro:page-load', initIM);
+</script>

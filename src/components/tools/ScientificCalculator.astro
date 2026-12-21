@@ -1,0 +1,247 @@
+---
+// Scientific Calculator – button-driven, runs fully in the browser.
+---
+
+<div class="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-6">
+  <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+    <div class="mb-2 flex items-center justify-between gap-2">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Mode</span>
+      <div class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5" role="group" aria-label="Angle mode">
+        <button id="sc-deg" type="button" class="rounded-md px-3 py-1 text-xs font-bold transition-colors" aria-pressed="true">DEG</button>
+        <button id="sc-rad" type="button" class="rounded-md px-3 py-1 text-xs font-bold transition-colors" aria-pressed="false">RAD</button>
+      </div>
+    </div>
+    <div id="sc-expr" class="min-h-[28px] break-all text-right text-sm font-semibold text-slate-600" aria-live="polite">0</div>
+    <div id="sc-out" class="mt-1 break-all text-right text-3xl font-extrabold text-slate-950">0</div>
+  </div>
+
+  <p id="sc-note" class="mt-2 hidden rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-center text-xs font-semibold text-red-700" role="alert"></p>
+
+  <div class="mt-4 grid grid-cols-4 gap-2">
+    <button type="button" data-sc-ins="sin(" class="sc-fn">sin</button>
+    <button type="button" data-sc-ins="cos(" class="sc-fn">cos</button>
+    <button type="button" data-sc-ins="tan(" class="sc-fn">tan</button>
+    <button type="button" data-sc-ins="log(" class="sc-fn">log</button>
+
+    <button type="button" data-sc-ins="ln(" class="sc-fn">ln</button>
+    <button type="button" data-sc-ins="(" class="sc-fn">(</button>
+    <button type="button" data-sc-ins=")" class="sc-fn">)</button>
+    <button type="button" data-sc-ins="√(" class="sc-fn">√</button>
+
+    <button type="button" data-sc-ins="^" class="sc-fn">xʸ</button>
+    <button type="button" data-sc-ins="π" class="sc-fn">π</button>
+    <button type="button" id="sc-clear" class="sc-util !bg-amber-50 !text-amber-800 !border-amber-200 hover:!bg-amber-100">C</button>
+    <button type="button" id="sc-back" class="sc-util" aria-label="Backspace">⌫</button>
+
+    <button type="button" data-sc-ins="7" class="sc-num">7</button>
+    <button type="button" data-sc-ins="8" class="sc-num">8</button>
+    <button type="button" data-sc-ins="9" class="sc-num">9</button>
+    <button type="button" data-sc-ins="÷" class="sc-op">÷</button>
+
+    <button type="button" data-sc-ins="4" class="sc-num">4</button>
+    <button type="button" data-sc-ins="5" class="sc-num">5</button>
+    <button type="button" data-sc-ins="6" class="sc-num">6</button>
+    <button type="button" data-sc-ins="×" class="sc-op">×</button>
+
+    <button type="button" data-sc-ins="1" class="sc-num">1</button>
+    <button type="button" data-sc-ins="2" class="sc-num">2</button>
+    <button type="button" data-sc-ins="3" class="sc-num">3</button>
+    <button type="button" data-sc-ins="−" class="sc-op">−</button>
+
+    <button type="button" data-sc-ins="0" class="sc-num">0</button>
+    <button type="button" data-sc-ins="." class="sc-num">.</button>
+    <button type="button" data-sc-ins="−" class="sc-num" aria-label="Negative sign">±</button>
+    <button type="button" data-sc-ins="+" class="sc-op">+</button>
+  </div>
+
+  <button id="sc-eq" type="button" class="mt-2 w-full rounded-xl bg-blue-700 py-3 text-base font-extrabold !text-white transition-colors hover:bg-blue-800">
+    =
+  </button>
+
+  <p id="sc-history" class="mt-3 hidden text-xs font-semibold text-slate-500"></p>
+  <p class="mt-3 text-center text-[11px] text-slate-400">Tip: you can also type with your keyboard. Press Enter for = and Esc for C.</p>
+</div>
+
+<style>
+  .sc-num, .sc-op, .sc-fn, .sc-util {
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: #fff;
+    color: #0f172a;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .sc-num:hover, .sc-op:hover, .sc-fn:hover, .sc-util:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .sc-num:active, .sc-op:active, .sc-fn:active, .sc-util:active, #sc-eq:active { transform: translateY(1px); }
+  .sc-fn { background: #eff6ff; border-color: #dbeafe; color: #1d4ed8; font-size: 0.85rem; }
+  .sc-fn:hover { background: #dbeafe; border-color: #bfdbfe; }
+  .sc-op { background: #f8fafc; color: #1e293b; font-weight: 800; }
+  .sc-util { background: #f8fafc; color: #475569; }
+  .sc-mode-active { background: #1d4ed8 !important; color: #fff !important; }
+</style>
+
+<script>
+  function initScientificCalculator() {
+    const exprEl = document.getElementById('sc-expr');
+    const outEl = document.getElementById('sc-out');
+    const noteEl = document.getElementById('sc-note');
+    const historyEl = document.getElementById('sc-history');
+    const degBtn = document.getElementById('sc-deg');
+    const radBtn = document.getElementById('sc-rad');
+    const clearBtn = document.getElementById('sc-clear');
+    const backBtn = document.getElementById('sc-back');
+    const eqBtn = document.getElementById('sc-eq');
+    if (!exprEl || !outEl || !degBtn || !radBtn || !clearBtn || !backBtn || !eqBtn) return;
+    if (eqBtn.dataset.bound === 'true') return;
+    eqBtn.dataset.bound = 'true';
+
+    let tokens: string[] = [];
+    let deg = true;
+    let justEvaluated = false;
+
+    const setMode = (isDeg: boolean) => {
+      deg = isDeg;
+      degBtn.classList.toggle('sc-mode-active', deg);
+      radBtn.classList.toggle('sc-mode-active', !deg);
+      degBtn.setAttribute('aria-pressed', String(deg));
+      radBtn.setAttribute('aria-pressed', String(!deg));
+    };
+
+    const render = () => {
+      exprEl.textContent = tokens.length ? tokens.join('') : '0';
+    };
+    const showNote = (msg: string) => {
+      if (!noteEl) return;
+      noteEl.textContent = msg;
+      noteEl.classList.remove('hidden');
+    };
+    const hideNote = () => noteEl?.classList.add('hidden');
+
+    const insert = (t: string) => {
+      hideNote();
+      if (justEvaluated) {
+        if (/^[0-9.]$/.test(t) || t === 'π' || t.endsWith('(')) {
+          tokens = [];
+          outEl.textContent = '0';
+        }
+        justEvaluated = false;
+      }
+      tokens.push(t);
+      render();
+    };
+
+    const evaluate = () => {
+      hideNote();
+      if (!tokens.length) return;
+      let js = tokens.join('');
+      // Only the calculator's own tokens reach this point.
+      js = js
+        .replace(/(\d|\)|π)(?=sin\(|cos\(|tan\(|log\(|ln\(|√\(|\(|π)/g, '$1*')
+        .replace(/(\)|π)(?=\d)/g, '$1*')
+        .replace(/sin\(/g, 'S(')
+        .replace(/cos\(/g, 'C(')
+        .replace(/tan\(/g, 'T(')
+        .replace(/log\(/g, 'L(')
+        .replace(/ln\(/g, 'N(')
+        .replace(/√\(/g, 'Q(')
+        .replace(/π/g, 'P')
+        .replace(/×/g, '*')
+        .replace(/÷/g, '/')
+        .replace(/−/g, '-')
+        .replace(/\^/g, '**');
+
+      if (!/^[0-9+\-*/().\sSCTLNQP]*$/.test(js)) {
+        showNote('Check the expression. Close every bracket and put a number before each function.');
+        return;
+      }
+
+      try {
+        const fn = new Function(
+          'S', 'C', 'T', 'L', 'N', 'Q', 'P',
+          '"use strict"; return (' + js + ');'
+        );
+        const toRad = (x: number) => (deg ? (x * Math.PI) / 180 : x);
+        const S = (x: number) => Math.sin(toRad(x));
+        const C = (x: number) => Math.cos(toRad(x));
+        const T = (x: number) => Math.tan(toRad(x));
+        const L = (x: number) => Math.log10(x);
+        const N = (x: number) => Math.log(x);
+        const Q = (x: number) => Math.sqrt(x);
+        const P = Math.PI;
+        const raw = fn(S, C, T, L, N, Q, P);
+
+        if (typeof raw !== 'number' || Number.isNaN(raw)) {
+          showNote('Math error. Check the values, for example √ of a negative number or log of 0.');
+          return;
+        }
+        if (!Number.isFinite(raw)) {
+          showNote('The answer is too large or you divided by zero.');
+          return;
+        }
+        const clean = parseFloat(raw.toPrecision(12));
+        const shown = Math.abs(clean) >= 1e12 || (Math.abs(clean) < 1e-9 && clean !== 0)
+          ? clean.toExponential(6)
+          : clean.toLocaleString('en-PK', { maximumFractionDigits: 10 });
+
+        if (historyEl) {
+          historyEl.textContent = `Last: ${tokens.join('')} = ${shown}`;
+          historyEl.classList.remove('hidden');
+        }
+        outEl.textContent = shown;
+        justEvaluated = true;
+      } catch {
+        showNote('Check the expression. You may be missing a bracket, an operator or a number.');
+      }
+    };
+
+    eqBtn.addEventListener('click', evaluate);
+    clearBtn.addEventListener('click', () => {
+      tokens = [];
+      justEvaluated = false;
+      outEl.textContent = '0';
+      hideNote();
+      render();
+    });
+    backBtn.addEventListener('click', () => {
+      hideNote();
+      if (justEvaluated) {
+        tokens = [];
+        justEvaluated = false;
+        outEl.textContent = '0';
+      } else {
+        tokens.pop();
+      }
+      render();
+    });
+    degBtn.addEventListener('click', () => setMode(true));
+    radBtn.addEventListener('click', () => setMode(false));
+
+    document.querySelectorAll<HTMLButtonElement>('[data-sc-ins]').forEach((btn) => {
+      btn.addEventListener('click', () => insert(btn.dataset.scIns || ''));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); evaluate(); }
+      else if (e.key === 'Escape') { clearBtn.click(); }
+      else if (e.key === 'Backspace') { e.preventDefault(); backBtn.click(); }
+      else if (/^[0-9.]$/.test(e.key)) insert(e.key);
+      else if (e.key === '+') insert('+');
+      else if (e.key === '-') insert('−');
+      else if (e.key === '*') insert('×');
+      else if (e.key === '/') { e.preventDefault(); insert('÷'); }
+      else if (e.key === '(' || e.key === ')') insert(e.key);
+      else if (e.key === '^') insert('^');
+      else if (e.key === 'p') insert('π');
+    });
+
+    setMode(true);
+    render();
+  }
+
+  initScientificCalculator();
+  document.addEventListener('astro:page-load', initScientificCalculator);
+</script>

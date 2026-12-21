@@ -1,0 +1,291 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import CTASection from '@/components/CTASection.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import ToolIcon from '@/components/tools/ToolIcon.astro';
+import {
+  TOOLS,
+  TOOL_CATEGORIES,
+  CATEGORY_ORDER,
+  TOOLS_UPDATED,
+  toolsByCategory,
+  toolUrl
+} from '@/data/tools';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/tools/`;
+
+const faqs = [
+  {
+    q: 'Are the TaleemMarkaz tools free to use?',
+    a: 'Yes. Every tool is free. You do not need an account, a signup or a download. The tools run in your browser on a phone, tablet or computer.'
+  },
+  {
+    q: 'Are my numbers and files saved?',
+    a: 'No. The calculations run in your browser. Your numbers, text and photos are not sent to a server or saved. The photo resizer and word counter work fully on your device.'
+  },
+  {
+    q: 'Does the Exam Percentage Calculator use the BISE Punjab grading table?',
+    a: 'Yes. It uses the grade table from Punjab board result gazettes: A+ at 80% and above, then A, B, C, D, E down to 33%, and F below 33%. Your official result card is the final authority.'
+  },
+  {
+    q: 'Can I use these tools for Class 9 and Class 10?',
+    a: 'Yes. The exam percentage, required marks, study plan and maths tools work for Class 9, Class 10, 1st year and 2nd year. The GPA and CGPA calculators are for college and university students.'
+  },
+  {
+    q: 'Do the maths tools show the working steps?',
+    a: 'Yes. The percentage, fraction, LCM and HCF, quadratic equation and average calculators show the formula and the steps with your own numbers, so you can check the method.'
+  }
+];
+
+const toolList = TOOLS.map((t, i) => ({
+  '@type': 'ListItem',
+  position: i + 1,
+  name: t.name,
+  url: `${siteUrl}${toolUrl(t.slug)}`
+}));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Free Online Tools for Students – Calculators, Converters & Study Helpers',
+      description:
+        'Free online tools for Pakistani students: exam percentage calculator, required marks, GPA and CGPA, scientific calculator, unit converter, age calculator and more.',
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` },
+      dateModified: '2026-12-20'
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#tools`,
+      name: 'All free tools on TaleemMarkaz',
+      numberOfItems: TOOLS.length,
+      itemListElement: toolList
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Free Online Tools for Students – Calculators & Study Helpers"
+  description="Free online tools for Pakistani students: exam percentage calculator, required marks, GPA and CGPA, scientific calculator, unit converter, age calculator, photo resizer and more. No signup."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Tools', url: '/tools/' }
+  ]} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        {TOOLS.length} Free Tools · No Signup · Works on Mobile
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        Free Online Tools for Students
+        <span class="mt-2 block text-blue-700">Calculators, Converters and Study Helpers</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+        Convert your marks to a percentage and grade. Find the marks you need in the next paper. Solve a quadratic equation with steps. Resize your photo for a BISE form. Every tool is free, quick and private. Your data stays in your browser.
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-2">
+        {CATEGORY_ORDER.map((c) => (
+          <a href={`#${c}`} class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+            {TOOL_CATEGORIES[c].eyebrow}
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-7 max-w-xl">
+        <label for="tool-search" class="sr-only">Search tools</label>
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input id="tool-search" type="search" placeholder="Search tools: percentage, GPA, age, photo…" autocomplete="off"
+            class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-12 pr-4 text-base font-semibold text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-10">
+    <div class="mb-8 max-w-3xl">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Lead Academic Author"
+        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+        initials="MA"
+        theme="blue"
+        updatedDate={TOOLS_UPDATED}
+        authorUrl="/authors/"
+      />
+    </div>
+
+    <p id="tool-empty" class="hidden rounded-xl border border-slate-200 bg-slate-50 px-5 py-6 text-center text-sm font-semibold text-slate-600">
+      No tool matches your search. Try a word like “percentage”, “GPA”, “age” or “photo”.
+    </p>
+
+    {CATEGORY_ORDER.map((catKey) => {
+      const cat = TOOL_CATEGORIES[catKey];
+      const items = toolsByCategory(catKey);
+      return (
+        <section id={catKey} data-tool-section class="mb-14 scroll-mt-24">
+          <div class="mb-6 border-b border-slate-200 pb-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-700">{cat.eyebrow}</p>
+            <h2 class="mt-1 text-2xl font-extrabold text-slate-950">{cat.name}</h2>
+            <p class="mt-2 text-sm text-slate-600">{cat.description}</p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((t) => (
+              <a
+                href={toolUrl(t.slug)}
+                data-tool-card
+                data-search={`${t.name} ${t.tagline} ${(t.shortName || '')} ${t.slug.replace(/-/g, ' ')}`.toLowerCase()}
+                class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02] transition-all hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+                    <ToolIcon name={t.icon} class="h-5 w-5" />
+                  </span>
+                  {t.popular && (
+                    <span class="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">Popular</span>
+                  )}
+                </div>
+                <h3 class="mt-3 text-base font-extrabold leading-snug text-slate-950 group-hover:text-blue-700">{t.name}</h3>
+                <p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{t.tagline}</p>
+                <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+                  Open tool <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+
+    <section class="mb-14 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Built for board students</p>
+      <h2 class="mt-1 text-2xl font-extrabold text-slate-950">Why Use These Tools?</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="text-base font-extrabold text-slate-950">Free and open</h3>
+          <p class="mt-1.5 text-sm leading-6 text-slate-600">No signup, no payment and no app to install. Open a tool on any phone, tablet or computer.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="text-base font-extrabold text-slate-950">Private by design</h3>
+          <p class="mt-1.5 text-sm leading-6 text-slate-600">Every calculation runs in your browser. Your marks, text and photos are not uploaded to a server.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="text-base font-extrabold text-slate-950">Made for Pakistani students</h3>
+          <p class="mt-1.5 text-sm leading-6 text-slate-600">The exam tools use the BISE Punjab grading table. The study planner works with your own exam dates and chapters.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 class="text-base font-extrabold text-slate-950">Working steps, not just answers</h3>
+          <p class="mt-1.5 text-sm leading-6 text-slate-600">Maths tools show the formula and the steps with your numbers. Use them to check your method before the exam.</p>
+        </div>
+      </div>
+      <p class="mt-4 text-xs leading-5 text-slate-500">
+        Tools give quick estimates for practice and planning. For official marks, grades and form rules, always follow your board's notice, result card or prospectus.
+      </p>
+    </section>
+
+    <section class="mb-6 rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">More on TaleemMarkaz</p>
+      <h2 class="mt-1 text-2xl font-extrabold text-slate-950">Plan for Your Board Exams</h2>
+      <p class="mt-3 text-sm leading-6 text-slate-700">
+        After you check your marks and make a plan, open the rest of the site. Check the exam dates, the official pairing scheme for each subject, and the Punjab board mock exams for Class 9 and Class 10.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href="/test-papers/" class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800">Punjab Board Mock Exams</a>
+        <a href="/date-sheets/" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">Date Sheets</a>
+        <a href="/pairing-schemes/" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">Pairing Schemes</a>
+      </div>
+    </section>
+  </div>
+
+  <FAQSection faqs={faqs} title="Tools – Frequently Asked Questions" subtitle="Answers about privacy, accuracy and using the tools for your exams." />
+
+  <div class="mx-auto max-w-5xl px-4">
+    <RelatedLinks
+      title="More Study Resources"
+      subtitle="Tools help with quick tasks. These sections help with the full exam preparation."
+      eyebrow="Keep Exploring"
+      links={[
+        { title: 'Mock Exams 2026–27', desc: 'Punjab board mock dates and PECTAA item banks for Class 9 and 10.', url: '/test-papers/' },
+        { title: 'Past Papers', desc: 'Board past papers organised by board, class and subject.', url: '/past-papers/' },
+        { title: 'Pairing Schemes', desc: 'Official paper pattern and chapter-wise marks.', url: '/pairing-schemes/' },
+        { title: 'Date Sheets', desc: 'Exam schedules for Punjab and other boards.', url: '/date-sheets/' },
+        { title: 'Textbooks', desc: 'Verified textbooks with chapter lists.', url: '/textbooks/' },
+        { title: 'Chapter Notes', desc: 'Solved exercises and key points.', url: '/notes/' }
+      ]}
+    />
+  </div>
+
+  <CTASection
+    title="Start With a Tool"
+    description="Open the exam percentage calculator, check your grade, then make a study plan for the next paper."
+    primaryText="Open Exam Percentage Calculator"
+    primaryUrl="/tools/exam-percentage-calculator/"
+    secondaryText="Study Time Calculator"
+    secondaryUrl="/tools/study-time-calculator/"
+  />
+</Layout>
+
+<script>
+  function initToolSearch() {
+    const search = document.getElementById('tool-search') as HTMLInputElement | null;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-card]'));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-section]'));
+    const empty = document.getElementById('tool-empty');
+    if (!search || cards.length === 0) return;
+    if (search.dataset.bound === 'true') return;
+    search.dataset.bound = 'true';
+
+    const apply = () => {
+      const q = search.value.trim().toLowerCase();
+      const terms = q.split(/\s+/).filter(Boolean);
+      let visibleTotal = 0;
+      cards.forEach((card) => {
+        const hay = card.dataset.search || '';
+        const show = terms.length === 0 || terms.every((t) => hay.includes(t));
+        card.classList.toggle('hidden', !show);
+        if (show) visibleTotal++;
+      });
+      sections.forEach((section) => {
+        const any = Array.from(section.querySelectorAll<HTMLElement>('[data-tool-card]')).some(
+          (c) => !c.classList.contains('hidden')
+        );
+        section.classList.toggle('hidden', !any);
+      });
+      empty?.classList.toggle('hidden', visibleTotal > 0);
+    };
+
+    search.addEventListener('input', apply);
+    apply();
+  }
+
+  initToolSearch();
+  document.addEventListener('astro:page-load', initToolSearch);
+</script>

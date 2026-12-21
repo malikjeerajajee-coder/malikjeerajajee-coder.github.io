@@ -1,0 +1,206 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import QuickAnswer from '@/components/QuickAnswer.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import CTASection from '@/components/CTASection.astro';
+import {
+  TOOL_CATEGORIES,
+  TOOLS_UPDATED,
+  relatedTools,
+  toolsByCategory,
+  toolUrl,
+  type Tool
+} from '@/data/tools';
+
+const { tool } = Astro.props as { tool: Tool };
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}${toolUrl(tool.slug)}`;
+const category = TOOL_CATEGORIES[tool.category];
+
+const related = relatedTools(tool);
+const extra = toolsByCategory(tool.category).filter(
+  (t) => t.slug !== tool.slug && !tool.related.includes(t.slug)
+);
+const relatedLinks = [...related, ...extra].slice(0, 6).map((t) => ({
+  title: t.name,
+  desc: t.tagline,
+  url: toolUrl(t.slug)
+}));
+
+const isStudy = tool.category === 'study';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      '@id': `${pageUrl}#app`,
+      name: tool.name,
+      url: pageUrl,
+      description: tool.seoDescription,
+      applicationCategory: isStudy ? 'EducationalApplication' : 'UtilitiesApplication',
+      operatingSystem: 'Any (browser)',
+      browserRequirements: 'Requires JavaScript',
+      inLanguage: 'en-PK',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' },
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` },
+      dateModified: '2026-12-20'
+    },
+    {
+      '@type': 'HowTo',
+      '@id': `${pageUrl}#howto`,
+      name: `How to use the ${tool.name}`,
+      step: tool.howTo.map((s, i) => ({
+        '@type': 'HowToStep',
+        position: i + 1,
+        name: s.name,
+        text: s.text
+      }))
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: tool.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout title={tool.seoTitle} description={tool.seoDescription} canonical={pageUrl} schema={schema}>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', url: '/' },
+      { name: 'Tools', url: '/tools/' },
+      { name: tool.name, url: toolUrl(tool.slug) }
+    ]}
+  />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-white px-4 py-10 md:py-14">
+    <div class="mx-auto max-w-5xl">
+      <div class="mb-4 flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+          <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+          {category.eyebrow} · Free Tool
+        </span>
+        <a
+          href="/tools/"
+          class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700"
+        >
+          ← All tools
+        </a>
+      </div>
+
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        {tool.heroTitle}
+        <span class="mt-2 block text-blue-700">{tool.heroAccent}</span>
+      </h1>
+
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">{tool.intro}</p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-600">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+          No signup
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+          Works in your browser
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+          100% free
+        </span>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#tool" class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+          Open the tool
+        </a>
+        <a href="#how-to" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+          How to use it
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-10">
+    <div class="mb-8 max-w-3xl">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Lead Academic Author"
+        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+        initials="MA"
+        theme="blue"
+        updatedDate={TOOLS_UPDATED}
+        authorUrl="/authors/"
+      />
+    </div>
+
+    <QuickAnswer question={tool.quickQuestion} answer={tool.quickAnswer} />
+
+    <section id="tool" class="scroll-mt-24">
+      <slot />
+    </section>
+
+    <section id="how-to" class="mt-14 scroll-mt-24">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Step by step</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950">How to Use the {tool.name}</h2>
+      </div>
+      <ol class="grid gap-4 sm:grid-cols-2">
+        {tool.howTo.map((s, i) => (
+          <li class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-700 text-sm font-extrabold text-white">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-950">{s.name}</h3>
+              <p class="mt-1 text-sm leading-6 text-slate-600">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="scheme-content mt-14 text-sm leading-7 text-slate-700 md:text-base">
+      <Fragment set:html={tool.aboutHtml} />
+    </section>
+  </div>
+
+  <FAQSection
+    faqs={tool.faqs}
+    title={`${tool.shortName || tool.name} – FAQs`}
+    subtitle={`Common questions about the ${tool.name.toLowerCase()}.`}
+  />
+
+  <div class="mx-auto max-w-5xl px-4">
+    <RelatedLinks
+      title="Related Free Tools"
+      subtitle="More quick tools for students on TaleemMarkaz."
+      eyebrow="Keep Exploring"
+      links={[
+        ...relatedLinks,
+        { title: 'All Free Tools', desc: 'See every calculator and helper in one place.', url: '/tools/' }
+      ]}
+    />
+  </div>
+
+  <CTASection
+    title="More Free Tools for Students"
+    description="Open the full tools hub for calculators, converters and study helpers. Every tool is free and works on your phone."
+    primaryText="Browse All Tools"
+    primaryUrl="/tools/"
+    secondaryText="Punjab Board Mock Exams"
+    secondaryUrl="/test-papers/"
+  />
+</Layout>

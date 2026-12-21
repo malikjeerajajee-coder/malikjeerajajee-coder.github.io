@@ -1,0 +1,244 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-12-physics/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALPs-Notification-14.11.2026-1258-2.pdf';
+
+const faqs = [
+  { q: 'How many marks is the Class 12 Physics paper in 2027?', a: 'The theory paper carries 85 marks: 17 objective marks and 68 subjective marks.' },
+  { q: 'How many MCQs are included?', a: 'There are 17 MCQs distributed across Chapters 13 to 21 (2 each from Chapters 13-20 and 1 from Chapter 21).' },
+  { q: 'How many short questions must students attempt?', a: 'Q.2: attempt 8 out of 12 (Chapters 13, 14, 15). Q.3: attempt 8 out of 12 (Chapters 16, 17, 18). Q.4: attempt 6 out of 9 (Chapters 19, 20, 21). Each short question carries 2 marks.' },
+  { q: 'How many detailed questions are required?', a: 'Students must attempt any 3 of the 5 detailed questions (Q.5-Q.9). Each carries 8 marks (5 theoretical + 3 numerical).' },
+  { q: 'Which chapters are excluded from Class 12 Physics?', a: 'No complete chapter is excluded. Specific topics within Chapters 13-21 are deleted under the smart syllabus (listed in the official notification PDF).' },
+  { q: 'Where can I download the official Physics model paper?', a: 'The official model paper is included in the Grade 12 PECTAA notification. Open the PDF linked on this page and go to the Physics section.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 12 English', slug: 'class-12-english', description: 'English paper pattern and deleted units.' },
+  { name: 'Class 12 Chemistry', slug: 'class-12-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 12 Biology', slug: 'class-12-biology', description: 'Biology paper pattern and smart syllabus.' },
+  { name: 'Class 12 Mathematics', slug: 'class-12-mathematics', description: 'Mathematics paper pattern and pairing scheme.' },
+  { name: 'Class 12 Computer Science', slug: 'class-12-computer-science', description: 'Computer Science paper pattern.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', headline: 'Class 12 Physics Pairing Scheme 2027 Punjab Board', description: 'Download Class 12 Physics Pairing Scheme 2027 Punjab Board. Check the official 85-mark paper pattern, MCQs, short questions, model paper and PECTAA PDF.', mainEntityOfPage: pageUrl, datePublished: '2026-11-19', dateModified: '2026-11-19', author: { '@type': 'Organization', name: 'TaleemMarkaz Academic Team', url: 'https://taleemmarkaz.com/' }, publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' }, about: { '@type': 'Thing', name: 'Class 12 Physics Pairing Scheme 2027' } },
+    { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' }, { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' }, { '@type': 'ListItem', position: 3, name: 'Class 12 Physics', item: pageUrl } ] },
+    { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })) }
+  ]
+};
+---
+
+<Layout title="Class 12 Physics Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern" description="Download Class 12 Physics Pairing Scheme 2027 Punjab Board. Check the official 85-mark paper pattern, MCQs, short questions, model paper and PECTAA PDF." canonical={pageUrl} schema={schema}>
+
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 12 Physics</li>
+    </ol>
+  </nav>
+
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 12 Physics Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-7">
+        Students preparing for the 12th Class Physics examination 2027 can use this page to understand the latest Punjab Board paper pattern, question distribution, smart syllabus exclusions and model paper, based on the official PECTAA notification.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">View Official PDF</a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">Explore Pairing Scheme</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-xs text-slate-500 font-semibold mb-1">Total Marks</div><div class="text-2xl font-extrabold text-slate-900">85</div></div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-xs text-slate-500 font-semibold mb-1">Objective</div><div class="text-2xl font-extrabold text-slate-900">17</div></div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-xs text-slate-500 font-semibold mb-1">Subjective</div><div class="text-2xl font-extrabold text-slate-900">68</div></div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-xs text-slate-500 font-semibold mb-1">Duration</div><div class="text-2xl font-extrabold text-slate-900">3 hrs</div></div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox name="TaleemMarkaz Academic Team" role="Academic Research & Review" qualifications="Checked against the official PECTAA notification" initials="TM" theme="blue" publishedDate="November 2026" updatedDate="November 2026" />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!mt-0 !border-0 !p-0 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf">Official PDF (Model Paper)</a>
+        <a href="#quick-information">Quick information</a>
+        <a href="#paper-pattern">Complete paper pattern</a>
+        <a href="#pairing-scheme">Question-wise pairing scheme</a>
+        <a href="#smart-syllabus">Smart syllabus 2027</a>
+        <a href="#urdu-guidance">Urdu Guidance (اردو ہدایات)</a>
+        <a href="#related-schemes">Other pairing schemes</a>
+      </div>
+    </section>
+
+    <section id="official-pdf" class="mb-12">
+      <h2>Official Class 12 Physics Pairing Scheme PDF 2027</h2>
+      <p>The official model paper and pairing scheme are included in the PECTAA Grade 12 notification. Preview the complete document below.</p>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div><div class="font-bold text-blue-950">PECTAA (Punjab)</div></div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div><div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1258</div></div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div><div class="font-bold text-blue-950">14 November 2026</div></div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div><div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div></div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">Verify on PECTAA Official Site →</a>
+      </div>
+      <PDFViewer pdfUrl={pdfUrl} title="PECTAA Grade 12 Notification 2026–27 – Physics" downloadName="pectaa-class-12-physics-2027.pdf" />
+    </section>
+
+    <section id="quick-information">
+      <h2>Class 12 Physics Paper Pattern 2027 – Quick Information</h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <tbody>
+            <tr><th>Information</th><th>Details</th></tr>
+            <tr><td>Class</td><td>12th Class / Intermediate Part-II</td></tr>
+            <tr><td>Subject</td><td>Physics (Chapters 13–21)</td></tr>
+            <tr><td>Board coverage</td><td>Punjab Boards</td></tr>
+            <tr><td>Academic session</td><td>2026–27</td></tr>
+            <tr><td>Annual examination</td><td>2027</td></tr>
+            <tr><td>Official authority</td><td>PECTAA</td></tr>
+            <tr><td>Notification number</td><td>PECTAA/C&C Unit/2026/1258</td></tr>
+            <tr><td>Notification date</td><td>14 November 2026</td></tr>
+            <tr><td>Total theory marks</td><td><strong>85</strong></td></tr>
+            <tr><td>Objective marks</td><td>17</td></tr>
+            <tr><td>Subjective marks</td><td>68</td></tr>
+            <tr><td>Total duration</td><td>3 hours</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="paper-pattern">
+      <h2>Class 12 Physics Paper Pattern 2027 – Punjab Board</h2>
+      <p>The Physics theory paper for Class 12 carries 85 marks. It consists of three parts: objective and two subjective sections.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Part</th><th>Question</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>Part-I</td><td>Q.1 – 17 MCQs (Chapters 13–21)</td><td>17</td></tr>
+            <tr><td>Part-II</td><td>Q.2 – Attempt 8 out of 12 short questions</td><td>16</td></tr>
+            <tr><td>Part-II</td><td>Q.3 – Attempt 8 out of 12 short questions</td><td>16</td></tr>
+            <tr><td>Part-II</td><td>Q.4 – Attempt 6 out of 9 short questions</td><td>12</td></tr>
+            <tr><td>Part-III</td><td>Q.5–Q.9 – Attempt any 3 detailed (5 + 3 marks)</td><td>24</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td class="text-blue-700">85</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mt-4">
+        <p class="text-sm text-amber-900 mb-0"><strong>Important:</strong> Each short question carries 2 marks. Each detailed question carries 8 marks: Part (a) theoretical 5 marks, Part (b) numerical 3 marks.</p>
+      </div>
+    </section>
+
+    <section id="pairing-scheme">
+      <h2>Class 12 Physics Pairing Scheme 2027 – Question-Wise Details</h2>
+
+      <h3>Q.1 – Multiple Choice Questions (17 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Chapters included</th><th>Distribution</th></tr></thead>
+          <tbody>
+            <tr><td>Q.1</td><td>Chapters 13 to 21</td><td>2 each from Ch 13–20; 1 from Ch 21</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Part-II – Short Answer Questions (44 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Chapters</th><th>Parts asked</th><th>Attempt / Marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q.2</td><td>13, 14, 15</td><td>12 parts (4 + 4 + 4)</td><td>8 = 16</td></tr>
+            <tr><td>Q.3</td><td>16, 17, 18</td><td>12 parts (4 + 4 + 4)</td><td>8 = 16</td></tr>
+            <tr><td>Q.4</td><td>19, 20, 21</td><td>9 parts (3 + 3 + 3)</td><td>6 = 12</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Part-III – Detailed Questions (24 Marks)</h3>
+      <p>Attempt any 3 of the 5 detailed questions. Each carries 8 marks (5 + 3).</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Chapter(s)</th><th>Part (a) – 5 marks</th><th>Part (b) – 3 marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q.5</td><td>13, 14</td><td>Long question</td><td>Numerical</td></tr>
+            <tr><td>Q.6</td><td>15, 16</td><td>Long question</td><td>Numerical</td></tr>
+            <tr><td>Q.7</td><td>17</td><td>Long question</td><td>Numerical</td></tr>
+            <tr><td>Q.8</td><td>18, 19</td><td>Long question</td><td>Numerical</td></tr>
+            <tr><td>Q.9</td><td>20, 21</td><td>Long question</td><td>Numerical</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-red-50 border border-red-200 p-4">
+        <p class="text-sm text-red-900 mb-0"><strong>Important:</strong> Where two chapters are paired, one part may come from one chapter and the second part from the other. In Q.7 both parts come from Chapter 17. Prepare both parts of each question.</p>
+      </div>
+    </section>
+
+    <section id="smart-syllabus">
+      <h2>Smart Syllabus 2027</h2>
+      <p>Specific topics, MCQs, short answer questions, CRQs, comprehensive questions, numerical problems and examples have been deleted from Chapters 13 to 21 under the smart syllabus. The list of excluded Physics-11 and Physics-12 practicals for 2026-27 is also notified.</p>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-5">
+        <h3 class="!mt-0 text-amber-950">Deleted topics (Class 12 Physics)</h3>
+        <p class="text-sm text-amber-900 mb-0">Chapter 13 (13.6 Stellar evolution), Chapter 14 (14.4, 14.6, 14.11), Chapter 15 (15.4, 15.7, 15.8), Chapter 16 (16.6, 16.9), Chapter 17 (17.10, 17.11, 17.12), Chapter 18 (18.5, 18.6, 18.7), Chapter 19 (19.3, 19.6, 19.7), Chapter 20 (20.4, 20.5) and Chapter 21 (21.6, 21.7, 21.10, 21.15) have specific deleted topics and exercises listed in the notification. See the PDF above for the full list.</p>
+      </div>
+    </section>
+
+    <TuitionAd subject="Physics" classLevel="Class 12" />
+
+    <section id="urdu-guidance" class="mt-14">
+      <h2>Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span></h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">کلاس 12 فزکس پیئرنگ سکیم 2027 – تیاری کی ہدایات</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• اس پیپر میں کل 85 نمبر ہیں جن میں 17 نمبر معروضی (MCQs) اور 68 نمبر سوالیہ (Subjective) ہیں۔</li>
+          <li>• پیپر کا وقت 3 گھنٹے ہوگا۔</li>
+          <li>• Q.2 میں 12 میں سے 8، Q.3 میں 12 میں سے 8 اور Q.4 میں 9 میں سے 6 مختصر سوالات حل کرنے ہوں گے۔</li>
+          <li>• Q.5 تا Q.9 میں سے 3 طویل سوالات حل کرنے ہوں گے۔ ہر سوال کے دو حصے (a) اور (b) ہوں گے۔</li>
+          <li>• سمارٹ سلیبس کے تحت کئی موضوعات حذف کر دیے گئے ہیں۔ سرکاری نوٹیفیکیشن دیکھیں۔</li>
+          <li>• سرکاری ماڈل پیپر امتحانی حالات میں حل کریں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-schemes">
+      <RelatedLinks title="Other Class 12 Pairing Schemes" links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))} />
+    </div>
+
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 12 notification, No. PECTAA/C&C Unit/2026/1258, dated 14 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions. The official model paper is included in the PDF above.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 12 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection faqs={faqs} title="Class 12 Physics Pairing Scheme – FAQs" subtitle="Answers to common questions about the 2027 Punjab Board Physics paper." />
+  <CTASection title="Prepare for Your Board Examinations" description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students." primaryText="Explore Pairing Schemes" primaryUrl="/pairing-schemes/" secondaryText="Explore Past Papers" secondaryUrl="/past-papers/" />
+</Layout>

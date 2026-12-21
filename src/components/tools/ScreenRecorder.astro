@@ -1,0 +1,43 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <button id="sr-start" type="button" class="rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Start recording</button>
+  <button id="sr-stop" type="button" class="ml-2 rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-slate-700 hover:border-blue-400" disabled>Stop</button>
+  <p id="sr-status" class="mt-3 text-sm text-slate-600"></p>
+  <video id="sr-preview" controls class="mt-4 w-full max-w-md rounded-lg border border-slate-200 bg-black"></video>
+</div>
+<script>
+  let recorder: MediaRecorder | null = null;
+  let chunks: Blob[] = [];
+  function initSR() {
+    const startBtn = document.getElementById('sr-start');
+    if (!startBtn || startBtn.dataset.bound === 'true') return;
+    startBtn.dataset.bound = 'true';
+    const stopBtn = document.getElementById('sr-stop') as HTMLButtonElement;
+    startBtn.addEventListener('click', async () => {
+      try {
+        const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+        recorder = new MediaRecorder(stream);
+        chunks = [];
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const preview = document.getElementById('sr-preview') as HTMLVideoElement;
+          preview.src = url;
+          const a = document.createElement('a'); a.href = url; a.download = 'recording.webm'; a.click();
+          (document.getElementById('sr-status') as HTMLElement).textContent = 'Recording saved.';
+          stream.getTracks().forEach((t) => t.stop());
+        };
+        recorder.start();
+        stopBtn.disabled = false;
+        (document.getElementById('sr-status') as HTMLElement).textContent = 'Recording...';
+      } catch (e) {
+        (document.getElementById('sr-status') as HTMLElement).textContent = 'Error: ' + (e as Error).message;
+      }
+    });
+    stopBtn.addEventListener('click', () => { if (recorder && recorder.state !== 'inactive') recorder.stop(); stopBtn.disabled = true; });
+  }
+  initSR();
+  document.addEventListener('astro:page-load', initSR);
+</script>

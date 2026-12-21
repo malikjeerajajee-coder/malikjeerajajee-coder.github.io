@@ -50,33 +50,33 @@ const hsscSubjects = [
 ];
 
 const board = {
-  pagePath: '/past-papers/private/aku-eb/',
-  shortName: 'AKU-EB',
+  pagePath: '/past-papers/private/zueb/',
+  shortName: 'ZUEB',
   publishedDate: '2026-11-22',
   modifiedDate: '2026-11-22',
   displayDate: '22 November 2026',
   authorDisplayDate: '22 Nov 2026',
-  schemaName: 'AKU-EB Past Papers – SSC (9th–10th) & HSSC (11th–12th) | Aga Khan Board',
+  schemaName: 'ZUEB Past Papers – SSC (9th–10th) & HSSC (11th–12th) | Ziauddin University Examination Board',
   schemaDescription:
-    'Browse Aga Khan University Examination Board (AKU-EB) past papers, Paper I (MCQs) and Paper II (CRQs & ERQs) for SSC Part I/II and HSSC Part I/II across Pakistan.',
-  classListName: 'AKU-EB past papers by qualification level',
+    'Browse Ziauddin University Examination Board (ZUEB) past papers for SSC Part I/II and HSSC Part I/II. Subject directories for Karachi students.',
+  classListName: 'ZUEB past papers by qualification level',
 
   seo: {
-    title: 'AKU-EB Past Papers PDF | SSC (9th–10th) & HSSC (11th–12th) Aga Khan Board',
+    title: 'ZUEB Past Papers PDF | SSC (9th–10th) & HSSC (11th–12th) | Ziauddin Board',
     description:
-      'Browse AKU-EB (Aga Khan University Examination Board) past papers for SSC & HSSC. Practise SLO-based Paper I MCQs & Paper II CRQs/ERQs for May & September exams.'
+      'Browse Ziauddin University Examination Board (ZUEB) past papers for SSC and HSSC. Subject-wise directories for Class 9, 10, 1st Year and 2nd Year students.'
   },
 
   breadcrumbs: [
     { name: 'Home', url: '/' },
     { name: 'Past Papers', url: '/past-papers/' },
     { name: 'Private Boards', url: '/past-papers/private/' },
-    { name: 'AKU-EB', url: '/past-papers/private/aku-eb/' }
+    { name: 'ZUEB', url: '/past-papers/private/zueb/' }
   ],
 
   hero: {
-    badge: 'AKU-EB • National Private Examination Board',
-    h1Title: 'AKU-EB Past Papers',
+    badge: 'ZUEB • Separate Examination Board',
+    h1Title: 'ZUEB Past Papers',
     h1Highlight: 'SSC (9th–10th) & HSSC (11th–12th)',
     leadHtml:
       'Access Aga Khan University Examination Board (<strong>AKU-EB</strong>) previous examination papers for <strong>SSC (Class 9 &amp; 10) and HSSC (Class 11 &amp; 12)</strong> across Pakistan. Practise concept-based <strong>Paper I (MCQs)</strong> and <strong>Paper II (CRQs &amp; ERQs)</strong> mapped to official AKU-EB Student Learning Outcomes (SLOs) for May and September sessions.',
@@ -355,12 +355,12 @@ const board = {
       {
         title: 'BSEK Karachi (9th & 10th)',
         desc: 'Explore Karachi’s provincial Matric board archives.',
-        url: '/past-papers/sindh/bsek/'
+        url: '/past-papers/sindh/karachi-matric/'
       },
       {
         title: 'BIEK Karachi (11th & 12th)',
         desc: 'Explore Karachi’s provincial Intermediate board archives.',
-        url: '/past-papers/sindh/biek/'
+        url: '/past-papers/sindh/karachi-intermediate/'
       },
       {
         title: 'KIU Board (Gilgit-Baltistan)',
@@ -451,4 +451,4 @@ const board = {
 };
 ---
 
-<BoardPastPapersPage board={board} />
+<BoardPastPapersPage board={board} noindex={true} />

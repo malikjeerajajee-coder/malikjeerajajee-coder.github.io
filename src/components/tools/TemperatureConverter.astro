@@ -1,0 +1,35 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Value</label><input id="tc-val" type="number" value="37" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">From</label>
+      <select id="tc-from" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"><option value="C">Celsius</option><option value="F">Fahrenheit</option><option value="K">Kelvin</option></select>
+    </div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">To</label>
+      <select id="tc-to" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"><option value="F">Fahrenheit</option><option value="C">Celsius</option><option value="K">Kelvin</option></select>
+    </div>
+  </div>
+  <button id="tc-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Convert</button>
+  <div class="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">Result</p><p id="tc-res" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+</div>
+<script>
+  function toC(v: number, from: string) { if (from === 'C') return v; if (from === 'F') return (v - 32) * 5 / 9; return v - 273.15; }
+  function fromC(c: number, to: string) { if (to === 'C') return c; if (to === 'F') return c * 9 / 5 + 32; return c + 273.15; }
+  function initTC() {
+    const btn = document.getElementById('tc-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      const v = +((document.getElementById('tc-val') as HTMLInputElement).value) || 0;
+      const from = (document.getElementById('tc-from') as HTMLSelectElement).value;
+      const to = (document.getElementById('tc-to') as HTMLSelectElement).value;
+      const c = toC(v, from);
+      const r = fromC(c, to);
+      (document.getElementById('tc-res') as HTMLElement).textContent = r.toLocaleString('en-PK', { maximumFractionDigits: 4 }) + ' °' + to;
+    });
+    btn.click();
+  }
+  initTC();
+  document.addEventListener('astro:page-load', initTC);
+</script>

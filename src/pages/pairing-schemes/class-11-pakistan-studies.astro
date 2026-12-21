@@ -1,0 +1,145 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-11-pakistan-studies/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11.pdf';
+
+const faqs = [
+  { q: 'Does PECTAA publish a pairing scheme for Pakistan Studies?', a: 'No. PECTAA does not publish a separate pairing scheme for Pakistan Studies at Class 11 level. Only subjects with notified pairing schemes have them.' },
+  { q: 'Which board does this apply to?', a: 'It applies to all Punjab BISE boards. Only the Punjab Board (PECTAA) publishes pairing schemes.' },
+  { q: 'Where can I download the official PDF?', a: 'Use the PDF viewer and download link on this page, or open the PECTAA Curriculum and Compliance page.' },
+  { q: 'Should I prepare only the chapters in the pairing scheme?', a: 'No. Prepare the complete prescribed syllabus. The pairing scheme is a revision guide only.' },
+  { q: 'Where can I find the official model paper?', a: 'The official model paper is included in the Grade 10 PECTAA notification PDF linked on this page.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 11 English', slug: 'class-11-english', description: 'English paper pattern and deleted units.' },
+  { name: 'Class 11 Mathematics', slug: 'class-11-mathematics', description: 'Mathematics paper pattern and pairing scheme.' },
+  { name: 'Class 11 Physics', slug: 'class-11-physics', description: 'Physics paper pattern and smart syllabus.' },
+  { name: 'Class 11 Chemistry', slug: 'class-11-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 11 Biology', slug: 'class-11-biology', description: 'Biology paper pattern and smart syllabus.' },
+  { name: 'Class 11 Computer Science', slug: 'class-11-computer-science', description: 'Computer Science paper pattern.' },
+  { name: 'Class 11 Urdu', slug: 'class-11-urdu', description: 'Urdu paper pattern and question distribution.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', headline: 'Class 11 Pakistan Studies 2027 Punjab Board – Official PECTAA Reference', description: 'Official Class 11 Pakistan Studies reference 2027 for Punjab Board. No separate pairing scheme is published by PECTAA. Download the official notification PDF.', mainEntityOfPage: pageUrl, datePublished: '2026-11-19', dateModified: '2026-11-19', author: { '@type': 'Organization', name: 'TaleemMarkaz Academic Team', url: 'https://taleemmarkaz.com/' }, publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' }, about: { '@type': 'Thing', name: 'Class 11 Pakistan Studies 2027' } },
+    { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' }, { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' }, { '@type': 'ListItem', position: 3, name: 'Class 11 Pakistan Studies', item: pageUrl } ] },
+    { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })) }
+  ]
+};
+---
+
+<Layout title="Class 11 Pakistan Studies 2027 Punjab Board – Official PECTAA Reference" description="Official Class 11 Pakistan Studies reference 2027 for Punjab Board. No separate pairing scheme published by PECTAA. Download the official notification PDF." canonical={pageUrl} schema={schema}>
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 11 Pakistan Studies</li>
+    </ol>
+  </nav>
+
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 11 Pakistan Studies 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-7">
+        PECTAA does not publish a separate pairing scheme for Pakistan Studies at Class 11 level. This page provides the official PECTAA reference, smart syllabus and model paper for the subject.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">View Official PDF</a>
+      </div>
+      <div class="mt-8">
+        <AuthorBox name="TaleemMarkaz Academic Team" role="Academic Research & Review" qualifications="Checked against the official PECTAA notification" initials="TM" theme="blue" publishedDate="November 2026" updatedDate="November 2026" />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!mt-0 !border-0 !p-0 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf">Official PDF (Model Paper)</a>
+        <a href="#important-note">Important note</a>
+        <a href="#urdu-guidance">Urdu Guidance (اردو ہدایات)</a>
+        <a href="#related-schemes">Other pairing schemes</a>
+      </div>
+    </section>
+
+    <section id="official-pdf" class="mb-12">
+      <h2>Official Class 11 Pakistan Studies Reference PDF 2027</h2>
+      <p>The official smart syllabus and model paper are included in the PECTAA Grade 10 notification. Preview the complete document below.</p>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div><div class="font-bold text-blue-950">PECTAA (Punjab)</div></div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div><div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1239</div></div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div><div class="font-bold text-blue-950">6 November 2026</div></div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div><div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div></div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">Verify on PECTAA Official Site →</a>
+      </div>
+      <PDFViewer pdfUrl={pdfUrl} title="PECTAA Grade 11 Notification 2026–27 – Pakistan Studies" downloadName="pectaa-class-11-pakistan-studies-2027.pdf" />
+    </section>
+
+    <section id="important-note">
+      <h2>Important Note</h2>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+        <p class="text-sm text-amber-900 mb-0"><strong>Note:</strong> PECTAA does not publish a separate pairing scheme for Pakistan Studies. Only the Punjab Board (PECTAA) publishes pairing schemes, and other boards (Federal, Sindh, KPK, Balochistan, AJK) do not announce pairing schemes. For this subject, follow the official smart syllabus and model paper in the PECTAA notification PDF above. Prepare the complete prescribed syllabus.</p>
+      </div>
+      <div class="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4">
+        <p class="text-sm text-blue-900 mb-0"><strong>Official sources:</strong> <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="font-bold underline">PECTAA Curriculum &amp; Compliance</a> · <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="font-bold underline">Grade 10 PECTAA Notification PDF</a>.</p>
+      </div>
+    </section>
+
+    <TuitionAd subject="Pakistan Studies" classLevel="Class 11" />
+
+    <section id="urdu-guidance" class="mt-14">
+      <h2>Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span></h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">کلاس 11 پاکستان اسٹڈیز – تیاری کی ہدایات</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• اسلامیات کے لیے علیحدہ پیئرنگ سکیم جاری نہیں کی گئی۔</li>
+          <li>• سمارٹ سلیبس اور ماڈل پیپر کی تیاری کریں جو سرکاری نوٹیفیکیشن میں شامل ہیں۔</li>
+          <li>• مکمل تجویز کردہ نصاب کی تیاری کریں۔</li>
+          <li>• سرکاری ماڈل پیپر امتحانی حالات میں حل کریں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-schemes">
+      <RelatedLinks title="Other Class 11 Pairing Schemes" links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))} />
+    </div>
+
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 10 notification, No. PECTAA/C&C Unit/2026/1239, dated 6 November 2026. The official document is the controlling source. The official model paper is included in the PDF above.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 10 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection faqs={faqs} title="Class 11 Pakistan Studies – FAQs" subtitle="Answers to common questions about the 2027 Punjab Board paper." />
+  <CTASection title="Prepare for Your Board Examinations" description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students." primaryText="Explore Pairing Schemes" primaryUrl="/pairing-schemes/" secondaryText="Explore Past Papers" secondaryUrl="/past-papers/" />
+</Layout>

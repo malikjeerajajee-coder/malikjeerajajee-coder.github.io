@@ -1,0 +1,38 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Annual salary</label><input id="sh-sal" type="number" value="1200000" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Hours per week</label><input id="sh-hpw" type="number" value="40" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Weeks per year</label><input id="sh-wpy" type="number" value="52" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+  </div>
+  <button id="sh-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Calculate</button>
+  <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">Hourly</p><p id="sh-hourly" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Daily</p><p id="sh-daily" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Weekly</p><p id="sh-weekly" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Monthly</p><p id="sh-monthly" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+  </div>
+</div>
+<script>
+  function initSH() {
+    const btn = document.getElementById('sh-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    const fmt = (n: number) => n.toLocaleString('en-PK', { maximumFractionDigits: 2 });
+    btn.addEventListener('click', () => {
+      const sal = +((document.getElementById('sh-sal') as HTMLInputElement).value) || 0;
+      const hpw = +((document.getElementById('sh-hpw') as HTMLInputElement).value) || 40;
+      const wpy = +((document.getElementById('sh-wpy') as HTMLInputElement).value) || 52;
+      const hourly = sal / (hpw * wpy);
+      const hpd = hpw / 5;
+      (document.getElementById('sh-hourly') as HTMLElement).textContent = fmt(hourly);
+      (document.getElementById('sh-daily') as HTMLElement).textContent = fmt(hourly * hpd);
+      (document.getElementById('sh-weekly') as HTMLElement).textContent = fmt(hourly * hpw);
+      (document.getElementById('sh-monthly') as HTMLElement).textContent = fmt(sal / 12);
+    });
+    btn.click();
+  }
+  initSH();
+  document.addEventListener('astro:page-load', initSH);
+</script>

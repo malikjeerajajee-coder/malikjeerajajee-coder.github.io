@@ -1,0 +1,55 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <label class="mb-1.5 block text-sm font-bold text-slate-700">Select images (JPG/PNG)</label>
+  <input id="j2p-files" type="file" accept="image/*" multiple class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base" />
+  <div class="mt-4 flex flex-wrap gap-3">
+    <label class="flex items-center gap-2 text-sm font-semibold text-slate-700"><input id="j2p-fit" type="checkbox" checked /> Fit to A4</label>
+    <button id="j2p-convert" type="button" class="rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Convert to PDF</button>
+  </div>
+  <p id="j2p-status" class="mt-3 text-sm text-slate-600"></p>
+</div>
+<script>
+  async function initJ2P() {
+    const btn = document.getElementById('j2p-convert');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', async () => {
+      const input = document.getElementById('j2p-files') as HTMLInputElement;
+      const files = input.files;
+      if (!files || files.length === 0) { (document.getElementById('j2p-status') as HTMLElement).textContent = 'Please select images first.'; return; }
+      (document.getElementById('j2p-status') as HTMLElement).textContent = 'Converting...';
+      try {
+        const { PDFDocument } = await import('pdf-lib');
+        const pdf = await PDFDocument.create();
+        const fit = (document.getElementById('j2p-fit') as HTMLInputElement).checked;
+        const A4 = { w: 595.28, h: 841.89 };
+        for (const f of Array.from(files)) {
+          const bytes = await f.arrayBuffer();
+          let img;
+          if (f.type === 'image/png') img = await pdf.embedPng(bytes);
+          else img = await pdf.embedJpg(bytes);
+          const page = fit ? pdf.addPage([A4.w, A4.h]) : pdf.addPage([img.width, img.height]);
+          if (fit) {
+            const scale = Math.min(A4.w / img.width, A4.h / img.height);
+            const w = img.width * scale, h = img.height * scale;
+            page.drawImage(img, { x: (A4.w - w) / 2, y: (A4.h - h) / 2, width: w, height: h });
+          } else {
+            page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+          }
+        }
+        const pdfBytes = await pdf.save();
+        const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'images.pdf'; a.click();
+        URL.revokeObjectURL(url);
+        (document.getElementById('j2p-status') as HTMLElement).textContent = 'Done. PDF downloaded.';
+      } catch (e) {
+        (document.getElementById('j2p-status') as HTMLElement).textContent = 'Error: ' + (e as Error).message;
+      }
+    });
+  }
+  initJ2P();
+  document.addEventListener('astro:page-load', initJ2P);
+</script>

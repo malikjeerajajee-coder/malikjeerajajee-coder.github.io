@@ -1,0 +1,46 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Data</label><input id="bc-data" type="text" value="123456789012" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Type</label>
+      <select id="bc-type" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+        <option value="CODE128">Code 128</option><option value="EAN13">EAN-13</option><option value="UPC">UPC</option>
+      </select>
+    </div>
+  </div>
+  <button id="bc-gen" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Generate</button>
+  <div id="bc-out" class="mt-4 flex flex-col items-center gap-3"></div>
+</div>
+<script>
+  async function initBC() {
+    const btn = document.getElementById('bc-gen');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', async () => {
+      const data = (document.getElementById('bc-data') as HTMLInputElement).value.trim();
+      const type = (document.getElementById('bc-type') as HTMLSelectElement).value;
+      const out = document.getElementById('bc-out') as HTMLElement;
+      out.innerHTML = '';
+      try {
+        const JsBarcode = (await import('jsbarcode')).default;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        JsBarcode(svg, data, { format: type, width: 2, height: 80, displayValue: true });
+        out.appendChild(svg);
+        const dl = document.createElement('button'); dl.textContent = 'Download SVG'; dl.className = 'rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-bold !text-white';
+        dl.addEventListener('click', () => {
+          const s = new XMLSerializer().serializeToString(svg);
+          const blob = new Blob([s], { type: 'image/svg+xml' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = 'barcode.svg'; a.click();
+          URL.revokeObjectURL(url);
+        });
+        out.appendChild(dl);
+      } catch (e) {
+        out.textContent = 'Error: ' + (e as Error).message;
+      }
+    });
+  }
+  initBC();
+  document.addEventListener('astro:page-load', initBC);
+</script>

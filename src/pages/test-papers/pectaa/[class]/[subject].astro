@@ -1,0 +1,428 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import QuickAnswer from '@/components/QuickAnswer.astro';
+import MetaGrid from '@/components/MetaGrid.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import CTASection from '@/components/CTASection.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import SourcesList from '@/components/SourcesList.astro';
+import PlatformNotice from '@/components/PlatformNotice.astro';
+import {
+  MOCK_ROUNDS,
+  MOCK_SOURCES,
+  MOCK_UPDATED_LABEL,
+  PUNJAB_BOARDS,
+  getClassSubjects,
+  subjectUrl,
+  classHubUrl,
+  type MockSubject
+} from '@/data/mock-exams';
+
+export function getStaticPaths() {
+  return getClassSubjects(9)
+    .concat(getClassSubjects(10))
+    .map((subject) => ({
+      params: { class: `class-${subject.classNumber}`, subject: subject.slug },
+      props: { subject }
+    }));
+}
+
+const { subject } = Astro.props as { subject: MockSubject };
+const { classNumber, slug, name, jan, itemBank } = subject;
+const isClass9 = classNumber === 9;
+const classSubjects = getClassSubjects(classNumber);
+const otherSubjects = classSubjects.filter((s) => s.slug !== slug);
+const otherClass = isClass9 ? 10 : 9;
+const displayItemBankName = subject.itemBankName ?? name;
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pagePath = subjectUrl(classNumber, slug);
+const pageUrl = `${siteUrl}${pagePath}`;
+const examName = 'Punjab Mock Examination 2026–27 (Annual Exam 2027 preparation)';
+
+const statusTone: Record<string, string> = {
+  'in-progress': 'bg-amber-100 text-amber-800 border-amber-200',
+  scheduled: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  'not-announced': 'bg-slate-100 text-slate-600 border-slate-200',
+  'not-applicable': 'bg-slate-100 text-slate-500 border-slate-200'
+};
+
+const classRounds = MOCK_ROUNDS.filter((r) => r.classes.includes(classNumber));
+
+const roundRows = classRounds.map((r) => {
+  let paperInfo = r.window;
+  let status = r.status;
+  let statusLabel = r.statusLabel;
+
+  if (r.id === 'phase-1') {
+    paperInfo = subject.phaseOneDate
+      ? `${subject.phaseOneDate} (time not in the notice)`
+      : 'Not applicable';
+  } else if (r.id === 'january') {
+    paperInfo = jan ? `${jan.dateLabel} · ${jan.time}` : 'Date sheet issued; subject date not listed';
+    status = 'scheduled';
+    statusLabel = 'Date sheet issued';
+  } else if (r.status === 'not-announced') {
+    paperInfo = `${r.window} · date sheet not issued yet`;
+    statusLabel = 'Not announced yet';
+  }
+
+  return {
+    id: r.id,
+    name: r.name,
+    window: r.window,
+    paperInfo,
+    status,
+    statusLabel
+  };
+});
+
+/* Phase-I is a Class 10 round. Class 10 pages list it; Class 9 pages do not. */
+const visibleRounds = roundRows.filter((r) => r.id !== 'phase-1' || !isClass9);
+
+const quickAnswer = jan
+  ? `PECTAA prepared a Student Preparation Item Bank for Class ${classNumber} ${displayItemBankName}. The January 2027 mock paper is on ${jan.dateLabel} from ${jan.time}. This date is from the BISE Lahore date sheet (letter No. 187-CE/P dated 16 December 2026) and applies to all nine Punjab boards. ${isClass9 ? 'The February and March 2027 dates are not announced yet.' : 'The February 2027 date is not announced yet. The Phase-I mock paper was on ' + (subject.phaseOneDate ?? 'a date not listed') + '.'}`
+  : `PECTAA prepared a Student Preparation Item Bank for Class ${classNumber} ${displayItemBankName}. The date for this subject is not announced yet.`;
+
+const itemBankText = `PECTAA prepared a Student Preparation Item Bank for Class ${classNumber} ${displayItemBankName} for the 2026–27 mock exams. As reported from the PDF, the file has ${itemBank.count} across ${itemBank.pages} pages and covers ${itemBank.coverage}. The file is labelled ${itemBank.label}.`;
+
+const patternText = isClass9 && itemBank.longPaperMarks
+  ? `PECTAA has not published a mock-specific paper pattern or marks for Class ${classNumber} ${name}. The mock paper covers the full syllabus. As reported, the full-book paper in the item bank carries ${itemBank.longPaperMarks} marks. For the official board paper pattern and marks, open the pairing scheme.`
+  : `PECTAA has not published a mock-specific paper pattern or marks for Class ${classNumber} ${name}. The mock paper covers the full syllabus. For the official board paper pattern and marks, open the pairing scheme.`;
+
+const faqs = [
+  {
+    q: `When is the Class ${classNumber} ${name} mock exam?`,
+    a: jan
+      ? `The January 2027 mock paper is on ${jan.dateLabel} from ${jan.time}. The paper is ${jan.paperName}. This date comes from the BISE Lahore date sheet (letter No. 187-CE/P dated 16 December 2026) and applies to all nine Punjab boards. The February 2027 date is not announced yet.`
+      : 'The date for this subject is not announced yet.'
+  },
+  {
+    q: `Is there a PECTAA item bank for Class ${classNumber} ${displayItemBankName}?`,
+    a: `Yes. ${itemBankText} Ask your school for the PDF shared with your class, or open the PECTAA Digital Item Bank through the SED Dashboard or SIS Portal (available from 20 December 2026, as stated in the SED notice).`
+  },
+  {
+    q: `Has PECTAA published the paper pattern or marks for the ${name} mock?`,
+    a: 'No. PECTAA has not published a mock-specific paper pattern or marks. The full syllabus is examinable. For the official board paper pattern and marks, use the pairing scheme on TaleemMarkaz.'
+  },
+  {
+    q: `Does the ${name} item bank include answer keys?`,
+    a: 'No. The item bank files are question banks without answer keys, as reported. Check your answers with your teacher or textbook.'
+  },
+  {
+    q: `How many mock exams does Class ${classNumber} have in 2026–27?`,
+    a: isClass9
+      ? 'Three: January 2027, February 2027 and March 2027. Only the January date sheet is issued so far.'
+      : 'Two rounds are left for Class 10: the January 2027 mock and the February 2027 mock. The Phase-I round ran from 14 to 23 December 2026 and the result is due on 31 December 2026.'
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: `Class ${classNumber} ${name} Mock Exam 2026–27 – Date Sheet & PECTAA Item Bank`,
+      description: `Class ${classNumber} ${name} mock exam for 2026–27: January 2027 paper date, PECTAA Student Preparation Item Bank details and preparation steps for Punjab board.`,
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Mock Exams', item: `${siteUrl}/test-papers/` },
+        { '@type': 'ListItem', position: 3, name: `Class ${classNumber}`, item: `${siteUrl}${classHubUrl(classNumber)}` },
+        { '@type': 'ListItem', position: 4, name: name, item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title={`Class ${classNumber} ${name} Mock Exam 2026–27 – Date Sheet & PECTAA Item Bank`}
+  description={`Class ${classNumber} ${name} mock exam 2026–27: January 2027 paper date, PECTAA Student Preparation Item Bank details, paper pattern link and preparation steps.`}
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Mock Exams', url: '/test-papers/' },
+    { name: `Class ${classNumber}`, url: classHubUrl(classNumber) },
+    { name: name, url: pagePath }
+  ]} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-indigo-50 via-white to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-800">
+        <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
+        Class {classNumber} · {name} · Punjab Board · 2026–27
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        Class {classNumber} {name} Mock Exam
+        <span class="mt-2 block text-blue-700">2026–27: Date, PECTAA Item Bank &amp; Preparation</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+        {jan
+          ? `Your January 2027 mock paper is on ${jan.dateLabel} from ${jan.time}. Check this page for the item bank details, the paper pattern link and your next steps.`
+          : 'The mock date for this subject is not announced yet. Check the item bank and pairing scheme while you wait.'}
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#schedule" class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+          See Date &amp; Schedule
+        </a>
+        <a href={subject.pairingUrl} class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+          Open Pairing Scheme
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <section class="mb-10">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Lead Academic Author"
+        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+        initials="MA"
+        theme="blue"
+        publishedDate="20 December 2026"
+        updatedDate={MOCK_UPDATED_LABEL}
+        authorUrl="/authors/"
+      />
+    </section>
+
+    <QuickAnswer question={`Class ${classNumber} ${name} mock exam at a glance`} answer={quickAnswer} />
+
+    <section class="mb-12">
+      <h2 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">Exam Details</h2>
+      <MetaGrid
+        items={[
+          { label: 'Exam Name', value: 'Punjab Mock Examination 2026–27' },
+          { label: 'Class', value: `Class ${classNumber}` },
+          { label: 'Subject', value: displayItemBankName },
+          { label: 'Board', value: 'All 9 Punjab BISE boards' },
+          { label: 'January 2027 Paper', value: jan ? jan.dateLabel : 'Not announced yet' },
+          { label: 'Paper Start', value: jan ? jan.time.split(' – ')[0] : 'Not announced yet' },
+          { label: 'PECTAA Item Bank', value: 'Prepared' },
+          { label: 'Answer Key', value: 'Not included' },
+          { label: 'Mock Paper Pattern', value: 'Not published; see pairing scheme' },
+          { label: 'Mock Rounds', value: isClass9 ? '3 (Jan, Feb, Mar 2027)' : '3 (Dec 2026, Jan & Feb 2027)' },
+          { label: 'Phase-I (Class 10 only)', value: subject.phaseOneDate ?? 'Not applicable' },
+          { label: 'Intermediate Mock', value: 'Not announced' }
+        ]}
+      />
+    </section>
+
+    <!-- January date -->
+    <section id="schedule" class="mb-14 scroll-mt-24">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Date Sheet Issued</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950">Class {classNumber} {name} Mock Schedule</h2>
+        <p class="mt-2 text-sm text-slate-600">The January 2027 date sheet comes from BISE Lahore and applies to all nine Punjab boards: {PUNJAB_BOARDS.join(', ')}.</p>
+      </div>
+
+      {jan && (
+        <div class="mb-6 grid gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:grid-cols-3 md:p-6">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Paper Date</p>
+            <p class="mt-1 text-lg font-extrabold text-slate-950">{jan.dateLabel}</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Time</p>
+            <p class="mt-1 text-lg font-extrabold text-slate-950">{jan.time}</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Paper Name on Date Sheet</p>
+            <p class="mt-1 text-lg font-extrabold text-slate-950">{jan.paperName}</p>
+          </div>
+        </div>
+      )}
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full min-w-[640px] text-left text-sm">
+          <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
+            <tr>
+              <th class="px-4 py-3">Round</th>
+              <th class="px-4 py-3">Window</th>
+              <th class="px-4 py-3">Your Paper</th>
+              <th class="px-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            {visibleRounds.map((r) => (
+              <tr>
+                <td class="px-4 py-3 font-bold text-slate-950">{r.name}</td>
+                <td class="px-4 py-3 font-semibold text-slate-800">{r.window}</td>
+                <td class="px-4 py-3 text-slate-700">{r.paperInfo}</td>
+                <td class="px-4 py-3">
+                  <span class={`inline-block rounded-full border px-2.5 py-1 text-xs font-bold ${statusTone[r.status]}`}>{r.statusLabel}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-slate-500">
+        Every paper starts at 10:00 AM. Papers are uploaded to the school portal at 7:00 AM on the exam day, as reported from the BISE Lahore notice. The notice says answer sheets are common for Physics, Chemistry, Biology and Computer Science, and separate for Mathematics.
+      </p>
+    </section>
+
+    <!-- Item bank -->
+    <section class="mb-14 rounded-2xl border border-blue-200 bg-blue-50/70 p-6 md:p-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">PECTAA Student Preparation Item Bank</p>
+      <h2 class="mt-1 text-2xl font-extrabold text-slate-950">Class {classNumber} {displayItemBankName} Item Bank</h2>
+      <p class="mt-3 text-sm leading-6 text-slate-700">{itemBankText}</p>
+
+      <dl class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div class="rounded-lg border border-blue-200 bg-white p-3">
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Content</dt>
+          <dd class="mt-1 text-sm font-bold text-slate-950">{itemBank.count}</dd>
+        </div>
+        <div class="rounded-lg border border-blue-200 bg-white p-3">
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Pages</dt>
+          <dd class="mt-1 text-sm font-bold text-slate-950">{itemBank.pages}</dd>
+        </div>
+        <div class="rounded-lg border border-blue-200 bg-white p-3">
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Coverage</dt>
+          <dd class="mt-1 text-sm font-bold text-slate-950">{itemBank.coverage}</dd>
+        </div>
+        <div class="rounded-lg border border-blue-200 bg-white p-3">
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Syllabus Label</dt>
+          <dd class="mt-1 text-sm font-bold text-slate-950">{itemBank.label}</dd>
+        </div>
+      </dl>
+
+      <p class="mt-4 text-sm leading-6 text-slate-700">
+        PECTAA's website does not host these files. Schools share them through the SED Dashboard and SIS Portal. The SED notice says the PECTAA Digital Item Bank is available from 20 December 2026. The files are question banks without answer keys.
+      </p>
+      {(subject.pairingUrl === '/pairing-schemes/' || !subject.textbookUrl) && (
+        <p class="mt-3 text-xs text-blue-900">
+          TaleemMarkaz has no separate pairing scheme page for this subject. Open the full pairing scheme list or the Punjab textbook list for your class.
+        </p>
+      )}
+    </section>
+
+    <!-- Paper pattern -->
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Paper Pattern &amp; Marks</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950">What Pattern Will the Mock Paper Follow?</h2>
+      </div>
+      <p class="text-sm leading-6 text-slate-700">{patternText}</p>
+      <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+        <p>
+          <strong>What is published:</strong> the full syllabus is examinable. As reported from the PECTAA meeting on 26 November 2026, the mock paper design is 50% easy, 30% medium and 20% difficult questions. Boards provide model papers and marking schemes.
+        </p>
+        <p class="mt-2">
+          <strong>What is not published:</strong> a subject-wise question breakdown or marks table for the mock. Use the official pairing scheme for the Annual Examination 2027 as your guide for question types and marks.
+        </p>
+      </div>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href={subject.pairingUrl} class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+          {subject.pairingUrl === '/pairing-schemes/' ? 'All Pairing Schemes' : `${name} Pairing Scheme`}
+        </a>
+        {subject.textbookUrl && (
+          <a href={subject.textbookUrl} class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+            Class {classNumber} {name} Textbook
+          </a>
+        )}
+      </div>
+    </section>
+
+    <!-- Next steps -->
+    <section class="mb-14 rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Next Steps</p>
+      <h2 class="mt-1 text-2xl font-extrabold text-slate-950">How to Prepare for This Paper</h2>
+      <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-700">
+        <li><strong>Mark your paper date.</strong> Write {jan ? `${jan.dateLabel}, ${jan.time}` : 'the paper date once it is announced'} in your study plan.</li>
+        <li><strong>Open the pairing scheme.</strong> Check the question types, chapter weightage and marks for {name}. Choose the chapters that carry the most marks first.</li>
+        <li><strong>Work through the item bank step by step.</strong> Sit chapter tests the week you finish each chapter. Use combined-chapter tests for weekend revision. Then write a half-book paper and one full-book paper in a single sitting with a timer.</li>
+        <li><strong>Write under exam conditions.</strong> Start at 10:00 AM, keep the paper's time limit and do not use notes. The January paper starts at 10:00 AM.</li>
+        <li><strong>Check your answers and revise weak chapters.</strong> The item bank has no answer keys. Ask your teacher or check your textbook. Then revise every weak chapter from the verified textbook.</li>
+        <li><strong>Watch for the next date sheet.</strong> {isClass9 ? 'The February 2027 and March 2027 date sheets are not issued yet.' : 'The February 2027 date sheet is not issued yet.'} Check your school notice for updates.</li>
+      </ol>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href={subject.pairingUrl} class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+          Start with the Pairing Scheme
+        </a>
+        <a href={classHubUrl(classNumber)} class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+          All Class {classNumber} Subjects
+        </a>
+      </div>
+    </section>
+
+    <!-- Not announced -->
+    <section class="mb-12 rounded-2xl border border-slate-300 border-dashed bg-white p-6">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Not Announced Yet</p>
+      <h2 class="mt-1 text-xl font-extrabold text-slate-950">What Is Missing for This Subject?</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
+        <li>Mock-specific paper pattern and marks from PECTAA. Use the pairing scheme for the board pattern.</li>
+        <li>February 2027 date sheet (Classes 9 and 10).</li>
+        {isClass9 && <li>March 2027 date sheet (Class 9 only).</li>}
+        {!isClass9 && <li>Phase-I result details. The result is due on 31 December 2026.</li>}
+        <li>Official PECTAA-hosted link for the item bank PDF.</li>
+      </ul>
+    </section>
+
+    <PlatformNotice
+      orgName="PECTAA, SED Punjab or any Punjab board"
+      verifyUrl="https://pectaa.edu.pk/"
+      extraText="Dates and item bank details come from notices by SED Punjab, BISE Lahore and PECTAA."
+    />
+  </div>
+
+  <SourcesList sources={MOCK_SOURCES} heading="Sources for This Page" />
+
+  <FAQSection faqs={faqs} title={`Class ${classNumber} ${name} Mock Exam – FAQs`} subtitle="Answers about the date, item bank and paper pattern." />
+
+  <section class="mx-auto max-w-5xl px-4 pb-4">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6">
+      <h2 class="text-lg font-extrabold text-slate-950">Other Class {classNumber} Mock Exam Pages</h2>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {otherSubjects.map((s) => (
+          <a href={subjectUrl(classNumber, s.slug)} class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-700">
+            {s.name}
+          </a>
+        ))}
+      </div>
+      <p class="mt-4 text-sm text-slate-600">
+        Also see <a href={classHubUrl(otherClass)} class="font-bold text-blue-700 hover:underline">Class {otherClass} mock exams</a> and the <a href="/test-papers/" class="font-bold text-blue-700 hover:underline">full mock exams hub</a>.
+      </p>
+    </div>
+  </section>
+
+  <RelatedLinks
+    title="More Resources for This Subject"
+    links={[
+      { title: `${name} Pairing Scheme`, description: 'Official paper pattern and marks for the board exam.', url: subject.pairingUrl },
+      ...(subject.textbookUrl ? [{ title: `Class ${classNumber} ${name} Textbook`, description: 'Verified Punjab textbook with chapter list.', url: subject.textbookUrl }] : []),
+      { title: 'Punjab Board Past Papers', description: 'Past paper directories for Punjab boards.', url: '/past-papers/punjab/' },
+      { title: 'Date Sheets', description: 'Board exam date sheets for Punjab and other boards.', url: '/date-sheets/' },
+      { title: 'Mock Exams Hub', description: 'All Class 9 and Class 10 mock exam subjects and dates.', url: '/test-papers/' }
+    ]}
+  />
+
+  <CTASection
+    title={`Ready to Practise Class ${classNumber} ${name}?`}
+    description="Open the pairing scheme for the paper pattern, then sit a timed paper from the PECTAA item bank."
+    primaryText="Open Pairing Scheme"
+    primaryUrl={subject.pairingUrl}
+    secondaryText="All Mock Exams"
+    secondaryUrl="/test-papers/"
+  />
+</Layout>

@@ -1,0 +1,347 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-11-computer-science/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11.pdf';
+
+const faqs = [
+  { q: 'How many marks is the Class 11 Computer Science paper in 2027?', a: 'The theory paper carries 75 marks: 15 objective marks and 60 subjective marks.' },
+  { q: 'How many MCQs are included?', a: 'There are 15 MCQs distributed across Units 1 to 9.' },
+  { q: 'How many short questions must students attempt?', a: 'Students must attempt 6 out of 9 in each of Q.2, Q.3 and Q.4. Each short question carries 2 marks.' },
+  { q: 'How many detailed questions are required?', a: 'Students must attempt any 3 of the 5 detailed questions. Each carries 8 marks.' },
+  { q: 'Which units are fully retained?', a: 'Unit 4 (Computational Structures) and Unit 8 (Online Research and Digital Literacy) have no deletions.' },
+  { q: 'Does the pairing scheme apply to all Punjab Boards?', a: 'The notification states that the Grade 11 schemes and smart syllabus are notified for implementation across Punjab.' },
+  { q: 'Where can I download the official Computer Science model paper?', a: 'The official model paper is included in the Grade 11 PECTAA notification. Open the PDF linked on this page and go to the Computer Science section.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 11 Mathematics', slug: 'class-11-mathematics', description: 'Mathematics paper pattern and pairing scheme.' },
+  { name: 'Class 11 Physics', slug: 'class-11-physics', description: 'Physics question distribution and preparation.' },
+  { name: 'Class 11 Chemistry', slug: 'class-11-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 11 Biology', slug: 'class-11-biology', description: 'Biology paper pattern and smart syllabus.' },
+  { name: 'Class 11 English', slug: 'class-11-english', description: 'English paper pattern and deleted units.' },
+  { name: 'Class 11 Urdu', slug: 'class-11-urdu', description: 'Urdu paper pattern and question distribution.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', headline: 'Class 11 Computer Science Pairing Scheme 2027 Punjab Board', description: 'Download Class 11 Computer Science Pairing Scheme 2027 Punjab Board. Check the official 75-mark paper pattern, MCQs, short questions, deleted topics, model paper and PECTAA PDF.', mainEntityOfPage: pageUrl, datePublished: '2026-11-19', dateModified: '2026-11-19', author: { '@type': 'Organization', name: 'TaleemMarkaz Academic Team', url: 'https://taleemmarkaz.com/' }, publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' }, about: { '@type': 'Thing', name: 'Class 11 Computer Science Pairing Scheme 2027' } },
+    { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' }, { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' }, { '@type': 'ListItem', position: 3, name: 'Class 11 Computer Science', item: pageUrl } ] },
+    { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })) }
+  ]
+};
+---
+
+<Layout title="Class 11 Computer Science Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern" description="Download Class 11 Computer Science Pairing Scheme 2027 Punjab Board. Check the official 75-mark paper pattern, MCQs, short questions, deleted topics, model paper and PECTAA PDF." canonical={pageUrl} schema={schema}>
+
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 11 Computer Science</li>
+    </ol>
+  </nav>
+
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 11 Computer Science Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-7">
+        Students preparing for the 11th Class Computer Science examination 2027 can use this page to understand the latest Punjab Board paper pattern, question distribution, smart syllabus exclusions and model paper, based on the official PECTAA notification.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">View Official PDF</a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">Explore Pairing Scheme</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-xs text-slate-500 font-semibold mb-1">Total Marks</div><div class="text-2xl font-extrabold text-slate-900">75</div></div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-xs text-slate-500 font-semibold mb-1">Objective</div><div class="text-2xl font-extrabold text-slate-900">15</div></div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-xs text-slate-500 font-semibold mb-1">Subjective</div><div class="text-2xl font-extrabold text-slate-900">60</div></div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-xs text-slate-500 font-semibold mb-1">Duration</div><div class="text-2xl font-extrabold text-slate-900">2.5 hrs</div></div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox name="TaleemMarkaz Academic Team" role="Academic Research & Review" qualifications="Checked against the official PECTAA notification" initials="TM" theme="blue" publishedDate="November 2026" updatedDate="November 2026" />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!mt-0 !border-0 !p-0 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf">Official PDF (Model Paper)</a>
+        <a href="#quick-information">Quick information</a>
+        <a href="#deleted-topics">Deleted topics (Smart Syllabus)</a>
+        <a href="#paper-pattern">Complete paper pattern</a>
+        <a href="#pairing-scheme">Question-wise pairing scheme</a>
+        <a href="#book-contents">Book contents (Unit names)</a>
+        <a href="#smart-syllabus">Smart syllabus 2027</a>
+        <a href="#urdu-guidance">Urdu Guidance (اردو ہدایات)</a>
+        <a href="#related-schemes">Other pairing schemes</a>
+      </div>
+    </section>
+
+    <section id="official-pdf" class="mb-12">
+      <h2>Official Class 11 Computer Science Pairing Scheme PDF 2027</h2>
+      <p>The official model paper and pairing scheme are included in the PECTAA Grade 11 notification. Preview the complete document below.</p>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div><div class="font-bold text-blue-950">PECTAA (Punjab)</div></div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div><div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1239</div></div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div><div class="font-bold text-blue-950">6 November 2026</div></div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100"><div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div><div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div></div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">Verify on PECTAA Official Site →</a>
+      </div>
+      <PDFViewer pdfUrl={pdfUrl} title="PECTAA Grade 11 Notification 2026–27 – Computer Science" downloadName="pectaa-class-11-computer-science-2027.pdf" />
+    </section>
+
+    <section id="quick-information">
+      <h2>Class 11 Computer Science Paper Pattern 2027 – Quick Information</h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <tbody>
+            <tr><th>Information</th><th>Details</th></tr>
+            <tr><td>Class</td><td>11th Class / Intermediate Part-I</td></tr>
+            <tr><td>Subject</td><td>Computer Science and Entrepreneurship</td></tr>
+            <tr><td>Board coverage</td><td>Punjab Boards</td></tr>
+            <tr><td>Academic session</td><td>2026–27</td></tr>
+            <tr><td>Annual examination</td><td>2027</td></tr>
+            <tr><td>Official authority</td><td>PECTAA</td></tr>
+            <tr><td>Notification number</td><td>PECTAA/C&C Unit/2026/1239</td></tr>
+            <tr><td>Notification date</td><td>6 November 2026</td></tr>
+            <tr><td>Total theory marks</td><td><strong>75</strong></td></tr>
+            <tr><td>Objective marks</td><td>15</td></tr>
+            <tr><td>Subjective marks</td><td>60</td></tr>
+            <tr><td>Objective duration</td><td>20 minutes</td></tr>
+            <tr><td>Subjective duration</td><td>2 hours 10 minutes</td></tr>
+            <tr><td>Total duration</td><td>2 hours 30 minutes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="paper-pattern">
+      <h2>Class 11 Computer Science Paper Pattern 2027 – Punjab Board</h2>
+      <p>The Computer Science and Entrepreneurship theory paper for Class 11 carries 75 marks. The objective section contains 15 marks, while the subjective section contains 60 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Paper section</th><th>Question</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td class="font-medium text-slate-900">Objective</td><td>Q1 – 15 MCQs</td><td>15</td></tr>
+            <tr><td class="font-medium text-slate-900">Short questions</td><td>Q2 – Attempt 6 out of 9</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Short questions</td><td>Q3 – Attempt 6 out of 9</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Short questions</td><td>Q4 – Attempt 6 out of 9</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Detailed questions</td><td>Q5–Q9 – Attempt any 3 (each 8 marks)</td><td>24</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td class="text-blue-700">75</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mt-4">
+        <p class="text-sm text-amber-900 mb-0"><strong>Important:</strong> Each short question carries 2 marks. Each detailed question carries 8 marks.</p>
+      </div>
+    </section>
+
+    <section id="pairing-scheme">
+      <h2>Class 11 Computer Science Pairing Scheme 2027 – Question-Wise Details</h2>
+
+      <h3>Q1 – Multiple Choice Questions (15 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Unit</th><th>MCQs</th></tr></thead>
+          <tbody>
+            <tr><td>Unit 1 – Introduction to Software Development</td><td>3</td></tr>
+            <tr><td>Unit 2 – Python Programming</td><td>1</td></tr>
+            <tr><td>Unit 3 – Algorithms and Problem Solving</td><td>1</td></tr>
+            <tr><td>Unit 4 – Computational Structures</td><td>1</td></tr>
+            <tr><td>Unit 5 – Data Analytics</td><td>2</td></tr>
+            <tr><td>Unit 6 – Emerging Technologies</td><td>1</td></tr>
+            <tr><td>Unit 7 – Legal and Ethical Aspects of Computing System</td><td>2</td></tr>
+            <tr><td>Unit 8 – Online Research and Digital Literacy</td><td>2</td></tr>
+            <tr><td>Unit 9 – Entrepreneurship in Digital Age</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>15</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q2 – Short Questions (12 Marks)</h3>
+      <p>Attempt any 6 out of 9. Each carries 2 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Unit</th><th>Questions included</th></tr></thead>
+          <tbody>
+            <tr><td>Unit 1 – Introduction to Software Development</td><td>4</td></tr>
+            <tr><td>Unit 2 – Python Programming</td><td>3</td></tr>
+            <tr><td>Unit 8 – Online Research and Digital Literacy</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total available</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q3 – Short Questions (12 Marks)</h3>
+      <p>Attempt any 6 out of 9. Each carries 2 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Unit</th><th>Questions included</th></tr></thead>
+          <tbody>
+            <tr><td>Unit 3 – Algorithms and Problem Solving</td><td>3</td></tr>
+            <tr><td>Unit 6 – Emerging Technologies</td><td>4</td></tr>
+            <tr><td>Unit 7 – Legal and Ethical Aspects of Computing System</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total available</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q4 – Short Questions (12 Marks)</h3>
+      <p>Attempt any 6 out of 9. Each carries 2 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Unit</th><th>Questions included</th></tr></thead>
+          <tbody>
+            <tr><td>Unit 4 – Computational Structures</td><td>3</td></tr>
+            <tr><td>Unit 5 – Data Analytics</td><td>3</td></tr>
+            <tr><td>Unit 9 – Entrepreneurship in Digital Age</td><td>3</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total available</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q5–Q9 – Detailed Questions (24 Marks)</h3>
+      <p>Attempt any 3 complete questions out of 5. Each carries 8 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Unit</th></tr></thead>
+          <tbody>
+            <tr><td>Q5</td><td>Unit 2 – Python Programming</td></tr>
+            <tr><td>Q6</td><td>Unit 3 – Algorithms and Problem Solving</td></tr>
+            <tr><td>Q7</td><td>Unit 4 – Computational Structures</td></tr>
+            <tr><td>Q8</td><td>Unit 5 – Data Analytics</td></tr>
+            <tr><td>Q9</td><td>Unit 7 – Legal and Ethical Aspects of Computing System</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="book-contents">
+      <h2>Book Contents – Unit Names</h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Unit</th><th>Unit Name</th><th class="!text-center">2027 Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Introduction to Software Development</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>2</td><td>Python Programming</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>3</td><td>Algorithms and Problem Solving</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>4</td><td>Computational Structures</td><td class="text-emerald-600 font-bold">Fully retained</td></tr>
+            <tr><td>5</td><td>Data Analytics</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>6</td><td>Emerging Technologies</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>7</td><td>Legal and Ethical Aspects of Computing System</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>8</td><td>Online Research and Digital Literacy</td><td class="text-emerald-600 font-bold">Fully retained</td></tr>
+            <tr><td>9</td><td>Entrepreneurship in Digital Age</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="deleted-topics">
+      <h2>Smart Syllabus 2027 (ALP Deleted Content)</h2>
+      <p class="mb-6"><strong>Important:</strong> A unit marked "included with exclusions" is not deleted in full. Only the listed material is excluded. The remaining examinable content must still be prepared.</p>
+
+      <div class="space-y-6">
+        <div>
+          <h3>Unit 1 – Introduction to Software Development</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 1.5 Graphical Representation of Software Systems (pp. 9-13).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQ No. 7 (p. 18), Short Questions No. 5, 6 (p. 19), Long Questions No. 1, 3, 4 (p. 19).</p>
+        </div>
+        <div>
+          <h3>Unit 2 – Python Programming</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 2.8 Object-Oriented Programming in Python, 2.9 Advanced Python Concepts, 2.10 Testing and Debugging in Python (pp. 35-38).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQ No. 6 (p. 39), Short Questions No. 5, 8 (p. 40), Long Questions No. 1 (a, c) (p. 40).</p>
+        </div>
+        <div>
+          <h3>Unit 3 – Algorithms and Problem Solving</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 3.3.3 Complexity Classes (P, NP, NP-hard, NP-complete) (pp. 45-46).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs No. 2-4 (p. 54), Long Question No. 1 (p. 55).</p>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-5">
+          <h3 class="!mt-0 text-emerald-950">Unit 4 – Computational Structures</h3>
+          <p class="text-sm text-emerald-900 mb-0">No topic or exercise question is deleted. The complete unit is retained.</p>
+        </div>
+        <div>
+          <h3>Unit 5 – Data Analytics</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 5.3 Building Statistical Models, 5.4.1.5 Boxplots (pp. 74-79, 82).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs No. 1, 4, 5, 7, 8 (pp. 84-85), Short Questions No. 1, 2 (p. 85), Long Questions No. 1, 2 (p. 85).</p>
+        </div>
+        <div>
+          <h3>Unit 6 – Emerging Technologies</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 6.4 Introduction to Blockchain Technology, 6.5 Applications and Implications of Blockchain (pp. 92-97).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs No. 3, 5, 8 (p. 99), Short Questions No. 1, 2 (p. 100), Long Question No. 4 (p. 100).</p>
+        </div>
+        <div>
+          <h3>Unit 7 – Legal and Ethical Aspects of Computing System</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 7.3 The Digital Divide and its Impacts (pp. 106-108).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQ No. 5 (p. 113), Short Question No. 3 (p. 114), Long Question No. 2 (p. 114).</p>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-5">
+          <h3 class="!mt-0 text-emerald-950">Unit 8 – Online Research and Digital Literacy</h3>
+          <p class="text-sm text-emerald-900 mb-0">No topic or exercise question is deleted. The complete unit is retained.</p>
+        </div>
+        <div>
+          <h3>Unit 9 – Entrepreneurship in Digital Age</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 9.5 Financial Concepts for Business (pp. 133-135).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQ No. 8 (p. 140), Short Question No. 7 (p. 140).</p>
+        </div>
+      </div>
+    </section>
+
+    <TuitionAd subject="Computer Science" classLevel="Class 11" />
+
+    <section id="urdu-guidance" class="mt-14">
+      <h2>Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span></h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">کمپیوٹر سائنس کا پیپر پیٹرن</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• اس پیپر میں کل 75 نمبر ہیں جن میں 15 نمبر معروضی (MCQs) اور 60 نمبر سوالیہ (Subjective) ہیں۔</li>
+          <li>• پیپر کا وقت 2 گھنٹے 30 منٹ ہوگا۔ معروضی حصے کے لیے 20 منٹ اور سوالیہ حصے کے لیے 2 گھنٹے 10 منٹ ہوں گے۔</li>
+          <li>• سوالیہ حصے میں Q.2, Q.3 اور Q.4 شامل ہیں، جن میں سے 6، 6 اور 6 سوالات حل کرنے ہوں گے۔</li>
+          <li>• طویل سوالات میں Q.5 تا Q.9 میں سے 3 سوال حل کرنے ہوں گے۔ ہر سوال 8 نمبر کا ہوگا۔</li>
+          <li>• یونٹ 4 اور 8 مکمل طور پر برقرار ہیں۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-schemes">
+      <RelatedLinks title="Other Class 11 Pairing Schemes" links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))} />
+    </div>
+
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 11 notification, No. PECTAA/C&C Unit/2026/1239, dated 6 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions. The official model paper is included in the PDF above.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 11 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection faqs={faqs} title="Class 11 Computer Science Pairing Scheme – FAQs" subtitle="Answers to common questions about the 2027 Punjab Board Computer Science paper." />
+  <CTASection title="Prepare for Your Board Examinations" description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students." primaryText="Explore Pairing Schemes" primaryUrl="/pairing-schemes/" secondaryText="Explore Past Papers" secondaryUrl="/past-papers/" />
+</Layout>

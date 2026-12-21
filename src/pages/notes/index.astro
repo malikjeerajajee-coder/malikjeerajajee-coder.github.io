@@ -14,34 +14,34 @@ const breadcrumbs = [
 ];
 
 const classes = [
-  { number: 9, title: 'Class 9', level: 'Matric Part I', subtitle: 'SSC Part I — 9th Class', href: '/notes/class-9/' },
-  { number: 10, title: 'Class 10', level: 'Matric Part II', subtitle: 'SSC Part II — 10th Class', href: '/notes/class-10/' },
-  { number: 11, title: '1st Year', level: 'HSSC Part I', subtitle: 'Intermediate Part 1 — Class 11', href: '/notes/class-11/' },
-  { number: 12, title: '2nd Year', level: 'HSSC Part II', subtitle: 'Intermediate Part 2 — Class 12', href: '/notes/class-12/' },
+  { number: 9, title: 'Class 9', level: 'Matric Part I', subtitle: 'SSC Part I — 9th Class' },
+  { number: 10, title: 'Class 10', level: 'Matric Part II', subtitle: 'SSC Part II — 10th Class' },
+  { number: 11, title: '1st Year', level: 'HSSC Part I', subtitle: 'Intermediate Part 1 — Class 11' },
+  { number: 12, title: '2nd Year', level: 'HSSC Part II', subtitle: 'Intermediate Part 2 — Class 12' },
 ];
 
 const boards = [
-  { name: 'Punjab Board', href: '/notes/punjab/', subtitle: 'All 9 Punjab BISEs (Lahore, Rawalpindi, Faisalabad, …)' },
-  { name: 'Federal Board', href: '/notes/federal/', subtitle: 'FBISE Islamabad — NCP/SLO aligned' },
-  { name: 'Sindh Board', href: '/notes/sindh/', subtitle: 'Karachi (BSEK/BIEK) and 6 other Sindh BISEs' },
-  { name: 'KPK Board', href: '/notes/kpk/', subtitle: 'Peshawar, Mardan, Swat and 5 other KPK BISEs' },
-  { name: 'Balochistan Board', href: '/notes/balochistan/', subtitle: 'BBISE Quetta — Winter & Summer zones' },
-  { name: 'AJK Board', href: '/notes/ajk/', subtitle: 'BISE AJK Mirpur — all 10 AJK districts' },
+  { name: 'Punjab Board', subtitle: 'All 9 Punjab BISEs (Lahore, Rawalpindi, Faisalabad, …)' },
+  { name: 'Federal Board', subtitle: 'FBISE Islamabad — NCP/SLO aligned' },
+  { name: 'Sindh Board', subtitle: 'Karachi (BSEK/BIEK) and 6 other Sindh BISEs' },
+  { name: 'KPK Board', subtitle: 'Peshawar, Mardan, Swat and 5 other KPK BISEs' },
+  { name: 'Balochistan Board', subtitle: 'BBISE Quetta — Winter & Summer zones' },
+  { name: 'AJK Board', subtitle: 'BISE AJK Mirpur — all 10 AJK districts' },
 ];
 
 const subjects = [
-  { name: 'Physics', href: '/notes/physics/' },
-  { name: 'Chemistry', href: '/notes/chemistry/' },
-  { name: 'Biology', href: '/notes/biology/' },
-  { name: 'Mathematics', href: '/notes/mathematics/' },
-  { name: 'Computer Science', href: '/notes/computer-science/' },
-  { name: 'English', href: '/notes/english/' },
-  { name: 'Urdu', href: '/notes/urdu/' },
-  { name: 'Islamic Studies', href: '/notes/islamic-studies/' },
-  { name: 'Pakistan Studies', href: '/notes/pakistan-studies/' },
-  { name: 'Tarjuma-tul-Quran', href: '/notes/tarjuma-tul-quran/' },
-  { name: 'General Science', href: '/notes/general-science/' },
-  { name: 'General Mathematics', href: '/notes/general-mathematics/' },
+  { name: 'Physics' },
+  { name: 'Chemistry' },
+  { name: 'Biology' },
+  { name: 'Mathematics' },
+  { name: 'Computer Science' },
+  { name: 'English' },
+  { name: 'Urdu' },
+  { name: 'Islamic Studies' },
+  { name: 'Pakistan Studies' },
+  { name: 'Tarjuma-tul-Quran' },
+  { name: 'General Science' },
+  { name: 'General Mathematics' },
 ];
 
 const features = [
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: 'When will the notes pages be available?',
-    a: 'Notes pages are being built progressively — we add new subjects and boards every week. The full set covers all 6 major Pakistani boards (Punjab, Federal, Sindh, KPK, Balochistan, AJK), 4 classes, and 12 core subjects. Bookmark your subject page and check back, or subscribe via the contact page.',
+    a: 'Notes pages are being built progressively — we add new subjects and boards every week. The full set covers all 6 major Pakistani boards (Punjab, Federal, Sindh, KPK, Balochistan, AJK), 4 classes, and 12 core subjects. While notes are being prepared, use our verified textbooks, past papers and pairing schemes.',
   },
   {
     q: 'Are these notes aligned with the current syllabus?',
@@ -166,7 +166,9 @@ const faqSchema = {
     <p class="text-sm font-bold text-amber-800 mb-1">Notes pages are under active construction</p>
     <p class="text-sm text-amber-700">
       We're building notes chapter-by-chapter for every subject and board. New pages go live every week.
-      If the subject you need isn't ready yet, the link will show a "coming soon" page — bookmark it and check back.
+      Until then, open our verified <a href="/textbooks/" class="font-semibold underline">textbooks</a>,
+      <a href="/past-papers/" class="font-semibold underline">past papers</a> and
+      <a href="/pairing-schemes/" class="font-semibold underline">pairing schemes</a>.
     </p>
   </div>
 
@@ -176,14 +178,17 @@ const faqSchema = {
     <p class="text-slate-600 mb-6">Select your class to see all subjects available for it.</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {classes.map((c) => (
-        <a href={c.href} class="block bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-6 transition-colors group">
-          <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-lg mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-            {c.number}
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-lg">
+              {c.number}
+            </div>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Coming soon</span>
           </div>
           <p class="font-extrabold text-slate-900 text-lg">{c.title}</p>
           <p class="text-xs font-semibold text-blue-600 mt-1">{c.level}</p>
           <p class="text-sm text-slate-500 mt-2">{c.subtitle}</p>
-        </a>
+        </div>
       ))}
     </div>
   </section>
@@ -194,10 +199,13 @@ const faqSchema = {
     <p class="text-slate-600 mb-6">Each board uses a different textbook — pick your board to see the right notes.</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {boards.map((b) => (
-        <a href={b.href} class="block bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-5 transition-colors">
-          <p class="font-extrabold text-slate-900">{b.name}</p>
-          <p class="text-xs text-slate-500 mt-1">{b.subtitle}</p>
-        </a>
+        <div class="flex items-start justify-between gap-3 bg-white border border-slate-200 rounded-xl p-5">
+          <div>
+            <p class="font-extrabold text-slate-900">{b.name}</p>
+            <p class="text-xs text-slate-500 mt-1">{b.subtitle}</p>
+          </div>
+          <span class="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Coming soon</span>
+        </div>
       ))}
     </div>
   </section>
@@ -208,9 +216,10 @@ const faqSchema = {
     <p class="text-slate-600 mb-6">Core subjects covered across Matric and Intermediate.</p>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
       {subjects.map((s) => (
-        <a href={s.href} class="block bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-400 rounded-lg px-4 py-3 text-sm font-semibold text-slate-800 hover:text-blue-700 transition-colors text-center">
+        <div class="flex items-center justify-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm font-semibold text-slate-600 text-center">
           {s.name}
-        </a>
+          <span class="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">Soon</span>
+        </div>
       ))}
     </div>
   </section>

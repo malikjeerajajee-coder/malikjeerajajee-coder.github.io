@@ -1,0 +1,57 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="mb-4 flex gap-2">
+    <button id="bmi-unit-m" class="rounded-lg border border-blue-400 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700">Metric</button>
+    <button id="bmi-unit-i" class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700">Imperial</button>
+  </div>
+  <div id="bmi-metric" class="grid gap-4 sm:grid-cols-2">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Height (cm)</label><input id="bmi-hcm" type="number" value="175" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Weight (kg)</label><input id="bmi-wkg" type="number" value="70" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+  </div>
+  <div id="bmi-imperial" class="hidden grid gap-4 sm:grid-cols-2">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Height (in)</label><input id="bmi-hin" type="number" value="69" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Weight (lb)</label><input id="bmi-wlb" type="number" value="154" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+  </div>
+  <button id="bmi-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Calculate</button>
+  <div class="mt-6 grid gap-3 sm:grid-cols-2">
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">BMI</p><p id="bmi-val" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Category</p><p id="bmi-cat" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+  </div>
+</div>
+<script>
+  function initBMI() {
+    const btn = document.getElementById('bmi-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    let mode = 'm';
+    const mBtn = document.getElementById('bmi-unit-m') as HTMLElement;
+    const iBtn = document.getElementById('bmi-unit-i') as HTMLElement;
+    const mDiv = document.getElementById('bmi-metric') as HTMLElement;
+    const iDiv = document.getElementById('bmi-imperial') as HTMLElement;
+    mBtn.addEventListener('click', () => { mode = 'm'; mDiv.classList.remove('hidden'); iDiv.classList.add('hidden'); mBtn.className = 'rounded-lg border border-blue-400 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700'; iBtn.className = 'rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700'; });
+    iBtn.addEventListener('click', () => { mode = 'i'; iDiv.classList.remove('hidden'); mDiv.classList.add('hidden'); iBtn.className = 'rounded-lg border border-blue-400 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700'; mBtn.className = 'rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700'; });
+    btn.addEventListener('click', () => {
+      let bmi = 0;
+      if (mode === 'm') {
+        const h = +((document.getElementById('bmi-hcm') as HTMLInputElement).value) / 100;
+        const w = +((document.getElementById('bmi-wkg') as HTMLInputElement).value);
+        bmi = w / (h * h);
+      } else {
+        const h = +((document.getElementById('bmi-hin') as HTMLInputElement).value);
+        const w = +((document.getElementById('bmi-wlb') as HTMLInputElement).value);
+        bmi = (w / (h * h)) * 703;
+      }
+      let cat = 'Normal';
+      if (bmi < 18.5) cat = 'Underweight';
+      else if (bmi < 25) cat = 'Normal';
+      else if (bmi < 30) cat = 'Overweight';
+      else cat = 'Obese';
+      (document.getElementById('bmi-val') as HTMLElement).textContent = bmi.toFixed(1);
+      (document.getElementById('bmi-cat') as HTMLElement).textContent = cat;
+    });
+    btn.click();
+  }
+  initBMI();
+  document.addEventListener('astro:page-load', initBMI);
+</script>

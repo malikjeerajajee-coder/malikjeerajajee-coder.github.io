@@ -1,0 +1,255 @@
+---
+// BISE Photo Resizer – resizes and compresses a photo in the browser (no upload).
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div>
+    <label for="br-file" class="mb-1.5 block text-sm font-bold text-slate-700">Choose your photo</label>
+    <input id="br-file" type="file" accept="image/*"
+      class="block w-full cursor-pointer rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-700 file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-blue-800" />
+    <p class="mt-1.5 text-xs text-slate-500">JPG, PNG or WebP. Your photo stays on your device and is never uploaded.</p>
+  </div>
+
+  <div class="mt-5 grid gap-4 sm:grid-cols-3">
+    <div>
+      <label for="br-width" class="mb-1.5 block text-sm font-bold text-slate-700">Width (px)</label>
+      <input id="br-width" type="number" inputmode="numeric" min="20" max="2000" step="1" value="130"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="br-height" class="mb-1.5 block text-sm font-bold text-slate-700">Height (px)</label>
+      <input id="br-height" type="number" inputmode="numeric" min="20" max="2000" step="1" value="130"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div class="flex items-end">
+      <label class="inline-flex cursor-pointer items-center gap-2 pb-3 text-sm font-semibold text-slate-700">
+        <input id="br-square" type="checkbox" checked class="h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-blue-500" />
+        Keep it square
+      </label>
+    </div>
+  </div>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="br-zoom" class="mb-1.5 flex items-center justify-between text-sm font-bold text-slate-700">
+        <span>Zoom</span><span id="br-zoom-val" class="text-xs font-semibold text-slate-500">1.0×</span>
+      </label>
+      <input id="br-zoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-blue-700" />
+    </div>
+    <div>
+      <label for="br-quality" class="mb-1.5 flex items-center justify-between text-sm font-bold text-slate-700">
+        <span>JPG quality</span><span id="br-quality-val" class="text-xs font-semibold text-slate-500">80%</span>
+      </label>
+      <input id="br-quality" type="range" min="0.1" max="1" step="0.05" value="0.8" class="w-full accent-blue-700" />
+    </div>
+    <div>
+      <label for="br-posx" class="mb-1.5 flex items-center justify-between text-sm font-bold text-slate-700">
+        <span>Move left / right</span><span id="br-posx-val" class="text-xs font-semibold text-slate-500">50%</span>
+      </label>
+      <input id="br-posx" type="range" min="0" max="100" step="1" value="50" class="w-full accent-blue-700" />
+    </div>
+    <div>
+      <label for="br-posy" class="mb-1.5 flex items-center justify-between text-sm font-bold text-slate-700">
+        <span>Move up / down</span><span id="br-posy-val" class="text-xs font-semibold text-slate-500">50%</span>
+      </label>
+      <input id="br-posy" type="range" min="0" max="100" step="1" value="50" class="w-full accent-blue-700" />
+    </div>
+  </div>
+
+  <p id="br-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="br-preview-wrap" class="mt-6 hidden">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+        <div class="flex h-[170px] w-[170px] shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-blue-300 bg-white">
+          <img id="br-preview" alt="Resized photo preview" class="max-h-full max-w-full object-contain" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">New file</p>
+          <p id="br-info" class="mt-1 text-2xl font-extrabold text-blue-950"></p>
+          <p id="br-original" class="mt-1 break-words text-sm font-semibold text-blue-800"></p>
+          <p id="br-size-note" class="mt-2 hidden rounded-lg px-3 py-2 text-sm font-semibold" role="status"></p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a id="br-download" href="#" download="bise-photo.jpg"
+              class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+              Download JPG
+            </a>
+            <button id="br-redo" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+              Choose another photo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-4 text-xs leading-5 text-slate-500">
+    Default size is 130 × 130 px, a common BISE photo size. Board forms can ask for a different size or file limit. Always check your form or board website. The tool uses a square crop from the centre of your photo.
+  </p>
+</div>
+
+<script>
+  function initBisePhotoResizer() {
+    const fileEl = document.getElementById('br-file') as HTMLInputElement | null;
+    const widthEl = document.getElementById('br-width') as HTMLInputElement | null;
+    const heightEl = document.getElementById('br-height') as HTMLInputElement | null;
+    const squareEl = document.getElementById('br-square') as HTMLInputElement | null;
+    const zoomEl = document.getElementById('br-zoom') as HTMLInputElement | null;
+    const qualityEl = document.getElementById('br-quality') as HTMLInputElement | null;
+    const posxEl = document.getElementById('br-posx') as HTMLInputElement | null;
+    const posyEl = document.getElementById('br-posy') as HTMLInputElement | null;
+    const wrap = document.getElementById('br-preview-wrap');
+    const previewEl = document.getElementById('br-preview') as HTMLImageElement | null;
+    const infoEl = document.getElementById('br-info');
+    const originalEl = document.getElementById('br-original');
+    const noteEl = document.getElementById('br-size-note');
+    const downloadEl = document.getElementById('br-download') as HTMLAnchorElement | null;
+    const redoBtn = document.getElementById('br-redo');
+    const errorEl = document.getElementById('br-error');
+    if (!fileEl || !widthEl || !heightEl || !squareEl || !zoomEl || !qualityEl || !posxEl || !posyEl || !wrap || !previewEl || !infoEl || !originalEl || !noteEl || !downloadEl || !errorEl) return;
+    if (fileEl.dataset.bound === 'true') return;
+    fileEl.dataset.bound = 'true';
+
+    let img: HTMLImageElement | null = null;
+    let originalName = 'photo';
+    let originalSize = 0;
+    let lastUrl = '';
+    let timer: number | undefined;
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+    };
+    const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
+
+    const render = () => {
+      if (!img) return;
+      const sq = squareEl.checked;
+      let outW = Math.round(Number(widthEl.value));
+      let outH = sq ? outW : Math.round(Number(heightEl.value));
+      if (!Number.isFinite(outW) || outW < 20 || outW > 2000 || !Number.isFinite(outH) || outH < 20 || outH > 2000) {
+        showError('Width and height must be between 20 and 2000 pixels.');
+        return;
+      }
+      errorEl.classList.add('hidden');
+
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) { showError('Your browser could not process the image.'); return; }
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, outH);
+
+      // crop source to the same aspect ratio as the output, then zoom and position
+      const targetRatio = outW / outH;
+      let cropW = img.naturalWidth;
+      let cropH = img.naturalHeight;
+      if (img.naturalWidth / img.naturalHeight > targetRatio) {
+        cropW = img.naturalHeight * targetRatio;
+      } else {
+        cropH = img.naturalWidth / targetRatio;
+      }
+      const zoom = Number(zoomEl.value) || 1;
+      cropW /= zoom;
+      cropH /= zoom;
+      const sx = Math.max(0, Math.min(img.naturalWidth - cropW, (img.naturalWidth - cropW) * (Number(posxEl.value) / 100)));
+      const sy = Math.max(0, Math.min(img.naturalHeight - cropH, (img.naturalHeight - cropH) * (Number(posyEl.value) / 100)));
+      ctx.drawImage(img, sx, sy, cropW, cropH, 0, 0, outW, outH);
+
+      const quality = Number(qualityEl.value);
+      canvas.toBlob((blob) => {
+        if (!blob) { showError('Could not create the JPG. Try another photo.'); return; }
+        if (lastUrl) URL.revokeObjectURL(lastUrl);
+        lastUrl = URL.createObjectURL(blob);
+        previewEl.src = lastUrl;
+        const nameBase = originalName.replace(/\.[^.]+$/, '').replace(/[^a-z0-9-_]+/gi, '-').slice(0, 40) || 'photo';
+        downloadEl.href = lastUrl;
+        downloadEl.download = `${nameBase}-${outW}x${outH}.jpg`;
+        infoEl.textContent = `${outW} × ${outH} px · ${kb(blob.size)}`;
+        originalEl.textContent = `Original: ${originalName} (${img.naturalWidth} × ${img.naturalHeight} px, ${kb(originalSize)})`;
+        if (blob.size > 20 * 1024) {
+          noteEl.textContent = `File is above 20 KB. Move the JPG quality slider left, or reduce the width, until it is under 20 KB.`;
+          noteEl.className = 'mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-800';
+        } else {
+          noteEl.textContent = `File is under 20 KB. Ready for your form. Check your board's exact photo rule before uploading.`;
+          noteEl.className = 'mt-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800';
+        }
+        noteEl.classList.remove('hidden');
+        wrap.classList.remove('hidden');
+      }, 'image/jpeg', quality);
+    };
+
+    const queueRender = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(render, 60);
+    };
+
+    fileEl.addEventListener('change', () => {
+      const file = fileEl.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showError('Please choose an image file (JPG, PNG or WebP).');
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        showError('That photo is larger than 25 MB. Choose a smaller photo.');
+        return;
+      }
+      errorEl.classList.add('hidden');
+      originalName = file.name || 'photo';
+      originalSize = file.size;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          img = image;
+          render();
+        };
+        image.onerror = () => showError('This image could not be opened. Try a JPG or PNG photo.');
+        image.src = String(reader.result);
+      };
+      reader.onerror = () => showError('Could not read the file. Try again.');
+      reader.readAsDataURL(file);
+    });
+
+    squareEl.addEventListener('change', () => {
+      heightEl.disabled = squareEl.checked;
+      if (squareEl.checked) heightEl.value = widthEl.value;
+      render();
+    });
+    widthEl.addEventListener('input', () => {
+      if (squareEl.checked) heightEl.value = widthEl.value;
+      queueRender();
+    });
+    heightEl.addEventListener('input', queueRender);
+
+    zoomEl.addEventListener('input', () => {
+      const v = document.getElementById('br-zoom-val');
+      if (v) v.textContent = `${Number(zoomEl.value).toFixed(1)}×`;
+      queueRender();
+    });
+    qualityEl.addEventListener('input', () => {
+      const v = document.getElementById('br-quality-val');
+      if (v) v.textContent = `${Math.round(Number(qualityEl.value) * 100)}%`;
+      queueRender();
+    });
+    posxEl.addEventListener('input', () => {
+      const v = document.getElementById('br-posx-val');
+      if (v) v.textContent = `${posxEl.value}%`;
+      queueRender();
+    });
+    posyEl.addEventListener('input', () => {
+      const v = document.getElementById('br-posy-val');
+      if (v) v.textContent = `${posyEl.value}%`;
+      queueRender();
+    });
+    redoBtn?.addEventListener('click', () => {
+      fileEl.value = '';
+      fileEl.click();
+    });
+  }
+
+  initBisePhotoResizer();
+  document.addEventListener('astro:page-load', initBisePhotoResizer);
+</script>

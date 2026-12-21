@@ -1,0 +1,192 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import CTASection from '@/components/CTASection.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/guess-papers/`;
+
+const subjects = [
+  'english', 'urdu', 'mathematics', 'physics', 'chemistry', 'biology',
+  'computer-science', 'pakistan-studies', 'islamic-studies'
+];
+const subjectLabel = (slug: string) =>
+  slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+const classes = [
+  { number: 9, title: 'Class 9', level: 'Matric Part I', subjects },
+  { number: 10, title: 'Class 10', level: 'Matric Part II', subjects },
+  { number: 11, title: 'Class 11', level: '1st Year – HSSC Part I', subjects },
+  { number: 12, title: 'Class 12', level: '2nd Year – HSSC Part II', subjects }
+];
+
+const faqs = [
+  {
+    q: 'Are TaleemMarkaz guess papers guaranteed to come in the exam?',
+    a: 'No. No guess paper can guarantee exam questions. Use pairing schemes, past papers and your textbook to prepare every topic in the syllabus.'
+  },
+  {
+    q: 'Does TaleemMarkaz publish guess papers?',
+    a: 'We do not publish prediction papers. This page links to our verified study resources: pairing schemes that show chapter weightage and past papers for real exam practice.'
+  },
+  {
+    q: 'What is a better option than a guess paper?',
+    a: 'A pairing scheme shows which chapters carry the most marks. Past papers show the actual question style. Together with your textbook, they are the most reliable preparation.'
+  },
+  {
+    q: 'How should I use a guess paper if my teacher gives one?',
+    a: 'Treat it as a revision checklist, not a substitute for the syllabus. Practise those topics from your textbook and confirm them with the official pairing scheme.'
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Guess Papers 2027 – How to Use Them Safely | TaleemMarkaz',
+      description: 'Learn how guess papers work for Pakistani board exams and use verified pairing schemes, past papers and textbooks instead of relying on predictions.',
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Guess Papers', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Guess Papers 2027 – How to Use Them for Board Exams | TaleemMarkaz"
+  description="Understand how guess papers work for Pakistani Matric and Intermediate exams. Use verified pairing schemes, past papers and textbooks for safer preparation."
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Guess Papers', url: '/guess-papers/' }
+  ]} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        Honest Exam Guidance
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        Guess Papers 2027
+        <span class="mt-2 block text-blue-700">What They Are &amp; How to Use Them</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+        Guess papers are supplementary revision material. They are not official board documents and cannot guarantee exam questions. Use them only as a checklist, and rely on your syllabus, textbook, pairing scheme and past papers.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <section class="mb-10">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Lead Academic Author"
+        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+        initials="MA"
+        theme="blue"
+        publishedDate="20 November 2026"
+        updatedDate="20 December 2026"
+        authorUrl="/authors/"
+      />
+    </section>
+
+    <section class="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+      <p class="text-sm font-bold text-amber-900">Important note</p>
+      <p class="mt-1 text-sm leading-6 text-amber-800">
+        TaleemMarkaz does not sell or publish predicted papers. Boards can change paper patterns and question choices. Preparing only from a guess paper is risky.
+      </p>
+    </section>
+
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">Use Verified Resources Instead</h2>
+        <p class="mt-2 text-sm text-slate-600">These pages are checked against official textbooks and board notifications.</p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        <a href="/pairing-schemes/" class="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30">
+          <h3 class="font-extrabold text-slate-950 group-hover:text-blue-700">Pairing Schemes</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">See the exact marks for MCQs, short questions and long questions, chapter by chapter.</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">Open pairing schemes →</span>
+        </a>
+        <a href="/past-papers/" class="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30">
+          <h3 class="font-extrabold text-slate-950 group-hover:text-blue-700">Past Papers</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Practise real board questions from previous years for your class and subject.</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">Browse past papers →</span>
+        </a>
+        <a href="/textbooks/" class="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30">
+          <h3 class="font-extrabold text-slate-950 group-hover:text-blue-700">Textbooks</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Open the official chapter list and study guidance for your prescribed book.</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">Explore textbooks →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-extrabold text-slate-950">Pairing Schemes by Class &amp; Subject</h2>
+        <p class="mt-2 text-sm text-slate-600">Open a subject to see its 2027 marks distribution.</p>
+      </div>
+      <div class="space-y-8">
+        {classes.map((cls) => (
+          <div>
+            <h3 class="mb-3 text-lg font-extrabold text-slate-950">{cls.title} <span class="text-sm font-semibold text-slate-500">· {cls.level}</span></h3>
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              {cls.subjects.map((slug) => (
+                <a
+                  href={`/pairing-schemes/class-${cls.number}-${slug}/`}
+                  class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+                >
+                  {subjectLabel(slug)}
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <RelatedLinks
+      title="More Study Resources"
+      links={[
+        { title: 'Date Sheets 2027', description: 'Find official board exam schedules.', url: '/date-sheets/' },
+        { title: 'Result Gazettes', description: 'Check where official board results are published.', url: '/result-gazettes/' },
+        { title: 'Past Papers', description: 'Practice with previous board papers.', url: '/past-papers/' }
+      ]}
+    />
+  </div>
+
+  <FAQSection faqs={faqs} title="Guess Papers – FAQs" subtitle="Answers about guess papers and smarter preparation." />
+  <CTASection
+    title="Prepare With Verified Material"
+    description="Pairing schemes, past papers and textbooks give you a complete preparation plan."
+    primaryText="Open Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Browse Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>

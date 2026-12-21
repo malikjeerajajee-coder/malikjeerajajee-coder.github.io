@@ -1,0 +1,39 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 md:grid-cols-2">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Original</label><textarea id="td-a" rows="8" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"></textarea></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Changed</label><textarea id="td-b" rows="8" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"></textarea></div>
+  </div>
+  <button id="td-run" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Compare</button>
+  <div id="td-out" class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm whitespace-pre-wrap"></div>
+</div>
+<script>
+  function initTD() {
+    const btn = document.getElementById('td-run');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      const a = (document.getElementById('td-a') as HTMLTextAreaElement).value.split('\n');
+      const b = (document.getElementById('td-b') as HTMLTextAreaElement).value.split('\n');
+      const out = document.getElementById('td-out') as HTMLElement;
+      // Simple LCS-based line diff
+      const m = a.length, n = b.length;
+      const dp: number[][] = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i+1][j+1] + 1 : Math.max(dp[i+1][j], dp[i][j+1]);
+      let i = 0, j = 0;
+      const lines: string[] = [];
+      while (i < m || j < n) {
+        if (i < m && j < n && a[i] === b[j]) { lines.push('  ' + a[i]); i++; j++; }
+        else if (j < n && (i === m || dp[i][j+1] >= dp[i+1][j])) { lines.push('+ ' + b[j]); j++; }
+        else { lines.push('- ' + a[i]); i++; }
+      }
+      out.innerHTML = lines.map((l) => {
+        const cls = l.startsWith('+') ? 'text-emerald-700' : l.startsWith('-') ? 'text-red-700' : 'text-slate-700';
+        return `<span class="${cls}">${l.replace(/</g, '&lt;')}</span>`;
+      }).join('\n');
+    });
+  }
+  initTD();
+  document.addEventListener('astro:page-load', initTD);
+</script>

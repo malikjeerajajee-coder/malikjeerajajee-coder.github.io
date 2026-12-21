@@ -1,0 +1,177 @@
+---
+// Percentage Calculator – six common percentage question types.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div>
+    <label for="pc-mode" class="mb-1.5 block text-sm font-bold text-slate-700">What do you want to find?</label>
+    <select id="pc-mode"
+      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+      <option value="of">What is X% of Y?</option>
+      <option value="is">X is what percent of Y?</option>
+      <option value="increase">Percentage increase (old value → new value)</option>
+      <option value="decrease">Percentage decrease (old value → new value)</option>
+      <option value="change">Percentage change (old value → new value)</option>
+      <option value="diff">Percentage difference between two numbers</option>
+    </select>
+  </div>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+    <div>
+      <label id="pc-label-a" for="pc-a" class="mb-1.5 block text-sm font-bold text-slate-700">Percentage (%)</label>
+      <input id="pc-a" type="number" inputmode="decimal" step="any" placeholder="e.g. 15"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label id="pc-label-b" for="pc-b" class="mb-1.5 block text-sm font-bold text-slate-700">Number</label>
+      <input id="pc-b" type="number" inputmode="decimal" step="any" placeholder="e.g. 400"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="pc-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Calculate
+    </button>
+    <button id="pc-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="pc-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="pc-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Answer</p>
+      <p id="pc-answer" class="mt-1 text-3xl font-extrabold text-blue-950 md:text-4xl"></p>
+      <p id="pc-formula" class="mt-3 text-sm leading-6 text-blue-800"></p>
+      <p id="pc-steps" class="mt-2 text-sm leading-6 text-blue-800"></p>
+    </div>
+  </div>
+
+  <p class="mt-4 text-xs leading-5 text-slate-500">
+    Answers are rounded to 4 decimal places at most. Use the steps to check your class work.
+  </p>
+</div>
+
+<script>
+  function initPercentageCalculator() {
+    const modeEl = document.getElementById('pc-mode') as HTMLSelectElement | null;
+    const aEl = document.getElementById('pc-a') as HTMLInputElement | null;
+    const bEl = document.getElementById('pc-b') as HTMLInputElement | null;
+    const labelA = document.getElementById('pc-label-a');
+    const labelB = document.getElementById('pc-label-b');
+    const calcBtn = document.getElementById('pc-calc');
+    const resetBtn = document.getElementById('pc-reset');
+    const result = document.getElementById('pc-result');
+    const errorEl = document.getElementById('pc-error');
+    if (!modeEl || !aEl || !bEl || !calcBtn || !result || !errorEl) return;
+    if (calcBtn.dataset.bound === 'true') return;
+    calcBtn.dataset.bound = 'true';
+
+    const labels: Record<string, [string, string, string, string]> = {
+      of: ['Percentage (%)', 'Number', 'e.g. 15', 'e.g. 400'],
+      is: ['First number (X)', 'Second number (Y)', 'e.g. 30', 'e.g. 150'],
+      increase: ['Old value', 'New value', 'e.g. 50', 'e.g. 60'],
+      decrease: ['Old value', 'New value', 'e.g. 80', 'e.g. 60'],
+      change: ['Old value', 'New value', 'e.g. 50', 'e.g. 60'],
+      diff: ['First number', 'Second number', 'e.g. 40', 'e.g. 60']
+    };
+
+    const fmt = (n: number) => {
+      const r = Math.round(n * 10000) / 10000;
+      return r.toLocaleString('en-PK', { maximumFractionDigits: 4 });
+    };
+
+    const syncLabels = () => {
+      const [la, lb, pa, pb] = labels[modeEl.value] || labels.of;
+      if (labelA) labelA.textContent = la;
+      if (labelB) labelB.textContent = lb;
+      aEl.placeholder = pa;
+      bEl.placeholder = pb;
+    };
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const calculate = () => {
+      const a = Number(aEl.value);
+      const b = Number(bEl.value);
+      if (aEl.value.trim() === '' || bEl.value.trim() === '') return showError('Enter both numbers.');
+      if (!Number.isFinite(a) || !Number.isFinite(b)) return showError('Enter numbers only.');
+
+      const mode = modeEl.value;
+      let answer = '';
+      let formula = '';
+      let steps = '';
+
+      if (mode === 'of') {
+        const r = (b * a) / 100;
+        answer = `${fmt(a)}% of ${fmt(b)} = ${fmt(r)}`;
+        formula = 'Formula: number × percentage ÷ 100';
+        steps = `${fmt(b)} × ${fmt(a)} ÷ 100 = ${fmt(r)}.`;
+      } else if (mode === 'is') {
+        if (b === 0) return showError('The second number cannot be 0 because we divide by it.');
+        const r = (a / b) * 100;
+        answer = `${fmt(a)} is ${fmt(r)}% of ${fmt(b)}`;
+        formula = 'Formula: first number ÷ second number × 100';
+        steps = `${fmt(a)} ÷ ${fmt(b)} × 100 = ${fmt(r)}%.`;
+      } else if (mode === 'increase') {
+        if (a === 0) return showError('The old value cannot be 0 for a percentage increase.');
+        if (b < a) return showError('For percentage increase, the new value must be more than the old value. Use "decrease" or "change" instead.');
+        const r = ((b - a) / a) * 100;
+        answer = `Increase: ${fmt(r)}%`;
+        formula = 'Formula: (new − old) ÷ old × 100';
+        steps = `(${fmt(b)} − ${fmt(a)}) ÷ ${fmt(a)} × 100 = ${fmt(r)}%.`;
+      } else if (mode === 'decrease') {
+        if (a === 0) return showError('The old value cannot be 0 for a percentage decrease.');
+        if (b > a) return showError('For percentage decrease, the new value must be less than the old value. Use "increase" or "change" instead.');
+        const r = ((a - b) / a) * 100;
+        answer = `Decrease: ${fmt(r)}%`;
+        formula = 'Formula: (old − new) ÷ old × 100';
+        steps = `(${fmt(a)} − ${fmt(b)}) ÷ ${fmt(a)} × 100 = ${fmt(r)}%.`;
+      } else if (mode === 'change') {
+        if (a === 0) return showError('The old value cannot be 0 for percentage change.');
+        const r = ((b - a) / a) * 100;
+        answer = `${r >= 0 ? 'Increase' : 'Decrease'}: ${fmt(Math.abs(r))}%`;
+        formula = 'Formula: (new − old) ÷ old × 100';
+        steps = `(${fmt(b)} − ${fmt(a)}) ÷ ${fmt(a)} × 100 = ${fmt(r)}%.`;
+      } else {
+        const avg = (a + b) / 2;
+        if (avg === 0) return showError('The two numbers cannot both be 0.');
+        const r = (Math.abs(a - b) / avg) * 100;
+        answer = `Difference: ${fmt(r)}%`;
+        formula = 'Formula: |a − b| ÷ ((a + b) ÷ 2) × 100';
+        steps = `|${fmt(a)} − ${fmt(b)}| ÷ ((${fmt(a)} + ${fmt(b)}) ÷ 2) × 100 = ${fmt(r)}%.`;
+      }
+
+      errorEl.classList.add('hidden');
+      (document.getElementById('pc-answer') as HTMLElement).textContent = answer;
+      (document.getElementById('pc-formula') as HTMLElement).textContent = formula;
+      (document.getElementById('pc-steps') as HTMLElement).textContent = steps;
+      result.classList.remove('hidden');
+    };
+
+    modeEl.addEventListener('change', () => {
+      syncLabels();
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+    });
+    calcBtn.addEventListener('click', calculate);
+    bEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    resetBtn?.addEventListener('click', () => {
+      aEl.value = '';
+      bEl.value = '';
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+      aEl.focus();
+    });
+    syncLabels();
+  }
+
+  initPercentageCalculator();
+  document.addEventListener('astro:page-load', initPercentageCalculator);
+</script>

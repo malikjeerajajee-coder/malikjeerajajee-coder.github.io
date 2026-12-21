@@ -1,10 +1,24 @@
 ---
+import { resolveInternalUrl } from '@/lib/links';
+
 const {
-  links = [],
+  links: rawLinks = [],
   title = 'Related Resources',
   subtitle = '',
-  eyebrow = 'Keep Exploring'
+  eyebrow = 'Keep Exploring',
+  viewAllUrl = '',
+  viewAllText = 'View all'
 } = Astro.props;
+
+// Drop links that would only point back to the same page, and normalise legacy URLs.
+const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const links = rawLinks
+  .map((link) => ({ ...link, url: resolveInternalUrl(link.url) }))
+  .filter((link) => {
+    if (/^https?:/i.test(link.url)) return true;
+    const normalized = link.url.endsWith('/') || link.url.includes('#') ? link.url : `${link.url}/`;
+    return normalized !== currentPath;
+  });
 
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -34,9 +48,7 @@ const icons = {
 
 const iconFor = (link) => {
   if (link.icon) return link.icon;
-
   const t = (link.title || '').toLowerCase();
-
   if (t.includes('math')) return icons.math;
   if (t.includes('physic')) return icons.physics;
   if (t.includes('chem')) return icons.chemistry;
@@ -47,29 +59,41 @@ const iconFor = (link) => {
   if (t.includes('urdu') || t.includes('english')) return icons.book;
   if (t.includes('pairing') || t.includes('scheme')) return icons.scheme;
   if (t.includes('board') || t.includes('punjab') || t.includes('bise')) return icons.board;
-
   return icons.default;
 };
 ---
 
 {links.length > 0 && (
-  <section class="my-10" aria-labelledby="related-resources-heading">
-    <div class="mb-6 border-b border-slate-200 pb-4">
-      {eyebrow && (
-        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
-          {eyebrow}
-        </p>
-      )}
-      <h2
-        id="related-resources-heading"
-        class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl"
-      >
-        {title}
-      </h2>
-      {subtitle && (
-        <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-          {subtitle}
-        </p>
+  <section class="my-12 overflow-hidden" aria-labelledby="related-resources-heading">
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        {eyebrow && (
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+            {eyebrow}
+          </p>
+        )}
+        <h2
+          id="related-resources-heading"
+          class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl"
+        >
+          {title}
+        </h2>
+        {subtitle && (
+          <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+            {subtitle}
+          </p>
+        )}
+      </div>
+      {viewAllUrl && (
+        <a
+          href={formatUrl(viewAllUrl)}
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700"
+        >
+          {viewAllText}
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </a>
       )}
     </div>
 
@@ -77,11 +101,11 @@ const iconFor = (link) => {
       {links.map((link) => (
         <a
           href={formatUrl(link.url)}
-          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/30 hover:shadow-md hover:shadow-blue-950/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           <div>
             <div class="flex items-start justify-between gap-3">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-100">
                 <svg
                   class="h-5 w-5"
                   fill="none"
@@ -90,16 +114,12 @@ const iconFor = (link) => {
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d={iconFor(link)}
-                  />
+                  <path stroke-linecap="round" stroke-linejoin="round" d={iconFor(link)} />
                 </svg>
               </span>
 
               <svg
-                class="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600"
+                class="h-4 w-4 shrink-0 text-slate-300 transition-colors group-hover:text-blue-600"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -110,7 +130,7 @@ const iconFor = (link) => {
               </svg>
             </div>
 
-            <h3 class="mt-4 text-base font-extrabold leading-snug text-slate-950 transition-colors group-hover:text-blue-700">
+            <h3 class="mt-4 text-base font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-700">
               {link.title}
             </h3>
 
@@ -121,9 +141,9 @@ const iconFor = (link) => {
             )}
           </div>
 
-          <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-700">
             Explore
-            <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            <span aria-hidden="true">→</span>
           </span>
         </a>
       ))}

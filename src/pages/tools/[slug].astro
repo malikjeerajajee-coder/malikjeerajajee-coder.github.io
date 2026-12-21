@@ -1,0 +1,160 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { TOOLS, type Tool } from '@/data/tools';
+
+import ExamPercentage from '@/components/tools/ExamPercentage.astro';
+import RequiredMarks from '@/components/tools/RequiredMarks.astro';
+import GpaCalculator from '@/components/tools/GpaCalculator.astro';
+import CgpaCalculator from '@/components/tools/CgpaCalculator.astro';
+import StudyTimeCalculator from '@/components/tools/StudyTimeCalculator.astro';
+import ScientificCalculator from '@/components/tools/ScientificCalculator.astro';
+import PercentageCalculator from '@/components/tools/PercentageCalculator.astro';
+import FractionCalculator from '@/components/tools/FractionCalculator.astro';
+import LcmHcfCalculator from '@/components/tools/LcmHcfCalculator.astro';
+import AverageCalculator from '@/components/tools/AverageCalculator.astro';
+import QuadraticSolver from '@/components/tools/QuadraticSolver.astro';
+import AgeCalculator from '@/components/tools/AgeCalculator.astro';
+import DateDifference from '@/components/tools/DateDifference.astro';
+import UnitConverter from '@/components/tools/UnitConverter.astro';
+import BisePhotoResizer from '@/components/tools/BisePhotoResizer.astro';
+import WordCounter from '@/components/tools/WordCounter.astro';
+
+import MortgageCalculator from '@/components/tools/MortgageCalculator.astro';
+import CompoundInterestCalculator from '@/components/tools/CompoundInterestCalculator.astro';
+import AutoLoanCalculator from '@/components/tools/AutoLoanCalculator.astro';
+import CreditCardPayoffCalculator from '@/components/tools/CreditCardPayoffCalculator.astro';
+import SalaryHourlyCalculator from '@/components/tools/SalaryHourlyCalculator.astro';
+import PercentageTipCalculator from '@/components/tools/PercentageTipCalculator.astro';
+import SalesTaxCalculator from '@/components/tools/SalesTaxCalculator.astro';
+import ProfitMarginCalculator from '@/components/tools/ProfitMarginCalculator.astro';
+
+import JpgToPdf from '@/components/tools/JpgToPdf.astro';
+import PdfToJpg from '@/components/tools/PdfToJpg.astro';
+import MergePdf from '@/components/tools/MergePdf.astro';
+import PdfCompressor from '@/components/tools/PdfCompressor.astro';
+
+import HeicToJpg from '@/components/tools/HeicToJpg.astro';
+import WebpToJpg from '@/components/tools/WebpToJpg.astro';
+import ImageCompressor from '@/components/tools/ImageCompressor.astro';
+import ImageResizer from '@/components/tools/ImageResizer.astro';
+
+import QrCodeGenerator from '@/components/tools/QrCodeGenerator.astro';
+import BarcodeGenerator from '@/components/tools/BarcodeGenerator.astro';
+import PasswordGenerator from '@/components/tools/PasswordGenerator.astro';
+import JsonFormatter from '@/components/tools/JsonFormatter.astro';
+import Base64Encoder from '@/components/tools/Base64Encoder.astro';
+import UrlEncoder from '@/components/tools/UrlEncoder.astro';
+import ColorPicker from '@/components/tools/ColorPicker.astro';
+import UuidGenerator from '@/components/tools/UuidGenerator.astro';
+import RegexTester from '@/components/tools/RegexTester.astro';
+
+import ImperialMetricConverter from '@/components/tools/ImperialMetricConverter.astro';
+import TemperatureConverter from '@/components/tools/TemperatureConverter.astro';
+import TimeZoneConverter from '@/components/tools/TimeZoneConverter.astro';
+
+import BmiCalculator from '@/components/tools/BmiCalculator.astro';
+import CalorieTdeeCalculator from '@/components/tools/CalorieTdeeCalculator.astro';
+import PregnancyDueDate from '@/components/tools/PregnancyDueDate.astro';
+
+import CaseConverter from '@/components/tools/CaseConverter.astro';
+import TextDiffChecker from '@/components/tools/TextDiffChecker.astro';
+import LoremIpsumGenerator from '@/components/tools/LoremIpsumGenerator.astro';
+import TextToSpeech from '@/components/tools/TextToSpeech.astro';
+
+import WebcamMicTester from '@/components/tools/WebcamMicTester.astro';
+import ScreenRecorder from '@/components/tools/ScreenRecorder.astro';
+
+import PomodoroTimer from '@/components/tools/PomodoroTimer.astro';
+import RandomNumberSpinner from '@/components/tools/RandomNumberSpinner.astro';
+import TypingSpeedTest from '@/components/tools/TypingSpeedTest.astro';
+import InternetSpeedTest from '@/components/tools/InternetSpeedTest.astro';
+
+import FinalExamGradeCalculator from '@/components/tools/FinalExamGradeCalculator.astro';
+
+// To add a new tool: add its entry in src/data/tools.ts, create its component,
+// then add one line to this map.
+const toolComponents: Record<string, any> = {
+  'exam-percentage-calculator': ExamPercentage,
+  'required-marks-calculator': RequiredMarks,
+  'gpa-calculator': GpaCalculator,
+  'cgpa-calculator': CgpaCalculator,
+  'study-time-calculator': StudyTimeCalculator,
+  'scientific-calculator': ScientificCalculator,
+  'percentage-calculator': PercentageCalculator,
+  'fraction-calculator': FractionCalculator,
+  'lcm-hcf-calculator': LcmHcfCalculator,
+  'average-calculator': AverageCalculator,
+  'quadratic-equation-solver': QuadraticSolver,
+  'age-calculator': AgeCalculator,
+  'date-difference-calculator': DateDifference,
+  'unit-converter': UnitConverter,
+  'bise-photo-resizer': BisePhotoResizer,
+  'word-counter': WordCounter,
+
+  'mortgage-calculator': MortgageCalculator,
+  'compound-interest-calculator': CompoundInterestCalculator,
+  'auto-loan-calculator': AutoLoanCalculator,
+  'credit-card-payoff-calculator': CreditCardPayoffCalculator,
+  'salary-hourly-calculator': SalaryHourlyCalculator,
+  'percentage-tip-calculator': PercentageTipCalculator,
+  'sales-tax-calculator': SalesTaxCalculator,
+  'profit-margin-calculator': ProfitMarginCalculator,
+
+  'jpg-to-pdf': JpgToPdf,
+  'pdf-to-jpg': PdfToJpg,
+  'merge-pdf': MergePdf,
+  'pdf-compressor': PdfCompressor,
+
+  'heic-to-jpg': HeicToJpg,
+  'webp-to-jpg': WebpToJpg,
+  'image-compressor': ImageCompressor,
+  'image-resizer': ImageResizer,
+
+  'qr-code-generator': QrCodeGenerator,
+  'barcode-generator': BarcodeGenerator,
+  'password-generator': PasswordGenerator,
+  'json-formatter': JsonFormatter,
+  'base64-encoder': Base64Encoder,
+  'url-encoder': UrlEncoder,
+  'color-picker': ColorPicker,
+  'uuid-generator': UuidGenerator,
+  'regex-tester': RegexTester,
+
+  'imperial-metric-converter': ImperialMetricConverter,
+  'temperature-converter': TemperatureConverter,
+  'time-zone-converter': TimeZoneConverter,
+
+  'bmi-calculator': BmiCalculator,
+  'calorie-tdee-calculator': CalorieTdeeCalculator,
+  'pregnancy-due-date': PregnancyDueDate,
+
+  'case-converter': CaseConverter,
+  'text-diff-checker': TextDiffChecker,
+  'lorem-ipsum-generator': LoremIpsumGenerator,
+  'text-to-speech': TextToSpeech,
+
+  'webcam-mic-tester': WebcamMicTester,
+  'screen-recorder': ScreenRecorder,
+
+  'pomodoro-timer': PomodoroTimer,
+  'random-number-spinner': RandomNumberSpinner,
+  'typing-speed-test': TypingSpeedTest,
+  'internet-speed-test': InternetSpeedTest,
+
+  'final-exam-grade-calculator': FinalExamGradeCalculator
+};
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool }
+  }));
+}
+
+const { tool } = Astro.props as { tool: Tool };
+const ToolBody = toolComponents[tool.slug];
+---
+
+<ToolLayout tool={tool}>
+  {ToolBody ? <ToolBody /> : <p class="text-sm text-slate-600">This tool is not ready yet. Please check back soon.</p>}
+</ToolLayout>

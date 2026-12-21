@@ -1,0 +1,153 @@
+---
+// Word & Character Counter – live counts, reading time and top words.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <label for="wc-text" class="mb-1.5 block text-sm font-bold text-slate-700">Type or paste your text</label>
+  <textarea id="wc-text" rows="8" placeholder="Write or paste your essay, application or answer here…"
+    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base leading-7 text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"></textarea>
+
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <p class="text-xs text-slate-500">Counts update as you type. Nothing is uploaded or saved.</p>
+    <button id="wc-clear" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Clear text
+    </button>
+  </div>
+
+  <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Words</p>
+      <p id="wc-words" class="mt-1 text-3xl font-extrabold text-blue-950">0</p>
+    </div>
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Characters (with spaces)</p>
+      <p id="wc-chars" class="mt-1 text-3xl font-extrabold text-blue-950">0</p>
+    </div>
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Characters (no spaces)</p>
+      <p id="wc-chars-ns" class="mt-1 text-3xl font-extrabold text-blue-950">0</p>
+    </div>
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Sentences</p>
+      <p id="wc-sentences" class="mt-1 text-3xl font-extrabold text-blue-950">0</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Paragraphs</p>
+      <p id="wc-paragraphs" class="mt-1 text-2xl font-extrabold text-slate-900">0</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Reading time</p>
+      <p id="wc-reading" class="mt-1 text-2xl font-extrabold text-slate-900">0 sec</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Speaking time</p>
+      <p id="wc-speaking" class="mt-1 text-2xl font-extrabold text-slate-900">0 sec</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Average word length</p>
+      <p id="wc-avg" class="mt-1 text-2xl font-extrabold text-slate-900">0</p>
+    </div>
+  </div>
+
+  <div id="wc-keywords-wrap" class="mt-5 hidden">
+    <h2 class="text-base font-extrabold text-slate-950">Most used words</h2>
+    <p class="mt-1 text-xs text-slate-500">Common words like “the”, “and” and “of” are ignored.</p>
+    <ul id="wc-keywords" class="mt-3 flex flex-wrap gap-2"></ul>
+  </div>
+</div>
+
+<script>
+  function initWordCounter() {
+    const textEl = document.getElementById('wc-text') as HTMLTextAreaElement | null;
+    const clearBtn = document.getElementById('wc-clear');
+    if (!textEl) return;
+    if (textEl.dataset.bound === 'true') return;
+    textEl.dataset.bound = 'true';
+
+    const $ = (id: string) => document.getElementById(id) as HTMLElement | null;
+    const STOP = new Set([
+      'the', 'and', 'for', 'that', 'this', 'with', 'from', 'have', 'has', 'had', 'was', 'were', 'are', 'not',
+      'but', 'you', 'your', 'they', 'them', 'their', 'there', 'here', 'what', 'when', 'which', 'who', 'will',
+      'would', 'could', 'should', 'can', 'may', 'might', 'into', 'onto', 'over', 'under', 'about', 'after',
+      'before', 'between', 'because', 'also', 'more', 'most', 'some', 'such', 'than', 'then', 'very', 'just',
+      'only', 'been', 'being', 'its', 'our', 'his', 'her', 'him', 'she', 'one', 'two', 'all', 'any', 'each',
+      'how', 'why', 'out', 'off', 'too', 'own', 'same', 'so', 'up', 'in', 'on', 'at', 'to', 'of', 'is', 'it',
+      'as', 'by', 'be', 'or', 'an', 'a', 'do', 'if', 'we', 'he', 'me', 'my', 'no', 'us', 'am', 'did'
+    ]);
+
+    const timeText = (words: number, wpm: number) => {
+      if (words === 0) return '0 sec';
+      const mins = words / wpm;
+      if (mins < 1) return `${Math.max(1, Math.round(mins * 60))} sec`;
+      const m = Math.floor(mins);
+      const s = Math.round((mins - m) * 60);
+      return s > 0 ? `${m} min ${s} sec` : `${m} min`;
+    };
+    const num = (n: number) => n.toLocaleString('en-PK');
+
+    const update = () => {
+      const text = textEl.value;
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)) : [];
+      const wordCount = words.length;
+      const chars = text.length;
+      const charsNoSpaces = text.replace(/\s/g, '').length;
+      const sentences = trimmed ? (trimmed.match(/[.!?]+(?=\s|$)|[.!?]+/g) || []).length : 0;
+      const paragraphs = trimmed ? trimmed.split(/\n\s*\n+/).filter((p) => p.trim().length > 0).length : 0;
+      const avgLen = wordCount ? words.reduce((a, w) => a + w.replace(/[^\p{L}\p{N}]/gu, '').length, 0) / wordCount : 0;
+
+      const set = (id: string, v: string) => { const el = $(id); if (el) el.textContent = v; };
+      set('wc-words', num(wordCount));
+      set('wc-chars', num(chars));
+      set('wc-chars-ns', num(charsNoSpaces));
+      set('wc-sentences', num(sentences));
+      set('wc-paragraphs', num(paragraphs));
+      set('wc-reading', timeText(wordCount, 200));
+      set('wc-speaking', timeText(wordCount, 130));
+      set('wc-avg', avgLen ? avgLen.toFixed(1) : '0');
+
+      // top keywords
+      const freq = new Map<string, number>();
+      for (const w of words) {
+        const clean = w.toLowerCase().replace(/[^\p{L}\p{N}'-]/gu, '').replace(/^[-']+|[-']+$/g, '');
+        if (clean.length < 4 || STOP.has(clean) || /^\d+$/.test(clean)) continue;
+        freq.set(clean, (freq.get(clean) ?? 0) + 1);
+      }
+      const top = Array.from(freq.entries())
+        .filter(([, c]) => c > 1)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, 10);
+      const wrap = $('wc-keywords-wrap');
+      const list = $('wc-keywords');
+      if (wrap && list) {
+        list.innerHTML = '';
+        if (top.length === 0) {
+          wrap.classList.add('hidden');
+        } else {
+          for (const [word, count] of top) {
+            const li = document.createElement('li');
+            li.className = 'inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-900';
+            li.textContent = `${word}`;
+            const badge = document.createElement('span');
+            badge.className = 'rounded-full bg-blue-700 px-1.5 text-xs font-bold text-white';
+            badge.textContent = String(count);
+            li.appendChild(badge);
+            list.appendChild(li);
+          }
+          wrap.classList.remove('hidden');
+        }
+      }
+    };
+
+    textEl.addEventListener('input', update);
+    clearBtn?.addEventListener('click', () => {
+      textEl.value = '';
+      update();
+      textEl.focus();
+    });
+    update();
+  }
+
+  initWordCounter();
+  document.addEventListener('astro:page-load', initWordCounter);
+</script>

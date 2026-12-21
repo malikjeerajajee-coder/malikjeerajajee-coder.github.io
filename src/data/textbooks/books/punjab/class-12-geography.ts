@@ -157,9 +157,9 @@ export const class12Geography: TextbookBook = {
 
   // ─── SEO ─────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Class 12 Geography Textbook Punjab Board — 6 Chapters',
+    title: 'Class 12 Geography (Human Geography) Textbook Punjab Board — 6 Chapters',
     description:
-      'Complete guide to the Class 12 Punjab Board Human Geography (انسانی جغرافیہ) textbook for 2nd Year FA students, covering all 6 chapters, study tips, and FAQs.',
+      'Complete guide to the Class 12 Punjab Board Geography (Human Geography / انسانی جغرافیہ) textbook for 2nd Year FA students, covering all 6 chapters, study tips, and FAQs.',
     primaryKeyword: 'class 12 geography textbook punjab board',
     secondaryKeywords: [
       '2nd year human geography book punjab board',

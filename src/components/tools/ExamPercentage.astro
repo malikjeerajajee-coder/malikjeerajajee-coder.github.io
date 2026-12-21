@@ -1,0 +1,153 @@
+---
+// Exam Percentage Calculator – client-side only.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="ep-obtained" class="mb-1.5 block text-sm font-bold text-slate-700">Obtained marks</label>
+      <input id="ep-obtained" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 770"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="ep-total" class="mb-1.5 block text-sm font-bold text-slate-700">Total marks</label>
+      <input id="ep-total" type="number" inputmode="decimal" min="1" step="any" placeholder="e.g. 1100"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="ep-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Calculate percentage
+    </button>
+    <button id="ep-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="ep-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="ep-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <div class="grid gap-5 sm:grid-cols-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Percentage</p>
+          <p id="ep-percent" class="mt-1 text-4xl font-extrabold text-blue-900">0%</p>
+          <p id="ep-fraction" class="mt-1 text-sm font-semibold text-blue-800"></p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">BISE Grade</p>
+          <p id="ep-grade" class="mt-1 text-4xl font-extrabold text-blue-900">–</p>
+          <p id="ep-remark" class="mt-1 text-sm font-semibold text-blue-800"></p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Division</p>
+          <p id="ep-division" class="mt-1 text-2xl font-extrabold text-blue-900">–</p>
+          <p id="ep-pass" class="mt-1 text-sm font-semibold text-blue-800"></p>
+        </div>
+      </div>
+      <div id="ep-next-wrap" class="mt-5 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm leading-6 text-blue-900"></div>
+      <p id="ep-steps" class="mt-4 text-sm leading-6 text-blue-800"></p>
+    </div>
+  </div>
+
+  <p class="mt-4 text-xs leading-5 text-slate-500">
+    The grade table follows the BISE Punjab grading formula. Your official result card is the final authority.
+  </p>
+</div>
+
+<script>
+  function initExamPercentage() {
+    const obtainedEl = document.getElementById('ep-obtained') as HTMLInputElement | null;
+    const totalEl = document.getElementById('ep-total') as HTMLInputElement | null;
+    const calcBtn = document.getElementById('ep-calc');
+    const resetBtn = document.getElementById('ep-reset');
+    const result = document.getElementById('ep-result');
+    const errorEl = document.getElementById('ep-error');
+    if (!obtainedEl || !totalEl || !calcBtn || !result || !errorEl) return;
+    if (calcBtn.dataset.bound === 'true') return;
+    calcBtn.dataset.bound = 'true';
+
+    const gradeFor = (p: number) => {
+      if (p >= 80) return { grade: 'A+', remark: 'Outstanding', next: 0 };
+      if (p >= 70) return { grade: 'A', remark: 'Excellent', next: 80 };
+      if (p >= 60) return { grade: 'B', remark: 'Very good', next: 70 };
+      if (p >= 50) return { grade: 'C', remark: 'Good', next: 60 };
+      if (p >= 40) return { grade: 'D', remark: 'Fair', next: 50 };
+      if (p >= 33) return { grade: 'E', remark: 'Satisfactory', next: 40 };
+      return { grade: 'F', remark: 'Fail', next: 33 };
+    };
+    const divisionFor = (p: number) => {
+      if (p >= 60) return 'First division';
+      if (p >= 45) return 'Second division';
+      if (p >= 33) return 'Third division';
+      return 'No division (fail)';
+    };
+    const fmt = (n: number) => {
+      const rounded = Math.round(n * 100) / 100;
+      return rounded.toLocaleString('en-PK', { maximumFractionDigits: 2 });
+    };
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const calculate = () => {
+      const obtained = Number(obtainedEl.value);
+      const total = Number(totalEl.value);
+      if (obtainedEl.value.trim() === '' || totalEl.value.trim() === '') {
+        return showError('Enter both your obtained marks and the total marks.');
+      }
+      if (!Number.isFinite(obtained) || !Number.isFinite(total)) {
+        return showError('Enter numbers only.');
+      }
+      if (total <= 0) return showError('Total marks must be more than 0.');
+      if (obtained < 0) return showError('Obtained marks cannot be negative.');
+      if (obtained > total) return showError('Obtained marks cannot be more than the total marks.');
+
+      errorEl.classList.add('hidden');
+      const p = (obtained / total) * 100;
+      const g = gradeFor(p);
+      const passMarks = Math.ceil((total * 33) / 100);
+
+      (document.getElementById('ep-percent') as HTMLElement).textContent =
+        p.toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+      (document.getElementById('ep-fraction') as HTMLElement).textContent = `${fmt(obtained)} out of ${fmt(total)} marks`;
+      (document.getElementById('ep-grade') as HTMLElement).textContent = g.grade;
+      (document.getElementById('ep-remark') as HTMLElement).textContent = g.remark;
+      (document.getElementById('ep-division') as HTMLElement).textContent = divisionFor(p);
+      (document.getElementById('ep-pass') as HTMLElement).textContent =
+        p >= 33 ? `Pass (pass mark: ${fmt(passMarks)})` : `Fail (pass mark: ${fmt(passMarks)})`;
+
+      const nextWrap = document.getElementById('ep-next-wrap') as HTMLElement;
+      if (p >= 80) {
+        nextWrap.innerHTML = '<strong>Great work.</strong> You are in the top grade (A+). Keep this level for the next paper.';
+      } else {
+        const nextMarks = Math.ceil((total * g.next) / 100);
+        const need = nextMarks - obtained;
+        nextWrap.innerHTML = `You need <strong>${fmt(Math.max(need, 0))} more marks</strong> (${fmt(nextMarks)} out of ${fmt(total)}) to reach grade <strong>${gradeFor(g.next).grade}</strong> at ${g.next}%.`;
+      }
+
+      (document.getElementById('ep-steps') as HTMLElement).innerHTML =
+        `Working: ${fmt(obtained)} ÷ ${fmt(total)} × 100 = ${p.toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%.`;
+
+      result.classList.remove('hidden');
+    };
+
+    calcBtn.addEventListener('click', calculate);
+    totalEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    obtainedEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') totalEl.focus(); });
+    resetBtn?.addEventListener('click', () => {
+      obtainedEl.value = '';
+      totalEl.value = '';
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+      obtainedEl.focus();
+    });
+  }
+
+  initExamPercentage();
+  document.addEventListener('astro:page-load', initExamPercentage);
+</script>

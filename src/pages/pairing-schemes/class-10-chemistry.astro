@@ -66,36 +66,6 @@ const schema = {
   canonical={pageUrl}
   schema={schema}
 >
-  <style is:global>
-    /* PREVENT HORIZONTAL SCROLL */
-    html, body { overflow-x: hidden; }
-
-    /* URDU SPACING */
-    .font-urdu { font-family: 'Gulzar', serif; line-height: 3.2; font-size: 1.15rem; }
-    .font-urdu li { margin-bottom: 0.5rem; }
-
-    /* KATEX OVERFLOW FIX */
-    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; }
-    .katex { font-size: 1.1em; }
-    
-    /* TABLE CONTAINMENT */
-    table { table-layout: auto; width: 100%; }
-    td, th { vertical-align: middle !important; }
-
-    @media print {
-      header, footer, nav, .no-print, .breadcrumbs, .author-card { display: none !important; }
-      body { background: white !important; color: black !important; font-size: 12pt; overflow-x: visible; }
-      main { padding: 0 !important; margin: 0 !important; }
-      .max-w-4xl { max-width: 100% !important; }
-      .print-header { display: flex !important; align-items: center; justify-content: space-between; border-bottom: 2px solid #059669; padding-bottom: 10px; margin-bottom: 20px; }
-      .print-header h1 { font-size: 16pt; margin: 0; color: #0f172a; }
-      table { page-break-inside: avoid; }
-      tr { page-break-inside: avoid; }
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .font-urdu { font-size: 14pt; line-height: 2.8; }
-    }
-    .print-header { display: none; }
-  </style>
 
   <div class="bg-slate-100 border-b border-slate-200 py-3 px-4 breadcrumbs no-print w-full overflow-hidden">
     <div class="max-w-5xl mx-auto text-sm text-slate-500 flex flex-wrap items-center gap-2">
@@ -109,23 +79,23 @@ const schema = {
     <div class="max-w-4xl mx-auto">
       <div class="print-header">
         <div class="flex items-center gap-2">
-          <div class="w-8 h-8 bg-emerald-600 !text-white rounded flex items-center justify-center font-bold text-lg">T</div>
+          <div class="w-8 h-8 bg-blue-600 !text-white rounded flex items-center justify-center font-bold text-lg">T</div>
           <span class="text-xl font-extrabold text-slate-900">TaleemMarkaz</span>
         </div>
         <span class="text-sm font-semibold text-slate-500">taleemmarkaz.com</span>
       </div>
 
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-4 no-print">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4 no-print">
         🚨 Official Government Update
       </div>
       <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-        Class 10 Chemistry Pairing Scheme 2027 <span class="text-emerald-600">(Punjab Boards)</span>
+        Class 10 Chemistry Pairing Scheme 2027 <span class="text-blue-600">(Punjab Boards)</span>
       </h1>
       <p class="text-lg text-slate-600 mb-6 max-w-3xl">
         Students preparing for the Class 10 Chemistry examination 2027 can use this chapter-wise pairing scheme to understand the distribution of MCQs, short questions and long questions. 
       </p>
 
-      <button onclick="window.print()" class="no-print bg-emerald-600 hover:bg-emerald-700 !text-white font-bold py-3 px-6 rounded-lg transition-colors inline-flex items-center gap-2 shadow-sm">
+      <button onclick="window.print()" class="no-print bg-blue-600 hover:bg-blue-700 !text-white font-bold py-3 px-6 rounded-lg transition-colors inline-flex items-center gap-2 shadow-sm">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         Download PDF with Logo
       </button>
@@ -135,7 +105,7 @@ const schema = {
       role="Chemistry Specialist"
       qualifications="M.Phil Chemistry"
       initials="SK"
-      theme="emerald"
+      theme="blue"
       publishedDate="Nov 8, 2026"
     />
     </div>
@@ -177,12 +147,12 @@ const schema = {
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 text-slate-700">
-            <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Objective (Q-1)</td><td class="p-3">12 MCQs</td><td class="p-3 text-center text-emerald-600 font-bold">12</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Objective (Q-1)</td><td class="p-3">12 MCQs</td><td class="p-3 text-center text-blue-600 font-bold">12</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Short Questions (Q-2)</td><td class="p-3">5 out of 8</td><td class="p-3 text-center">10</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Short Questions (Q-3)</td><td class="p-3">5 out of 8</td><td class="p-3 text-center">10</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Short Questions (Q-4)</td><td class="p-3">5 out of 8</td><td class="p-3 text-center">10</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Long Questions (Q-5 to Q-7)</td><td class="p-3">Any 2 out of 3</td><td class="p-3 text-center">18</td></tr>
-            <tr class="bg-slate-50 font-bold"><td class="p-3">Total Marks</td><td class="p-3"></td><td class="p-3 text-center text-emerald-600">60</td></tr>
+            <tr class="bg-slate-50 font-bold"><td class="p-3">Total Marks</td><td class="p-3"></td><td class="p-3 text-center text-blue-600">60</td></tr>
           </tbody>
         </table>
       </div>
@@ -200,22 +170,22 @@ const schema = {
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 text-slate-700">
-            <tr class="hover:bg-slate-50"><td class="p-3">14</td><td class="p-3">States of Matter and Phase Changes</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">15</td><td class="p-3">Stoichiometry</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">16</td><td class="p-3">Electrochemistry</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">17</td><td class="p-3">Reaction Kinetics</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">18</td><td class="p-3">Salts</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">19</td><td class="p-3">Nitrogen and Sulphur</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">20</td><td class="p-3">Water</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">21</td><td class="p-3">Organic Chemistry</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">22</td><td class="p-3">Hydrocarbons</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">23</td><td class="p-3">Monohydroxy Alkanes or Alcohols</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">24</td><td class="p-3">Carboxylic Acids</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3">26</td><td class="p-3">Polymers</td><td class="p-3 text-center font-bold text-emerald-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">14</td><td class="p-3">States of Matter and Phase Changes</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">15</td><td class="p-3">Stoichiometry</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">16</td><td class="p-3">Electrochemistry</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">17</td><td class="p-3">Reaction Kinetics</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">18</td><td class="p-3">Salts</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">19</td><td class="p-3">Nitrogen and Sulphur</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">20</td><td class="p-3">Water</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">21</td><td class="p-3">Organic Chemistry</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">22</td><td class="p-3">Hydrocarbons</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">23</td><td class="p-3">Monohydroxy Alkanes or Alcohols</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">24</td><td class="p-3">Carboxylic Acids</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3">26</td><td class="p-3">Polymers</td><td class="p-3 text-center font-bold text-blue-600">1</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="text-sm bg-emerald-50 text-emerald-900 p-4 rounded-lg border border-emerald-200"><strong>Important:</strong> Chapter 25 (Biochemistry) is not included in the MCQ distribution shown in the textbook table. Do not confuse its inclusion in the subjective section with the objective section.</p>
+      <p class="text-sm bg-blue-50 text-blue-900 p-4 rounded-lg border border-blue-200"><strong>Important:</strong> Chapter 25 (Biochemistry) is not included in the MCQ distribution shown in the textbook table. Do not confuse its inclusion in the subjective section with the objective section.</p>
 
       <h2 class="text-2xl font-extrabold text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">10th Class Chemistry Short Questions Pairing Scheme 2027</h2>
       <p>The subjective short-question section carries 30 marks. It is divided into three questions: Q-2, Q-3 and Q-4. Students must attempt 5 questions out of 8 in each group. Each attempted short question carries 2 marks.</p>
@@ -230,7 +200,7 @@ const schema = {
             <tr class="hover:bg-slate-50"><td class="p-3">Chapter 16</td><td class="p-3 text-center">1</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3">Chapter 17</td><td class="p-3 text-center">2</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3">Chapter 18</td><td class="p-3 text-center">2</td></tr>
-            <tr class="bg-slate-50 font-bold"><td class="p-3">Total</td><td class="p-3 text-center text-emerald-600">8</td></tr>
+            <tr class="bg-slate-50 font-bold"><td class="p-3">Total</td><td class="p-3 text-center text-blue-600">8</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +215,7 @@ const schema = {
             <tr class="hover:bg-slate-50"><td class="p-3">Chapter 20</td><td class="p-3 text-center">2</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3">Chapter 21</td><td class="p-3 text-center">2</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3">Chapter 22</td><td class="p-3 text-center">2</td></tr>
-            <tr class="bg-slate-50 font-bold"><td class="p-3">Total</td><td class="p-3 text-center text-emerald-600">8</td></tr>
+            <tr class="bg-slate-50 font-bold"><td class="p-3">Total</td><td class="p-3 text-center text-blue-600">8</td></tr>
           </tbody>
         </table>
       </div>
@@ -260,7 +230,7 @@ const schema = {
             <tr class="hover:bg-slate-50"><td class="p-3">Chapter 24</td><td class="p-3 text-center">2</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3">Chapter 25</td><td class="p-3 text-center">2</td></tr>
             <tr class="hover:bg-slate-50"><td class="p-3">Chapter 26</td><td class="p-3 text-center">2</td></tr>
-            <tr class="bg-slate-50 font-bold"><td class="p-3">Total</td><td class="p-3 text-center text-emerald-600">8</td></tr>
+            <tr class="bg-slate-50 font-bold"><td class="p-3">Total</td><td class="p-3 text-center text-blue-600">8</td></tr>
           </tbody>
         </table>
       </div>
@@ -280,9 +250,9 @@ const schema = {
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 text-slate-700">
-            <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Q-5</td><td class="p-3">Chapter 14</td><td class="p-3">Chapter 15</td><td class="p-3 text-center font-bold text-emerald-600">9</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Q-6</td><td class="p-3">Chapter 20</td><td class="p-3">Chapter 22</td><td class="p-3 text-center font-bold text-emerald-600">9</td></tr>
-            <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Q-7</td><td class="p-3">Chapter 23</td><td class="p-3">Chapter 25</td><td class="p-3 text-center font-bold text-emerald-600">9</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Q-5</td><td class="p-3">Chapter 14</td><td class="p-3">Chapter 15</td><td class="p-3 text-center font-bold text-blue-600">9</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Q-6</td><td class="p-3">Chapter 20</td><td class="p-3">Chapter 22</td><td class="p-3 text-center font-bold text-blue-600">9</td></tr>
+            <tr class="hover:bg-slate-50"><td class="p-3 font-medium text-slate-900">Q-7</td><td class="p-3">Chapter 23</td><td class="p-3">Chapter 25</td><td class="p-3 text-center font-bold text-blue-600">9</td></tr>
           </tbody>
         </table>
       </div>

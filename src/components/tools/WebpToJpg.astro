@@ -1,0 +1,48 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <label class="mb-1.5 block text-sm font-bold text-slate-700">Select WebP files</label>
+  <input id="w2j-files" type="file" accept="image/webp,image/*" multiple class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base" />
+  <div class="mt-3 flex items-center gap-3">
+    <label class="text-sm font-semibold text-slate-700">Output
+      <select id="w2j-format" class="ml-2 rounded-lg border border-slate-300 px-2 py-1"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+    </label>
+    <button id="w2j-run" type="button" class="rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Convert</button>
+  </div>
+  <p id="w2j-status" class="mt-3 text-sm text-slate-600"></p>
+  <div id="w2j-out" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+</div>
+<script>
+  async function initW2J() {
+    const btn = document.getElementById('w2j-run');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', async () => {
+      const input = document.getElementById('w2j-files') as HTMLInputElement;
+      const files = input.files;
+      if (!files || files.length === 0) { (document.getElementById('w2j-status') as HTMLElement).textContent = 'Please select images.'; return; }
+      const fmt = (document.getElementById('w2j-format') as HTMLSelectElement).value;
+      const ext = fmt === 'image/png' ? 'png' : 'jpg';
+      const out = document.getElementById('w2j-out') as HTMLElement;
+      out.innerHTML = '';
+      for (const f of Array.from(files)) {
+        const img = new Image();
+        const url = URL.createObjectURL(f);
+        await new Promise((res) => { img.onload = () => res(null); img.src = url; });
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width; canvas.height = img.height;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        const dataUrl = canvas.toDataURL(fmt, 0.92);
+        const preview = document.createElement('img'); preview.src = dataUrl; preview.className = 'rounded-lg border border-slate-200';
+        const dl = document.createElement('button'); dl.textContent = 'Download'; dl.className = 'mt-1 rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-bold !text-white';
+        dl.addEventListener('click', () => { const a = document.createElement('a'); a.href = dataUrl; a.download = f.name.replace(/\.[^.]+$/, '.' + ext); a.click(); });
+        const wrap = document.createElement('div'); wrap.appendChild(preview); wrap.appendChild(dl); out.appendChild(wrap);
+        URL.revokeObjectURL(url);
+      }
+      (document.getElementById('w2j-status') as HTMLElement).textContent = 'Done.';
+    });
+  }
+  initW2J();
+  document.addEventListener('astro:page-load', initW2J);
+</script>

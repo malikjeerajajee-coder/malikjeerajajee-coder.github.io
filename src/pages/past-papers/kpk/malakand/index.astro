@@ -68,33 +68,33 @@ const subjectsForClass = (n) => boardPapers.filter((p) => p.classNumber === n).m
 
 
 const board = {
-  pagePath: '/past-papers/kpk/kohat/',
-  shortName: 'BISE Kohat',
+  pagePath: '/past-papers/kpk/malakand/',
+  shortName: 'BISE Malakand',
   publishedDate: '2026-11-22',
   modifiedDate: '2026-11-22',
   displayDate: '22 November 2026',
   authorDisplayDate: '22 Nov 2026',
-  schemaName: 'BISE Kohat Past Papers – Class 9, 10, 1st Year and 2nd Year',
+  schemaName: 'BISE Malakand Past Papers – Class 9, 10, 1st Year and 2nd Year',
   schemaDescription:
-    'Browse BISE Kohat past papers for Class 9, 10, 1st Year and 2nd Year across Kohat, Karak, Hangu, Kurram, and Orakzai districts.',
-  classListName: 'BISE Kohat past papers by class',
+    'Browse BISE Malakand past papers for Class 9, 10, 1st Year and 2nd Year. Matric and Intermediate subject directories for KPK Board students.',
+  classListName: 'BISE Malakand past papers by class',
 
   seo: {
-    title: 'BISE Kohat Past Papers PDF | Class 9, 10, 1st & 2nd Year (BISEKT)',
+    title: 'BISE Malakand Past Papers PDF | Class 9, 10, 1st & 2nd Year',
     description:
-      'Browse BISE Kohat past papers for 9th class, 10th class, 1st Year & 2nd Year. Covers Kohat, Karak, Hangu, Kurram (Parachinar) & Orakzai SSC/HSSC exams.'
+      'Browse BISE Malakand past papers for 9th class, 10th class, 1st Year & 2nd Year. Matric and Intermediate (SSC/HSSC) past paper directories for KPK Board students.'
   },
 
   breadcrumbs: [
     { name: 'Home', url: '/' },
     { name: 'Past Papers', url: '/past-papers/' },
     { name: 'KPK', url: '/past-papers/kpk/' },
-    { name: 'Kohat Board', url: '/past-papers/kpk/kohat/' }
+    { name: 'Malakand Board', url: '/past-papers/kpk/malakand/' }
   ],
 
   hero: {
-    badge: 'BISE Kohat • Kohat Division',
-    h1Title: 'BISE Kohat Past Papers',
+    badge: 'BISE Malakand • Malakand Division',
+    h1Title: 'BISE Malakand Past Papers',
     h1Highlight: 'Class 9, 10, 1st Year & 2nd Year',
     leadHtml:
       'Access Kohat Board previous examination papers for Matric (SSC) and Intermediate (HSSC) candidates across <strong>Kohat, Karak, Hangu, Kurram, and Orakzai</strong> (including Dara Adam Khel). Practise KPTBB SLO-based MCQs and subjective board questions across Annual-I and Annual-II sessions.',
@@ -473,4 +473,4 @@ const board = {
 };
 ---
 
-<BoardPastPapersPage board={board} />
+<BoardPastPapersPage board={board} noindex={true} />

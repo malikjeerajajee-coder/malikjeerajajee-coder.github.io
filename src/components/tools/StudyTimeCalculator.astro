@@ -1,0 +1,213 @@
+---
+// Study Time Calculator – plan study hours per subject until the exam.
+---
+
+<div id="st-app" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="st-exam" class="mb-1.5 block text-sm font-bold text-slate-700">First exam date</label>
+      <input id="st-exam" type="date"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="st-hours" class="mb-1.5 block text-sm font-bold text-slate-700">Study hours per day</label>
+      <input id="st-hours" type="number" inputmode="decimal" min="0.5" max="16" step="0.5" value="3"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+  </div>
+
+  <div class="mt-6 flex items-center justify-between gap-3">
+    <h2 class="text-lg font-extrabold text-slate-950">Subjects and chapters</h2>
+    <button id="st-add" type="button" class="rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      + Add subject
+    </button>
+  </div>
+  <p class="mt-1 text-xs text-slate-500">Count each long chapter as 2 topics if you want a more even plan.</p>
+
+  <div class="mt-3 hidden grid-cols-[1fr_140px_40px] gap-2 px-1 text-xs font-bold uppercase tracking-wider text-slate-500 sm:grid">
+    <span>Subject</span>
+    <span>Chapters / topics</span>
+    <span class="sr-only">Remove</span>
+  </div>
+  <div id="st-rows" class="mt-2 space-y-2"></div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="st-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Build my study plan
+    </button>
+    <button id="st-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="st-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="st-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Days left</p>
+          <p id="st-days" class="mt-1 text-3xl font-extrabold text-blue-950">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Total study hours</p>
+          <p id="st-total-hours" class="mt-1 text-3xl font-extrabold text-blue-950">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Chapters per day</p>
+          <p id="st-per-day" class="mt-1 text-3xl font-extrabold text-blue-950">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Revision hours (20%)</p>
+          <p id="st-revision" class="mt-1 text-3xl font-extrabold text-blue-950">–</p>
+        </div>
+      </div>
+
+      <div class="mt-5 overflow-x-auto rounded-xl border border-blue-200 bg-white">
+        <table class="w-full min-w-[520px] text-left text-sm">
+          <thead class="bg-blue-100/70 text-xs font-bold uppercase tracking-wider text-blue-900">
+            <tr>
+              <th class="px-4 py-3">Subject</th>
+              <th class="px-4 py-3">Chapters</th>
+              <th class="px-4 py-3">Share</th>
+              <th class="px-4 py-3">Study hours</th>
+              <th class="px-4 py-3">Hours per chapter</th>
+            </tr>
+          </thead>
+          <tbody id="st-table" class="divide-y divide-blue-100"></tbody>
+        </table>
+      </div>
+      <p id="st-note" class="mt-4 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm leading-6 text-blue-900"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initStudyTimeCalculator() {
+    const examEl = document.getElementById('st-exam') as HTMLInputElement | null;
+    const hoursEl = document.getElementById('st-hours') as HTMLInputElement | null;
+    const rowsEl = document.getElementById('st-rows');
+    const addBtn = document.getElementById('st-add');
+    const calcBtn = document.getElementById('st-calc');
+    const resetBtn = document.getElementById('st-reset');
+    const result = document.getElementById('st-result');
+    const errorEl = document.getElementById('st-error');
+    if (!examEl || !hoursEl || !rowsEl || !addBtn || !calcBtn || !result || !errorEl) return;
+    if (calcBtn.dataset.bound === 'true') return;
+    calcBtn.dataset.bound = 'true';
+
+    const DAY = 86400000;
+    const inputCls = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200';
+
+    const addRow = (subject = '', chapters = '') => {
+      const row = document.createElement('div');
+      row.className = 'st-row grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[1fr_140px_40px] sm:items-center sm:border-0 sm:bg-transparent sm:p-0';
+      row.innerHTML = `
+        <input type="text" class="st-subject ${inputCls}" placeholder="e.g. Mathematics" aria-label="Subject name" />
+        <input type="number" inputmode="numeric" min="1" step="1" class="st-chapters ${inputCls}" placeholder="e.g. 13" aria-label="Chapters" />
+        <button type="button" class="st-remove flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-500 hover:border-red-300 hover:text-red-600" aria-label="Remove subject" title="Remove subject">✕</button>
+      `;
+      (row.querySelector('.st-subject') as HTMLInputElement).value = subject;
+      (row.querySelector('.st-chapters') as HTMLInputElement).value = chapters;
+      row.querySelector('.st-remove')?.addEventListener('click', () => {
+        if (rowsEl.querySelectorAll('.st-row').length > 1) row.remove();
+      });
+      rowsEl.appendChild(row);
+    };
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+    const fmt = (n: number, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('en-PK', { maximumFractionDigits: d });
+
+    const calculate = () => {
+      const [y, m, d] = examEl.value.split('-').map(Number);
+      if (!y || !m || !d) return showError('Pick your first exam date.');
+      const exam = new Date(y, m - 1, d);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const daysLeft = Math.round((exam.getTime() - today.getTime()) / DAY);
+      if (daysLeft <= 0) return showError('The exam date must be after today. Pick a future date.');
+
+      const hoursPerDay = Number(hoursEl.value);
+      if (!Number.isFinite(hoursPerDay) || hoursPerDay <= 0) return showError('Enter study hours per day (more than 0).');
+      if (hoursPerDay > 16) return showError('Keep study hours per day at 16 or less. Rest is part of a good plan.');
+
+      const subjects: { name: string; chapters: number }[] = [];
+      const rows = Array.from(rowsEl.querySelectorAll<HTMLElement>('.st-row'));
+      for (const row of rows) {
+        const name = (row.querySelector('.st-subject') as HTMLInputElement).value.trim();
+        const chRaw = (row.querySelector('.st-chapters') as HTMLInputElement).value.trim();
+        if (!name && !chRaw) continue;
+        if (!name) return showError('Give every subject a name, or remove the empty row.');
+        const ch = Number(chRaw);
+        if (!chRaw || !Number.isFinite(ch) || ch <= 0 || !Number.isInteger(ch)) {
+          return showError(`Enter the number of chapters for ${name} as a whole number more than 0.`);
+        }
+        subjects.push({ name, chapters: ch });
+      }
+      if (subjects.length === 0) return showError('Add at least one subject with its chapters.');
+
+      const totalChapters = subjects.reduce((a, s) => a + s.chapters, 0);
+      const totalHours = daysLeft * hoursPerDay;
+      const perDay = totalChapters / daysLeft;
+
+      errorEl.classList.add('hidden');
+      (document.getElementById('st-days') as HTMLElement).textContent = `${fmt(daysLeft, 0)} days`;
+      (document.getElementById('st-total-hours') as HTMLElement).textContent = `${fmt(totalHours, 1)} h`;
+      (document.getElementById('st-per-day') as HTMLElement).textContent = `${fmt(perDay, 2)} chapters`;
+      (document.getElementById('st-revision') as HTMLElement).textContent = `${fmt(totalHours * 0.2, 1)} h`;
+
+      const tbody = document.getElementById('st-table') as HTMLElement;
+      tbody.innerHTML = '';
+      for (const s of subjects) {
+        const share = s.chapters / totalChapters;
+        const hours = totalHours * share;
+        const tr = document.createElement('tr');
+        const cells = [
+          s.name,
+          String(s.chapters),
+          `${fmt(share * 100, 1)}%`,
+          `${fmt(hours, 1)} h`,
+          `${fmt(hours / s.chapters, 1)} h`
+        ];
+        cells.forEach((text, i) => {
+          const td = document.createElement('td');
+          td.className = 'px-4 py-3 ' + (i === 0 ? 'font-bold text-slate-950' : 'text-slate-700');
+          td.textContent = text;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+
+      (document.getElementById('st-note') as HTMLElement).textContent =
+        `From today until the day before your exam you have ${fmt(daysLeft, 0)} days. ` +
+        `At ${fmt(hoursPerDay, 1)} hours a day that is ${fmt(totalHours, 1)} study hours for ${fmt(totalChapters, 0)} chapters (${fmt(perDay, 2)} chapters per day). ` +
+        `Keep about ${fmt(totalHours * 0.2, 1)} hours for revision and practice papers. ` +
+        `Subjects with more chapters get more hours. Give extra time to your weak subjects by raising their chapter count.`;
+      result.classList.remove('hidden');
+    };
+
+    addBtn.addEventListener('click', () => addRow());
+    calcBtn.addEventListener('click', calculate);
+    resetBtn?.addEventListener('click', () => {
+      rowsEl.innerHTML = '';
+      examEl.value = '';
+      hoursEl.value = '3';
+      addRow('Mathematics', '13');
+      addRow('Physics', '10');
+      addRow('Chemistry', '11');
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+    });
+
+    addRow('Mathematics', '13');
+    addRow('Physics', '10');
+    addRow('Chemistry', '11');
+  }
+
+  initStudyTimeCalculator();
+  document.addEventListener('astro:page-load', initStudyTimeCalculator);
+</script>

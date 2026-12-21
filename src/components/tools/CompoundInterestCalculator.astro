@@ -1,0 +1,44 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Principal</label><input id="ci-p" type="number" value="100000" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Annual rate (%)</label><input id="ci-r" type="number" step="0.01" value="10" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Years</label><input id="ci-t" type="number" value="10" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Compounding / year</label><select id="ci-n" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Monthly deposit</label><input id="ci-pmt" type="number" value="0" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+  </div>
+  <button id="ci-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Calculate</button>
+  <div class="mt-6 grid gap-3 sm:grid-cols-3">
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">Future value</p><p id="ci-fv" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Total deposits</p><p id="ci-dep" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Interest earned</p><p id="ci-int" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+  </div>
+</div>
+<script>
+  function initCI() {
+    const btn = document.getElementById('ci-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    const fmt = (n: number) => n.toLocaleString('en-PK', { maximumFractionDigits: 0 });
+    btn.addEventListener('click', () => {
+      const P = +((document.getElementById('ci-p') as HTMLInputElement).value) || 0;
+      const r = (+((document.getElementById('ci-r') as HTMLInputElement).value) || 0) / 100;
+      const t = +((document.getElementById('ci-t') as HTMLInputElement).value) || 0;
+      const n = +((document.getElementById('ci-n') as HTMLSelectElement).value) || 1;
+      const pmt = +((document.getElementById('ci-pmt') as HTMLInputElement).value) || 0;
+      const nt = n * t;
+      const rate = r / n;
+      const fvLump = P * Math.pow(1 + rate, nt);
+      const fvPmt = rate === 0 ? pmt * nt : pmt * (Math.pow(1 + rate, nt) - 1) / rate;
+      const fv = fvLump + fvPmt;
+      const deposits = P + pmt * nt;
+      (document.getElementById('ci-fv') as HTMLElement).textContent = fmt(fv);
+      (document.getElementById('ci-dep') as HTMLElement).textContent = fmt(deposits);
+      (document.getElementById('ci-int') as HTMLElement).textContent = fmt(fv - deposits);
+    });
+    btn.click();
+  }
+  initCI();
+  document.addEventListener('astro:page-load', initCI);
+</script>

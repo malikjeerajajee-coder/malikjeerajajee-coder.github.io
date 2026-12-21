@@ -1,0 +1,201 @@
+---
+// Quadratic Equation Solver – ax² + bx + c = 0 with steps.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <p class="text-sm font-bold text-slate-700">Enter the numbers from <span class="whitespace-nowrap">a x² + b x + c = 0</span></p>
+  <div class="mt-3 grid grid-cols-3 gap-3">
+    <div>
+      <label for="qe-a" class="mb-1.5 block text-sm font-bold text-slate-700">a</label>
+      <input id="qe-a" type="number" inputmode="decimal" step="any" value="1"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="qe-b" class="mb-1.5 block text-sm font-bold text-slate-700">b</label>
+      <input id="qe-b" type="number" inputmode="decimal" step="any" value="-5"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="qe-c" class="mb-1.5 block text-sm font-bold text-slate-700">c</label>
+      <input id="qe-c" type="number" inputmode="decimal" step="any" value="6"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="qe-solve" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Solve equation
+    </button>
+    <button id="qe-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="qe-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="qe-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Equation</p>
+      <p id="qe-equation" class="mt-1 text-2xl font-extrabold text-blue-950"></p>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Discriminant (D)</p>
+          <p id="qe-disc" class="mt-1 text-2xl font-extrabold text-blue-900">–</p>
+          <p id="qe-nature" class="mt-1 text-sm font-semibold text-blue-800"></p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Roots</p>
+          <p id="qe-roots" class="mt-1 whitespace-pre-line text-xl font-extrabold leading-snug text-blue-900">–</p>
+        </div>
+      </div>
+
+      <p id="qe-vertex" class="mt-4 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm font-semibold text-blue-900"></p>
+      <div class="mt-4 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm leading-6 text-blue-900">
+        <p class="font-bold">Steps</p>
+        <div id="qe-steps" class="mt-1 space-y-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initQuadraticSolver() {
+    const aEl = document.getElementById('qe-a') as HTMLInputElement | null;
+    const bEl = document.getElementById('qe-b') as HTMLInputElement | null;
+    const cEl = document.getElementById('qe-c') as HTMLInputElement | null;
+    const btn = document.getElementById('qe-solve');
+    const resetBtn = document.getElementById('qe-reset');
+    const result = document.getElementById('qe-result');
+    const errorEl = document.getElementById('qe-error');
+    if (!aEl || !bEl || !cEl || !btn || !result || !errorEl) return;
+    if (btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    const fmt = (n: number) => {
+      const r = Math.round(n * 10000) / 10000;
+      if (Object.is(r, -0)) return '0';
+      return r.toLocaleString('en-PK', { maximumFractionDigits: 4 });
+    };
+    const term = (coef: number, v: string, first: boolean) => {
+      if (coef === 0) return '';
+      const abs = fmt(Math.abs(coef));
+      const sign = coef < 0 ? '−' : first ? '' : '+';
+      const coefStr = abs === '1' && v ? '' : abs;
+      return `${first ? '' : ' '}${sign}${first ? '' : ' '}${coefStr}${v}`;
+    };
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const solve = () => {
+      if ([aEl.value, bEl.value, cEl.value].some((v) => v.trim() === '')) {
+        return showError('Enter all three numbers: a, b and c. Enter 0 if a term is missing.');
+      }
+      const a = Number(aEl.value);
+      const b = Number(bEl.value);
+      const c = Number(cEl.value);
+      if (![a, b, c].every(Number.isFinite)) return showError('Enter numbers only.');
+
+      errorEl.classList.add('hidden');
+      const eqEl = document.getElementById('qe-equation') as HTMLElement;
+      const discEl = document.getElementById('qe-disc') as HTMLElement;
+      const natureEl = document.getElementById('qe-nature') as HTMLElement;
+      const rootsEl = document.getElementById('qe-roots') as HTMLElement;
+      const vertexEl = document.getElementById('qe-vertex') as HTMLElement;
+      const stepsEl = document.getElementById('qe-steps') as HTMLElement;
+      const discBox = discEl.parentElement as HTMLElement;
+
+      if (a === 0) {
+        eqEl.textContent = `${term(b, 'x', true)} ${c === 0 ? '' : term(c, '', false)} = 0`.trim();
+        discBox.classList.add('hidden');
+        if (b === 0) {
+          rootsEl.textContent = c === 0 ? 'Every number is a solution' : 'No solution';
+          vertexEl.classList.add('hidden');
+          stepsEl.innerHTML = c === 0
+            ? '<p>0 = 0 is always true, so every value of x is a solution.</p>'
+            : `<p>${fmt(c)} = 0 is false, so the equation has no solution.</p>`;
+        } else {
+          const x = -c / b;
+          rootsEl.textContent = `x = ${fmt(x)}`;
+          vertexEl.classList.add('hidden');
+          stepsEl.innerHTML =
+            `<p>a = 0, so this is a linear equation, not a quadratic.</p>` +
+            `<p>${fmt(b)}x + (${fmt(c)}) = 0 → x = −(${fmt(c)}) ÷ ${fmt(b)} = ${fmt(x)}.</p>`;
+        }
+        result.classList.remove('hidden');
+        return;
+      }
+
+      discBox.classList.remove('hidden');
+      vertexEl.classList.remove('hidden');
+
+      const D = b * b - 4 * a * c;
+      const h = -b / (2 * a);
+      const k = a * h * h + b * h + c;
+      eqEl.textContent = `${term(a, 'x²', true)}${term(b, 'x', false)}${term(c, '', false)} = 0`.trim();
+      discEl.textContent = fmt(D);
+
+      stepsEl.innerHTML =
+        `<p><strong>Step 1.</strong> a = ${fmt(a)}, b = ${fmt(b)}, c = ${fmt(c)}.</p>` +
+        `<p><strong>Step 2.</strong> D = b² − 4ac = (${fmt(b)})² − 4(${fmt(a)})(${fmt(c)}) = ${fmt(D)}.</p>`;
+
+      if (D > 0) {
+        const sq = Math.sqrt(D);
+        const r1 = (-b + sq) / (2 * a);
+        const r2 = (-b - sq) / (2 * a);
+        natureEl.textContent = 'D > 0: two different real roots';
+        rootsEl.textContent = `x₁ = ${fmt(r1)}\nx₂ = ${fmt(r2)}`;
+        stepsEl.innerHTML +=
+          `<p><strong>Step 3.</strong> x = (−b ± √D) ÷ 2a = (${fmt(-b)} ± √${fmt(D)}) ÷ ${fmt(2 * a)}.</p>` +
+          `<p><strong>Step 4.</strong> √${fmt(D)} = ${fmt(sq)}.</p>` +
+          `<p><strong>Step 5.</strong> x₁ = (${fmt(-b)} + ${fmt(sq)}) ÷ ${fmt(2 * a)} = ${fmt(r1)}. ` +
+          `x₂ = (${fmt(-b)} − ${fmt(sq)}) ÷ ${fmt(2 * a)} = ${fmt(r2)}.</p>`;
+        if (Number.isInteger(r1) && Number.isInteger(r2)) {
+          const fac = (r: number) => (r === 0 ? 'x' : r > 0 ? `(x − ${r})` : `(x + ${Math.abs(r)})`);
+          stepsEl.innerHTML += `<p><strong>Factorised form:</strong> ${Math.abs(a) === 1 ? '' : fmt(a)}${fac(r1)}${fac(r2)} = 0.</p>`;
+        }
+      } else if (D === 0) {
+        const r = -b / (2 * a);
+        natureEl.textContent = 'D = 0: one repeated real root';
+        rootsEl.textContent = `x = ${fmt(r)} (repeated)`;
+        stepsEl.innerHTML +=
+          `<p><strong>Step 3.</strong> x = −b ÷ 2a = ${fmt(-b)} ÷ ${fmt(2 * a)} = ${fmt(r)}. Both roots are the same.</p>`;
+      } else {
+        const sq = Math.sqrt(-D);
+        const re = -b / (2 * a);
+        const im = sq / (2 * a);
+        natureEl.textContent = 'D < 0: two complex (imaginary) roots';
+        const reStr = fmt(re);
+        const imAbs = fmt(Math.abs(im));
+        rootsEl.textContent = `x = ${reStr} + ${imAbs}i\nx = ${reStr} − ${imAbs}i`;
+        stepsEl.innerHTML +=
+          `<p><strong>Step 3.</strong> D is negative, so √D = √${fmt(-D)} i = ${fmt(sq)}i.</p>` +
+          `<p><strong>Step 4.</strong> x = (${fmt(-b)} ± ${fmt(sq)}i) ÷ ${fmt(2 * a)} = ${reStr} ± ${imAbs}i. There is no real solution.</p>`;
+      }
+
+      vertexEl.textContent =
+        `Vertex of the parabola: (${fmt(h)}, ${fmt(k)}). Axis of symmetry: x = ${fmt(h)}. ` +
+        `Sum of roots = ${fmt(-b / a)}, product of roots = ${fmt(c / a)}.`;
+      result.classList.remove('hidden');
+    };
+
+    btn.addEventListener('click', solve);
+    [aEl, bEl, cEl].forEach((el) => el.addEventListener('keydown', (e) => { if (e.key === 'Enter') solve(); }));
+    resetBtn?.addEventListener('click', () => {
+      aEl.value = '1';
+      bEl.value = '-5';
+      cEl.value = '6';
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+    });
+
+    solve();
+  }
+
+  initQuadraticSolver();
+  document.addEventListener('astro:page-load', initQuadraticSolver);
+</script>

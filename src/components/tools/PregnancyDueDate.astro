@@ -1,0 +1,35 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <label class="mb-1.5 block text-sm font-bold text-slate-700">First day of last period</label>
+  <input id="pd-lmp" type="date" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+  <button id="pd-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Calculate</button>
+  <div class="mt-6 grid gap-3 sm:grid-cols-2">
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">Due date</p><p id="pd-due" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Conception (approx)</p><p id="pd-conc" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+  </div>
+</div>
+<script>
+  function initPD() {
+    const btn = document.getElementById('pd-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    const input = document.getElementById('pd-lmp') as HTMLInputElement;
+    const today = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    input.value = `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+    btn.addEventListener('click', () => {
+      const v = input.value;
+      if (!v) return;
+      const lmp = new Date(v);
+      const due = new Date(lmp.getTime() + 280 * 86400000);
+      const conc = new Date(lmp.getTime() + 14 * 86400000);
+      const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      (document.getElementById('pd-due') as HTMLElement).textContent = fmt(due);
+      (document.getElementById('pd-conc') as HTMLElement).textContent = fmt(conc);
+    });
+    btn.click();
+  }
+  initPD();
+  document.addEventListener('astro:page-load', initPD);
+</script>

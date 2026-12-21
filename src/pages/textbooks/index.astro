@@ -9,9 +9,9 @@ import TuitionAd from '@/components/TuitionAd.astro';
 import {
   TEXTBOOK_BOARDS,
   TEXTBOOK_GRADES,
-  textbooks,
-  getBooksForBoard
+  textbooks
 } from '@/data/textbooks';
+import { VERIFIED_BOOKS } from '@/data/textbooks/registry';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/textbooks/`;
@@ -22,10 +22,10 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
 const localUrl = (path = '') => `${base}${String(path).replace(/^\/+/, '')}`;
 
-const boardStats = TEXTBOOK_BOARDS.map((board) => {
-  const books = getBooksForBoard(board.slug);
-  return { ...board, bookCount: Array.isArray(books) ? books.length : 0 };
-});
+const boardStats = TEXTBOOK_BOARDS.map((board) => ({
+  ...board,
+  bookCount: VERIFIED_BOOKS.filter((b) => b.boardSlug === board.slug).length
+}));
 
 const uniqueSubjectsCount = new Set(textbooks.map((t) => t.subjectSlug)).size;
 
@@ -64,8 +64,8 @@ const schema = {
       mainEntity: {
         '@type': 'ItemList',
         name: 'Pakistani Textbook Authorities',
-        numberOfItems: TEXTBOOK_BOARDS.length,
-        itemListElement: TEXTBOOK_BOARDS.map((b, i) => ({
+        numberOfItems: boardStats.filter((b) => b.bookCount > 0).length,
+        itemListElement: boardStats.filter((b) => b.bookCount > 0).map((b, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           name: b.name,
@@ -156,7 +156,7 @@ const schema = {
               <span class="flex h-6 w-6 items-center justify-center rounded-md bg-blue-50 text-blue-700"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13" /></svg></span>
               Cataloged Books
             </dt>
-            <dd class="mt-1.5 text-xl font-extrabold text-slate-950">{textbooks.length}</dd>
+            <dd class="mt-1.5 text-xl font-extrabold text-slate-950">{VERIFIED_BOOKS.length}</dd>
           </div>
           <div class="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
             <dt class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -221,13 +221,13 @@ const schema = {
                 <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">{board.highlightBadge}</span>
               </div>
               <h3 class="mt-4 text-lg font-bold leading-tight text-slate-950">
-                <a href={localUrl(`textbooks/${board.slug}/`)} class="transition-colors hover:text-blue-700">{board.shortName} Textbooks</a>
+                <a href={localUrl(board.bookCount > 0 ? `textbooks/${board.slug}/` : '/boards/ajk-board/')} class="transition-colors hover:text-blue-700">{board.shortName} Textbooks</a>
               </h3>
               <p class="mt-0.5 text-xs font-semibold text-slate-500">{board.authorityName}</p>
               <p class="mt-3 text-sm leading-6 text-slate-600">{board.description}</p>
               <div class="mt-4 flex flex-wrap gap-1.5">
                 {TEXTBOOK_GRADES.map((g) => (
-                  <a href={localUrl(`textbooks/${board.slug}/#class-${g.number}`)} class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
+                  <a href={localUrl(board.bookCount > 0 ? `textbooks/${board.slug}/#class-${g.number}` : '/boards/ajk-board/')} class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
                     {g.title}
                   </a>
                 ))}
@@ -235,7 +235,7 @@ const schema = {
             </div>
             <div class="flex items-center justify-between border-t border-slate-100 px-5 py-3">
               <span class="text-xs text-slate-500"><strong class="text-slate-700">{board.bookCount}</strong> books · {board.regions}</span>
-              <a href={localUrl(`textbooks/${board.slug}/`)} class="inline-flex items-center gap-1 text-sm font-bold text-blue-700 hover:underline">
+              <a href={localUrl(board.bookCount > 0 ? `textbooks/${board.slug}/` : '/boards/ajk-board/')} class="inline-flex items-center gap-1 text-sm font-bold text-blue-700 hover:underline">
                 View
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
               </a>
@@ -291,7 +291,7 @@ const schema = {
           {TEXTBOOK_BOARDS.slice(0, 4).map((b, i) => {
             const grade = TEXTBOOK_GRADES[i % TEXTBOOK_GRADES.length];
             return (
-              <a href={localUrl(`textbooks/${b.slug}/#class-${grade.number}`)} class="rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 transition-colors hover:border-blue-500 hover:text-white">
+              <a href={localUrl(b.slug === 'ajk' ? '/boards/ajk-board/' : `textbooks/${b.slug}/#class-${grade.number}`)} class="rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 transition-colors hover:border-blue-500 hover:text-white">
                 {b.authorityAcronym.split('/')[0].trim()} · {grade.title}
               </a>
             );
@@ -317,7 +317,7 @@ const schema = {
               <span class="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700">{b.authorityAcronym}</span>
             </div>
             <p class="mt-2.5 text-sm leading-6 text-slate-600">{b.freshUpdates2026[0]}</p>
-            <a href={localUrl(`textbooks/${b.slug}/`)} class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline">
+            <a href={localUrl(b.slug === 'ajk' ? '/boards/ajk-board/' : `textbooks/${b.slug}/`)} class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline">
               View {b.shortName} Books
               <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
             </a>
@@ -350,7 +350,7 @@ const schema = {
             {TEXTBOOK_BOARDS.map((b, idx) => (
               <tr class={`block transition-colors hover:bg-blue-50/40 md:table-row ${idx % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'}`}>
                 <td class="block px-4 py-3 font-bold text-slate-950 md:table-cell md:py-3.5">
-                  <a href={localUrl(`textbooks/${b.slug}/`)} class="text-blue-700 hover:underline">{b.shortName}</a>
+                  <a href={localUrl(b.slug === 'ajk' ? '/boards/ajk-board/' : `textbooks/${b.slug}/`)} class="text-blue-700 hover:underline">{b.shortName}</a>
                 </td>
                 <td class="block px-4 pb-3 md:table-cell md:px-4 md:py-3.5">
                   <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400 md:hidden">Publisher</span>
@@ -501,7 +501,7 @@ const schema = {
           if (!b || !g) { finderErr?.classList.remove('hidden'); return; }
           finderErr?.classList.add('hidden');
           const basePath = finder.dataset.base || '/';
-          window.location.href = `${basePath}textbooks/${b}/#class-${g}`;
+          window.location.href = b === 'ajk' ? `${basePath}boards/ajk-board/` : `${basePath}textbooks/${b}/#class-${g}`;
         });
       }
     }

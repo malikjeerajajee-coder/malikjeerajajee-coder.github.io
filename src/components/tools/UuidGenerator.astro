@@ -1,0 +1,28 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="flex items-center gap-3">
+    <label class="text-sm font-bold text-slate-700">Count</label>
+    <input id="ug-count" type="number" value="5" min="1" max="100" class="w-24 rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+    <button id="ug-gen" type="button" class="rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Generate</button>
+    <button id="ug-copy" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:border-blue-400">Copy all</button>
+  </div>
+  <textarea id="ug-out" rows="8" readonly class="mt-4 w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"></textarea>
+</div>
+<script>
+  function initUG() {
+    const btn = document.getElementById('ug-gen');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      const count = +((document.getElementById('ug-count') as HTMLInputElement).value) || 5;
+      const out: string[] = [];
+      for (let i = 0; i < count; i++) out.push(crypto.randomUUID());
+      (document.getElementById('ug-out') as HTMLTextAreaElement).value = out.join('\n');
+    });
+    (document.getElementById('ug-copy') as HTMLElement).addEventListener('click', () => { navigator.clipboard?.writeText((document.getElementById('ug-out') as HTMLTextAreaElement).value); });
+    btn.click();
+  }
+  initUG();
+  document.addEventListener('astro:page-load', initUG);
+</script>

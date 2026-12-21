@@ -1,0 +1,42 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Age</label><input id="ct-age" type="number" value="25" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Gender</label><select id="ct-gender" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200"><option value="m">Male</option><option value="f">Female</option></select></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Height (cm)</label><input id="ct-h" type="number" value="175" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Weight (kg)</label><input id="ct-w" type="number" value="70" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div class="sm:col-span-2"><label class="mb-1.5 block text-sm font-bold text-slate-700">Activity</label>
+      <select id="ct-act" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+        <option value="1.2">Sedentary</option><option value="1.375">Lightly active</option><option value="1.55" selected>Moderately active</option><option value="1.725">Very active</option><option value="1.9">Extra active</option>
+      </select>
+    </div>
+  </div>
+  <button id="ct-calc" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Calculate</button>
+  <div class="mt-6 grid gap-3 sm:grid-cols-2">
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">BMR</p><p id="ct-bmr" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">TDEE</p><p id="ct-tdee" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+  </div>
+</div>
+<script>
+  function initCT() {
+    const btn = document.getElementById('ct-calc');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      const age = +((document.getElementById('ct-age') as HTMLInputElement).value) || 0;
+      const gender = (document.getElementById('ct-gender') as HTMLSelectElement).value;
+      const h = +((document.getElementById('ct-h') as HTMLInputElement).value) || 0;
+      const w = +((document.getElementById('ct-w') as HTMLInputElement).value) || 0;
+      const act = +((document.getElementById('ct-act') as HTMLSelectElement).value) || 1.2;
+      let bmr = 10 * w + 6.25 * h - 5 * age;
+      bmr += gender === 'm' ? 5 : -161;
+      const tdee = bmr * act;
+      (document.getElementById('ct-bmr') as HTMLElement).textContent = Math.round(bmr).toLocaleString('en-PK') + ' kcal';
+      (document.getElementById('ct-tdee') as HTMLElement).textContent = Math.round(tdee).toLocaleString('en-PK') + ' kcal';
+    });
+    btn.click();
+  }
+  initCT();
+  document.addEventListener('astro:page-load', initCT);
+</script>

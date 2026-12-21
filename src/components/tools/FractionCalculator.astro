@@ -1,0 +1,197 @@
+---
+// Fraction Calculator – add, subtract, multiply, divide with steps.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <p class="text-sm font-bold text-slate-700">Enter two fractions and choose an operation.</p>
+
+  <div class="mt-4 grid items-end gap-4 sm:grid-cols-[1fr_auto_1fr]">
+    <div>
+      <p class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">First fraction</p>
+      <div class="flex items-center gap-2">
+        <div class="flex flex-1 flex-col items-center gap-2">
+          <input id="fr-n1" type="number" inputmode="numeric" step="1" value="2" aria-label="First numerator"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-center text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+          <div class="h-0.5 w-full rounded bg-slate-400"></div>
+          <input id="fr-d1" type="number" inputmode="numeric" step="1" value="3" aria-label="First denominator"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-center text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+        </div>
+      </div>
+    </div>
+
+    <div class="sm:pb-1">
+      <label for="fr-op" class="mb-1.5 block text-sm font-bold text-slate-700">Operation</label>
+      <select id="fr-op"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:w-24">
+        <option value="+">+</option>
+        <option value="−">−</option>
+        <option value="×">×</option>
+        <option value="÷">÷</option>
+      </select>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Second fraction</p>
+      <div class="flex items-center gap-2">
+        <div class="flex flex-1 flex-col items-center gap-2">
+          <input id="fr-n2" type="number" inputmode="numeric" step="1" value="1" aria-label="Second numerator"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-center text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+          <div class="h-0.5 w-full rounded bg-slate-400"></div>
+          <input id="fr-d2" type="number" inputmode="numeric" step="1" value="6" aria-label="Second denominator"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-center text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="fr-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Calculate
+    </button>
+    <button id="fr-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="fr-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="fr-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Answer in simplest form</p>
+      <p id="fr-answer" class="mt-1 break-words text-4xl font-extrabold text-blue-950">–</p>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Mixed number</p>
+          <p id="fr-mixed" class="mt-1 text-xl font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Decimal</p>
+          <p id="fr-decimal" class="mt-1 text-xl font-extrabold text-blue-900">–</p>
+        </div>
+      </div>
+      <div id="fr-steps" class="mt-4 space-y-1 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm leading-6 text-blue-900"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initFractionCalculator() {
+    const n1El = document.getElementById('fr-n1') as HTMLInputElement | null;
+    const d1El = document.getElementById('fr-d1') as HTMLInputElement | null;
+    const n2El = document.getElementById('fr-n2') as HTMLInputElement | null;
+    const d2El = document.getElementById('fr-d2') as HTMLInputElement | null;
+    const opEl = document.getElementById('fr-op') as HTMLSelectElement | null;
+    const btn = document.getElementById('fr-calc');
+    const resetBtn = document.getElementById('fr-reset');
+    const result = document.getElementById('fr-result');
+    const errorEl = document.getElementById('fr-error');
+    if (!n1El || !d1El || !n2El || !d2El || !opEl || !btn || !result || !errorEl) return;
+    if (btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    const gcd = (a: number, b: number): number => {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { const t = b; b = a % b; a = t; }
+      return a;
+    };
+    const lcm = (a: number, b: number) => Math.abs((a / gcd(a, b)) * b);
+    const fmt = (n: number) => n.toLocaleString('en-PK');
+    const frac = (n: number, d: number) => (d === 1 ? `${n}` : `${n}/${d}`);
+
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const calculate = () => {
+      if ([n1El, d1El, n2El, d2El].some((el) => el.value.trim() === '')) {
+        return showError('Fill in both numerators and both denominators.');
+      }
+      const n1 = Number(n1El.value), d1 = Number(d1El.value), n2 = Number(n2El.value), d2 = Number(d2El.value);
+      if (![n1, d1, n2, d2].every(Number.isInteger)) return showError('Use whole numbers only. Change mixed numbers to improper fractions first.');
+      if (d1 === 0 || d2 === 0) return showError('A denominator cannot be 0.');
+      const op = opEl.value;
+      if (op === '÷' && n2 === 0) return showError('You cannot divide by zero. The second fraction cannot be 0.');
+
+      let num = 0, den = 1, steps = '';
+      if (op === '+' || op === '−') {
+        const L = lcm(d1, d2);
+        const a = n1 * (L / d1);
+        const b = n2 * (L / d2);
+        num = op === '+' ? a + b : a - b;
+        den = L;
+        const sign = op === '+' ? '+' : '−';
+        steps =
+          `<p><strong>Step 1.</strong> LCM of ${fmt(d1)} and ${fmt(d2)} is ${fmt(L)}.</p>` +
+          (d1 === d2
+            ? `<p><strong>Step 2.</strong> The denominators are the same. ${n1}/${d1} ${sign} ${n2}/${d2} = (${fmt(n1)} ${sign} ${fmt(n2)}) ÷ ${fmt(L)} = ${fmt(num)}/${fmt(L)}.</p>`
+            : `<p><strong>Step 2.</strong> ${n1}/${d1} = ${fmt(a)}/${fmt(L)} and ${n2}/${d2} = ${fmt(b)}/${fmt(L)}.</p>` +
+              `<p><strong>Step 3.</strong> ${fmt(a)}/${fmt(L)} ${sign} ${fmt(b)}/${fmt(L)} = (${fmt(a)} ${sign} ${fmt(b)}) ÷ ${fmt(L)} = ${fmt(num)}/${fmt(L)}.</p>`);
+      } else if (op === '×') {
+        num = n1 * n2;
+        den = d1 * d2;
+        steps =
+          `<p><strong>Step 1.</strong> Multiply the numerators: ${fmt(n1)} × ${fmt(n2)} = ${fmt(num)}.</p>` +
+          `<p><strong>Step 2.</strong> Multiply the denominators: ${fmt(d1)} × ${fmt(d2)} = ${fmt(den)}.</p>`;
+      } else {
+        num = n1 * d2;
+        den = d1 * n2;
+        steps =
+          `<p><strong>Step 1.</strong> Flip the second fraction: ${n2}/${d2} becomes ${d2}/${n2}.</p>` +
+          `<p><strong>Step 2.</strong> Multiply: (${fmt(n1)} × ${fmt(d2)}) ÷ (${fmt(d1)} × ${fmt(n2)}) = ${fmt(num)}/${fmt(den)}.</p>`;
+      }
+
+      if (den < 0) { num = -num; den = -den; }
+
+      const g = gcd(num, den) || 1;
+      const sn = num / g;
+      const sd = den / g;
+      if (g > 1) {
+        steps += `<p><strong>Simplify.</strong> HCF of ${fmt(Math.abs(num))} and ${fmt(den)} is ${fmt(g)}. ÷ ${fmt(g)} on top and bottom gives ${frac(sn, sd)}.</p>`;
+      } else {
+        steps += `<p>The fraction ${frac(sn, sd)} is already in simplest form.</p>`;
+      }
+
+      // mixed number
+      let mixedText = '';
+      const absN = Math.abs(sn);
+      if (sd !== 1 && absN > sd) {
+        const whole = Math.floor(absN / sd);
+        const rem = absN % sd;
+        const sign = sn < 0 ? '−' : '';
+        mixedText = rem === 0 ? `${sign}${whole}` : `${sign}${whole} ${rem}/${sd}`;
+      } else if (sd === 1) {
+        mixedText = `${sn}`;
+      } else {
+        mixedText = `${sn}/${sd}`;
+      }
+
+      const dec = sn / sd;
+      const decText = Number.isInteger(dec)
+        ? String(dec)
+        : `${(Math.round(dec * 10000) / 10000).toLocaleString('en-PK', { maximumFractionDigits: 4 })}…`;
+
+      errorEl.classList.add('hidden');
+      (document.getElementById('fr-answer') as HTMLElement).textContent = frac(sn, sd);
+      (document.getElementById('fr-mixed') as HTMLElement).textContent = mixedText;
+      (document.getElementById('fr-decimal') as HTMLElement).textContent = decText;
+      (document.getElementById('fr-steps') as HTMLElement).innerHTML = steps;
+      result.classList.remove('hidden');
+    };
+
+    btn.addEventListener('click', calculate);
+    opEl.addEventListener('change', calculate);
+    [n1El, d1El, n2El, d2El].forEach((el) => el.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); }));
+    resetBtn?.addEventListener('click', () => {
+      n1El.value = '2'; d1El.value = '3'; n2El.value = '1'; d2El.value = '6'; opEl.value = '+';
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+    });
+
+    calculate();
+  }
+
+  initFractionCalculator();
+  document.addEventListener('astro:page-load', initFractionCalculator);
+</script>

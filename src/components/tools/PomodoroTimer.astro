@@ -1,0 +1,56 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="mb-4 flex gap-2">
+    <button id="pt-mode-pom" class="rounded-lg border border-blue-400 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700">Pomodoro</button>
+    <button id="pt-mode-sw" class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700">Stopwatch</button>
+  </div>
+  <div id="pt-pom" class="grid gap-4 sm:grid-cols-3">
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Focus (min)</label><input id="pt-focus" type="number" value="25" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Break (min)</label><input id="pt-break" type="number" value="5" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" /></div>
+    <div><label class="mb-1.5 block text-sm font-bold text-slate-700">Sessions</label><input id="pt-sessions" type="number" value="0" readonly class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base bg-slate-50" /></div>
+  </div>
+  <div class="mt-6 text-center">
+    <p id="pt-display" class="text-6xl font-extrabold text-slate-950">25:00</p>
+    <p id="pt-label" class="mt-2 text-sm font-semibold text-slate-600">Focus</p>
+  </div>
+  <div class="mt-4 flex justify-center gap-2">
+    <button id="pt-start" type="button" class="rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Start</button>
+    <button id="pt-pause" type="button" class="rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-slate-700 hover:border-blue-400">Pause</button>
+    <button id="pt-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-slate-700 hover:border-blue-400">Reset</button>
+  </div>
+</div>
+<script>
+  function initPT() {
+    const startBtn = document.getElementById('pt-start');
+    if (!startBtn || startBtn.dataset.bound === 'true') return;
+    startBtn.dataset.bound = 'true';
+    let mode = 'pom';
+    let remaining = 25 * 60;
+    let running = false;
+    let interval: number | null = null;
+    let stopwatch = 0;
+    const display = document.getElementById('pt-display') as HTMLElement;
+    const label = document.getElementById('pt-label') as HTMLElement;
+    const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    const pomBtn = document.getElementById('pt-mode-pom') as HTMLElement;
+    const swBtn = document.getElementById('pt-mode-sw') as HTMLElement;
+    pomBtn.addEventListener('click', () => { mode = 'pom'; pomBtn.className = 'rounded-lg border border-blue-400 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700'; swBtn.className = 'rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700'; remaining = (+((document.getElementById('pt-focus') as HTMLInputElement).value) || 25) * 60; display.textContent = fmt(remaining); label.textContent = 'Focus'; });
+    swBtn.addEventListener('click', () => { mode = 'sw'; swBtn.className = 'rounded-lg border border-blue-400 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700'; pomBtn.className = 'rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700'; remaining = 0; stopwatch = 0; display.textContent = fmt(0); label.textContent = 'Stopwatch'; });
+    const tick = () => {
+      if (mode === 'pom') {
+        remaining--;
+        if (remaining <= 0) { remaining = 0; running = false; if (interval) clearInterval(interval); interval = null; try { new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT').play(); } catch (e) {} }
+        display.textContent = fmt(remaining);
+      } else {
+        stopwatch++;
+        display.textContent = fmt(stopwatch);
+      }
+    };
+    startBtn.addEventListener('click', () => { if (running) return; running = true; interval = window.setInterval(tick, 1000); });
+    (document.getElementById('pt-pause') as HTMLElement).addEventListener('click', () => { running = false; if (interval) { clearInterval(interval); interval = null; } });
+    (document.getElementById('pt-reset') as HTMLElement).addEventListener('click', () => { running = false; if (interval) { clearInterval(interval); interval = null; } if (mode === 'pom') { remaining = (+((document.getElementById('pt-focus') as HTMLInputElement).value) || 25) * 60; } else { stopwatch = 0; remaining = 0; } display.textContent = fmt(mode === 'pom' ? remaining : stopwatch); });
+  }
+  initPT();
+  document.addEventListener('astro:page-load', initPT);
+</script>

@@ -1,0 +1,175 @@
+---
+// Required Marks Calculator – how many marks are needed in remaining papers.
+---
+
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="rm-obtained" class="mb-1.5 block text-sm font-bold text-slate-700">Marks you already got</label>
+      <input id="rm-obtained" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 400"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="rm-done-total" class="mb-1.5 block text-sm font-bold text-slate-700">Total marks of papers already given</label>
+      <input id="rm-done-total" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 600"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="rm-remaining" class="mb-1.5 block text-sm font-bold text-slate-700">Marks of the remaining papers</label>
+      <input id="rm-remaining" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 500"
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+    </div>
+    <div>
+      <label for="rm-target" class="mb-1.5 block text-sm font-bold text-slate-700">Target percentage</label>
+      <div class="flex gap-2">
+        <input id="rm-target" type="number" inputmode="decimal" min="1" max="100" step="any" value="33" placeholder="e.g. 60"
+          class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+      </div>
+      <div class="mt-2 flex flex-wrap gap-1.5">
+        <button type="button" data-rm-preset="33" class="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-slate-700 hover:border-blue-400 hover:text-blue-700">33% Pass</button>
+        <button type="button" data-rm-preset="60" class="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-slate-700 hover:border-blue-400 hover:text-blue-700">60% B / 1st Div</button>
+        <button type="button" data-rm-preset="70" class="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-slate-700 hover:border-blue-400 hover:text-blue-700">70% A</button>
+        <button type="button" data-rm-preset="80" class="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-slate-700 hover:border-blue-400 hover:text-blue-700">80% A+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button id="rm-calc" type="button" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+      Calculate required marks
+    </button>
+    <button id="rm-reset" type="button" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800">
+      Reset
+    </button>
+  </div>
+
+  <p id="rm-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+
+  <div id="rm-result" class="mt-6 hidden" aria-live="polite">
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Result</p>
+      <p id="rm-headline" class="mt-1 text-2xl font-extrabold leading-snug text-blue-950 md:text-3xl"></p>
+      <div class="mt-5 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Marks needed</p>
+          <p id="rm-needed" class="mt-1 text-2xl font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Percentage needed</p>
+          <p id="rm-percent" class="mt-1 text-2xl font-extrabold text-blue-900">–</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-white/70 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Target marks</p>
+          <p id="rm-target-marks" class="mt-1 text-2xl font-extrabold text-blue-900">–</p>
+        </div>
+      </div>
+      <p id="rm-steps" class="mt-4 text-sm leading-6 text-blue-800"></p>
+    </div>
+  </div>
+
+  <p class="mt-4 text-xs leading-5 text-slate-500">
+    Pass mark is 33% of the total, as per the BISE Punjab grading formula. Enter the marks of papers in the same exam year.
+  </p>
+</div>
+
+<script>
+  function initRequiredMarks() {
+    const obtainedEl = document.getElementById('rm-obtained') as HTMLInputElement | null;
+    const doneTotalEl = document.getElementById('rm-done-total') as HTMLInputElement | null;
+    const remainingEl = document.getElementById('rm-remaining') as HTMLInputElement | null;
+    const targetEl = document.getElementById('rm-target') as HTMLInputElement | null;
+    const calcBtn = document.getElementById('rm-calc');
+    const resetBtn = document.getElementById('rm-reset');
+    const result = document.getElementById('rm-result');
+    const errorEl = document.getElementById('rm-error');
+    if (!obtainedEl || !doneTotalEl || !remainingEl || !targetEl || !calcBtn || !result || !errorEl) return;
+    if (calcBtn.dataset.bound === 'true') return;
+    calcBtn.dataset.bound = 'true';
+
+    const fmt = (n: number) => (Math.round(n * 100) / 100).toLocaleString('en-PK', { maximumFractionDigits: 2 });
+    const showError = (msg: string) => {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      result.classList.add('hidden');
+    };
+
+    const calculate = () => {
+      const obtained = Number(obtainedEl.value);
+      const doneTotal = Number(doneTotalEl.value);
+      const remaining = Number(remainingEl.value);
+      const target = Number(targetEl.value);
+
+      if ([obtainedEl, doneTotalEl, remainingEl, targetEl].some((el) => el.value.trim() === '')) {
+        return showError('Fill in all four boxes. Enter 0 for remaining marks if no papers are left.');
+      }
+      if ([obtained, doneTotal, remaining, target].some((n) => !Number.isFinite(n))) {
+        return showError('Enter numbers only.');
+      }
+      if (doneTotal < 0 || remaining < 0) return showError('Total marks cannot be negative.');
+      if (obtained < 0) return showError('Obtained marks cannot be negative.');
+      if (obtained > doneTotal) return showError('Marks already got cannot be more than the total marks of those papers.');
+      if (doneTotal + remaining <= 0) return showError('The total marks must be more than 0.');
+      if (target <= 0 || target > 100) return showError('Target percentage must be between 1 and 100.');
+
+      errorEl.classList.add('hidden');
+      const grandTotal = doneTotal + remaining;
+      const targetMarks = (grandTotal * target) / 100;
+      const needed = targetMarks - obtained;
+      const neededRounded = Math.ceil(needed * 100) / 100;
+      const percentNeeded = remaining > 0 ? (needed / remaining) * 100 : 0;
+
+      const headline = document.getElementById('rm-headline') as HTMLElement;
+      const neededEl = document.getElementById('rm-needed') as HTMLElement;
+      const percentEl = document.getElementById('rm-percent') as HTMLElement;
+      const targetMarksEl = document.getElementById('rm-target-marks') as HTMLElement;
+      const stepsEl = document.getElementById('rm-steps') as HTMLElement;
+
+      if (needed <= 0) {
+        headline.innerHTML = `Your target of ${fmt(target)}% is already safe. Keep going.`;
+        neededEl.textContent = '0 marks';
+        percentEl.textContent = '0%';
+        targetMarksEl.textContent = `${fmt(targetMarks)} / ${fmt(grandTotal)}`;
+      } else if (needed > remaining) {
+        headline.innerHTML = `Target of ${fmt(target)}% is not possible with the remaining papers.`;
+        neededEl.textContent = `${fmt(neededRounded)} marks`;
+        percentEl.textContent = 'Not possible';
+        targetMarksEl.textContent = `${fmt(targetMarks)} / ${fmt(grandTotal)}`;
+      } else {
+        headline.innerHTML = `You need ${fmt(neededRounded)} marks out of the remaining ${fmt(remaining)} to reach ${fmt(target)}%.`;
+        neededEl.textContent = `${fmt(neededRounded)} marks`;
+        percentEl.textContent = `${fmt(percentNeeded)}%`;
+        targetMarksEl.textContent = `${fmt(targetMarks)} / ${fmt(grandTotal)}`;
+      }
+
+      stepsEl.innerHTML =
+        `Grand total = ${fmt(doneTotal)} + ${fmt(remaining)} = ${fmt(grandTotal)} marks. ` +
+        `Target marks = ${fmt(grandTotal)} × ${fmt(target)}% = ${fmt(targetMarks)}. ` +
+        `Marks needed = ${fmt(targetMarks)} − ${fmt(obtained)} = ${fmt(needed > 0 ? neededRounded : 0)}.` +
+        (needed > 0 && remaining > 0 && needed <= remaining
+          ? ` Percentage needed in remaining papers = ${fmt(neededRounded)} ÷ ${fmt(remaining)} × 100 = ${fmt(percentNeeded)}%.`
+          : '');
+
+      result.classList.remove('hidden');
+    };
+
+    calcBtn.addEventListener('click', calculate);
+    targetEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    document.querySelectorAll<HTMLButtonElement>('[data-rm-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        targetEl.value = btn.dataset.rmPreset || '33';
+      });
+    });
+    resetBtn?.addEventListener('click', () => {
+      obtainedEl.value = '';
+      doneTotalEl.value = '';
+      remainingEl.value = '';
+      targetEl.value = '33';
+      errorEl.classList.add('hidden');
+      result.classList.add('hidden');
+      obtainedEl.focus();
+    });
+  }
+
+  initRequiredMarks();
+  document.addEventListener('astro:page-load', initRequiredMarks);
+</script>

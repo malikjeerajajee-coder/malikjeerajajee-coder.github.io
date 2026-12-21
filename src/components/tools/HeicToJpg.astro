@@ -1,0 +1,40 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <label class="mb-1.5 block text-sm font-bold text-slate-700">Select HEIC files</label>
+  <input id="h2j-files" type="file" accept=".heic,.heif,image/heic,image/heif" multiple class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base" />
+  <button id="h2j-run" type="button" class="mt-4 rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Convert</button>
+  <p id="h2j-status" class="mt-3 text-sm text-slate-600"></p>
+  <div id="h2j-out" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+</div>
+<script>
+  async function initH2J() {
+    const btn = document.getElementById('h2j-run');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', async () => {
+      const input = document.getElementById('h2j-files') as HTMLInputElement;
+      const files = input.files;
+      if (!files || files.length === 0) { (document.getElementById('h2j-status') as HTMLElement).textContent = 'Please select HEIC files.'; return; }
+      (document.getElementById('h2j-status') as HTMLElement).textContent = 'Converting...';
+      try {
+        const heic2any = (await import('heic2any')).default;
+        const out = document.getElementById('h2j-out') as HTMLElement;
+        out.innerHTML = '';
+        for (const f of Array.from(files)) {
+          const blob = await heic2any({ blob: f, toType: 'image/jpeg', quality: 0.9 }) as Blob;
+          const url = URL.createObjectURL(blob);
+          const img = document.createElement('img'); img.src = url; img.className = 'rounded-lg border border-slate-200';
+          const dl = document.createElement('button'); dl.textContent = 'Download'; dl.className = 'mt-1 rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-bold !text-white';
+          dl.addEventListener('click', () => { const a = document.createElement('a'); a.href = url; a.download = f.name.replace(/\.[^.]+$/, '.jpg'); a.click(); });
+          const wrap = document.createElement('div'); wrap.appendChild(img); wrap.appendChild(dl); out.appendChild(wrap);
+        }
+        (document.getElementById('h2j-status') as HTMLElement).textContent = 'Done.';
+      } catch (e) {
+        (document.getElementById('h2j-status') as HTMLElement).textContent = 'Error: ' + (e as Error).message;
+      }
+    });
+  }
+  initH2J();
+  document.addEventListener('astro:page-load', initH2J);
+</script>

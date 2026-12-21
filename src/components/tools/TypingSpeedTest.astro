@@ -1,0 +1,183 @@
+---
+---
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+  <div class="flex flex-wrap items-center gap-3">
+    <label class="text-sm font-semibold text-slate-700">Duration
+      <select id="ts-duration" class="ml-2 rounded-lg border border-slate-300 px-2 py-1 text-sm">
+        <option value="30">30s</option>
+        <option value="60" selected>60s</option>
+        <option value="120">120s</option>
+      </select>
+    </label>
+    <button id="ts-start" type="button" class="rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold !text-white hover:bg-blue-800">Start</button>
+    <button id="ts-reset" type="button" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">Reset</button>
+    <button id="ts-new" type="button" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">New passage</button>
+    <span id="ts-timer" class="text-sm font-bold text-slate-700">60s</span>
+  </div>
+
+  <p id="ts-passage" class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-base leading-7 text-slate-800"></p>
+
+  <textarea id="ts-input" rows="4" placeholder="Click Start, then type the passage here…" class="mt-3 w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:border-blue-500 focus:ring-2 focus:ring-blue-200" disabled></textarea>
+
+  <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+    <span class="rounded-lg bg-slate-100 px-3 py-1 font-semibold text-slate-700">Live WPM: <span id="ts-live-wpm">0</span></span>
+    <span class="rounded-lg bg-slate-100 px-3 py-1 font-semibold text-slate-700">Accuracy: <span id="ts-live-acc">100%</span></span>
+    <span class="rounded-lg bg-slate-100 px-3 py-1 font-semibold text-slate-700">Mistakes: <span id="ts-live-mistakes">0</span></span>
+  </div>
+
+  <div class="mt-4 grid gap-3 sm:grid-cols-4">
+    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4"><p class="text-xs font-bold uppercase text-blue-700">WPM</p><p id="ts-wpm" class="mt-1 text-2xl font-extrabold text-blue-950">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Raw WPM</p><p id="ts-raw" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Accuracy</p><p id="ts-acc" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-xs font-bold uppercase text-slate-600">Mistakes</p><p id="ts-mistakes" class="mt-1 text-2xl font-extrabold text-slate-900">—</p></div>
+  </div>
+
+  <div id="ts-result" class="mt-4 hidden rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700"></div>
+</div>
+
+<script>
+  const PASSAGES = [
+    'The quick brown fox jumps over the lazy dog. Practice makes perfect, and consistent effort leads to improvement over time.',
+    'Typing speed depends on accuracy as much as on speed. Slow down to avoid mistakes, then build pace as your fingers learn the keys.',
+    'A good typist keeps their eyes on the screen, not on the keyboard. Muscle memory develops through daily short sessions of focused practice.'
+  ];
+
+  function initTS() {
+    const startBtn = document.getElementById('ts-start');
+    if (!startBtn || startBtn.dataset.bound === 'true') return;
+    startBtn.dataset.bound = 'true';
+
+    const durationSel = document.getElementById('ts-duration') as HTMLSelectElement;
+    const passageEl = document.getElementById('ts-passage') as HTMLElement;
+    const input = document.getElementById('ts-input') as HTMLTextAreaElement;
+    const timerEl = document.getElementById('ts-timer') as HTMLElement;
+    const liveWpm = document.getElementById('ts-live-wpm') as HTMLElement;
+    const liveAcc = document.getElementById('ts-live-acc') as HTMLElement;
+    const liveMistakes = document.getElementById('ts-live-mistakes') as HTMLElement;
+    const wpmEl = document.getElementById('ts-wpm') as HTMLElement;
+    const rawEl = document.getElementById('ts-raw') as HTMLElement;
+    const accEl = document.getElementById('ts-acc') as HTMLElement;
+    const mistakesEl = document.getElementById('ts-mistakes') as HTMLElement;
+    const resultEl = document.getElementById('ts-result') as HTMLElement;
+    const resetBtn = document.getElementById('ts-reset') as HTMLButtonElement;
+    const newBtn = document.getElementById('ts-new') as HTMLButtonElement;
+
+    let passage = '';
+    let duration = 60;
+    let started = false;
+    let finished = false;
+    let startTime = 0;
+    let timer: number | null = null;
+    let mistakePositions = new Set<number>();
+
+    function pickPassage() {
+      passage = PASSAGES[Math.floor(Math.random() * PASSAGES.length)];
+      passageEl.textContent = passage;
+    }
+
+    function reset() {
+      if (timer) { clearInterval(timer); timer = null; }
+      started = false; finished = false;
+      input.value = ''; input.disabled = true;
+      duration = Number(durationSel.value);
+      timerEl.textContent = duration + 's';
+      liveWpm.textContent = '0';
+      liveAcc.textContent = '100%';
+      liveMistakes.textContent = '0';
+      wpmEl.textContent = '—'; rawEl.textContent = '—'; accEl.textContent = '—'; mistakesEl.textContent = '—';
+      resultEl.classList.add('hidden'); resultEl.textContent = '';
+      if (!passage) pickPassage();
+    }
+
+    function stats() {
+      const typed = input.value;
+      let correct = 0;
+      const mistakes: number[] = [];
+      for (let i = 0; i < typed.length; i++) {
+        if (i < passage.length && typed[i] === passage[i]) correct++;
+        else mistakes.push(i);
+      }
+      mistakePositions = new Set(mistakes);
+      const elapsedMin = Math.max((Date.now() - startTime) / 60000, 1/60000);
+      const rawWpm = Math.round((typed.length / 5) / elapsedMin);
+      const netWpm = Math.round(((correct / 5) / elapsedMin));
+      const acc = typed.length ? Math.round((correct / typed.length) * 100) : 100;
+      return { typed, correct, mistakes: mistakes.length, rawWpm, netWpm, acc };
+    }
+
+    function updateLive() {
+      if (!started || finished) return;
+      const s = stats();
+      liveWpm.textContent = String(s.netWpm);
+      liveAcc.textContent = s.acc + '%';
+      liveMistakes.textContent = String(s.mistakes);
+    }
+
+    function finish() {
+      if (finished) return;
+      finished = true; started = false;
+      if (timer) { clearInterval(timer); timer = null; }
+      input.disabled = true;
+      const s = stats();
+      wpmEl.textContent = String(s.netWpm);
+      rawEl.textContent = String(s.rawWpm);
+      accEl.textContent = s.acc + '%';
+      mistakesEl.textContent = String(s.mistakes);
+      const missed = passage.length - Math.min(input.value.length, passage.length);
+      resultEl.classList.remove('hidden');
+      let diff = '';
+      const maxLen = Math.max(passage.length, input.value.length);
+      for (let i = 0; i < maxLen; i++) {
+        const expected = passage[i] || '';
+        const actual = input.value[i] || '';
+        if (actual === '' ) {
+          diff += '<span class="text-slate-400">' + (expected === ' ' ? '&nbsp;' : expected) + '</span>';
+        } else if (actual === expected) {
+          diff += '<span class="text-green-600">' + (actual === ' ' ? '&nbsp;' : actual) + '</span>';
+        } else {
+          diff += '<span class="text-red-600 font-bold">' + (actual === ' ' ? '&nbsp;' : actual) + '</span>';
+        }
+      }
+      resultEl.innerHTML = '<strong>Result:</strong> ' + s.netWpm + ' WPM (net), ' + s.rawWpm + ' WPM (raw), ' + s.acc + '% accuracy, ' + s.mistakes + ' mistake(s). ' +
+        'You typed ' + input.value.length + ' of ' + passage.length + ' characters. ' +
+        (s.mistakes > 0 ? 'Mistakes at positions: ' + Array.from(mistakePositions).map((p) => p + 1).slice(0, 20).join(', ') + (mistakePositions.size > 20 ? '…' : '') + '.' : 'No mistakes. Great job!') +
+        '<div class="mt-3 rounded-lg bg-white p-3 font-mono text-sm leading-6 break-words">' + diff + '</div>';
+    }
+
+    startBtn.addEventListener('click', () => {
+      reset();
+      duration = Number(durationSel.value);
+      timerEl.textContent = duration + 's';
+      started = true; finished = false;
+      startTime = Date.now();
+      input.disabled = false;
+      input.focus();
+      if (timer) clearInterval(timer);
+      timer = window.setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        const left = Math.max(duration - elapsed, 0);
+        timerEl.textContent = left + 's';
+        updateLive();
+        if (left <= 0) finish();
+      }, 250);
+    });
+
+    input.addEventListener('input', () => {
+      if (!started || finished) return;
+      updateLive();
+      if (input.value.length >= passage.length) finish();
+    });
+
+    resetBtn.addEventListener('click', reset);
+    newBtn.addEventListener('click', () => { pickPassage(); reset(); });
+
+    durationSel.addEventListener('change', () => {
+      if (!started) { duration = Number(durationSel.value); timerEl.textContent = duration + 's'; }
+    });
+
+    reset();
+  }
+
+  initTS();
+  document.addEventListener('astro:page-load', initTS);
+</script>

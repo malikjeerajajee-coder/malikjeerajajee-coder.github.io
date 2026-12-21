@@ -1,0 +1,470 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import PDFViewer from '../../components/PDFViewer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const pageUrl = 'https://taleemmarkaz.com/pairing-schemes/class-11-biology/';
+const pdfUrl = 'https://pectaa.edu.pk/wp-content/uploads/2026/11/ALP-Notification-Grade-11.pdf';
+
+const faqs = [
+  { q: 'How many marks is the Class 11 Biology paper in 2027?', a: 'The theory paper carries 85 marks: 17 objective marks and 68 subjective marks.' },
+  { q: 'How many MCQs are included?', a: 'There are 17 MCQs, one per mark, distributed across Chapters 1 to 12 (excluding Chapter 7, which is fully deleted).' },
+  { q: 'How many short questions must students attempt?', a: 'Students must attempt 8 out of 12 in Q.2, 8 out of 12 in Q.3 and 6 out of 9 in Q.4. Each short question carries 2 marks.' },
+  { q: 'How many detailed questions are required?', a: 'Students must attempt any 3 of the 5 detailed questions. Each carries 8 marks (two parts of 4 marks each).' },
+  { q: 'Is Chapter 7 deleted for the 2027 examination?', a: 'Yes. The complete Chapter 7, Structural and Computational Biology, is deleted along with all its questions.' },
+  { q: 'Are Chapters 1 to 12 completely included?', a: 'No. Chapters 1 to 6 and 8 to 12 remain examinable, but each has specific deleted topics and exercises listed in the official ALP.' },
+  { q: 'Does the pairing scheme apply to all Punjab Boards?', a: 'The notification states that the Grade 11 schemes and smart syllabus are notified for implementation across Punjab.' },
+  { q: 'Where can I download the official Biology model paper?', a: 'The official model paper is included in the Grade 11 PECTAA notification. Open the PDF linked on this page and go to the Biology section.' }
+];
+
+const relatedSchemes = [
+  { name: 'Class 11 Chemistry', slug: 'class-11-chemistry', description: 'Chemistry pairing scheme and paper pattern.' },
+  { name: 'Class 11 Physics', slug: 'class-11-physics', description: 'Physics question distribution and preparation.' },
+  { name: 'Class 11 Mathematics', slug: 'class-11-mathematics', description: 'Mathematics paper pattern and pairing scheme.' },
+  { name: 'Class 11 English', slug: 'class-11-english', description: 'English paper pattern and deleted units.' },
+  { name: 'Class 11 Computer Science', slug: 'class-11-computer-science', description: 'Computer Science paper pattern.' },
+  { name: 'Class 11 Urdu', slug: 'class-11-urdu', description: 'Urdu paper pattern and question distribution.' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Class 11 Biology Pairing Scheme 2027 Punjab Board',
+      description: 'Download Class 11 Biology Pairing Scheme 2027 Punjab Board. Check the official 85-mark paper pattern, MCQs, short questions, deleted topics, model paper and PECTAA PDF.',
+      mainEntityOfPage: pageUrl,
+      datePublished: '2026-11-19',
+      dateModified: '2026-11-19',
+      author: { '@type': 'Organization', name: 'TaleemMarkaz Academic Team', url: 'https://taleemmarkaz.com/' },
+      publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
+      about: { '@type': 'Thing', name: 'Class 11 Biology Pairing Scheme 2027' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' },
+        { '@type': 'ListItem', position: 3, name: 'Class 11 Biology', item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title="Class 11 Biology Pairing Scheme 2027 Punjab Board – PDF & Paper Pattern"
+  description="Download Class 11 Biology Pairing Scheme 2027 Punjab Board. Check the official 85-mark paper pattern, MCQs, short questions, deleted topics, model paper and PECTAA PDF."
+  canonical={pageUrl}
+  schema={schema}
+>
+
+  <nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 px-4 py-3">
+    <ol class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a href={base} class="hover:text-blue-700">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={`${base}pairing-schemes/`} class="hover:text-blue-700">Pairing Schemes</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="font-semibold text-slate-900" aria-current="page">Class 11 Biology</li>
+    </ol>
+  </nav>
+
+  <section class="bg-white border-b border-slate-200 px-4 pt-10 pb-9 md:pt-14">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-800 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        PECTAA NOTIFICATION · 2026–27
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 mb-5">
+        Class 11 Biology Pairing Scheme 2027
+        <span class="block text-blue-700 mt-2">Punjab Board</span>
+      </h1>
+      <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-3xl mb-7">
+        Students preparing for the 11th Class Biology examination 2027 can use this page to understand the latest Punjab Board paper pattern, question distribution, smart syllabus exclusions and model paper, based on the official PECTAA notification.
+      </p>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">
+          View Official PDF
+        </a>
+        <a href="#pairing-scheme" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-5 py-3 font-bold transition-colors">
+          Explore Pairing Scheme
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Total Marks</div>
+          <div class="text-2xl font-extrabold text-slate-900">85</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Objective</div>
+          <div class="text-2xl font-extrabold text-slate-900">17</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Subjective</div>
+          <div class="text-2xl font-extrabold text-slate-900">68</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs text-slate-500 font-semibold mb-1">Duration</div>
+          <div class="text-2xl font-extrabold text-slate-900">3 hrs</div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <AuthorBox
+          name="TaleemMarkaz Academic Team"
+          role="Academic Research & Review"
+          qualifications="Checked against the official PECTAA notification"
+          initials="TM"
+          theme="blue"
+          publishedDate="November 2026"
+          updatedDate="November 2026"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 md:py-14 scheme-content">
+
+    <section id="table-of-contents" class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 mb-12">
+      <h2 class="!mt-0 !border-0 !p-0 text-xl">On This Page</h2>
+      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <a href="#official-pdf">Official PDF (Model Paper)</a>
+        <a href="#quick-information">Quick information</a>
+        <a href="#deleted-topics">Deleted topics (Smart Syllabus)</a>
+        <a href="#paper-pattern">Complete paper pattern</a>
+        <a href="#pairing-scheme">Question-wise pairing scheme</a>
+        <a href="#book-contents">Book contents (Chapter names)</a>
+        <a href="#smart-syllabus">Smart syllabus 2027</a>
+        <a href="#urdu-guidance">Urdu Guidance (اردو ہدایات)</a>
+        <a href="#related-schemes">Other pairing schemes</a>
+      </div>
+    </section>
+
+    <section id="official-pdf" class="mb-12">
+      <h2>Official Class 11 Biology Pairing Scheme PDF 2027</h2>
+      <p>
+        The official model paper and pairing scheme are included in the PECTAA Grade 11 notification. Preview the complete document below — the Biology pairing scheme, smart syllabus and model paper are located in the Biology section of this document.
+      </p>
+      <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5 md:p-6 mb-5">
+        <div class="grid sm:grid-cols-2 gap-3 mb-4 text-sm">
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Issuing Authority</div>
+            <div class="font-bold text-blue-950">PECTAA (Punjab)</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Notification No.</div>
+            <div class="font-bold text-blue-950">PECTAA/C&C Unit/2026/1239</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Date Issued</div>
+            <div class="font-bold text-blue-950">6 November 2026</div>
+          </div>
+          <div class="bg-white/70 rounded-lg p-3 border border-blue-100">
+            <div class="text-xs font-bold text-blue-500 uppercase tracking-wide mb-1">Examination</div>
+            <div class="font-bold text-blue-950">Annual 2027 · Session 2026–27</div>
+          </div>
+        </div>
+        <a href="https://pectaa.edu.pk/curriculum-compliance/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
+          Verify on PECTAA Official Site →
+        </a>
+      </div>
+      <PDFViewer
+        pdfUrl={pdfUrl}
+        title="PECTAA Grade 11 Notification 2026–27 – Biology"
+        downloadName="pectaa-class-11-biology-2027.pdf"
+      />
+    </section>
+
+    <section id="quick-information">
+      <h2>Class 11 Biology Paper Pattern 2027 – Quick Information</h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <tbody>
+            <tr><th>Information</th><th>Details</th></tr>
+            <tr><td>Class</td><td>11th Class / Intermediate Part-I</td></tr>
+            <tr><td>Subject</td><td>Biology</td></tr>
+            <tr><td>Board coverage</td><td>Punjab Boards</td></tr>
+            <tr><td>Academic session</td><td>2026–27</td></tr>
+            <tr><td>Annual examination</td><td>2027</td></tr>
+            <tr><td>Official authority</td><td>PECTAA</td></tr>
+            <tr><td>Notification number</td><td>PECTAA/C&C Unit/2026/1239</td></tr>
+            <tr><td>Notification date</td><td>6 November 2026</td></tr>
+            <tr><td>Total theory marks</td><td><strong>85</strong></td></tr>
+            <tr><td>Objective marks</td><td>17</td></tr>
+            <tr><td>Subjective marks</td><td>68</td></tr>
+            <tr><td>Objective duration</td><td>20 minutes</td></tr>
+            <tr><td>Subjective duration</td><td>2 hours 40 minutes</td></tr>
+            <tr><td>Total duration</td><td>3 hours</td></tr>
+            <tr><td>Deleted unit</td><td>Chapter 7 (Structural and Computational Biology) – full</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-5 mt-5">
+        <h3 class="!mt-0 text-amber-950">Important instruction from PECTAA</h3>
+        <p class="text-sm text-amber-900 mb-0">Chapter 7 (Structural and Computational Biology) is completely excluded from the 2027 Biology examination. All other chapters remain examinable but each has specific deleted topics, MCQs, short questions and long questions listed in the official ALP.</p>
+      </div>
+    </section>
+
+    <section id="paper-pattern">
+      <h2>Class 11 Biology Paper Pattern 2027 – Punjab Board</h2>
+      <p>The Biology theory paper for Class 11 carries 85 marks. The objective section contains 17 marks, while the subjective section contains 68 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead>
+            <tr><th>Paper section</th><th>Question</th><th>Marks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-medium text-slate-900">Objective</td><td>Q1 – 17 MCQs</td><td>17</td></tr>
+            <tr><td class="font-medium text-slate-900">Short questions</td><td>Q2 – Attempt 8 out of 12</td><td>16</td></tr>
+            <tr><td class="font-medium text-slate-900">Short questions</td><td>Q3 – Attempt 8 out of 12</td><td>16</td></tr>
+            <tr><td class="font-medium text-slate-900">Short questions</td><td>Q4 – Attempt 6 out of 9</td><td>12</td></tr>
+            <tr><td class="font-medium text-slate-900">Detailed questions</td><td>Q5–Q9 – Attempt any 3 (each 8 marks)</td><td>24</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td></td><td class="text-blue-700">85</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mt-4">
+        <p class="text-sm text-amber-900 mb-0"><strong>Important:</strong> Each short question carries 2 marks. Each detailed question carries 8 marks, divided into two parts of 4 marks each.</p>
+      </div>
+    </section>
+
+    <section id="pairing-scheme">
+      <h2>Class 11 Biology Pairing Scheme 2027 – Question-Wise Details</h2>
+
+      <h3>Q1 – Multiple Choice Questions (17 Marks)</h3>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>MCQs</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 1 – Biodiversity and Classification</td><td>2</td></tr>
+            <tr><td>Chapter 2 – Bacteria and Viruses</td><td>1</td></tr>
+            <tr><td>Chapter 3 – Cells and Subcellular Organelles</td><td>1</td></tr>
+            <tr><td>Chapter 4 – Molecular Biology</td><td>2</td></tr>
+            <tr><td>Chapter 5 – Enzymes</td><td>1</td></tr>
+            <tr><td>Chapter 6 – Bioenergetics</td><td>2</td></tr>
+            <tr><td>Chapter 7 – Structural and Computational Biology</td><td class="text-red-600 font-bold">Deleted</td></tr>
+            <tr><td>Chapter 8 – Plant Physiology</td><td>2</td></tr>
+            <tr><td>Chapter 9 – Human Digestive System</td><td>1</td></tr>
+            <tr><td>Chapter 10 – Human Respiratory System</td><td>1</td></tr>
+            <tr><td>Chapter 11 – Human Circulatory System</td><td>2</td></tr>
+            <tr><td>Chapter 12 – Human Skeletal and Muscular Systems</td><td>2</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total</td><td>17</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q2 – Short Questions (16 Marks)</h3>
+      <p>Attempt any 8 out of 12 questions. Each carries 2 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Questions included</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 1 – Biodiversity and Classification</td><td>2</td></tr>
+            <tr><td>Chapter 3 – Cells and Subcellular Organelles</td><td>3</td></tr>
+            <tr><td>Chapter 8 – Plant Physiology</td><td>4</td></tr>
+            <tr><td>Chapter 11 – Human Circulatory System</td><td>3</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total available</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q3 – Short Questions (16 Marks)</h3>
+      <p>Attempt any 8 out of 12 questions. Each carries 2 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Questions included</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 2 – Bacteria and Viruses</td><td>2</td></tr>
+            <tr><td>Chapter 5 – Enzymes</td><td>3</td></tr>
+            <tr><td>Chapter 9 – Human Digestive System</td><td>3</td></tr>
+            <tr><td>Chapter 12 – Human Skeletal and Muscular Systems</td><td>4</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total available</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q4 – Short Questions (12 Marks)</h3>
+      <p>Attempt any 6 out of 9 questions. Each carries 2 marks.</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Questions included</th></tr></thead>
+          <tbody>
+            <tr><td>Chapter 4 – Molecular Biology</td><td>3</td></tr>
+            <tr><td>Chapter 6 – Bioenergetics</td><td>3</td></tr>
+            <tr><td>Chapter 10 – Human Respiratory System</td><td>3</td></tr>
+            <tr class="bg-slate-50 font-extrabold"><td>Total available</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Q5–Q9 – Detailed Questions (24 Marks)</h3>
+      <p>Attempt any 3 complete questions out of 5. Each carries 8 marks (Part a: 4 marks, Part b: 4 marks).</p>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white mb-6">
+        <table class="scheme-table">
+          <thead><tr><th>Question</th><th>Part (a) – 4 marks</th><th>Part (b) – 4 marks</th></tr></thead>
+          <tbody>
+            <tr><td>Q5</td><td>Chapter 1 (Biodiversity and Classification)</td><td>Chapter 11 (Human Circulatory System)</td></tr>
+            <tr><td>Q6</td><td>Chapter 3 (Cells and Subcellular Organelles)</td><td>Chapter 9 (Human Digestive System)</td></tr>
+            <tr><td>Q7</td><td>Chapter 6 (Bioenergetics)</td><td>Chapter 10 (Human Respiratory System)</td></tr>
+            <tr><td>Q8</td><td>Chapter 2 (Bacteria and Viruses)</td><td>Chapter 12 (Human Skeletal and Muscular Systems)</td></tr>
+            <tr><td>Q9</td><td>Chapter 4 (Molecular Biology)</td><td>Chapter 8 (Plant Physiology)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl bg-red-50 border border-red-200 p-4">
+        <p class="text-sm text-red-900 mb-0"><strong>Important:</strong> Prepare both parts of each detailed-question combination. Students should not assume that only one part of a question is required.</p>
+      </div>
+    </section>
+
+    <section id="book-contents">
+      <h2>Book Contents – Chapter Names</h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="scheme-table">
+          <thead><tr><th>Chapter</th><th>Chapter Name</th><th class="!text-center">2027 Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Biodiversity and Classification</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>2</td><td>Bacteria and Viruses</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>3</td><td>Cells and Subcellular Organelles</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>4</td><td>Molecular Biology</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>5</td><td>Enzymes</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>6</td><td>Bioenergetics</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>7</td><td>Structural and Computational Biology</td><td class="text-red-600 font-bold">Deleted in full</td></tr>
+            <tr><td>8</td><td>Plant Physiology</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>9</td><td>Human Digestive System</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>10</td><td>Human Respiratory System</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>11</td><td>Human Circulatory System</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+            <tr><td>12</td><td>Human Skeletal and Muscular Systems</td><td class="text-emerald-600 font-bold">Included with exclusions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="deleted-topics">
+      <h2>Smart Syllabus 2027 (ALP Deleted Content)</h2>
+      <p class="mb-6"><strong>Important:</strong> A chapter marked "included with exclusions" is not deleted in full. Only the listed material is excluded. The remaining examinable content must still be prepared.</p>
+
+      <div class="space-y-6">
+        <div>
+          <h3>Chapter 1 – Biodiversity and Classification</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> How are Archaea unique? (pp. 2-3), 1.2 Taxonomic Hierarchy (pp. 5-7), Table (p. 7), 1.5 Classification of Vertebrates (pp. 19-25), 1.6 Classification of Viruses (pp. 25-26), 1.7 Biodiversity (pp. 27-29), 1.8 Species and Speciation (pp. 29-30).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs No. 1-2 & 5-10 (pp. 30-31), Long Questions No. 1-2 & 6-11 (p. 32), Inquisitive Questions (All) (p. 32).</p>
+        </div>
+        <div>
+          <h3>Chapter 2 – Bacteria and Viruses</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 2.3 Motility in Bacteria (p. 37), 2.5 Bacteria: Ecology and Diversity (pp. 39-41), 2.6 Importance of Bacteria (pp. 41-42).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs No. 4, 6 & 8 (pp. 45-46), Short Questions No. 11-14 (pp. 46-47), Long Questions No. 2, 5 & 6 (p. 47), Inquisitive Questions (All) (p. 47).</p>
+        </div>
+        <div>
+          <h3>Chapter 3 – Cells and Subcellular Organelles</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 3.1 Cells – The Basic Unit of Life (pp. 48-49), 3.2 Cell Theory (pp. 49-51), 3.3 Microscopy (pp. 51-54), Techniques to study the structure of plasma membrane (pp. 58-59), Difference between Eukaryotic and Prokaryotic Cells (pp. 76-77).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> Short Questions No. 1 & 2 (p. 88), Inquisitive Questions (All) (p. 90).</p>
+        </div>
+        <div>
+          <h3>Chapter 4 – Molecular Biology</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 4.1 Biological Molecules (pp. 92-93), 4.2 Types of Bonds in Biology (pp. 93-94), 4.3 Condensation (Synthesis) and Hydrolysis (pp. 94-95), Figure 4.38 and side box (p. 118), Figure 4.43 (only structure of NAD) (p. 121).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> Short Question No. 1 (p. 125), Long Questions No. 1, 2 (p. 126), Inquisitive Questions (All) (p. 126).</p>
+        </div>
+        <div>
+          <h3>Chapter 5 – Enzymes</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 5.4 Factors affecting the rate of enzyme action (pp. 131-133).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQ No. 6 (p. 138), Short Question No. 7 (p. 139), Long Questions No. 5-8 (p. 139), Inquisitive Questions (All) (p. 139).</p>
+        </div>
+        <div>
+          <h3>Chapter 6 – Bioenergetics</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> ATP: The Energy Currency of Cells (p. 141), Role of Photosynthetic Pigments, Chlorophylls, Accessory Pigments (pp. 144-145), Other Organic Molecules as Fuel for Cellular Respiration (p. 161), 6.3 Photorespiration (pp. 161-164).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> Short Questions No. 7 & 10 (p. 165), Long Questions No. 1 & 13-16 (pp. 165-166), Inquisitive Questions (All) (p. 166).</p>
+        </div>
+        <div class="rounded-xl bg-red-50 border border-red-200 p-5">
+          <h3 class="!mt-0 text-red-950">Chapter 7 – Structural and Computational Biology – Completely Deleted</h3>
+          <p class="text-sm text-red-900 mb-0">The complete Chapter 7 (pp. 167-176) along with all its MCQs, short questions, long questions and inquisitive questions is excluded from the 2027 Biology examination.</p>
+        </div>
+        <div>
+          <h3>Chapter 8 – Plant Physiology</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 8.1 Nutrition in Plants (pp. 177-180), 8.3 Support in Plants (pp. 182-183), 8.4 Water Potential (pp. 183-184), Plant Growth Regulators (pp. 192-194).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQ No. 10 (p. 200), Short Questions No. 1-3 (p. 201), Inquisitive Questions (All) (p. 201).</p>
+        </div>
+        <div>
+          <h3>Chapter 9 – Human Digestive System</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Storage and Metabolic Role of the Liver (p. 212).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQ No. 10 (p. 213), Inquisitive Questions (All) (p. 214).</p>
+        </div>
+        <div>
+          <h3>Chapter 10 – Human Respiratory System</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Properties of the Respiratory Surface (p. 216), 10.2 Transport of Gases (pp. 221-223), Otitis media (p. 226).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQs No. 6 & 7 (p. 229), Short Questions No. 1 & 6 (p. 230), Long Questions No. 2 & 3 (p. 230), Inquisitive Questions (All) (p. 230).</p>
+        </div>
+        <div>
+          <h3>Chapter 11 – Human Circulatory System</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> 11.2 Blood vessels (pp. 238-242), 11.4 Cardiovascular Disorders (pp. 246-249).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> MCQ No. 1 (p. 252), Short Questions No. 1, 5, 7, 8 & 10 (p. 253), Long Questions No. 4, 5 & 9-13 (pp. 253-254), Inquisitive Questions (All) (p. 254).</p>
+        </div>
+        <div>
+          <h3>Chapter 12 – Human Skeletal and Muscular Systems</h3>
+          <p class="text-sm text-slate-600 mb-2"><strong>Deleted Topics:</strong> Bone Development (pp. 257-258), Box (p. 264), Both boxes (p. 265), 12.2 Disorders of Skeletal System (pp. 266-270), Difference between Tetany and Tetanus and Boxes (p. 277).</p>
+          <p class="text-sm text-slate-600"><strong>Deleted Exercises:</strong> Short Questions No. 8, 9 & following two parts of Q. 15 (rheumatoid arthritis and osteoarthritis; tetany and tetanus) (pp. 278-279), Long Questions No. 3, 4, 11 & 12 (p. 279), Inquisitive Questions (All) (p. 279).</p>
+        </div>
+      </div>
+    </section>
+
+    <TuitionAd subject="Biology" classLevel="Class 11" />
+
+    <section id="urdu-guidance" class="mt-14">
+      <h2>Urdu Guidance <span class="font-urdu" dir="rtl">(اردو ہدایات)</span></h2>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+        <h3 class="!mt-0 text-2xl font-bold text-slate-900 mb-4">بائیولوجی کا پیپر پیٹرن</h3>
+        <ul class="space-y-3 text-slate-700">
+          <li>• اس پیپر میں کل 85 نمبر ہیں جن میں 17 نمبر معروضی (MCQs) اور 68 نمبر سوالیہ (Subjective) ہیں۔</li>
+          <li>• پیپر کا وقت 3 گھنٹے ہوگا۔ معروضی حصے کے لیے 20 منٹ اور سوالیہ حصے کے لیے 2 گھنٹے 40 منٹ ہوں گے۔</li>
+          <li>• سوالیہ حصے میں Q.2, Q.3 اور Q.4 شامل ہیں، جن میں سے بالترتیب 8، 8 اور 6 سوالات حل کرنے ہوں گے۔</li>
+          <li>• طویل سوالات میں Q.5 تا Q.9 میں سے 3 سوال حل کرنے ہوں گے۔ ہر سوال کے دو حصے (a) اور (b) ہوں گے۔</li>
+          <li>• باب 7 (Structural and Computational Biology) مکمل طور پر خارج کر دیا گیا ہے۔</li>
+        </ul>
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <h4 class="font-bold text-blue-900 mb-2">اہم مشورہ</h4>
+          <p class="text-blue-800 mb-0">پیئرنگ سکیم تیاری میں رہنمائی فراہم کرتی ہے، لیکن مکمل نصاب پڑھنا زیادہ محفوظ اور بہتر طریقہ ہے۔ صرف چند سوالات پر انحصار نہ کریں۔</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-schemes">
+      <RelatedLinks
+        title="Other Class 11 Pairing Schemes"
+        links={relatedSchemes.map((s) => ({ title: s.name, url: `/pairing-schemes/${s.slug}/`, desc: s.description }))}
+      />
+    </div>
+
+    <section class="mt-14 border-t border-slate-200 pt-8">
+      <h2 class="!mt-0">Source and Accuracy</h2>
+      <p class="text-sm">This guide is based on the official PECTAA Grade 11 notification, No. PECTAA/C&C Unit/2026/1239, dated 6 November 2026. The official document is the controlling source for examination scope, marks, question distribution and model paper instructions. The official model paper is included in the PDF above.</p>
+      <p class="text-sm">TaleemMarkaz is an independent educational resource website and is not a government examination board. Students should follow any later official correction or notification issued by PECTAA or their respective BISE.</p>
+      <p class="text-sm mb-0">Official reference: <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PECTAA Grade 11 ALP, Pairing Schemes and Model Papers (PDF)</a>.</p>
+    </section>
+  </main>
+
+  <FAQSection
+    faqs={faqs}
+    title="Class 11 Biology Pairing Scheme – FAQs"
+    subtitle="Answers to common questions about the 2027 Punjab Board Biology paper."
+  />
+
+  <CTASection
+    title="Prepare for Your Board Examinations"
+    description="Explore subject-wise pairing schemes, notes, textbooks, past papers and other educational resources for Pakistani students."
+    primaryText="Explore Pairing Schemes"
+    primaryUrl="/pairing-schemes/"
+    secondaryText="Explore Past Papers"
+    secondaryUrl="/past-papers/"
+  />
+</Layout>
