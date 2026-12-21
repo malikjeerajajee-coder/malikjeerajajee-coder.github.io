@@ -111,6 +111,8 @@ const globalSchema = {
   <Footer />
 
   <script>
+    import '../scripts/nav';
+
     function initSidebar() {
       const menuButton = document.getElementById('menu-toggle');
       const sidebar = document.getElementById('sidebar');
@@ -127,6 +129,7 @@ const globalSchema = {
         sidebar.classList.toggle('-translate-x-full', !open);
         backdrop.classList.toggle('hidden', !open);
         menuButton.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
       };
 
       const toggleSidebar = () => {
@@ -142,6 +145,12 @@ const globalSchema = {
         if (event.key === 'Escape' && !sidebar.classList.contains('-translate-x-full')) {
           setSidebarOpen(false);
           menuButton.focus();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1280 && !sidebar.classList.contains('-translate-x-full')) {
+          setSidebarOpen(false);
         }
       });
     }

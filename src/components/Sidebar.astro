@@ -5,9 +5,9 @@ const pathname = Astro.url.pathname;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const url = (p: string) => `${base}${p.replace(/^\/+/, '')}`.replace(/\/{2,}/g, '/');
 
+const cleanPath = pathname.replace(/\/+$/, '') || '/';
 const isActive = (href: string): boolean => {
-  const cleanHref = href.replace(/\/$/, '') || '/';
-  const cleanPath = pathname.replace(/\/$/, '') || '/';
+  const cleanHref = href.replace(/\/+$/, '') || '/';
   if (cleanHref === '/') return cleanPath === '/';
   return cleanPath === cleanHref || cleanPath.startsWith(cleanHref + '/');
 };
@@ -65,7 +65,7 @@ const iconPaths: Record<string, string> = {
 <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden xl:hidden"></div>
 
 <!-- Sidebar Container -->
-<aside id="sidebar" class="fixed inset-y-0 left-0 z-[60] w-72 bg-white border-r border-slate-200 transform -translate-x-full transition-transform duration-300 ease-in-out xl:translate-x-0 xl:static xl:flex xl:flex-col xl:w-64 xl:shrink-0 xl:h-[calc(100vh-5rem)] xl:sticky xl:top-20 overflow-y-auto">
+<aside id="sidebar" class="fixed inset-0 z-[60] w-full bg-white border-r border-slate-200 transform -translate-x-full transition-transform duration-300 ease-in-out xl:translate-x-0 xl:static xl:flex xl:flex-col xl:w-72 xl:shrink-0 xl:h-[calc(100vh-5rem)] xl:sticky xl:top-20 overflow-y-auto">
 
   <!-- Mobile Close Button -->
   <div class="flex items-center justify-between p-4 border-b border-slate-200 xl:hidden">
@@ -75,11 +75,40 @@ const iconPaths: Record<string, string> = {
     </button>
   </div>
 
-  <nav class="p-3 space-y-6">
+  <!-- Search -->
+  <div class="p-3 border-b border-slate-200">
+    <label class="relative block">
+      <span class="sr-only">Search study resources</span>
+      <svg class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+      </svg>
+      <input
+        id="nav-search"
+        type="search"
+        placeholder="Search subject, paper, book..."
+        class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-8 pr-3 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+        autocomplete="off"
+        aria-controls="nav-search-results"
+      />
+    </label>
+    <div id="nav-search-results" class="hidden mt-2 max-h-[55vh] overflow-y-auto" role="region" aria-live="polite" aria-label="Search results"></div>
+  </div>
+
+  <div id="nav-browse" class="p-3 space-y-6">
+
+    <!-- Browse by Class: Class -> Subject -> Resource (filled by nav script) -->
+    <div>
+      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">Browse by Class</h3>
+      <nav aria-label="Browse by class and subject">
+        <div data-nav-tree class="space-y-1.5">
+          <p class="px-1 text-xs text-slate-400">Loading classes…</p>
+        </div>
+      </nav>
+    </div>
 
     <!-- Study Resources -->
     <div>
-      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-3">Study Resources</h3>
+      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">Study Resources</h3>
       <ul class="space-y-0.5">
         {studyResources.map((item) => {
           const active = isActive(item.href);
@@ -87,6 +116,7 @@ const iconPaths: Record<string, string> = {
             <li>
               <a
                 href={url(item.href)}
+                aria-current={active ? 'page' : undefined}
                 class={`group flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors relative ${active ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700'}`}
               >
                 {active && <span class="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-blue-600 rounded-r"></span>}
@@ -108,7 +138,7 @@ const iconPaths: Record<string, string> = {
 
     <!-- More -->
     <div>
-      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-3">More</h3>
+      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">More</h3>
       <ul class="space-y-0.5">
         {moreResources.map((item) => {
           const active = isActive(item.href);
@@ -116,6 +146,7 @@ const iconPaths: Record<string, string> = {
             <li>
               <a
                 href={url(item.href)}
+                aria-current={active ? 'page' : undefined}
                 class={`group flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors relative ${active ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700'}`}
               >
                 {active && <span class="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-blue-600 rounded-r"></span>}
@@ -132,7 +163,7 @@ const iconPaths: Record<string, string> = {
 
     <!-- Trust & Info -->
     <div>
-      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-3">Trust & Info</h3>
+      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">Trust & Info</h3>
       <ul class="space-y-0.5">
         {infoLinks.map((item) => {
           const active = isActive(item.href);
@@ -140,6 +171,7 @@ const iconPaths: Record<string, string> = {
             <li>
               <a
                 href={url(item.href)}
+                aria-current={active ? 'page' : undefined}
                 class={`group flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors relative ${active ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700'}`}
               >
                 {active && <span class="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-blue-600 rounded-r"></span>}
@@ -159,6 +191,18 @@ const iconPaths: Record<string, string> = {
       </ul>
     </div>
 
-  </nav>
+  </div>
 
 </aside>
+
+<style is:global>
+  .nav-summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-chevron {
+    transition: transform 0.15s ease;
+  }
+  details[open] > summary .nav-chevron {
+    transform: rotate(90deg);
+  }
+</style>

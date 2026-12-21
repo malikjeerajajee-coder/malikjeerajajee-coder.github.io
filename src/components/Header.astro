@@ -3,29 +3,26 @@ const pathname = Astro.url.pathname;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const href = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
 const isActive = (target: string) => {
-  const clean = pathname.replace(/\/$/, '') || '/';
-  const t = target.replace(/\/$/, '') || '/';
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const t = target.replace(/\/+$/, '') || '/';
   if (t === '/') return clean === '/';
   return clean === t || clean.startsWith(t + '/');
 };
 
-const primaryNav = [
-  { label: 'Notes', href: '/notes/' },
-  { label: 'Past Papers', href: '/past-papers/' },
-  { label: 'Textbooks', href: '/textbooks/' },
-  { label: 'Pairing Schemes', href: '/pairing-schemes/' },
-  { label: 'Date Sheets', href: '/date-sheets/' },
-  { label: 'Tools', href: '/tools/' }
+const moreNav = [
+  { label: 'Date Sheets', href: '/date-sheets/', desc: 'Official 2027 exam schedules' },
+  { label: 'Mock Exams', href: '/test-papers/pectaa/', desc: 'PECTAA Punjab mock exam plan' },
+  { label: 'Guess Papers', href: '/guess-papers/', desc: 'Important questions by subject' },
+  { label: 'Result Gazettes', href: '/result-gazettes/', desc: 'Board result gazette lists' },
+  { label: 'Updates & News', href: '/updates/', desc: 'New resources and notices' },
+  { label: 'About Us', href: '/about/', desc: 'Who we are and how we work' }
 ];
 
-const secondaryNav = [
-  { label: 'Test Series', href: '/test-papers/' },
-  { label: 'Mock Exams', href: '/test-papers/pectaa/' },
-  { label: 'Results', href: '/result-gazettes/' },
-  { label: 'About Us', href: '/about/' }
-];
+const chevron = 'M19 9l-7 7-7-7';
+const triggerBase = 'menu-trigger flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors hover:bg-slate-50 hover:text-blue-700';
 ---
-<header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
+
+<header class="bg-white border-b border-slate-200 sticky top-0 z-[55] xl:z-[70]">
   <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-20 gap-4">
 
@@ -35,36 +32,90 @@ const secondaryNav = [
         <span class="text-xl font-extrabold text-slate-900 tracking-tight">Taleem<span class="text-blue-600">Markaz</span></span>
       </a>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden xl:flex items-center gap-1" aria-label="Main navigation">
-        {primaryNav.map((item) => {
-          const active = isActive(item.href);
-          return (
-            <a
-              href={href(item.href)}
-              aria-current={active ? 'page' : undefined}
-              class={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${active ? 'text-blue-700 bg-blue-50' : 'text-slate-600 hover:text-blue-700 hover:bg-slate-50'}`}
-            >
-              {item.label}
+      <!-- Desktop Nav with mega menus (panel content is filled from /nav-data.json) -->
+      <nav class="hidden xl:flex items-center" aria-label="Main navigation">
+        <ul class="relative flex items-center gap-0.5">
+
+          <!-- Classes -->
+          <li class="menu-item">
+            <button type="button" data-menu-toggle aria-expanded="false" aria-haspopup="true" class={`${triggerBase} text-slate-600`}>
+              Classes
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevron}/></svg>
+            </button>
+            <div class="menu-panel"><div data-nav-panel="classes"></div></div>
+          </li>
+
+          <!-- Past Papers -->
+          <li class="menu-item">
+            <a href={href('/past-papers/')} aria-current={isActive('/past-papers/') ? 'page' : undefined} class={`${triggerBase} ${isActive('/past-papers/') ? 'bg-blue-50 text-blue-700' : 'text-slate-600'}`}>
+              Past Papers
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevron}/></svg>
             </a>
-          );
-        })}
+            <div class="menu-panel"><div data-nav-panel="pastPapers"></div></div>
+          </li>
+
+          <!-- Textbooks -->
+          <li class="menu-item">
+            <a href={href('/textbooks/')} aria-current={isActive('/textbooks/') ? 'page' : undefined} class={`${triggerBase} ${isActive('/textbooks/') ? 'bg-blue-50 text-blue-700' : 'text-slate-600'}`}>
+              Textbooks
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevron}/></svg>
+            </a>
+            <div class="menu-panel"><div data-nav-panel="textbooks"></div></div>
+          </li>
+
+          <!-- Pairing Schemes -->
+          <li class="menu-item">
+            <a href={href('/pairing-schemes/')} aria-current={isActive('/pairing-schemes/') ? 'page' : undefined} class={`${triggerBase} ${isActive('/pairing-schemes/') ? 'bg-blue-50 text-blue-700' : 'text-slate-600'}`}>
+              Pairing Schemes
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevron}/></svg>
+            </a>
+            <div class="menu-panel"><div data-nav-panel="pairing"></div></div>
+          </li>
+
+          <!-- Test Series -->
+          <li class="menu-item" data-align="right">
+            <a href={href('/test-papers/')} aria-current={isActive('/test-papers/') ? 'page' : undefined} class={`${triggerBase} ${isActive('/test-papers/') ? 'bg-blue-50 text-blue-700' : 'text-slate-600'}`}>
+              Test Series
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevron}/></svg>
+            </a>
+            <div class="menu-panel"><div data-nav-panel="testSeries"></div></div>
+          </li>
+
+          <!-- Tools -->
+          <li class="menu-item" data-align="right">
+            <a href={href('/tools/')} aria-current={isActive('/tools/') ? 'page' : undefined} class={`${triggerBase} ${isActive('/tools/') ? 'bg-blue-50 text-blue-700' : 'text-slate-600'}`}>
+              Tools
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevron}/></svg>
+            </a>
+            <div class="menu-panel"><div data-nav-panel="tools"></div></div>
+          </li>
+
+          <!-- More -->
+          <li class="menu-item" data-align="right">
+            <button type="button" data-menu-toggle aria-expanded="false" aria-haspopup="true" class={`${triggerBase} text-slate-600`}>
+              More
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevron}/></svg>
+            </button>
+            <div class="menu-panel">
+              <div class="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
+                <h2 class="mb-5 text-lg font-extrabold text-slate-900">More resources</h2>
+                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {moreNav.map((item) => (
+                    <a href={href(item.href)} class="block rounded-lg border border-slate-200 px-4 py-3 hover:border-blue-300 hover:bg-blue-50/40">
+                      <span class="block text-sm font-bold text-slate-800">{item.label}</span>
+                      <span class="block text-xs text-slate-500">{item.desc}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </li>
+
+        </ul>
       </nav>
 
       <!-- CTA -->
       <div class="hidden xl:flex items-center gap-2 shrink-0">
-        {secondaryNav.map((item) => {
-          const active = isActive(item.href);
-          return (
-            <a
-              href={href(item.href)}
-              aria-current={active ? 'page' : undefined}
-              class={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${active ? 'text-blue-700 bg-blue-50' : 'text-slate-600 hover:text-blue-700 hover:bg-slate-50'}`}
-            >
-              {item.label}
-            </a>
-          );
-        })}
         <a href={href('past-papers/')} class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors">
           Find Papers
         </a>
@@ -77,3 +128,115 @@ const secondaryNav = [
     </div>
   </div>
 </header>
+
+<style>
+  .menu-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 5rem;
+    height: calc(100vh - 5rem);
+    overflow-y: auto;
+    background-color: #fff;
+    border-top: 1px solid rgb(226 232 240);
+    z-index: 50;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+  }
+  .menu-item[data-open='true'] > .menu-panel {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-item[data-open='true'] > .menu-trigger,
+  .menu-item:hover > .menu-trigger {
+    background-color: rgb(248 250 252);
+    color: rgb(29 78 216);
+  }
+</style>
+
+<script>
+  function initHeaderMenus() {
+    const header = document.querySelector<HTMLElement>('header');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.menu-item'));
+    const triggers = Array.from(document.querySelectorAll<HTMLElement>('.menu-trigger'));
+    if (!header || triggers.length === 0 || triggers[0].dataset.bound === 'true') return;
+    triggers[0].dataset.bound = 'true';
+
+    // Add a close button to each full-page panel.
+    items.forEach((item) => {
+      const panel = item.querySelector<HTMLElement>('.menu-panel');
+      if (!panel || panel.querySelector('[data-menu-close]')) return;
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.dataset.menuClose = '';
+      close.setAttribute('aria-label', 'Close menu');
+      close.className =
+        'fixed right-5 top-[5.5rem] z-[55] flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 hover:text-slate-800';
+      close.innerHTML =
+        '<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>';
+      close.addEventListener('click', () => closeAll());
+      panel.appendChild(close);
+    });
+
+    const closeAll = () => {
+      const wasOpen = header.getAttribute('data-menu-open') === 'true';
+      items.forEach((item) => {
+        item.setAttribute('data-open', 'false');
+        const trigger = item.querySelector<HTMLElement>('.menu-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
+      header.setAttribute('data-menu-open', 'false');
+      if (wasOpen) document.body.style.overflow = '';
+    };
+
+    const openItem = (item: HTMLElement) => {
+      items.forEach((other) => {
+        const open = other === item;
+        other.setAttribute('data-open', String(open));
+        const trigger = other.querySelector<HTMLElement>('.menu-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', String(open));
+      });
+      header.setAttribute('data-menu-open', 'true');
+      document.body.style.overflow = 'hidden';
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const item = trigger.closest<HTMLElement>('.menu-item');
+        if (!item) return;
+        const isOpen = item.getAttribute('data-open') === 'true';
+        if (isOpen) {
+          closeAll();
+          trigger.focus();
+        } else {
+          openItem(item);
+        }
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target?.closest('.menu-item')) closeAll();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth < 1280 && header.getAttribute('data-menu-open') === 'true') closeAll();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.getAttribute('data-menu-open') === 'true') {
+        const openTrigger = document.querySelector<HTMLElement>('.menu-item[data-open="true"] .menu-trigger');
+        closeAll();
+        openTrigger?.focus();
+      }
+    });
+  }
+
+  initHeaderMenus();
+  document.addEventListener('astro:page-load', initHeaderMenus);
+</script>
