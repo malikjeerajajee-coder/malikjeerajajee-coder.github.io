@@ -1,0 +1,418 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import QuickAnswer from '@/components/QuickAnswer.astro';
+import MetaGrid from '@/components/MetaGrid.astro';
+import FAQSection from '@/components/FAQSection.astro';
+import CTASection from '@/components/CTASection.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import SourcesList from '@/components/SourcesList.astro';
+import PlatformNotice from '@/components/PlatformNotice.astro';
+import {
+  TEST_PAPER_CLASSES,
+  classUrl,
+  completePdfUrl,
+  mockUrl,
+  pairingUrl,
+  subjectDisplayName,
+  subjectSourcePage,
+  subjectUrl,
+  testPdfUrl,
+  textbookUrl,
+  tpFaqs,
+  tpSources,
+  type TPClass,
+  type TPSubject
+} from '@/data/test-papers';
+
+export function getStaticPaths() {
+  return TEST_PAPER_CLASSES.flatMap((cls) =>
+    cls.subjects.map((subject) => ({
+      params: { class: cls.slug, subject: subject.slug },
+      props: { cls, subject }
+    }))
+  );
+}
+
+const { cls, subject } = Astro.props as { cls: TPClass; subject: TPSubject };
+const {
+  slug,
+  name,
+  group,
+  intro,
+  totalTests,
+  chapterTestCount,
+  paperCount,
+  pages,
+  completePages,
+  completeSize,
+  sections
+} = subject;
+const displayName = subjectDisplayName(subject);
+const otherSubjects = cls.subjects.filter((s) => s.slug !== slug);
+const otherClasses = TEST_PAPER_CLASSES.filter(
+  (c) => c.slug !== cls.slug && c.subjects.some((s) => s.slug === slug)
+);
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pagePath = subjectUrl(cls.slug, slug);
+const pageUrl = `${siteUrl}${pagePath}`;
+const pairing = pairingUrl(cls, subject);
+const textbook = textbookUrl(cls, subject);
+const mock = mockUrl(cls, subject);
+const sourcePage = subjectSourcePage(cls, slug);
+
+const quickAnswer = `There are ${totalTests} PECTAA test papers for ${cls.ordinal} ${displayName}: ${chapterTestCount} chapter and two-chapter tests and ${paperCount} half-book, full-book and term papers. All tests follow the Smart Syllabus (ALP 2026–27) and each test is a separate PDF.`;
+
+const pageFaqs = [
+  {
+    q: `How many test papers are there for ${cls.ordinal} ${displayName}?`,
+    a: `There are ${totalTests} tests: ${chapterTestCount} chapter and two-chapter tests and ${paperCount} half-book, full-book and term papers. The complete item bank has ${completePages} pages.`
+  },
+  {
+    q: `Do the ${cls.ordinal} ${displayName} tests follow the Smart Syllabus 2027?`,
+    a: `Yes. The questions come from the PECTAA Student Preparation Item Bank, ${cls.gradeLabel}, aligned with the Smart Syllabus (ALP 2026-27). Excluded topics do not appear in the tests.`
+  },
+  ...(subject.faqs ?? []),
+  ...tpFaqs(cls)
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: `${cls.ordinal} ${displayName} Test Papers 2027 – Chapter-wise, Half & Full Book PDF`,
+      description: `${cls.ordinal} ${displayName} PECTAA test papers 2027: ${totalTests} chapter-wise, two-chapter, half-book, full-book and term tests as separate PDFs, aligned with the Smart Syllabus.`,
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` },
+      about: [`${cls.ordinal} ${displayName} test papers`, 'PECTAA Student Preparation Item Bank', 'Smart Syllabus 2027']
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Test Series', item: `${siteUrl}/test-papers/` },
+        { '@type': 'ListItem', position: 3, name: `${cls.ordinal} Test Papers`, item: `${siteUrl}${classUrl(cls.slug)}` },
+        { '@type': 'ListItem', position: 4, name: displayName, item: pageUrl }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: pageFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title={`${cls.ordinal} ${displayName} Test Papers 2027 – Chapter-wise, Half & Full Book PDF`}
+  description={`${cls.ordinal} ${displayName} PECTAA test papers 2027: ${totalTests} chapter-wise, two-chapter, half-book, full-book and term tests as separate PDFs, aligned with the Smart Syllabus (ALP 2026-27).`}
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs items={[
+    { name: 'Home', url: '/' },
+    { name: 'Test Series', url: '/test-papers/' },
+    { name: `${cls.ordinal} Test Papers`, url: classUrl(cls.slug) },
+    { name: displayName, url: pagePath }
+  ]} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        {cls.label} · {group} · PECTAA Item Bank · Smart Syllabus 2026–27
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        {cls.ordinal} {displayName} Test Papers
+        <span class="mt-2 block text-blue-700">2027: Chapter-wise, Half-Book &amp; Full-Book PDF</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">{intro}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#chapter" class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+          Open Chapter Tests
+        </a>
+        <a href="#full" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+          Full-Book Papers
+        </a>
+        <a href={pairing} class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+          Pairing Scheme
+        </a>
+      </div>
+      <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Tests</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-slate-950">{totalTests}</dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Chapter Tests</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-slate-950">{chapterTestCount}</dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Half / Full / Term</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-slate-950">{paperCount}</dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Pages</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-slate-950">{pages}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <section class="mb-10">
+      <AuthorBox
+        name="Malik Muhammad Ahsan Jahangir"
+        role="Lead Academic Author"
+        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+        initials="MA"
+        theme="blue"
+        publishedDate="21 December 2026"
+        updatedDate={cls.updatedLabel}
+        authorUrl="/authors/"
+      />
+    </section>
+
+    <QuickAnswer question={`How many ${cls.ordinal} ${displayName} test papers are there?`} answer={quickAnswer} />
+
+    <section class="mb-8">
+      <MetaGrid
+        items={[
+          { label: 'Class', value: `${cls.label} (${cls.gradeLabel})` },
+          { label: 'Subject', value: displayName },
+          { label: 'Board', value: 'All 9 Punjab boards' },
+          { label: 'Syllabus', value: 'Smart Syllabus (ALP 2026–27)' },
+          { label: 'Total Tests', value: `${totalTests}` },
+          { label: 'Chapter Tests', value: `${chapterTestCount}` },
+          { label: 'Half / Full / Term', value: `${paperCount}` },
+          { label: 'Answer Keys', value: 'Not included' }
+        ]}
+      />
+    </section>
+
+    <section class="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-900 md:p-6">
+      <h2 class="text-lg font-extrabold text-amber-950">Source of these test papers</h2>
+      <p class="mt-2">
+        The questions come from the PECTAA Student Preparation Item Bank, {cls.gradeLabel}, aligned with the Smart Syllabus (ALP) 2026-27. PECTAA shared the subject as one long PDF; each test here is a separate small PDF with page numbers that start at 1 for that test. The questions are not changed.
+      </p>
+      <p class="mt-2">
+        The single-test PDF links open files hosted by <a href={sourcePage} target="_blank" rel="noopener noreferrer" class="font-bold underline">Waqas Nawaz Notes</a>, which split the item bank. TaleemMarkaz lists every test and links to the PDF.
+      </p>
+    </section>
+
+    <nav aria-label="On this page" class="mb-12 flex flex-wrap gap-2">
+      {sections.map((s) => (
+        <a href={`#${s.id}`} class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700">{s.title}</a>
+      ))}
+      {subject.topics && <a href="#topics" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700">What each test asks</a>}
+      {subject.practice && <a href="#topics" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700">What the tests practise</a>}
+      <a href="#pattern" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700">Board paper 2027</a>
+      <a href="#plan" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700">Study plan</a>
+    </nav>
+
+    {sections.map((s) => (
+      <section id={s.id} class="mb-14 scroll-mt-24">
+        <div class="mb-4 border-b border-slate-200 pb-4">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">{s.tests.length} {s.tests.length === 1 ? 'test' : 'tests'}</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-950">{s.title}</h2>
+          <p class="mt-2 text-sm text-slate-600">{s.note}</p>
+        </div>
+        <ul class="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+          {s.tests.map((t) => (
+            <li class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xs font-extrabold text-blue-700">{t.no}</span>
+                <div>
+                  <p class="font-bold text-slate-950">{t.title}</p>
+                  <p class="mt-1 text-xs text-slate-500">
+                    {t.marks} marks{t.breakdown ? ` · ${t.breakdown}` : ''}{t.pages ? ` · ${t.pages} ${t.pages === 1 ? 'page' : 'pages'}` : ''}
+                  </p>
+                </div>
+              </div>
+              <a
+                href={testPdfUrl(cls, slug, t.file)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex shrink-0 items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-xs font-bold !text-white transition-colors hover:bg-blue-800"
+              >
+                Open PDF ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="mb-14 rounded-2xl border border-blue-200 bg-blue-50/70 p-6 md:p-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Complete Item Bank</p>
+      <h2 class="mt-1 text-2xl font-extrabold text-slate-950">All {displayName} tests in one PDF</h2>
+      <p class="mt-3 text-sm leading-6 text-slate-700">
+        The complete PECTAA item bank for {cls.ordinal} {displayName}: {completePages} pages, {completeSize}.
+      </p>
+      <a
+        href={completePdfUrl(cls, slug)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-5 inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800"
+      >
+        Download Complete PDF ↗
+      </a>
+    </section>
+
+    {subject.topics && (
+      <section id="topics" class="mb-14 scroll-mt-24">
+        <div class="mb-6 border-b border-slate-200 pb-4">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Topic Guide</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-950">What Each {displayName} Test Asks</h2>
+          <p class="mt-2 text-sm text-slate-600">Written from the questions in the PECTAA tests, so you know what to revise before you open a test.</p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {subject.topics.map((t) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <h3 class="text-sm font-extrabold text-slate-950">{t.title}</h3>
+              <p class="mt-1.5 text-sm leading-6 text-slate-600">{t.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {subject.practice && (
+      <section id="topics" class="mb-14 scroll-mt-24">
+        <div class="mb-6 border-b border-slate-200 pb-4">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Question Types</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-950">What the {displayName} Tests Practise</h2>
+        </div>
+        <ul class="list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
+          {subject.practice.map((line) => <li>{line}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <section id="pattern" class="mb-14 scroll-mt-24">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Paper Pattern 2027</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950">How These Tests Compare With the Board Paper</h2>
+      </div>
+      <p class="text-sm leading-6 text-slate-700">{subject.comparison.text}</p>
+      {subject.comparison.table && (
+        <div class="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full min-w-[640px] text-left text-sm">
+            <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
+              <tr>
+                <th class="px-4 py-3">Question</th>
+                <th class="px-4 py-3">What comes</th>
+                <th class="px-4 py-3">Marks</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              {subject.comparison.table.map((row) => (
+                <tr>
+                  <td class="whitespace-nowrap px-4 py-3 font-bold text-slate-950">{row.q}</td>
+                  <td class="px-4 py-3 text-slate-700">{row.what}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-semibold text-slate-800">{row.marks}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p class="mt-3 text-xs text-slate-500">From the PECTAA pairing scheme 2027. Open the full <a href={pairing} class="font-bold text-blue-700 hover:underline">{cls.ordinal} {name} pairing scheme</a> for chapter weightage.</p>
+    </section>
+
+    <section id="plan" class="mb-14 scroll-mt-24">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Study Plan</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950">A Week-by-Week Plan With These Tests</h2>
+        <p class="mt-2 text-sm text-slate-600">This order covers every test once and leaves the full papers for the end. Move faster if your school is ahead.</p>
+      </div>
+      <ol class="list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-700">
+        {subject.plan.map((step) => <li>{step}</li>)}
+      </ol>
+
+      <div class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
+        <h3 class="text-lg font-extrabold text-slate-950">How to check your own {displayName} test</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-700">{subject.check}</p>
+      </div>
+
+      {subject.tips && (
+        <div class="mt-6">
+          <h3 class="text-lg font-extrabold text-slate-950">Tips for {displayName}</h3>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
+            {subject.tips.map((tip) => <li>{tip}</li>)}
+          </ul>
+        </div>
+      )}
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={pairing} class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800">Open {name} Pairing Scheme</a>
+        <a href={classUrl(cls.slug)} class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">All {cls.ordinal} Subjects</a>
+      </div>
+    </section>
+
+    <section class="mb-12 rounded-xl border border-slate-200 bg-white p-6">
+      <h2 class="text-lg font-extrabold text-slate-950">Other {cls.ordinal} Test Paper Subjects</h2>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {otherSubjects.map((s) => (
+          <a href={subjectUrl(cls.slug, s.slug)} class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-700">
+            {subjectDisplayName(s)}
+          </a>
+        ))}
+      </div>
+      {otherClasses.length > 0 && (
+        <div class="mt-5 border-t border-slate-200 pt-4">
+          <p class="text-sm font-bold text-slate-950">Other classes</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {otherClasses.map((c) => (
+              <a href={subjectUrl(c.slug, slug)} class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-700">
+                {c.ordinal} {displayName} Test Papers
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+      <p class="mt-4 text-sm text-slate-600">
+        Also see the <a href={classUrl(cls.slug)} class="font-bold text-blue-700 hover:underline">{cls.ordinal} test papers hub</a>, the <a href="/test-papers/" class="font-bold text-blue-700 hover:underline">test series hub</a> and the <a href="/test-papers/pectaa/" class="font-bold text-blue-700 hover:underline">Punjab mock exams hub</a>.
+      </p>
+    </section>
+
+    <PlatformNotice
+      orgName="PECTAA or any Punjab board"
+      verifyUrl="https://pectaa.edu.pk/"
+      extraText={`The questions come from the PECTAA Student Preparation Item Bank, ${cls.gradeLabel}. The single-test PDF files are hosted by Waqas Nawaz Notes.`}
+    />
+  </div>
+
+  <SourcesList sources={tpSources(cls)} heading={`Sources for ${cls.ordinal} ${displayName} Test Papers`} />
+  <FAQSection faqs={pageFaqs} title={`${cls.ordinal} ${displayName} Test Papers – FAQs`} subtitle="Answers about the tests, the Smart Syllabus and the PDF files." />
+
+  <RelatedLinks
+    title={`More Resources for ${cls.ordinal} ${name}`}
+    links={[
+      { title: `${cls.ordinal} ${name} Pairing Scheme 2027`, description: 'Official paper pattern, chapter weightage and marks.', url: pairing },
+      ...(textbook ? [{ title: `${cls.ordinal} ${name} Textbook`, description: 'Verified Punjab textbook with chapter list.', url: textbook }] : []),
+      { title: `${cls.ordinal} ${name} Mock Exam 2027`, description: 'January 2027 paper date and PECTAA item bank details.', url: mock },
+      { title: `${cls.ordinal} Test Papers Hub`, description: `All ${cls.subjects.length} subjects with chapter-wise and full-book tests.`, url: classUrl(cls.slug) },
+      { title: 'Punjab Board Past Papers', description: 'Past paper directories for Punjab boards.', url: '/past-papers/punjab/' }
+    ]}
+  />
+
+  <CTASection
+    title={`Ready to Practise ${cls.ordinal} ${displayName}?`}
+    description="Open the chapter test after each chapter, then sit the full-book paper in the real paper time."
+    primaryText={`Open ${name} Pairing Scheme`}
+    primaryUrl={pairing}
+    secondaryText={`All ${cls.ordinal} Test Papers`}
+    secondaryUrl={classUrl(cls.slug)}
+  />
+</Layout>

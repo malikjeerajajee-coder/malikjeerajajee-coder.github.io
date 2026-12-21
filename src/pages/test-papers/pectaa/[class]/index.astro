@@ -88,8 +88,9 @@ const schema = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-        { '@type': 'ListItem', position: 2, name: 'Mock Exams', item: `${siteUrl}/test-papers/` },
-        { '@type': 'ListItem', position: 3, name: `Class ${classNumber}`, item: pageUrl }
+        { '@type': 'ListItem', position: 2, name: 'Test Series', item: `${siteUrl}/test-papers/` },
+        { '@type': 'ListItem', position: 3, name: 'Mock Exams', item: `${siteUrl}/test-papers/pectaa/` },
+        { '@type': 'ListItem', position: 4, name: `Class ${classNumber}`, item: pageUrl }
       ]
     },
     {
@@ -112,7 +113,8 @@ const schema = {
 >
   <Breadcrumbs items={[
     { name: 'Home', url: '/' },
-    { name: 'Mock Exams', url: '/test-papers/' },
+    { name: 'Test Series', url: '/test-papers/' },
+    { name: 'Mock Exams', url: '/test-papers/pectaa/' },
     { name: `Class ${classNumber}`, url: pagePath }
   ]} />
 
@@ -256,7 +258,7 @@ const schema = {
   <RelatedLinks
     title={`More Class ${classNumber} Resources`}
     links={[
-      { title: 'Mock Exams Hub', description: 'Class 9 and Class 10 mock rounds, date sheet and all subjects.', url: '/test-papers/' },
+      { title: 'Mock Exams Hub', description: 'Class 9 and Class 10 mock rounds, date sheet and all subjects.', url: '/test-papers/pectaa/' },
       { title: `Class ${otherClass} Mock Exams`, description: `All subjects and dates for Class ${otherClass}.`, url: classHubUrl(otherClass) },
       { title: 'Pairing Schemes', description: 'Official paper pattern and marks for each subject.', url: '/pairing-schemes/' },
       { title: 'Punjab Board Textbooks', description: `Verified Class ${classNumber} textbooks with chapter lists.`, url: '/textbooks/punjab/' },
@@ -268,7 +270,7 @@ const schema = {
     title={`Prepare for Your Class ${classNumber} Mock Exam`}
     description="Open your subject page, check your paper date, then practise with the item bank and the official pairing scheme."
     primaryText="Open Mock Exams Hub"
-    primaryUrl="/test-papers/"
+    primaryUrl="/test-papers/pectaa/"
     secondaryText="Open Pairing Schemes"
     secondaryUrl="/pairing-schemes/"
   />

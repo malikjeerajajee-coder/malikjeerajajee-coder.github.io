@@ -442,7 +442,7 @@ export const TOOLS: Tool[] = [
         <li>Give more time to subjects where your marks are weak.</li>
         <li>Keep one day each week for practice papers, not new chapters.</li>
         <li>Use the official pairing scheme to see which chapters carry more marks.</li>
-        <li>Check the <a href="/test-papers/">Punjab Board mock exams hub</a> for your mock dates.</li>
+        <li>Check the <a href="/test-papers/pectaa/">Punjab Board mock exams hub</a> for your mock dates.</li>
       </ol>
     `,
     howTo: [

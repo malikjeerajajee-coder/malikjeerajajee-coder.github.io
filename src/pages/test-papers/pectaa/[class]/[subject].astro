@@ -136,9 +136,10 @@ const schema = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-        { '@type': 'ListItem', position: 2, name: 'Mock Exams', item: `${siteUrl}/test-papers/` },
-        { '@type': 'ListItem', position: 3, name: `Class ${classNumber}`, item: `${siteUrl}${classHubUrl(classNumber)}` },
-        { '@type': 'ListItem', position: 4, name: name, item: pageUrl }
+        { '@type': 'ListItem', position: 2, name: 'Test Series', item: `${siteUrl}/test-papers/` },
+        { '@type': 'ListItem', position: 3, name: 'Mock Exams', item: `${siteUrl}/test-papers/pectaa/` },
+        { '@type': 'ListItem', position: 4, name: `Class ${classNumber}`, item: `${siteUrl}${classHubUrl(classNumber)}` },
+        { '@type': 'ListItem', position: 5, name: name, item: pageUrl }
       ]
     },
     {
@@ -161,7 +162,8 @@ const schema = {
 >
   <Breadcrumbs items={[
     { name: 'Home', url: '/' },
-    { name: 'Mock Exams', url: '/test-papers/' },
+    { name: 'Test Series', url: '/test-papers/' },
+    { name: 'Mock Exams', url: '/test-papers/pectaa/' },
     { name: `Class ${classNumber}`, url: classHubUrl(classNumber) },
     { name: name, url: pagePath }
   ]} />
@@ -401,7 +403,7 @@ const schema = {
         ))}
       </div>
       <p class="mt-4 text-sm text-slate-600">
-        Also see <a href={classHubUrl(otherClass)} class="font-bold text-blue-700 hover:underline">Class {otherClass} mock exams</a> and the <a href="/test-papers/" class="font-bold text-blue-700 hover:underline">full mock exams hub</a>.
+        Also see <a href={classHubUrl(otherClass)} class="font-bold text-blue-700 hover:underline">Class {otherClass} mock exams</a> and the <a href="/test-papers/pectaa/" class="font-bold text-blue-700 hover:underline">full mock exams hub</a>.
       </p>
     </div>
   </section>
@@ -413,7 +415,7 @@ const schema = {
       ...(subject.textbookUrl ? [{ title: `Class ${classNumber} ${name} Textbook`, description: 'Verified Punjab textbook with chapter list.', url: subject.textbookUrl }] : []),
       { title: 'Punjab Board Past Papers', description: 'Past paper directories for Punjab boards.', url: '/past-papers/punjab/' },
       { title: 'Date Sheets', description: 'Board exam date sheets for Punjab and other boards.', url: '/date-sheets/' },
-      { title: 'Mock Exams Hub', description: 'All Class 9 and Class 10 mock exam subjects and dates.', url: '/test-papers/' }
+      { title: 'Mock Exams Hub', description: 'All Class 9 and Class 10 mock exam subjects and dates.', url: '/test-papers/pectaa/' }
     ]}
   />
 
@@ -423,6 +425,6 @@ const schema = {
     primaryText="Open Pairing Scheme"
     primaryUrl={subject.pairingUrl}
     secondaryText="All Mock Exams"
-    secondaryUrl="/test-papers/"
+    secondaryUrl="/test-papers/pectaa/"
   />
 </Layout>
