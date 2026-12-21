@@ -359,7 +359,7 @@ This record describes the documented 2021–22 edition. It does not establish th
       'KPTBB English Grade 12',
       '12th class English lessons KPK',
       'FSc Part 2 English textbook',
-      'Khyber Pakhtunkhwa English book',
+      'KPK Grade 12 English textbook',
     ],
     intent: 'informational',
   },

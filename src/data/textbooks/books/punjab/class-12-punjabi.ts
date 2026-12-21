@@ -497,7 +497,7 @@ export const class12Punjabi: TextbookBook = {
   seo: {
     title: 'Class 12 Punjabi Textbook Punjab Board — Prose & Poetry',
     description:
-      'Complete guide to the Class 12 Punjab Board Punjabi Ikhtiari (Adab Khazeeny — Part 2) textbook for 2nd Year FA students, covering prose, poetry, study tips, and FAQs.',
+      'Complete guide to the Class 12 Punjab Board Punjabi Ikhtiari (Adab Khazeeny Part 2) textbook for 2nd Year FA students, with prose, poetry and study tips.',
     primaryKeyword: 'class 12 punjabi textbook punjab board',
     secondaryKeywords: [
       '2nd year punjabi book punjab board',

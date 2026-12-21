@@ -2,54 +2,49 @@
 import { resolveInternalUrl } from '@/lib/links';
 
 const { items: rawItems = [], emitSchema = true } = Astro.props;
-const siteUrl = "https://taleemmarkaz.com";
-const base = import.meta.env.BASE_URL;
+const siteUrl = 'https://taleemmarkaz.com';
 
 // Normalise every breadcrumb URL so legacy paths never point to a 404.
 const items = rawItems.map((item) => ({ ...item, url: resolveInternalUrl(item.url) }));
 
-// Helper to ensure proper URL formatting for GitHub Pages subfolders
-const formatUrl = (url) => {
-  if (url.startsWith('http')) return url;
-  const cleanUrl = url.startsWith('/') ? url.slice(1) : url;
-  return `${base}${cleanUrl}`;
-};
-
 // Automatically generate the Breadcrumb Schema for Google
 const schema = items.length > 0 ? {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": items.map((item, index) => ({
-    "@type": "ListItem",
-    "position": index + 1,
-    "name": item.name,
-    "item": `${siteUrl}${item.url}`
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: `${siteUrl}${item.url}`
   }))
 } : null;
 ---
 
 <!-- Visual Breadcrumbs -->
-<nav aria-label="Breadcrumb" class="bg-slate-100 border-b border-slate-200 py-3 px-4 no-print">
-  <div class="max-w-5xl mx-auto text-sm text-slate-500 flex flex-wrap items-center gap-2">
-    {items.map((item, index) => {
-      const isLast = index === items.length - 1;
-      const finalHref = formatUrl(item.url);
-      
-      return (
-        <>
-          {isLast ? (
-            <span class="text-slate-900 font-semibold" aria-current="page">{item.name}</span>
-          ) : (
-            <>
-              <a href={finalHref} class="hover:text-blue-600 transition-colors">{item.name}</a>
-              <span class="text-slate-400">/</span>
-            </>
-          )}
-        </>
-      );
-    })}
-  </div>
-</nav>
+{items.length > 0 && (
+  <nav aria-label="Breadcrumb" class="border-b border-slate-200 bg-white no-print">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3 text-xs font-medium text-slate-500 sm:px-6 sm:text-sm lg:px-8">
+      {items.map((item, index) => {
+        const isLast = index === items.length - 1;
+
+        return (
+          <>
+            {index > 0 && (
+              <svg class="h-3.5 w-3.5 shrink-0 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            )}
+            {isLast ? (
+              <span class="max-w-[16rem] truncate font-semibold text-slate-900 sm:max-w-xs" aria-current="page">{item.name}</span>
+            ) : (
+              <a href={item.url} class="shrink-0 rounded transition-colors hover:text-blue-700">{item.name}</a>
+            )}
+          </>
+        );
+      })}
+    </div>
+  </nav>
+)}
 
 <!-- JSON-LD Schema -->
 {schema && emitSchema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

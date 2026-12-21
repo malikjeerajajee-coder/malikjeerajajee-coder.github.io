@@ -162,9 +162,9 @@ export const class12HumanGeography: TextbookBook = {
       'Complete guide to the Class 12 Punjab Board Human Geography (انسانی جغرافیہ) textbook for 2nd Year FA students, covering all 6 chapters, study tips, and FAQs.',
     primaryKeyword: 'class 12 human geography textbook punjab board',
     secondaryKeywords: [
-      '2nd year human geography book punjab board',
+      'human geography 2nd year book punjab',
       '12th class human geography chapters punjab board',
-      'insani geography class 12 syllabus pctb pectaa',
+      'insani geography human geography class 12',
       'fa part 2 human geography book punjab'
     ],
     intent: 'informational'

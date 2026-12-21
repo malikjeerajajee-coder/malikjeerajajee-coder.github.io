@@ -102,6 +102,8 @@ const intermediateSubjects = [
   'Islamic History and Culture'
 ];
 
+const mergeSubjects = (base, extra) => [...new Set([...base, ...extra])];
+
 const classes = [
   {
     number: 9,
@@ -112,7 +114,7 @@ const classes = [
     description:
       'Find 9th class BISE Lahore past papers for SSC Part I. Browse compulsory subjects and the full Matric subject directory, then open subject archives for year-wise previous paper practice.',
     compulsory: [],
-    subjects: subjectsForClass(9)
+    subjects: mergeSubjects(matricSubjects, subjectsForClass(9))
   },
   {
     number: 10,
@@ -123,7 +125,7 @@ const classes = [
     description:
       'Explore 10th class Lahore Board past papers for SSC Part II, including compulsory subjects and the full Matric subject directory for board exam preparation.',
     compulsory: [],
-    subjects: subjectsForClass(10)
+    subjects: mergeSubjects(matricSubjects, subjectsForClass(10))
   },
   {
     number: 11,
@@ -134,7 +136,7 @@ const classes = [
     description:
       'Browse 1st Year BISE Lahore past papers for Intermediate Part I, including compulsory subjects and the full subject directory for science, commerce and arts groups.',
     compulsory: [],
-    subjects: subjectsForClass(11)
+    subjects: mergeSubjects(intermediateSubjects, subjectsForClass(11))
   },
   {
     number: 12,
@@ -145,7 +147,7 @@ const classes = [
     description:
       'Find 2nd Year Lahore Board past papers for Intermediate Part II. Explore the full subject directory for available archives and exam-focused revision.',
     compulsory: [],
-    subjects: subjectsForClass(12)
+    subjects: mergeSubjects(intermediateSubjects, subjectsForClass(12))
   }
 ];
 
@@ -161,7 +163,7 @@ const totalSubjectLinks = classes.reduce(
 
 const stats = [
   { label: 'Classes covered', value: '4 (9th–12th)' },
-  { label: 'Unique subjects', value: String(allSubjectNames.size) },
+  { label: 'Subjects listed', value: String(new Set([...matricSubjects, ...intermediateSubjects, ...allSubjectNames]).size) },
   { label: 'Examination levels', value: 'SSC & HSSC' },
   { label: 'Districts served', value: 'Lahore, Kasur, Sheikhupura & Nankana' }
 ];
@@ -445,7 +447,7 @@ const relatedLinks = [
   canonical={canonical}
   schema={schema}
 >
-  <Breadcrumbs emitSchema={false} emitSchema={false}
+  <Breadcrumbs emitSchema={false}
     items={[
       { name: 'Home', url: localUrl('/') },
       { name: 'Past Papers', url: localUrl('past-papers/') },
@@ -563,7 +565,7 @@ const relatedLinks = [
         </div>
 
         <p id="search-status" aria-live="polite" class="mt-3 text-xs font-bold uppercase tracking-wider text-slate-500">
-          Showing all {totalSubjectLinks} subject archives across 4 classes
+          Showing all {totalSubjectLinks} subjects listed across 4 classes
         </p>
 
         <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
@@ -710,7 +712,7 @@ const relatedLinks = [
           </div>
         </div>
 
-        <!-- Compulsory subjects -->
+        {item.compulsory.length > 0 && (
         <div data-subject-group class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
             <div>
@@ -769,6 +771,7 @@ const relatedLinks = [
           </ul>
         </div>
 
+        )}
         <!-- Elective & All subjects -->
         <div data-subject-group class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
@@ -1138,8 +1141,8 @@ const relatedLinks = [
 
         if (status) {
           status.textContent = query
-            ? `${visibleTotal} subject archive${visibleTotal === 1 ? '' : 's'} found`
-            : `Showing all ${total} subject archives across 4 classes`;
+            ? `${visibleTotal} subject${visibleTotal === 1 ? '' : 's'} found`
+            : `Showing all ${total} subjects listed across 4 classes`;
         }
 
         if (emptyState) {

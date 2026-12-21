@@ -218,7 +218,7 @@ export const class9BiologyKPK: TextbookBook = {
       'KPTBB Biology Grade 9 English medium',
       'KPK Class 9 Biology chapters',
       'Class 9 Biology textbook contents',
-      'Khyber Pakhtunkhwa Biology book',
+      'KPK Grade 9 biology textbook',
     ],
     intent: 'informational',
   },

@@ -21,13 +21,25 @@ const { region } = Astro.props as { region: (typeof REGIONS)[number] };
 const pageUrl = `${siteUrl}/past-papers/${region.slug}/`;
 
 const boardCards = region.boards.map((board) => {
-  const papers = getPapersForBoard(board.slug.split('/')[0], board.slug.split('/')[1]);
+  const [boardRegion, boardSlug] = board.slug.split('/');
+  const papers = getPapersForBoard(boardRegion, boardSlug);
   const classes = [...new Set(papers.map((p) => p.classNumber))].sort((a, b) => a - b);
-  const subjects = [...new Set(papers.map((p) => p.subjectName))].length;
+  const subjects = new Set(papers.map((p) => p.subjectSlug)).size;
   return { ...board, papers: papers.length, subjects, classes };
 });
 
 const availableCount = boardCards.filter((b) => b.papers > 0).length;
+const totalArchives = boardCards.reduce((sum, b) => sum + b.papers, 0);
+const classesWithArchives = [...new Set(boardCards.flatMap((b) => b.classes))].sort((a, b) => a - b);
+const boardBadge = (board: (typeof boardCards)[number]) => {
+  const label = board.short
+    .replace(/^(BISE|BBISE|AJK BISE)\s+/i, '')
+    .replace(/^BSEK$/i, 'Karachi Matric')
+    .replace(/^BIEK$/i, 'Karachi Inter');
+  const words = label.split(/[\s.–-]+/).filter(Boolean);
+  if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+  return words.map((w) => w[0]).join('').toUpperCase().slice(0, 3);
+};
 
 const faqs = [
   {
@@ -93,28 +105,132 @@ const schema = {
     { name: region.name, url: `/past-papers/${region.slug}/` }
   ]} />
 
-  <section class="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white px-4 py-12 md:py-16">
-    <div class="mx-auto max-w-5xl">
-      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
-        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
-        {region.name} Past Papers Directory
-      </p>
-      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
-        {region.name} Board Past Papers
-        <span class="mt-2 block text-blue-700">Classes 9–12</span>
-      </h1>
-      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
-        {region.description} Choose your board below to open its Class 9, Class 10, 1st Year and 2nd Year subject archives.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-2 text-xs font-bold text-slate-600">
-        <span class="rounded-full border border-slate-200 bg-white px-3 py-1.5">{region.boards.length} {region.boards.length === 1 ? 'board' : 'boards'}</span>
-        <span class="rounded-full border border-slate-200 bg-white px-3 py-1.5">{VERIFIED_PAST_PAPERS.filter((p) => p.region === region.slug).length} verified subject archives</span>
+  <!-- ============================
+       HERO
+       ============================ -->
+  <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-blue-50/70 via-white to-white">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgb(148_163_184_/_0.28)_1px,transparent)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-800">
+            <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+            {region.name} Past Papers Directory
+          </span>
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600">
+            Classes 9–12
+          </span>
+        </div>
+
+        <h1 class="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-950 md:text-5xl">
+          {region.name} Board Past Papers
+          <span class="mt-2 block bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 bg-clip-text text-transparent">
+            Classes 9–12
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg md:leading-8">
+          {region.description} Choose your board below to open its Class 9, Class 10, 1st Year and 2nd Year subject directories.
+        </p>
       </div>
+
+      <!-- STATS STRIP -->
+      <dl class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Boards listed</dt>
+          <dd class="mt-1 text-base font-extrabold text-slate-950">{region.boards.length} {region.boards.length === 1 ? 'board' : 'boards'}</dd>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Subject archives</dt>
+          <dd class="mt-1 text-base font-extrabold text-slate-950">{totalArchives} online now</dd>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Boards with archives</dt>
+          <dd class="mt-1 text-base font-extrabold text-slate-950">{availableCount} of {region.boards.length}</dd>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Classes covered</dt>
+          <dd class="mt-1 text-base font-extrabold text-slate-950">
+            {classesWithArchives.length > 0 ? classesWithArchives.map((c) => `Class ${c}`).join(', ') : 'Class 9, 10, 11 & 12'}
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <div class="mx-auto max-w-5xl px-4 py-12">
-    <section class="mb-10">
+  <main class="mx-auto max-w-6xl px-4 py-12 md:py-14">
+    <!-- ============================
+         BOARDS
+         ============================ -->
+    <section id="boards" class="mb-14 scroll-mt-6">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">
+          Choose your examination authority
+        </p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+          {region.name} Examination Boards
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          {availableCount > 0
+            ? `${availableCount} of ${region.boards.length} boards have verified subject archives online. Open a board to see all listed subjects for Classes 9–12.`
+            : 'Board directories are ready. Verified subject archives are being added over time.'}
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {boardCards.map((board) => (
+          <a
+            href={`/past-papers/${board.slug}/`}
+            class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/30 hover:shadow-md hover:shadow-blue-950/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            <div class="mb-4 flex items-start justify-between gap-2">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xs font-extrabold tracking-wide text-blue-700 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+                {boardBadge(board)}
+              </span>
+              {board.papers > 0 ? (
+                <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  {board.papers} {board.papers === 1 ? 'archive' : 'archives'}
+                </span>
+              ) : (
+                <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                  Directory ready
+                </span>
+              )}
+            </div>
+
+            <h3 class="font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-700">{board.name}</h3>
+            <p class="mt-1 text-xs text-slate-500">{board.short}</p>
+
+            {board.papers > 0 ? (
+              <p class="mt-3 text-xs font-medium text-slate-500">
+                {board.subjects} {board.subjects === 1 ? 'subject' : 'subjects'} · {board.classes.map((c) => `Class ${c}`).join(', ')}
+              </p>
+            ) : (
+              <p class="mt-3 text-xs font-medium text-slate-500">
+                Class 9, 10, 1st Year &amp; 2nd Year directory
+              </p>
+            )}
+
+            <div class="mt-auto border-t border-slate-100 pt-3">
+              <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">
+                Open board directory
+                <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Author / Reviewer -->
+    <section aria-label="Academic reviewer" class="mb-14">
       <AuthorBox
         name="Malik Muhammad Ahsan Jahangir"
         role="Lead Academic Author"
@@ -127,54 +243,6 @@ const schema = {
       />
     </section>
 
-    <section id="boards" class="mb-14">
-      <div class="mb-6 border-b border-slate-200 pb-4">
-        <h2 class="text-2xl font-extrabold text-slate-950">{region.name} Examination Boards</h2>
-        <p class="mt-2 text-sm text-slate-600">
-          {availableCount > 0
-            ? `${availableCount} of ${region.boards.length} boards have verified subject archives online.`
-            : 'Board directories are ready. Verified subject archives are being added.'}
-        </p>
-      </div>
-
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {boardCards.map((board) => (
-          <a
-            href={`/past-papers/${board.slug}/`}
-            class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30"
-          >
-            <div class="mb-4 flex items-start justify-between gap-2">
-              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-sm font-extrabold text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                {board.short.split(' ').slice(-1)[0].slice(0, 3).toUpperCase()}
-              </span>
-              {board.papers > 0 ? (
-                <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
-                  {board.papers} archives
-                </span>
-              ) : (
-                <span class="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">
-                  Coming soon
-                </span>
-              )}
-            </div>
-            <h3 class="font-bold leading-snug text-slate-900 group-hover:text-blue-700">{board.name}</h3>
-            <p class="mt-1 text-xs text-slate-500">{board.short}</p>
-            {board.papers > 0 && (
-              <p class="mt-3 text-xs text-slate-500">
-                {board.subjects} subjects · {board.classes.map((c) => `Class ${c}`).join(', ')}
-              </p>
-            )}
-            <span class="mt-4 inline-flex items-center gap-1 border-t border-slate-100 pt-3 text-sm font-bold text-blue-700">
-              Open board directory
-              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </span>
-          </a>
-        ))}
-      </div>
-    </section>
-
     <RelatedLinks
       title="More Study Resources"
       links={[
@@ -183,7 +251,7 @@ const schema = {
         { title: 'Pairing Schemes 2027', description: 'Chapter-wise marks distribution and paper patterns.', url: '/pairing-schemes/' }
       ]}
     />
-  </div>
+  </main>
 
   <FAQSection faqs={faqs} title={`${region.name} Board Past Papers – FAQs`} subtitle="Answers about board coverage, subject archives and official sources." />
   <CTASection

@@ -195,7 +195,7 @@ export const class10ComputerScience: TextbookBook = {
   seo: {
     title: 'Class 10 Computer Science Textbook Punjab Board 2026–27',
     description:
-      'Explore the Punjab Board Class 10 Computer Science and Entrepreneurship textbook 2026–27. Learn about all eight chapters covering Python, operating systems, data science, AI and digital entrepreneurship.',
+      'Explore the Punjab Board Class 10 Computer Science and Entrepreneurship book for 2026–27. See all 8 chapters, Python, AI and data science.',
     primaryKeyword: 'class 10 computer science textbook punjab',
     secondaryKeywords: [
       '10th class computer science book 2026',

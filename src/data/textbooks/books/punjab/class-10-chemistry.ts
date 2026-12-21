@@ -255,7 +255,7 @@ export const punjabClass10Uchemistry: TextbookBook = {
   seo: {
     title: 'Class 10 Chemistry Textbook Punjab Board 2026–27',
     description:
-      'Explore the Punjab Board Class 10 Chemistry textbook for 2026–27. Learn about all 13 chapters, chemical concepts, stoichiometry, electrochemistry, organic chemistry and study guidance.',
+      'Explore the Punjab Board Class 10 Chemistry textbook for 2026–27. See all 13 chapters, stoichiometry, electrochemistry and organic chemistry.',
     primaryKeyword: 'class 10 chemistry textbook punjab',
     secondaryKeywords: [
       '10th class chemistry book 2026',

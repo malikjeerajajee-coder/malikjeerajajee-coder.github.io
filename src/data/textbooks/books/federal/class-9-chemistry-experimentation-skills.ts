@@ -392,7 +392,7 @@ Although this record is organised under Class 9 for the TaleemMarkaz textbook co
       'Explore the Federal Board Class 9 Chemistry Experimentation Skills booklet with 23 activities on separation, solutions, reactions and analysis.',
     primaryKeyword: 'class 9 chemistry experimentation skills',
     secondaryKeywords: [
-      'FBISE chemistry practical book',
+      'Grade 9 FBISE chemistry practical booklet',
       'Federal Board chemistry activities',
       'NBF chemistry experimentation skills',
       'Grade 9 chemistry practical activities'

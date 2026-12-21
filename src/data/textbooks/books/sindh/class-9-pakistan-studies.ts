@@ -204,7 +204,7 @@ export const class9PakistanStudiesSindh: TextbookBook = {
   seo: {
     title: 'Sindh Board Class 9 Pakistan Studies Book',
     description:
-      'Explore the Sindh Board Class 9 Pakistan Studies textbook listing, chapter topics, study guidance and curriculum references for students following the Sindh curriculum.',
+      'Explore the Sindh Board Class 9 Pakistan Studies textbook, with chapter topics, study guidance and curriculum references for Sindh board students.',
     primaryKeyword: 'Sindh Board Class 9 Pakistan Studies textbook',
     secondaryKeywords: [
       '9th class Pakistan Studies Sindh Board',

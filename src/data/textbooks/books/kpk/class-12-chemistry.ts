@@ -269,7 +269,7 @@ This record describes the documented 2020–21 printing. It does not establish t
       'KPTBB Chemistry Grade 12',
       '12th class chemistry units KPK',
       'FSc Part 2 Chemistry textbook',
-      'Khyber Pakhtunkhwa Chemistry book',
+      'KPK Grade 12 chemistry study book',
     ],
     intent: 'informational',
   },

@@ -195,7 +195,7 @@ export const punjabClass10UpakistanUstudies: TextbookBook = {
   seo: {
     title: 'Class 10 Pakistan Studies Textbook Punjab Board 2026–27',
     description:
-      'Explore the Punjab Board Class 10 Pakistan Studies textbook 2026–27. Learn about all eight chapters covering Pakistan history, ideology, geography, economy, international affairs and society.',
+      'Explore the Punjab Board Class 10 Pakistan Studies textbook for 2026–27. See all 8 chapters, history, ideology, geography and economy.',
     primaryKeyword: 'class 10 pakistan studies textbook punjab',
     secondaryKeywords: [
       '10th class pak studies book 2026',

@@ -216,7 +216,7 @@ export const class10Biology: TextbookBook = {
   seo: {
     title: 'Class 10 Biology Textbook Punjab Board 2026–27',
     description:
-      'Explore the Punjab Board Class 10 Biology textbook for 2026–27. Learn about all 10 chapters, human body systems, coordination, inheritance, biotechnology, immunity and evolution.',
+      'Explore the Punjab Board Class 10 Biology textbook for 2026–27. See all 10 chapters, body systems, inheritance, biotechnology and evolution.',
     primaryKeyword: 'class 10 biology textbook punjab',
     secondaryKeywords: [
       '10th class biology book 2026',

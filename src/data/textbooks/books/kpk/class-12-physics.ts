@@ -267,7 +267,7 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
     secondaryKeywords: [
       'KPK 2nd year physics book',
       'Grade 12 physics chapters Khyber Pakhtunkhwa',
-      'KPTBB physics textbook English medium',
+      'KPTBB Grade 12 physics textbook',
       'FSc Part 2 physics units',
       'KPK board second year physics syllabus'
     ],

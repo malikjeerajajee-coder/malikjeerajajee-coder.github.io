@@ -405,7 +405,11 @@ export function assertValid(books: PastPaperSubject[]): void {
   const issues = validateAll(books);
   const errors = issues.filter(i => i.severity === 'error');
 
-  if (issues.length) {
+  // Every built page calls this function. Log the same report only once per build.
+  const g = globalThis as { __pastPaperReportKey?: string };
+  const reportKey = `${books.length}:${issues.length}:${errors.length}`;
+  if (issues.length && g.__pastPaperReportKey !== reportKey) {
+    g.__pastPaperReportKey = reportKey;
     console.log(
       `[past-papers] ${errors.length} error(s), ${issues.length - errors.length} warning(s)`
     );

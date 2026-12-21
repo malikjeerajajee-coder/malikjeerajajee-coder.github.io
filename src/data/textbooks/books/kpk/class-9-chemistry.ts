@@ -211,7 +211,7 @@ export const class9ChemistryKPK: TextbookBook = {
       'KPTBB Chemistry Grade 9 English medium',
       'KPK Class 9 Chemistry chapters',
       'Class 9 Chemistry textbook contents',
-      'Khyber Pakhtunkhwa Chemistry book',
+      'KPK Grade 9 chemistry textbook',
     ],
     intent: 'informational',
   },

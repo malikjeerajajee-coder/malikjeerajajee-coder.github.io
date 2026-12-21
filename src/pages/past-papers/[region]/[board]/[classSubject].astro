@@ -1,19 +1,15 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
-import QuickAnswer from '@/components/QuickAnswer.astro';
-import ProseSection from '@/components/ProseSection.astro';
 import MetaGrid from '@/components/MetaGrid.astro';
 import NumberedTips from '@/components/NumberedTips.astro';
-import FAQSection from '@/components/FAQSection.astro';
-import SourcesList from '@/components/SourcesList.astro';
-import RelatedLinks from '@/components/RelatedLinks.astro';
 import AuthorBox from '@/components/AuthorBox.astro';
 import CTASection from '@/components/CTASection.astro';
 import AlertBox from '@/components/AlertBox.astro';
 import { VERIFIED_PAST_PAPERS } from '@/data/past-papers/registry';
 import { assertValid } from '@/data/past-papers/validation';
 import type { PastPaperSubject } from '@/data/past-papers/types';
+import { resolveInternalUrl } from '@/lib/links';
 
 assertValid(VERIFIED_PAST_PAPERS);
 
@@ -56,234 +52,520 @@ const breadcrumbSchema = {
 const combinedSchema = { '@context': 'https://schema.org', '@graph': [breadcrumbSchema, faqSchema] };
 
 const quickAnswerQuestion = `What is the ${paper.boardShort} ${paper.className} ${paper.subjectName} paper?`;
+
+const papers = [...paper.papers].sort((a, b) => b.year - a.year);
+const years = papers.map((p) => p.year).filter((y) => typeof y === 'number');
+const yearsLabel = years.length ? `${Math.min(...years)}–${Math.max(...years)}` : `${paper.archiveStats.yearsCovered.from}–${paper.archiveStats.yearsCovered.to}`;
+
+const sessionLabel = (session: string) => {
+  switch (session) {
+    case 'Annual-I': return 'Annual';
+    case 'Annual-II': return 'Annual (Second)';
+    case 'Supplementary': return 'Supplementary';
+    case 'Overseas': return 'Overseas';
+    default: return session;
+  }
+};
+
+const mediumLabel = (medium: string) => (medium === 'Both' ? 'English & Urdu' : medium);
+
+const pattern = paper.paperPattern;
+const timings = paper.examinationTimings;
+const syllabus = paper.syllabusInfo;
+const facts = paper.quickAnswer.facts ?? [];
+const archivedSessions = papers.length
+  ? [...new Set(papers.map((p) => sessionLabel(p.session)))].join(', ')
+  : (paper.archiveStats.sessions ?? []).map(sessionLabel).join(', ');
+const archivedMediums = papers.length
+  ? [...new Set(papers.map((p) => mediumLabel(p.medium)))].join(', ')
+  : (paper.archiveStats.mediumsAvailable ?? []).map(mediumLabel).join(', ');
+const heroHref = (href: string) => resolveInternalUrl(href);
 ---
 
 <Layout title={paper.seo.title} description={paper.seo.description} canonical={canonical} noindex={paper.seo.noindex} schema={combinedSchema}>
 
-<div class="mx-auto max-w-4xl px-4 py-4 sm:px-6 lg:px-8">
-  <Breadcrumbs emitSchema={false} items={paper.breadcrumbs} />
-</div>
+<Breadcrumbs emitSchema={false} items={paper.breadcrumbs} />
 
-<section class="bg-white border-b border-slate-200 pb-12 pt-8 px-4">
-  <div class="max-w-4xl mx-auto">
-    <div class="inline-block bg-blue-50 border border-blue-100 text-blue-700 text-sm font-semibold px-3 py-1 rounded-full mb-6">{paper.hero.badge}</div>
-    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
-      {paper.hero.h1Title}
-      <span class="block text-blue-600 mt-1">{paper.hero.h1Highlight}</span>
-    </h1>
-    <p class="text-lg text-slate-600 max-w-3xl mb-6" set:html={paper.hero.leadHtml} />
-    <div class="flex flex-wrap gap-3">
-      {paper.hero.actions.map((a) => (
-        <a href={a.href} class="inline-block px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-semibold text-sm">{a.label}</a>
-      ))}
+<!-- ============================
+     HERO
+     ============================ -->
+<section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-blue-50/70 via-white to-white">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgb(148_163_184_/_0.28)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]"></div>
+
+  <div class="relative mx-auto max-w-5xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+        {paper.hero.badge}
+      </span>
+      <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600">
+        Updated {paper.displayDate}
+      </span>
     </div>
+
+    <h1 class="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-950 md:text-5xl">
+      {paper.hero.h1Title}
+      <span class="mt-2 block bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 bg-clip-text text-transparent">{paper.hero.h1Highlight}</span>
+    </h1>
+
+    {paper.hero.actions?.length > 0 && (
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        {paper.hero.actions.map((action, index) => (
+          <a
+            href={heroHref(action.href)}
+            class={
+              index === 0
+                ? 'inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2'
+                : 'inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2'
+            }
+          >
+            {action.label}
+          </a>
+        ))}
+      </div>
+    )}
+
   </div>
 </section>
 
-<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+<div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
 
-  <!-- Quick Answer -->
-  <section class="not-prose">
-    <QuickAnswer question={quickAnswerQuestion} answer={paper.quickAnswer.text} />
+  <!-- ============================
+       DOWNLOAD PAPERS — FIRST
+       ============================ -->
+  <section id="papers" class="scroll-mt-24" aria-labelledby="papers-heading">
+    <div class="mb-5 flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Past Papers</p>
+        <h2 id="papers-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">Download {paper.subjectName} Papers</h2>
+      </div>
+      <span class="inline-flex w-fit items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
+        {papers.length} {papers.length === 1 ? 'paper' : 'papers'} available
+      </span>
+    </div>
+
+    <div class="space-y-3">
+      {papers.map((p) => (
+        <article class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div class="flex items-start gap-4">
+            <span class="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700">
+              <span class="text-base font-extrabold leading-none">{p.year}</span>
+              <span class="mt-0.5 text-[10px] font-bold uppercase tracking-wide">Paper</span>
+            </span>
+            <div class="min-w-0">
+              <h3 class="text-base font-extrabold leading-snug text-slate-950">{p.year} {paper.subjectName} — {sessionLabel(p.session)}</h3>
+              <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">{mediumLabel(p.medium)}</span>
+                <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">{p.paperType}</span>
+                {p.group && <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">{p.group}</span>}
+                {p.pageCount && <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">{p.pageCount} pages</span>}
+              </div>
+            </div>
+          </div>
+
+          {p.pdfUrl ? (
+            <div class="flex shrink-0 gap-2">
+              <a
+                href={p.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700 sm:flex-none"
+              >
+                View
+              </a>
+              <a
+                href={p.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-sm font-bold text-white transition-colors hover:bg-blue-800 sm:flex-none"
+              >
+                Download
+              </a>
+            </div>
+          ) : (
+            <span class="inline-flex w-fit shrink-0 items-center rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-500">
+              PDF coming soon
+            </span>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <p class="mt-4 text-xs leading-5 text-slate-500">
+      Paper links open in a new tab. Always follow the instructions printed on the official question paper.
+    </p>
   </section>
 
-  <!-- Quick Answer Facts -->
-  {paper.quickAnswer.facts.length > 0 && (
-    <section>
-      <h2 class="text-xl font-extrabold text-slate-900 mb-4">At a glance</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        {paper.quickAnswer.facts.map((f) => (
-          <div class="bg-white border border-slate-200 rounded-xl p-4 hover:border-blue-300 transition-colors">
-            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-2">{f.label}</p>
-            <p class="text-base font-bold text-slate-900 leading-snug">{f.value}</p>
+  <!-- ============================
+       ABOUT THIS ARCHIVE
+       ============================ -->
+  <section class="mt-12" aria-label={`About ${paper.boardShort} ${paper.className} ${paper.subjectName} past papers`}>
+    <p class="text-base leading-7 text-slate-700" set:html={paper.hero.leadHtml} />
+  </section>
+
+  <!-- ============================
+       QUICK ANSWER
+       ============================ -->
+  <section class="mt-10" aria-labelledby="quick-answer-heading">
+    <div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-5 sm:p-6">
+      <h2 id="quick-answer-heading" class="flex items-start gap-2.5 text-lg font-extrabold text-blue-950">
+        <svg class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        {quickAnswerQuestion}
+      </h2>
+      <p class="mt-3 text-base leading-7 text-slate-800">{paper.quickAnswer.text}</p>
+    </div>
+  </section>
+
+  <!-- AT A GLANCE -->
+  {facts.length > 0 && (
+    <section class="mt-12" aria-labelledby="glance-heading">
+      <div class="mb-5 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Key Facts</p>
+        <h2 id="glance-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">At a Glance</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {facts.map((f) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{f.label}</p>
+            <p class="mt-1.5 text-sm font-extrabold leading-snug text-slate-950">{f.value}</p>
           </div>
         ))}
       </div>
     </section>
   )}
 
-  <!-- Brief Paper Pattern -->
-  <section>
-    <h2 class="text-xl font-extrabold text-slate-900 mb-4">Paper Pattern at a Glance</h2>
-    <div class="bg-gradient-to-br from-slate-50 to-blue-50 border border-slate-200 rounded-xl p-5 sm:p-6">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-        {paper.paperPattern.sections.map((s) => (
-          <div class="bg-white rounded-lg border border-slate-200 p-4">
-            <p class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">{s.type}</p>
-            <p class="text-sm font-extrabold text-slate-900 leading-snug mb-2">{s.name}</p>
-            <p class="text-xs text-slate-600">Marks: <span class="font-bold text-slate-900">{s.marks}</span></p>
-            <p class="text-xs text-slate-600 mt-1">{s.questions}</p>
+  <!-- ============================
+       PAPER PATTERN
+       ============================ -->
+  <section id="paper-pattern" class="mt-12 scroll-mt-24" aria-labelledby="pattern-heading">
+    <div class="mb-5 border-b border-slate-200 pb-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Exam Structure</p>
+      <h2 id="pattern-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">{pattern.heading}</h2>
+    </div>
+
+    {pattern.intro && <p class="mb-6 text-base leading-7 text-slate-700">{pattern.intro}</p>}
+
+    <dl class="mb-6 grid grid-cols-3 gap-3">
+      <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-center">
+        <dt class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Total Marks</dt>
+        <dd class="mt-1 text-2xl font-extrabold text-slate-950">{pattern.totalMarks}</dd>
+      </div>
+      <div class="rounded-xl border border-amber-100 bg-amber-50 p-4 text-center">
+        <dt class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Passing Marks</dt>
+        <dd class="mt-1 text-2xl font-extrabold text-slate-950">{pattern.passingMarks}</dd>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-4 text-center">
+        <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Duration</dt>
+        <dd class="mt-1 text-sm font-extrabold leading-tight text-slate-950">{timings.totalDuration}</dd>
+      </div>
+    </dl>
+
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[520px] text-left text-sm">
+          <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
+            <tr>
+              <th scope="col" class="px-4 py-3">Section</th>
+              <th scope="col" class="px-4 py-3">Type</th>
+              <th scope="col" class="px-4 py-3 text-right">Marks</th>
+              <th scope="col" class="px-4 py-3">Questions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {pattern.sections.map((s) => (
+              <tr class="align-top">
+                <td class="px-4 py-3.5 font-bold text-slate-950">{s.name}</td>
+                <td class="px-4 py-3.5 text-slate-600">{s.type}</td>
+                <td class="px-4 py-3.5 text-right font-bold text-slate-950">{s.marks}</td>
+                <td class="px-4 py-3.5 text-slate-600">{s.questions}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {pattern.sections.length > 0 && (
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        {pattern.sections.map((s) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <h3 class="text-sm font-extrabold text-slate-950">{s.name}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-slate-600">{s.description}</p>
           </div>
         ))}
       </div>
-      <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200">
-        <div class="text-center">
-          <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-1">Total Marks</p>
-          <p class="text-xl font-extrabold text-slate-900">{paper.paperPattern.totalMarks}</p>
-        </div>
-        <div class="text-center border-l border-r border-slate-200">
-          <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-1">Passing</p>
-          <p class="text-xl font-extrabold text-slate-900">{paper.paperPattern.passingMarks}</p>
-        </div>
-        <div class="text-center">
-          <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-1">Duration</p>
-          <p class="text-sm font-extrabold text-slate-900 leading-tight mt-1">{paper.examinationTimings.totalDuration}</p>
-        </div>
-      </div>
-      <a href="#paper-pattern" class="inline-block mt-4 text-sm font-semibold text-blue-600 hover:underline">
-        See full paper pattern details →
-      </a>
-    </div>
+    )}
+
+    {pattern.notes && (
+      <p class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-600">{pattern.notes}</p>
+    )}
   </section>
 
-  <!-- DOWNLOADS — moved to top -->
-  <section id="papers">
-    <h2 class="text-2xl font-extrabold text-slate-900 mb-4">Download {paper.subjectName} Papers</h2>
-    <div class="space-y-3">
-      {[...paper.papers].sort((a, b) => b.year - a.year).map((p) => (
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-lg px-4 py-3">
-          <div>
-            <p class="font-bold text-slate-900">{p.year} — {p.session}</p>
-            <p class="text-xs text-slate-500">{p.medium} · {p.paperType}{p.group ? ` · ${p.group}` : ''}{p.pageCount ? ` · ${p.pageCount} pages` : ''}</p>
-          </div>
-          {p.pdfUrl ? (
-            <div class="flex gap-2">
-              <a href={p.pdfUrl} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-600 hover:text-blue-700 border border-blue-600 px-3 py-1.5 rounded-lg">View</a>
-              <a href={p.pdfUrl} download target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded-lg">Download</a>
-            </div>
-          ) : (
-            <span class="text-xs text-slate-400">PDF pending</span>
-          )}
+  <!-- ============================
+       EXAMINATION OVERVIEW
+       ============================ -->
+  <section class="mt-12" aria-labelledby="overview-heading">
+    <div class="mb-5 border-b border-slate-200 pb-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Overview</p>
+      <h2 id="overview-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">{paper.examinationOverview.heading}</h2>
+    </div>
+    <div class="space-y-4 text-base leading-7 text-slate-700">
+      {(paper.examinationOverview.paragraphsHtml ?? []).map((p) => <p set:html={p} />)}
+    </div>
+    {paper.examinationOverview.keyPoints?.length > 0 && (
+      <div class="mt-6">
+        <MetaGrid items={paper.examinationOverview.keyPoints} />
+      </div>
+    )}
+  </section>
+
+  <!-- ============================
+       SYLLABUS
+       ============================ -->
+  {syllabus && (
+    <section class="mt-12" aria-labelledby="syllabus-heading">
+      <div class="mb-5 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Syllabus</p>
+        <h2 id="syllabus-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">{syllabus.heading}</h2>
+      </div>
+
+      <div class="space-y-4 text-base leading-7 text-slate-700">
+        {syllabus.currentSyllabus && <p>{syllabus.currentSyllabus}</p>}
+        {syllabus.historicalRelevance && <p>{syllabus.historicalRelevance}</p>}
+      </div>
+
+      {syllabus.smartSyllabus?.details && (
+        <div class="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Smart Syllabus</p>
+          <p class="mt-1.5 text-sm leading-6 text-slate-700">{syllabus.smartSyllabus.details}</p>
         </div>
+      )}
+
+      {syllabus.chaptersCovered?.length > 0 && (
+        <div class="mt-6">
+          <h3 class="mb-3 text-sm font-extrabold uppercase tracking-wider text-slate-600">Chapters Covered</h3>
+          <ol class="grid gap-2 sm:grid-cols-2">
+            {syllabus.chaptersCovered.map((c, i) => (
+              <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xs font-extrabold text-blue-700">{c.number ?? i + 1}</span>
+                <span class="text-sm font-semibold leading-6 text-slate-800">
+                  {c.title}{c.marks ? <span class="ml-1 text-xs font-bold text-slate-500">({c.marks} marks)</span> : null}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {syllabus.excludedTopics?.length > 0 && (
+        <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Excluded Topics</p>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+            {syllabus.excludedTopics.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+      )}
+    </section>
+  )}
+
+  <!-- ============================
+       EXAMINATION TIMINGS
+       ============================ -->
+  <section class="mt-12" aria-labelledby="timings-heading">
+    <div class="mb-5 border-b border-slate-200 pb-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Exam Day</p>
+      <h2 id="timings-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">{timings.heading}</h2>
+    </div>
+
+    <MetaGrid items={[
+      { label: 'Total duration', value: timings.totalDuration },
+      { label: 'Theory', value: timings.theoryDuration },
+      ...(timings.practicalDuration ? [{ label: 'Practical', value: timings.practicalDuration }] : [])
+    ]} />
+
+    {timings.sectionTimings?.length > 0 && (
+      <div class="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div class="divide-y divide-slate-100">
+          {timings.sectionTimings.map((t) => (
+            <div class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+              <span class="font-medium text-slate-700">{t.section}</span>
+              <span class="font-bold text-slate-950">{t.duration}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <p class="mt-3 text-xs leading-5 text-slate-500">{timings.verificationNote} (verified {timings.verifiedOn})</p>
+  </section>
+
+  <!-- ============================
+       PREPARATION GUIDE
+       ============================ -->
+  <section class="mt-12" aria-label="Preparation guide">
+    {paper.preparationGuide.intro && (
+      <div class="mb-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Preparation Guide</p>
+        <p class="mt-2 text-base leading-7 text-slate-700">{paper.preparationGuide.intro}</p>
+      </div>
+    )}
+
+    <NumberedTips eyebrow="Strategy" heading={paper.preparationGuide.heading} tips={paper.preparationGuide.strategy.map((s) => s.title + ': ' + s.text)} />
+
+    {paper.preparationGuide.mistakes?.length > 0 && (
+      <div class="mb-10">
+        <h3 class="mb-3 text-lg font-extrabold text-slate-950">{paper.preparationGuide.commonMistakesHeading || 'Common Mistakes to Avoid'}</h3>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {paper.preparationGuide.mistakes.map((m) => (
+            <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+              <h4 class="text-sm font-extrabold text-amber-950">{m.title}</h4>
+              <p class="mt-1.5 text-sm leading-6 text-amber-900">{m.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {paper.preparationGuide.timeManagementTips?.length > 0 && (
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6">
+        <h3 class="text-base font-extrabold text-emerald-950">Time-management tips</h3>
+        <ul class="mt-3 grid gap-2 text-sm leading-6 text-emerald-900 sm:grid-cols-2">
+          {paper.preparationGuide.timeManagementTips.map((t) => (
+            <li class="flex items-start gap-2">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  <!-- ============================
+       ARCHIVE STATISTICS
+       ============================ -->
+  <section class="mt-12" aria-labelledby="archive-heading">
+    <div class="mb-5 border-b border-slate-200 pb-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Archive</p>
+      <h2 id="archive-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">Archive Statistics</h2>
+    </div>
+
+    <MetaGrid items={[
+      { label: 'Total papers', value: String(papers.length) },
+      { label: 'Years covered', value: yearsLabel },
+      { label: 'Sessions', value: archivedSessions },
+      { label: 'Mediums', value: archivedMediums },
+      { label: 'Total marks', value: String(paper.archiveStats.totalMarks) },
+      { label: 'Pass percentage', value: `${paper.archiveStats.passPercentage}%` }
+    ]} />
+    <p class="mt-3 text-xs text-slate-500">Last verified: {paper.archiveStats.verifiedOn}</p>
+  </section>
+
+  <!-- ============================
+       FAQs
+       ============================ -->
+  <section id="faqs" class="mt-12 scroll-mt-24" aria-labelledby="faqs-heading">
+    <div class="mb-5 border-b border-slate-200 pb-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">FAQs</p>
+      <h2 id="faqs-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">{paper.faqs.heading}</h2>
+    </div>
+
+    <div class="space-y-3">
+      {paper.faqs.items.map((faq) => (
+        <details class="group overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 text-left text-sm font-bold text-slate-900 transition-colors hover:bg-slate-50 sm:p-5 sm:text-base">
+            <span>{faq.q}</span>
+            <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <div class="border-t border-slate-100 px-4 py-4 text-sm leading-6 text-slate-600 sm:px-5" set:html={faq.a} />
+        </details>
       ))}
     </div>
   </section>
 
-  <!-- Archive Statistics -->
-  <section>
-    <h2 class="text-2xl font-extrabold text-slate-900 mb-4">Archive Statistics</h2>
-    <MetaGrid items={[
-      { label: 'Total papers', value: String(paper.archiveStats.totalPapers) },
-      { label: 'Years', value: `${paper.archiveStats.yearsCovered.from}–${paper.archiveStats.yearsCovered.to}` },
-      { label: 'Sessions', value: (paper.archiveStats.sessions ?? []).join(', ') || 'TBD' },
-      { label: 'Mediums', value: (paper.archiveStats.mediumsAvailable ?? []).join(', ') || 'TBD' },
-      { label: 'Total marks', value: String(paper.archiveStats.totalMarks) },
-      { label: 'Pass %', value: `${paper.archiveStats.passPercentage}%` }
-    ]} />
-    <p class="text-xs text-slate-500 mt-3">Last verified: {paper.archiveStats.verifiedOn}</p>
-  </section>
-
-  <!-- Examination Overview -->
-  <section>
-    <ProseSection heading={paper.examinationOverview.heading} content={(paper.examinationOverview.paragraphsHtml ?? []).join("\n\n") || "Overview pending."} />
-    {paper.examinationOverview.keyPoints.length > 0 && (
-      <div class="mt-6"><MetaGrid items={paper.examinationOverview.keyPoints} /></div>
-    )}
-  </section>
-
-  <!-- Paper Pattern -->
-  <section id="paper-pattern">
-    <h2 class="text-2xl font-extrabold text-slate-900 mb-3">{paper.paperPattern.heading}</h2>
-    <p class="text-slate-700 mb-6">{paper.paperPattern.intro}</p>
-    <div class="rounded-xl border border-slate-200 bg-white overflow-x-auto">
-      <table class="w-full text-sm min-w-[500px]">
-        <thead class="bg-slate-50 text-slate-600 uppercase text-xs tracking-wider">
-          <tr>
-            <th class="text-left px-4 py-3 font-semibold">Section</th>
-            <th class="text-left px-4 py-3 font-semibold">Type</th>
-            <th class="text-right px-4 py-3 font-semibold">Marks</th>
-            <th class="text-left px-4 py-3 font-semibold">Questions</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">
-          {paper.paperPattern.sections.map((s) => (
-            <tr>
-              <td class="px-4 py-3 font-semibold text-slate-900">{s.name}</td>
-              <td class="px-4 py-3 text-slate-600">{s.type}</td>
-              <td class="px-4 py-3 text-right font-semibold text-slate-900">{s.marks}</td>
-              <td class="px-4 py-3 text-slate-600">{s.questions}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    {paper.paperPattern.sections.map((s) => (
-      <div class="mt-4 bg-slate-50 rounded-lg p-4 border border-slate-200">
-        <p class="text-sm text-slate-700"><strong class="text-slate-900">{s.name}:</strong> {s.description}</p>
+  <!-- ============================
+       RELATED RESOURCES
+       ============================ -->
+  {paper.relatedResources?.links?.length > 0 && (
+    <section class="mt-12" aria-labelledby="related-heading">
+      <div class="mb-5 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Keep Exploring</p>
+        <h2 id="related-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">{paper.relatedResources.heading || 'Related Resources'}</h2>
       </div>
-    ))}
-    <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
-      <div class="bg-blue-50 border border-blue-100 rounded-lg p-4">
-        <p class="text-xs uppercase tracking-wider text-blue-700 font-bold mb-1">Total Marks</p>
-        <p class="text-2xl font-extrabold text-slate-900">{paper.paperPattern.totalMarks}</p>
-      </div>
-      <div class="bg-orange-50 border border-orange-100 rounded-lg p-4">
-        <p class="text-xs uppercase tracking-wider text-orange-700 font-bold mb-1">Passing Marks</p>
-        <p class="text-2xl font-extrabold text-slate-900">{paper.paperPattern.passingMarks}</p>
-      </div>
-    </div>
-    {paper.paperPattern.notes && <p class="mt-4 text-sm text-slate-600 italic">{paper.paperPattern.notes}</p>}
-  </section>
-
-  <!-- Examination Timings -->
-  <section>
-    <h2 class="text-2xl font-extrabold text-slate-900 mb-4">{paper.examinationTimings.heading}</h2>
-    <MetaGrid items={[
-      { label: 'Total duration', value: paper.examinationTimings.totalDuration },
-      { label: 'Theory', value: paper.examinationTimings.theoryDuration },
-      ...(paper.examinationTimings.practicalDuration ? [{ label: 'Practical', value: paper.examinationTimings.practicalDuration }] : [])
-    ]} />
-    {paper.examinationTimings.sectionTimings && (
-      <div class="mt-4 space-y-2">
-        {paper.examinationTimings.sectionTimings.map((t) => (
-          <div class="flex justify-between text-sm bg-white border border-slate-200 rounded-lg px-4 py-2">
-            <span class="text-slate-700">{t.section}</span>
-            <span class="text-slate-900 font-semibold">{t.duration}</span>
-          </div>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {paper.relatedResources.links.map((l) => (
+          <a
+            href={resolveInternalUrl(l.url)}
+            class="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-400 hover:bg-blue-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          >
+            <span class="text-sm font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-blue-700">{l.title}</span>
+            {l.description && <span class="mt-1.5 flex-1 text-xs leading-5 text-slate-600">{l.description}</span>}
+            <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-700">Open <span aria-hidden="true">→</span></span>
+          </a>
         ))}
       </div>
-    )}
-    <p class="mt-3 text-xs text-slate-500">{paper.examinationTimings.verificationNote} (verified {paper.examinationTimings.verifiedOn})</p>
-  </section>
+    </section>
+  )}
 
-  <!-- Preparation Guide -->
-  <section>
-    <p class="text-slate-700 mb-6">{paper.preparationGuide.intro}</p>
-    <NumberedTips heading={paper.preparationGuide.heading} tips={paper.preparationGuide.strategy.map((s) => s.title + ": " + s.text)} />
-    <div class="mt-8">
-      <h3 class="text-lg font-extrabold text-slate-900 mb-3">{paper.preparationGuide.commonMistakesHeading}</h3>
-      <div class="space-y-3">
-        {paper.preparationGuide.mistakes.map((m) => (
-          <AlertBox type="warning" title={m.title}>{m.text}</AlertBox>
-        ))}
-      </div>
+  <!-- ============================
+       SOURCES & VERIFICATION
+       ============================ -->
+  <section class="mt-12" aria-labelledby="sources-heading">
+    <div class="mb-5 border-b border-slate-200 pb-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Official Reference</p>
+      <h2 id="sources-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">Sources &amp; Verification</h2>
     </div>
-    <div class="mt-8 bg-emerald-50 border border-emerald-100 rounded-xl p-5">
-      <h3 class="font-bold text-emerald-900 mb-3">Time-management tips</h3>
-      <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
-        {paper.preparationGuide.timeManagementTips.map((t) => <li>{t}</li>)}
+
+    {paper.verificationNotes && (
+      <div class="mb-5 rounded-xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-blue-800">Verification Note</p>
+        <p class="mt-1.5 text-sm leading-6 text-slate-700">{paper.verificationNotes}</p>
+      </div>
+    )}
+
+    {paper.sources?.length > 0 && (
+      <ul class="space-y-2">
+        {paper.sources.map((src) => (
+          <li class="flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+            <a href={src.url} target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-blue-700 hover:underline">
+              {src.label} <span aria-hidden="true">↗</span>
+            </a>
+            <span class="text-xs text-slate-500">Checked on {src.verifiedOn}</span>
+          </li>
+        ))}
       </ul>
-    </div>
+    )}
   </section>
 
-  <!-- FAQs (fixed field names) -->
-  <FAQSection title={paper.faqs.heading} subtitle="" faqs={paper.faqs.items} />
+  <!-- AUTHOR -->
+  <div class="mt-12">
+    <AuthorBox
+      name={paper.author.name}
+      role={paper.author.role}
+      qualifications={paper.author.qualifications}
+      initials={paper.author.initials}
+      profileUrl={resolveInternalUrl(paper.author.profileUrl)}
+      publishedDate={paper.publishedDate}
+      updatedDate={paper.modifiedDate}
+    />
+  </div>
 
-  <!-- Related Resources -->
-  <RelatedLinks title={paper.relatedResources.heading} links={paper.relatedResources.links.map((l) => ({ title: l.title, description: l.description, url: l.url }))} />
+</div>
 
-  <!-- Sources -->
-  <SourcesList heading="Sources & Verification" sources={paper.sources.map((s) => ({ label: s.label, url: s.url, verifiedOn: s.verifiedOn }))} />
+<CTASection
+  title={`Explore more ${paper.boardShort} past papers`}
+  description={`Browse all past-paper archives for ${paper.boardName}, or jump to pairing schemes and textbook guides.`}
+  primaryText="All Past Papers"
+  primaryPath="/past-papers/"
+  secondaryText="Pairing Schemes"
+  secondaryPath="/pairing-schemes/"
+/>
 
-  <!-- Author -->
-  <AuthorBox name={paper.author.name} role={paper.author.role} qualifications={paper.author.qualifications} initials={paper.author.initials} profileUrl={paper.author.profileUrl} publishedDate={paper.publishedDate} modifiedDate={paper.modifiedDate} />
-
-  <!-- CTA -->
-  <CTASection title={`Explore more ${paper.boardShort} past papers`} description={`Browse all past-paper archives for ${paper.boardName}, or jump to pairing schemes and textbook guides.`} primaryText="All Past Papers" primaryPath="/past-papers/" secondaryText="Pairing Schemes" secondaryPath="/pairing-schemes/" />
-
+<div class="mx-auto max-w-5xl px-4 pb-12 sm:px-6 lg:px-8">
   <AlertBox type="info" title="Not affiliated with any board">
     TaleemMarkaz is an independent educational platform. Always verify official schedules, paper patterns, and results on the board's official website.
   </AlertBox>
-
 </div>
+
 </Layout>

@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import FAQSection from '../../../components/FAQSection.astro';
+import { getPapersForBoard } from '../../../data/past-papers/registry';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/past-papers/punjab/`;
@@ -56,6 +57,7 @@ const boards = [
     name: 'BISE Lahore',
     city: 'Lahore',
     abbreviation: 'LAH',
+    slug: 'lahore',
     districts: 'Lahore, Kasur, Sheikhupura, Nankana Sahib',
     description: 'Conducts Matric (SSC) and Intermediate (HSSC) exams for Lahore Division districts.'
   },
@@ -63,6 +65,7 @@ const boards = [
     name: 'BISE Gujranwala',
     city: 'Gujranwala',
     abbreviation: 'GRW',
+    slug: 'gujranwala',
     districts: 'Gujranwala, Gujrat, Hafizabad, Mandi Bahauddin, Narowal, Sialkot',
     description: 'Covers schools and colleges across Gujranwala and Gujrat region districts.'
   },
@@ -70,6 +73,7 @@ const boards = [
     name: 'BISE Rawalpindi',
     city: 'Rawalpindi',
     abbreviation: 'RWP',
+    slug: 'rawalpindi',
     districts: 'Rawalpindi, Attock, Chakwal, Jhelum',
     description: 'Administers SSC and HSSC board examinations in the northern Potohar districts.'
   },
@@ -77,6 +81,7 @@ const boards = [
     name: 'BISE Faisalabad',
     city: 'Faisalabad',
     abbreviation: 'FSD',
+    slug: 'faisalabad',
     districts: 'Faisalabad, Chiniot, Jhang, Toba Tek Singh',
     description: 'Examining authority for Matric and Intermediate students in Faisalabad Division.'
   },
@@ -84,6 +89,7 @@ const boards = [
     name: 'BISE Multan',
     city: 'Multan',
     abbreviation: 'MUL',
+    slug: 'multan',
     districts: 'Multan, Khanewal, Lodhran, Vehari',
     description: 'Conducts annual and second annual board examinations across Multan Division.'
   },
@@ -91,6 +97,7 @@ const boards = [
     name: 'BISE Sargodha',
     city: 'Sargodha',
     abbreviation: 'SGD',
+    slug: 'sargodha',
     districts: 'Sargodha, Bhakkar, Khushab, Mianwali',
     description: 'Oversees SSC and HSSC board examinations in Sargodha Division.'
   },
@@ -98,6 +105,7 @@ const boards = [
     name: 'BISE Bahawalpur',
     city: 'Bahawalpur',
     abbreviation: 'BWP',
+    slug: 'bahawalpur',
     districts: 'Bahawalpur, Bahawalnagar, Rahim Yar Khan',
     description: 'Serves Matric and Intermediate candidates across Bahawalpur Division.'
   },
@@ -105,6 +113,7 @@ const boards = [
     name: 'BISE Dera Ghazi Khan',
     city: 'Dera Ghazi Khan',
     abbreviation: 'DGK',
+    slug: 'dg-khan',
     districts: 'Dera Ghazi Khan, Layyah, Muzaffargarh, Rajanpur',
     description: 'Administers board examinations for schools and colleges in D.G. Khan Division.'
   },
@@ -112,10 +121,16 @@ const boards = [
     name: 'BISE Sahiwal',
     city: 'Sahiwal',
     abbreviation: 'SWL',
+    slug: 'sahiwal',
     districts: 'Sahiwal, Okara, Pakpattan',
     description: 'Conducts SSC and HSSC board assessments across Sahiwal Division districts.'
   }
 ];
+
+const punjabBoards = boards.map((board) => {
+  const papers = getPapersForBoard('punjab', board.slug);
+  return { ...board, archives: papers.length };
+});
 
 const subjects = [
   {
@@ -258,8 +273,7 @@ const schema = {
       itemListElement: classes.map((item, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        name: `${item.name} (${item.exam}) Past Papers`,
-        url: `${siteUrl}/past-papers/punjab/class-${item.level}/`
+        name: `${item.name} (${item.exam}) Past Papers`
       }))
     },
     {
@@ -271,7 +285,8 @@ const schema = {
         '@type': 'ListItem',
         position: index + 1,
         name: board.name,
-        description: `Covers districts: ${board.districts}.`
+        description: `Covers districts: ${board.districts}.`,
+        url: `${siteUrl}/past-papers/punjab/${board.slug}/`
       }))
     },
     {
@@ -434,7 +449,7 @@ const schema = {
 
           <div class="mt-5 border-t border-slate-100 pt-3">
             <span class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">
-              Open {item.name} papers
+              Choose a board for {item.name}
               <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
@@ -486,67 +501,6 @@ const schema = {
   </section>
 
   <!-- ============================
-       QUICK FINDER
-       ============================ -->
-  <section class="mx-auto max-w-6xl px-4 pb-14">
-    <div class="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white shadow-lg md:p-8">
-      <div class="max-w-2xl">
-        <p class="text-xs font-bold uppercase tracking-widest text-blue-300">
-          Fast class jump
-        </p>
-        <h2 class="mt-2 text-2xl font-extrabold text-white">
-          Go directly to your Punjab Board papers
-        </h2>
-        <p class="mt-2 text-sm leading-6 text-slate-300">
-          Tap a class below or use the selector to open that class collection immediately.
-        </p>
-      </div>
-
-      <!-- 1-Tap Quick Pills (No JS Required) -->
-      <div class="mt-5 flex flex-wrap gap-2">
-        {classes.map((item) => (
-          <a
-            href={`#boards`}
-            class="rounded-xl border border-slate-700 bg-slate-800/90 px-4 py-2 text-xs font-bold text-slate-100 transition-colors hover:border-blue-400 hover:bg-blue-600 hover:text-white"
-          >
-            {item.name} ({item.exam})
-          </a>
-        ))}
-      </div>
-
-      <form id="punjab-paper-finder" data-base={base} class="mt-6 grid max-w-2xl gap-3 sm:grid-cols-[1fr_auto]">
-        <div>
-          <label for="punjab-class" class="mb-2 block text-sm font-semibold text-slate-200">
-            Or select from list
-          </label>
-          <select
-            id="punjab-class"
-            required
-            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition-colors hover:border-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/30"
-          >
-            <option value="">Choose Class 9, 10, 11 or 12</option>
-            {classes.map((item) => (
-              <option value={item.level}>{item.name} — {item.exam}</option>
-            ))}
-          </select>
-        </div>
-        <div class="flex items-end">
-          <button
-            type="submit"
-            class="w-full rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition-colors hover:bg-blue-500 sm:w-auto"
-          >
-            Find Papers
-          </button>
-        </div>
-      </form>
-
-      <p id="punjab-finder-error" role="alert" class="mt-3 hidden text-sm font-semibold text-amber-300">
-        Please select your class first.
-      </p>
-    </div>
-  </section>
-
-  <!-- ============================
        ALL NINE BOARDS + DISTRICT LOOKUP
        ============================ -->
   <section id="boards" class="border-y border-slate-200 bg-slate-50 py-14">
@@ -580,11 +534,12 @@ const schema = {
       </div>
 
       <div id="boards-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {boards.map((board) => (
-          <article
+        {punjabBoards.map((board) => (
+          <a
+            href={localUrl(`past-papers/punjab/${board.slug}/`)}
             data-board-card
             data-search={`${board.name} ${board.city} ${board.abbreviation} ${board.districts}`.toLowerCase()}
-            class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02]"
+            class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/30 hover:shadow-md hover:shadow-blue-950/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             <div>
               <div class="flex items-start gap-3">
@@ -598,6 +553,11 @@ const schema = {
                   <p class="mt-0.5 text-xs font-medium text-slate-500">
                     {board.city}, Punjab
                   </p>
+                  {board.archives > 0 && (
+                    <span class="mt-1.5 inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                      {board.archives} {board.archives === 1 ? 'archive' : 'archives'}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -613,8 +573,12 @@ const schema = {
               <p class="mt-1 text-xs font-semibold leading-5 text-slate-700">
                 {board.districts}
               </p>
+              <span class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-blue-700">
+                Open board directory
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+              </span>
             </div>
-          </article>
+          </a>
         ))}
       </div>
 
@@ -858,27 +822,6 @@ const schema = {
 
   <script>
     function initPunjabPage() {
-      const finder = document.getElementById('punjab-paper-finder');
-      const select = document.getElementById('punjab-class');
-      const error = document.getElementById('punjab-finder-error');
-
-      if (finder && select instanceof HTMLSelectElement) {
-        finder.addEventListener('submit', (event) => {
-          event.preventDefault();
-          const selectedClass = select.value;
-
-          if (!selectedClass) {
-            error?.classList.remove('hidden');
-            select.focus();
-            return;
-          }
-
-          error?.classList.add('hidden');
-          const base = finder.dataset.base || '/';
-          window.location.href = `${base}past-papers/punjab/#boards`;
-        });
-      }
-
       const filterInput = document.getElementById('board-district-filter');
       const boardCards = document.querySelectorAll('[data-board-card]');
       const emptyState = document.getElementById('boards-empty');

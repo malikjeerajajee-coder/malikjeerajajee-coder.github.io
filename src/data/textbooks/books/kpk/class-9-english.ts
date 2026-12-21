@@ -315,7 +315,7 @@ export const class9EnglishKPK: TextbookBook = {
       'KPTBB English Grade 9 units',
       'KPK Class 9 English poems',
       'Class 9 English textbook chapters',
-      'Khyber Pakhtunkhwa English book',
+      'KPK Grade 9 English textbook',
     ],
     intent: 'informational',
   },
