@@ -119,7 +119,7 @@ const schema = {
   canonical={pageUrl}
   schema={schema}
 >
-  <Breadcrumbs items={[
+  <Breadcrumbs emitSchema={false} items={[
     { name: 'Home', url: '/' },
     { name: 'Test Series', url: '/test-papers/' },
     { name: `${cls.ordinal} Test Papers`, url: classUrl(cls.slug) },

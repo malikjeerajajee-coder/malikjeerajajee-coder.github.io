@@ -126,7 +126,7 @@ const sources = [
   canonical={pageUrl}
   schema={schema}
 >
-  <Breadcrumbs items={[
+  <Breadcrumbs emitSchema={false} items={[
     { name: 'Home', url: '/' },
     { name: 'Test Series', url: pagePath }
   ]} />
@@ -290,7 +290,7 @@ const sources = [
     title="More Punjab Board Resources"
     links={[
       ...classRows.map(({ cls }) => ({
-        title: `${cls.ordinal} Test Papers 2027`,
+        title: `${cls.ordinal} Test Papers – All Subjects`,
         description: `All subjects with chapter-wise and full-book tests.`,
         url: classUrl(cls.slug)
       })),

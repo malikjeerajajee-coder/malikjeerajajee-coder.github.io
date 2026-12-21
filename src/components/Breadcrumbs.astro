@@ -1,7 +1,7 @@
 ---
 import { resolveInternalUrl } from '@/lib/links';
 
-const { items: rawItems = [] } = Astro.props;
+const { items: rawItems = [], emitSchema = true } = Astro.props;
 const siteUrl = "https://taleemmarkaz.com";
 const base = import.meta.env.BASE_URL;
 
@@ -52,4 +52,4 @@ const schema = items.length > 0 ? {
 </nav>
 
 <!-- JSON-LD Schema -->
-{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+{schema && emitSchema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

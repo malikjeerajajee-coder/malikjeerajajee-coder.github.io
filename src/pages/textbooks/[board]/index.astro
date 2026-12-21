@@ -71,7 +71,7 @@ const schema = {
 ---
 
 <Layout title={title} description={description} canonical={pageUrl} schema={schema}>
-  <Breadcrumbs items={[
+  <Breadcrumbs emitSchema={false} items={[
     { name: 'Home', url: '/' },
     { name: 'Textbooks', url: '/textbooks/' },
     { name: board.shortName, url: `/textbooks/${board.slug}/` }

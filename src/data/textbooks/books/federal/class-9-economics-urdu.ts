@@ -9,7 +9,7 @@ export const class9EconomicsUrduFederal: TextbookBook = {
   subjectSlug: 'economics',
 
   // Metadata
-  title: 'Economics — Class 9',
+  title: 'Economics (Urdu Medium) — Class 9',
   edition: '2025 Urdu-Medium Listing — Printing Details Unverified',
   medium: 'urdu',
   publisher: 'National Book Foundation (Federal Textbook Board)',

@@ -9,7 +9,7 @@ export const class9ChemistryExperimentationSkillsUrduFederal: TextbookBook = {
   subjectSlug: 'chemistry',
 
   // ─── METADATA ────────────────────────────────────────────────────────────
-  title: 'Chemistry Experimentation Skills — Class 9',
+  title: 'Chemistry Experimentation Skills (Urdu Medium) — Class 9',
   edition: '2025 Edition — Grades 9 & 10 Supplementary Booklet',
   medium: 'urdu',
   publisher: 'National Book Foundation (NBF) as Federal Textbook Board',

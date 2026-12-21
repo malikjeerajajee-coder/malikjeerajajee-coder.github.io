@@ -80,7 +80,7 @@ const schema = {
   canonical={pageUrl}
   schema={schema}
 >
-  <Breadcrumbs items={[
+  <Breadcrumbs emitSchema={false} items={[
     { name: 'Home', url: '/' },
     { name: 'Guess Papers', url: '/guess-papers/' }
   ]} />
@@ -134,7 +134,7 @@ const schema = {
           <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">Open pairing schemes →</span>
         </a>
         <a href="/past-papers/" class="group rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30">
-          <h3 class="font-extrabold text-slate-950 group-hover:text-blue-700">Past Papers</h3>
+          <h3 class="font-extrabold text-slate-950 group-hover:text-blue-700">Board Past Papers</h3>
           <p class="mt-2 text-sm leading-6 text-slate-600">Practise real board questions from previous years for your class and subject.</p>
           <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700">Browse past papers →</span>
         </a>

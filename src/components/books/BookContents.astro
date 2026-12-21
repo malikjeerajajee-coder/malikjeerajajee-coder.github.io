@@ -27,7 +27,7 @@ const { chapters, pageCount } = Astro.props;
           </span>
           <div class="flex-1">
             <h3 class="font-bold text-slate-950">
-              {ch.title}
+              {ch.title || `Chapter ${ch.number}`}
               {ch.titleUrdu && (
                 <span class="ml-2 font-urdu text-base text-slate-500" dir="rtl" lang="ur">{ch.titleUrdu}</span>
               )}

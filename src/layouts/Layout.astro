@@ -47,6 +47,19 @@ const globalSchema = {
     }
   ]
 };
+
+// Pages can describe the same site entities (WebSite, EducationalOrganization).
+// Keep one node per @id: the page copy wins because it can hold more detail.
+const pageNodes = !schema
+  ? []
+  : Array.isArray(schema)
+    ? schema
+    : schema['@graph']
+      ? schema['@graph']
+      : [schema];
+const pageIds = new Set(pageNodes.map((node) => node && node['@id']).filter(Boolean));
+const globalGraph = globalSchema['@graph'].filter((node) => !pageIds.has(node['@id']));
+const globalOutput = { ...globalSchema, '@graph': globalGraph };
 ---
 <!DOCTYPE html>
 <html lang="en-PK">
@@ -90,7 +103,7 @@ const globalSchema = {
   <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Global & Page-Specific Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify(globalSchema)} />
+  {globalGraph.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(globalOutput)} />}
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">

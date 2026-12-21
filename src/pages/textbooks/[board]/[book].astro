@@ -117,7 +117,7 @@ const schema = {
 ---
 
 <Layout title={book.seo.title} description={book.seo.description} canonical={pageUrl} schema={schema}>
-  <Breadcrumbs items={breadcrumbItems} />
+  <Breadcrumbs emitSchema={false} items={breadcrumbItems} />
 
   <section class="border-b border-slate-200 bg-white px-4 py-12 md:py-14">
     <div class="mx-auto max-w-6xl">
@@ -175,7 +175,7 @@ const schema = {
       />
     </section>
 
-    <QuickAnswer text={quickAnswer} />
+    <QuickAnswer question={`What is the ${book.title} textbook?`} answer={quickAnswer} />
 
     <PDFViewer
       pdfUrl={book.pdfUrl}
@@ -209,7 +209,11 @@ const schema = {
       title="Related Study Resources"
       subtitle={`Additional resources for ${board.shortName} ${grade.title} students.`}
       links={[
-        ...(book.relatedResources ?? []),
+        ...(book.relatedResources ?? []).map((item) => ({
+          title: item.label,
+          desc: `Official ${board.shortName} reference for ${book.title}.`,
+          url: item.url
+        })),
         { title: `${board.shortName} Past Papers`, desc: `Previous board papers for ${grade.title}.`, url: '/past-papers/' },
         { title: 'Pairing Schemes 2027', desc: 'Chapter weightage and ALP deleted topics.', url: '/pairing-schemes/' }
       ]}
