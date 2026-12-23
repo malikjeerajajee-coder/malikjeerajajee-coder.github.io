@@ -37,7 +37,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Identify limiting and excess reagents in chemical reactions.',
         'Calculate theoretical yield and percentage yield.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-1-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 2,
@@ -49,7 +50,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Identify the four quantum numbers and their significance.',
         'Write electronic configurations using the appropriate principles and rules.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-2-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 3,
@@ -61,7 +63,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Predict molecular shapes using electron-pair repulsion concepts.',
         'Differentiate between sigma and pi bonds and their characteristics.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-3-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 4,
@@ -73,7 +76,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Differentiate between ideal and real gases.',
         'Explain diffusion, effusion and the behaviour of gases under different conditions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-4-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Differentiate between evaporation and boiling.',
         'Relate viscosity, surface tension and vapour pressure to molecular interactions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-5-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 6,
@@ -97,7 +102,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Classify solids according to their bonding and structural properties.',
         'Describe allotropy, polymorphism and related solid-state phenomena.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-6-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 7,
@@ -109,7 +115,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Calculate equilibrium constants and interpret their significance.',
         'Apply Le Chatelier’s principle to changes in equilibrium conditions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-7-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 8,
@@ -121,7 +128,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Calculate pH and pOH for appropriate aqueous solutions.',
         'Explain buffer solutions and the properties of salts.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chemistry%2011%20KPK%20pages-8.pdf'
     },
     {
       number: 9,
@@ -133,7 +141,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Explain activation energy and collision theory.',
         'Analyse the effects of temperature, concentration and catalysts on reaction rates.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-9-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 10,
@@ -145,7 +154,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Explain solubility and the factors affecting it.',
         'Describe colligative properties and the characteristics of colloids.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-10-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 11,
@@ -157,7 +167,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Perform appropriate thermochemical and calorimetric calculations.',
         'Apply Hess’s law to determine enthalpy changes.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-11-Chemistry-11-Class-KPK-Board.pdf'
     },
     {
       number: 12,
@@ -169,7 +180,8 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
         'Describe electrode potentials and the electrochemical series.',
         'Apply Faraday’s laws to suitable electrolysis calculations.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-12-Chemistry-11-Class-KPK-Board.pdf'
     }
   ],
 
@@ -214,10 +226,15 @@ This KPK Board 1st Year Chemistry book is relevant to students preparing for Cla
       label: 'KPTBB Chemistry Grade XI — Textbook Contents and Edition Reference',
       url: 'https://tayarri.com/Books/KP/Class11/Chemistry_Class11_KP_TextBookBoard_Peshawar%28www.tayarri.com%29.pdf',
       verifiedOn: '2026-12-05'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/chemistry-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/111c8yzLrgSiBsikYUl9IX8sBuL5UiRbb/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
 

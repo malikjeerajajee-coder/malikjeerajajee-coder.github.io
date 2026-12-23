@@ -39,7 +39,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Represent complex numbers geometrically where applicable.',
         'Apply complex number properties to solve mathematical problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%201.pdf.pdf'
     },
     {
       number: 2,
@@ -52,7 +53,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Determine the inverse of an appropriate matrix.',
         'Apply matrices and determinants to solve systems of linear equations.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%202.pdf.pdf'
     },
     {
       number: 3,
@@ -65,7 +67,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Perform vector addition and subtraction.',
         'Apply scalar and vector products to relevant mathematical problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%203.pdf.pdf'
     },
     {
       number: 4,
@@ -78,7 +81,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Identify geometric sequences and determine their common ratios.',
         'Solve problems involving geometric sequences and series.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%204.pdf.pdf'
     },
     {
       number: 5,
@@ -91,7 +95,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Simplify expressions involving series.',
         'Demonstrate accuracy when evaluating mathematical series.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%205.pdf.pdf'
     },
     {
       number: 6,
@@ -104,7 +109,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Apply permutation and combination formulas to practical questions.',
         'Calculate probabilities using appropriate counting techniques.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%206.pdf.pdf'
     },
     {
       number: 7,
@@ -117,7 +123,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Calculate binomial coefficients.',
         'Determine specified terms in binomial expansions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%207.pdf.pdf'
     },
     {
       number: 8,
@@ -130,7 +137,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Interpret and sketch graphs of functions.',
         'Analyse mathematical relationships using graphical representations.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%208.pdf.pdf'
     },
     {
       number: 9,
@@ -143,7 +151,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Construct objective functions for optimisation problems.',
         'Determine optimal solutions using graphical methods.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%209.pdf.pdf'
     },
     {
       number: 10,
@@ -156,7 +165,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Simplify trigonometric expressions using appropriate identities.',
         'Prove trigonometric relationships through algebraic manipulation.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%2010.pdf.pdf'
     },
     {
       number: 11,
@@ -169,7 +179,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Interpret mathematical information from diagrams and given conditions.',
         'Present clear and logically organised solutions to application-based questions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%2011.pdf.pdf'
     },
     {
       number: 12,
@@ -182,7 +193,8 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
         'Solve appropriate trigonometric equations.',
         'Determine general and interval-specific solutions of trigonometric equations.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%2012.pdf.pdf'
     }
   ],
 
@@ -236,10 +248,15 @@ This KPK Board 1st Year Mathematics book supports students preparing for HSSC Pa
       label: 'KPTBB Mathematics Grade XI — Approval and Publication Details',
       url: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/maths-11th%20Class%20KPK%20Board%20Chapter%201.pdf.pdf',
       verifiedOn: '2026-12-05'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Mathematics — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/math-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1WWTJrOYk98zbM92M2u_uNdhjOV1a-bq7/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
 

@@ -149,7 +149,7 @@ export const punjabClass10UpakistanUstudies: TextbookBook = {
     }
   ],
 
-  pdfUrl: '',
+  pdfUrl: 'https://drive.google.com/file/d/1Sc4xOrTOwJdbWfyQyWFZHyjCvQFXSYfL/view',
 
   faqs: [
     {

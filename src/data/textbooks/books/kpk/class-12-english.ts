@@ -34,6 +34,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Develop reading comprehension and vocabulary through the prescribed text.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -47,6 +48,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Summarise the lesson using clear and coherent English.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -60,6 +62,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Identify selected poetic features and explain their effects.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -73,6 +76,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Discuss the importance of respecting different occupations and skills.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -86,6 +90,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Interpret the significance of the title and central symbol.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -99,6 +104,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Identify selected literary features and their contribution to the poem.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -112,6 +118,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Explain how scientific technology contributes to knowledge about the universe.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -125,6 +132,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Identify the lessons that can be drawn from the historical account.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -138,6 +146,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Discuss how the poem presents compassion and forgiveness.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -151,6 +160,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Develop a reasoned response to the issues discussed in the lesson.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -164,6 +174,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Summarise how individual achievements can contribute to national pride.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -177,6 +188,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Interpret selected images and literary expressions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -190,6 +202,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Discuss how technical education can contribute to personal and national development.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-13.pdf'
     },
     {
       number: 14,
@@ -203,6 +216,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Develop comprehension and vocabulary through contextual reading.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-14.pdf'
     },
     {
       number: 15,
@@ -216,6 +230,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Identify imagery, repetition and other important poetic features.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-15.pdf'
     },
     {
       number: 16,
@@ -229,6 +244,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Organise descriptive information into a coherent written response.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-16.pdf'
     },
     {
       number: 17,
@@ -255,6 +271,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Interpret selected poetic images and expressions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-18.pdf'
     },
     {
       number: 19,
@@ -268,6 +285,7 @@ This record describes the documented 2021–22 edition. It does not establish th
         'Analyse how conflict and group decisions influence the story.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20KPK%20Board-pages-19.pdf'
     },
   ],
   studyGuidance: [

@@ -32,7 +32,8 @@ export const class12Physics: TextbookBook = {
         'Relate molecular kinetic behavior to temperature, pressure, and heat transfer',
         'Solve conceptual and numerical problems in thermal physics accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Physics%20New%20Book%20By%20Pecktaa%20(1).pdf'
     },
     {
       number: 2,
@@ -45,7 +46,8 @@ export const class12Physics: TextbookBook = {
         'Analyze energy transformations between kinetic and potential energy during oscillation',
         'Explain damping, forced oscillations, and resonance in physical systems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Physics%20New%20Book%20By%20Pecktaa%20(1).pdf'
     },
     {
       number: 3,
@@ -58,7 +60,8 @@ export const class12Physics: TextbookBook = {
         'Determine conditions for constructive and destructive interference or diffraction fringes',
         'Apply physical optics formulas and concepts to short and numerical questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Physics%20New%20Book%20By%20Pecktaa%20(1).pdf'
     },
     {
       number: 4,
@@ -71,7 +74,8 @@ export const class12Physics: TextbookBook = {
         'Differentiate electric potential and potential energy and solve capacitance problems',
         'Explain how dielectrics and capacitor arrangements affect charge and stored energy'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Physics%20New%20Book%20By%20Pecktaa%20(1).pdf'
     },
     {
       number: 5,
@@ -84,7 +88,8 @@ export const class12Physics: TextbookBook = {
         'Differentiate resistance, capacitive reactance, inductive reactance, and impedance',
         'Analyze AC circuit behavior, resonance, and power transfer'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Physics%20New%20Book%20By%20Pecktaa%20(1).pdf'
     },
     {
       number: 6,
@@ -97,7 +102,8 @@ export const class12Physics: TextbookBook = {
         'Apply quantum relations including photon energy and de Broglie wavelength',
         'Contrast classical wave expectations with quantum observations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Physics%20New%20Book%20By%20Pecktaa%20(1).pdf'
     },
     {
       number: 7,
@@ -110,7 +116,8 @@ export const class12Physics: TextbookBook = {
         'Differentiate nuclear fission and fusion and their energy characteristics',
         'Identify fundamental particles and radiation safety principles covered in the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Physics%20New%20Book%20By%20Pecktaa%20(1).pdf'
     },
     {
       number: 8,
@@ -123,7 +130,8 @@ export const class12Physics: TextbookBook = {
         'Identify benefits and radiation/safety precautions in medical physics applications',
         'Relate wave or radiation concepts to clinical technologies covered in the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Physics%20New%20Book%20By%20Pecktaa%20(1).pdf'
     },
     {
       number: 9,
@@ -136,7 +144,8 @@ export const class12Physics: TextbookBook = {
         'Analyze energy transfers and physical factors influencing Earth and space systems',
         'Summarize environmental and observational concepts covered in the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Physics%20New%20Book%20By%20Pecktaa%20(1).pdf'
     }
   ],
 
@@ -165,7 +174,7 @@ export const class12Physics: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1vSWbvAyK63rjfw9JJVaNvrkoVvPk9wwy/view',
 
   faqs: [
     {

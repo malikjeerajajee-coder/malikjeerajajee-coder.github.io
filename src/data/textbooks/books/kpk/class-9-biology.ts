@@ -170,7 +170,7 @@ export const class9BiologyKPK: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/16amDNW2YiR83zZEygCyaWDJJqNutLd--/view',
 
   faqs: [
     {

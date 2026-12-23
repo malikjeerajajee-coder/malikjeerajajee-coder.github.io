@@ -34,6 +34,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
         'Solve problems using properties of complex numbers.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Math%20Federal%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
         'Apply matrix techniques to mathematical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Math%20Federal%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,6 +60,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
         'Solve mathematical problems using vector methods.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Math%20Federal%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -70,6 +73,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
         'Solve problems involving sequence and series relationships.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Math%20Federal%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -82,6 +86,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
         'Use relevant polynomial properties to solve mathematical questions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Math%20Federal%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -94,6 +99,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
         'Apply counting techniques to mathematical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Math%20Federal%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -106,6 +112,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
         'Apply the binomial theorem to algebraic expressions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Math%20Federal%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -118,6 +125,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
         'Simplify and manipulate trigonometric expressions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Math%20Federal%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -130,6 +138,7 @@ This textbook is intended for Grade 11 and HSSC-I learners studying Mathematics 
         'Solve problems involving trigonometric functions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Math%20Federal%20Board-pages-9.pdf'
     },
   ],
 

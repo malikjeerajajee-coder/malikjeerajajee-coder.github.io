@@ -33,7 +33,8 @@ export const class11PhysicalGeography: TextbookBook = {
         'Differentiate major branches and natural spheres studied within physical geography',
         'Explain the importance of physical geography in understanding natural environments'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Geography%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 2,
@@ -59,7 +60,8 @@ export const class11PhysicalGeography: TextbookBook = {
         'Differentiate constructive and destructive surface processes acting on landforms',
         'Explain how physical relief features influence surrounding environments'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Geography%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 4,
@@ -72,7 +74,8 @@ export const class11PhysicalGeography: TextbookBook = {
         'Differentiate atmospheric layers based on temperature and altitude changes',
         'Identify key roles of atmospheric gases in sustaining life and climate'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Geography%20Punjab%20Board%20Book%20Chapter%208.pdf'
     },
     {
       number: 5,
@@ -145,10 +148,15 @@ export const class11PhysicalGeography: TextbookBook = {
       label: 'Physical Geography Class 11 FA Book Punjab Board (PECTAA)',
       url: 'https://freebooks.pk/college-books/fa/physical-geography-class-11-fa-book-pdf-download-punjab-board-pectaa/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physical Geography — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/geography-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1MsR3fBJ96z96-wkLsf4d7EbWOP2mY73L/view',
 
   faqs: [
     {

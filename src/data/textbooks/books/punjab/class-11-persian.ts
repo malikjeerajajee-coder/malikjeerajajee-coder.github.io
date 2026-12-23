@@ -33,7 +33,8 @@ export const class11Persian: TextbookBook = {
         'Identify core themes and meanings conveyed in the opening chapter of the Quran',
         'Apply vocabulary notes from the lesson to answer exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Persian: TextbookBook = {
         'Translate poetic couplets into accurate Urdu while preserving their meaning',
         'Define key poetic terms and vocabulary introduced in the lesson exercises'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Persian: TextbookBook = {
         'Explain the central moral and spiritual messages of the passage',
         'Differentiate literal and idiomatic translation phrasing in exercise prompts'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Persian: TextbookBook = {
         'Translate stanzas into clear Urdu prose without losing figurative meaning',
         'Answer short and analytical exercise questions based on the poem'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11Persian: TextbookBook = {
         'Translate classical Persian prose passages into accurate Urdu',
         'Identify literary and vocabulary features used in early Sufi prose'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11Persian: TextbookBook = {
         'Translate formal Persian sentences into clear, idiomatic Urdu',
         'Explain key vocabulary and rhetorical expressions from the selection'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11Persian: TextbookBook = {
         'Translate poetic lines accurately into Urdu and answer comprehension questions',
         'Differentiate didactic advice from reflective grief across the selections'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11Persian: TextbookBook = {
         'Translate selected Masnavi verses into clear Urdu',
         'Analyze how Rumi contrasts sincerity in worship with rigid outward expression'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -137,7 +145,8 @@ export const class11Persian: TextbookBook = {
         'Translate Persian malfuzat prose passages into accurate Urdu',
         'Apply vocabulary and short-answer points from the chapter exercises'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -150,7 +159,8 @@ export const class11Persian: TextbookBook = {
         'Translate historical Persian prose into clear Urdu',
         'Identify key vocabulary and answer exercise questions on the text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -163,7 +173,8 @@ export const class11Persian: TextbookBook = {
         'Translate selected stanzas into accurate Urdu and identify key terms',
         'Answer short and explanatory questions on Iqbal’s message in the selections'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -176,7 +187,8 @@ export const class11Persian: TextbookBook = {
         'Apply Persian grammar rules and vocabulary patterns covered in the exercises',
         'Construct simple Persian sentences and answer comprehension questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Farsi%20Punjab%20Board%20Book%20Chapter%2012.pdf'
     }
   ],
 
@@ -197,10 +209,15 @@ export const class11Persian: TextbookBook = {
       label: '1st Year Persian (Farsi) Punjab Board Syllabus & Lessons Overview',
       url: 'https://freebooks.pk/college-books/fa/farsi-class-11-fa-book-pdf-download-pctb-punjab-board/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Persian — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/farsi-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1e_KZXg31XUKV12V37nbNXQjCr4agJU_Y/view',
 
   faqs: [
     {

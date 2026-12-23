@@ -27,7 +27,8 @@ export const class10Biology: TextbookBook = {
         'Explain the processes involved in digestion and absorption.',
         'Describe how digestive organs contribute to the processing of food.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Biology%20New%20Book%20English%20Medium-pages-1.pdf'
     },
     {
       number: 2,
@@ -40,7 +41,8 @@ export const class10Biology: TextbookBook = {
         'Explain the mechanisms of breathing and gaseous exchange.',
         'Describe how oxygen and carbon dioxide are exchanged in the body.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Biology%20New%20Book%20English%20Medium-pages-2.pdf'
     },
     {
       number: 3,
@@ -53,7 +55,8 @@ export const class10Biology: TextbookBook = {
         'Explain the structure and functioning of the human heart.',
         'Describe blood circulation and the roles of blood vessels.'
       ],
-      estimatedHours: 9
+      estimatedHours: 9,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Biology%20New%20Book%20English%20Medium-pages-3.pdf'
     },
     {
       number: 4,
@@ -66,7 +69,8 @@ export const class10Biology: TextbookBook = {
         'Explain the structure and basic functions of the kidneys.',
         'Describe the processes involved in urine formation.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Biology%20New%20Book%20English%20Medium-pages-4.pdf'
     },
     {
       number: 5,
@@ -79,7 +83,8 @@ export const class10Biology: TextbookBook = {
         'Describe how hormones regulate body activities.',
         'Understand how organisms respond to environmental stimuli.'
       ],
-      estimatedHours: 9
+      estimatedHours: 9,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Biology%20New%20Book%20English%20Medium-pages-5.pdf'
     },
     {
       number: 6,
@@ -105,7 +110,8 @@ export const class10Biology: TextbookBook = {
         'Describe the basic role of chromosomes in inheritance.',
         'Apply basic genetic principles to simple inheritance examples.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Biology%20New%20Book%20English%20Medium-pages-7.pdf'
     },
     {
       number: 8,
@@ -118,7 +124,8 @@ export const class10Biology: TextbookBook = {
         'Describe selected biotechnology techniques and their uses.',
         'Discuss the benefits and considerations associated with biotechnology.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Biology%20New%20Book%20English%20Medium-pages-8.pdf'
     },
     {
       number: 9,
@@ -131,7 +138,8 @@ export const class10Biology: TextbookBook = {
         'Explain the basic functions of the immune system.',
         'Describe how the body defends itself against disease-causing agents.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Biology%20New%20Book%20English%20Medium-pages-9.pdf'
     },
     {
       number: 10,
@@ -144,7 +152,8 @@ export const class10Biology: TextbookBook = {
         'Describe how variation and natural selection contribute to evolutionary processes.',
         'Discuss major types of evidence used to study evolution.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Biology%20New%20Book%20English%20Medium-pages-10.pdf'
     }
   ],
 
@@ -172,10 +181,15 @@ export const class10Biology: TextbookBook = {
       label: 'Class 10 Biology Textbook – Chapter Listing (Cross-check)',
       url: 'https://smartsyllabus.study/10th-class-biology-book/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Class 10 Biology Textbook',
+      url: 'https://www.ilmkidunya.com/10th-class/books/biology-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: '',
+  pdfUrl: 'https://drive.google.com/file/d/1Qdvuek3OY2pXSPFTkRU7ECCFsnVfODoD/view',
 
   faqs: [
     {

@@ -1,0 +1,640 @@
+---
+/**
+ * Full-screen step-by-step menu.
+ *
+ * The menu works the same on desktop and mobile:
+ *   Step 1  Class
+ *   Step 2  Board
+ *   Step 3  Subject
+ *   Step 4  Resource links
+ *
+ * Only one step is visible at a time. A breadcrumb trail at the top lets the
+ * user jump back to any earlier step.
+ *
+ * Every step, subject and resource link is rendered in the static HTML at
+ * build time. The script only toggles hidden states and the breadcrumb, so
+ * search engines can crawl every link and the links still work without JS.
+ */
+import { MEGA_MENU, type MegaMenuSubject } from '@/data/navigation';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const href = (path: string) => `${base}${path.replace(/^\/+/, '')}`;
+const currentPath = Astro.url.pathname;
+const isCurrent = (path: string) => {
+  const clean = currentPath.replace(/\/+$/, '') || '/';
+  const target = path.replace(/\/+$/, '') || '/';
+  return clean === target;
+};
+
+interface FlowBoard {
+  title: string;
+  shortTitle: string;
+  slug: string;
+  subjects: MegaMenuSubject[];
+}
+
+interface FlowClass {
+  title: string;
+  slug: string;
+  boards: FlowBoard[];
+}
+
+const CLASS_NUMBERS = [9, 10, 11, 12] as const;
+
+/** Class -> Board -> Subject -> Resources, derived from MEGA_MENU. */
+const CLASS_FLOW: FlowClass[] = CLASS_NUMBERS.map((number) => {
+  const slug = `class-${number}`;
+  const boards: FlowBoard[] = MEGA_MENU.flatMap((board) => {
+    const cls = board.classes.find((item) => item.slug === slug);
+    if (!cls || cls.subjects.length === 0) return [];
+    return [
+      {
+        title: board.title,
+        shortTitle: board.shortTitle,
+        slug: board.slug,
+        subjects: cls.subjects
+      }
+    ];
+  });
+  return { title: `Class ${number}`, slug, boards };
+}).filter((cls) => cls.boards.length > 0);
+
+const firstResource = (subjects: MegaMenuSubject[]) =>
+  subjects[0]?.resources[0]?.href ?? '/past-papers/';
+
+const QUICK_LINKS = [
+  { label: 'All past papers', href: '/past-papers/' },
+  { label: 'Textbooks', href: '/textbooks/' },
+  { label: 'Test series', href: '/test-papers/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Tools', href: '/tools/' }
+];
+
+const chevronRight = 'M9 5l7 7-7 7';
+const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
+
+const resourceIcon = (title: string) => {
+  const t = title.toLowerCase();
+  if (t.includes('past')) {
+    return 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z';
+  }
+  if (t.includes('test')) {
+    return 'M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10';
+  }
+  if (t.includes('mock')) {
+    return 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z';
+  }
+  if (t.includes('pairing')) {
+    return 'M8.25 6.75h7.5m-7.5 4.5h7.5m-7.5 4.5h4.5M6 3.75h12A2.25 2.25 0 0120.25 6v12A2.25 2.25 0 0118 20.25H6A2.25 2.25 0 013.75 18V6A2.25 2.25 0 016 3.75z';
+  }
+  if (t.includes('book')) {
+    return 'M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25';
+  }
+  return arrowRight;
+};
+---
+
+<header class="tm-nav sticky top-0 z-[60] border-b border-slate-200 bg-white" data-navbar>
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+
+    <!-- Logo -->
+    <a href={href('/')} class="flex shrink-0 items-center gap-2" aria-label="TaleemMarkaz home">
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-xl font-bold text-white">T</span>
+      <span class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Taleem<span class="text-blue-600">Markaz</span></span>
+    </a>
+
+    <!-- Header actions -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <a href={href('/textbooks/')} class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-700 lg:inline-flex">
+        Textbooks
+      </a>
+      <a href={href('/past-papers/')} class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-700 sm:inline-flex">
+        Past Papers
+      </a>
+      <button
+        type="button"
+        class="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:from-blue-700 hover:to-indigo-700 sm:px-5"
+        data-menu-open
+        aria-haspopup="dialog"
+        aria-controls="tm-menu-overlay"
+        aria-expanded="false"
+      >
+        <svg class="h-5 w-5 transition-transform duration-200 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+        </svg>
+        <span>Browse</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Full-screen step menu -->
+<div
+  id="tm-menu-overlay"
+  class="tm-overlay"
+  data-tm-overlay
+  data-open="false"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Browse resources"
+  aria-hidden="true"
+  inert
+>
+  <!-- Top bar -->
+  <div class="flex h-16 shrink-0 items-center border-b border-slate-200 px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
+      <span class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-base font-bold text-white">T</span>
+        <span class="text-base font-extrabold tracking-tight text-slate-900">Browse resources</span>
+      </span>
+      <button
+        type="button"
+        class="inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+        data-menu-close
+        aria-label="Close menu"
+      >
+        <span>Close</span>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Breadcrumb bar -->
+  <div class="shrink-0 border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-2 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
+      <button type="button" class="tm-back" data-menu-back hidden>
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Back</span>
+      </button>
+      <nav aria-label="Breadcrumb" class="min-w-0">
+        <ol class="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm" data-crumbs></ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Step content -->
+  <div class="tm-overlay-body" data-menu-body>
+    <div class="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+
+      <!-- Step 1: Class -->
+      <section class="tm-screen" data-screen="class">
+        <p class="text-xs font-bold uppercase tracking-[0.12em] text-blue-600">Step 1 of 4</p>
+        <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" tabindex="-1">Choose your class</h2>
+        <p class="mt-1.5 text-sm text-slate-500 sm:text-base">Pick a class to see its boards, subjects and resources.</p>
+
+        <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {CLASS_FLOW.map((cls) => (
+            <li>
+              <a
+                href={href(firstResource(cls.boards[0].subjects))}
+                class="tm-card group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-500 hover:bg-blue-50/40 sm:p-5"
+                data-pick-class
+                data-class={cls.slug}
+                data-title={cls.title}
+              >
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-lg font-extrabold text-blue-700">
+                  {cls.title.replace('Class ', '')}
+                </span>
+                <span class="mt-4 block text-lg font-bold text-slate-900 group-hover:text-blue-700 sm:text-xl">{cls.title}</span>
+                <span class="mt-0.5 block text-sm text-slate-500">{cls.boards.length} boards</span>
+                <span class="mt-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200 pt-5 text-sm">
+          <span class="font-semibold text-slate-500">Quick links:</span>
+          {QUICK_LINKS.map((link) => (
+            <a href={href(link.href)} class="font-semibold text-blue-700 hover:text-blue-800 hover:underline">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Step 2: Board -->
+      {CLASS_FLOW.map((cls) => (
+        <section class="tm-screen" data-screen="board" data-class={cls.slug} hidden>
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-blue-600">Step 2 of 4</p>
+          <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" tabindex="-1">Choose your board</h2>
+          <p class="mt-1.5 text-sm text-slate-500 sm:text-base">{cls.title} · Pick your board to see its subjects.</p>
+
+          <ul class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {cls.boards.map((board) => (
+              <li>
+                <a
+                  href={href(firstResource(board.subjects))}
+                  class="tm-card group flex h-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-blue-500 hover:bg-blue-50/40 sm:p-5"
+                  data-pick-board
+                  data-board={board.slug}
+                  data-title={board.title}
+                >
+                  <span class="min-w-0">
+                    <span class="block text-base font-bold text-slate-900 group-hover:text-blue-700">{board.title}</span>
+                    <span class="mt-0.5 block text-sm text-slate-500">{board.subjects.length} subjects</span>
+                  </span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <!-- Step 3: Subject -->
+      {CLASS_FLOW.map((cls) =>
+        cls.boards.map((board) => (
+          <section class="tm-screen" data-screen="subject" data-class={cls.slug} data-board={board.slug} hidden>
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-blue-600">Step 3 of 4</p>
+            <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" tabindex="-1">Choose your subject</h2>
+            <p class="mt-1.5 text-sm text-slate-500 sm:text-base">{board.title} · {cls.title} · Pick a subject to see its resources.</p>
+
+            <ul class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+              {board.subjects.map((subject) => (
+                <li>
+                  <a
+                    href={href(subject.resources[0]?.href ?? '/past-papers/')}
+                    class="tm-card group flex h-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition-colors hover:border-blue-500 hover:bg-blue-50/40"
+                    data-pick-subject
+                    data-subject={subject.slug}
+                    data-title={subject.title}
+                  >
+                    <span class="text-sm font-semibold text-slate-800 group-hover:text-blue-700">{subject.title}</span>
+                    <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevronRight} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      )}
+
+      <!-- Step 4: Resources -->
+      {CLASS_FLOW.map((cls) =>
+        cls.boards.map((board) =>
+          board.subjects.map((subject) => (
+            <section
+              class="tm-screen"
+              data-screen="resource"
+              data-class={cls.slug}
+              data-board={board.slug}
+              data-subject={subject.slug}
+              hidden
+            >
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-blue-600">Step 4 of 4</p>
+              <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" tabindex="-1">Choose a resource</h2>
+              <p class="mt-1.5 text-sm text-slate-500 sm:text-base">{subject.title} · {board.title} · {cls.title}</p>
+
+              <ul class="mt-6 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-2">
+                {subject.resources.map((resource) => (
+                  <li>
+                    <a
+                      href={href(resource.href)}
+                      class="tm-card group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-500 hover:bg-blue-50/40"
+                      aria-current={isCurrent(resource.href) ? 'page' : undefined}
+                    >
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={resourceIcon(resource.title)} />
+                        </svg>
+                      </span>
+                      <span class="min-w-0 flex-1 text-base font-bold text-slate-900 group-hover:text-blue-700">{resource.title}</span>
+                      <svg class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        )
+      )}
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .tm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    flex-direction: column;
+    background-color: #ffffff;
+  }
+  .tm-overlay[data-open='true'] {
+    display: flex;
+  }
+  .tm-overlay-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .tm-screen[hidden] {
+    display: none !important;
+  }
+  .tm-screen:not([hidden]) {
+    animation: tm-step-in 0.18s ease-out both;
+  }
+  @keyframes tm-step-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .tm-screen h2:focus {
+    outline: none;
+  }
+  .tm-overlay :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  .tm-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 0.5rem;
+    padding: 0.3rem 0.5rem 0.3rem 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    transition: background-color 0.12s ease;
+  }
+  .tm-back:hover {
+    background-color: #dbeafe;
+  }
+  .tm-back[hidden] {
+    display: none !important;
+  }
+
+  .tm-crumb {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.375rem;
+    padding: 0.125rem 0.375rem;
+    font-weight: 600;
+    color: #475569;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+  .tm-crumb:hover {
+    background-color: #e2e8f0;
+    color: #1d4ed8;
+  }
+  .tm-crumb-current {
+    padding: 0.125rem 0.375rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .tm-crumb-sep {
+    color: #94a3b8;
+    user-select: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tm-screen:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  function initNavbar() {
+    const root = document.querySelector<HTMLElement>('[data-navbar]');
+    const overlay = document.querySelector<HTMLElement>('[data-tm-overlay]');
+    if (!root || !overlay || overlay.dataset.bound === 'true') return;
+    overlay.dataset.bound = 'true';
+
+    const openBtn = root.querySelector<HTMLButtonElement>('[data-menu-open]');
+    const closeBtn = overlay.querySelector<HTMLButtonElement>('[data-menu-close]');
+    const backBtn = overlay.querySelector<HTMLButtonElement>('[data-menu-back]');
+    const crumbsEl = overlay.querySelector<HTMLOListElement>('[data-crumbs]');
+    const body = overlay.querySelector<HTMLElement>('[data-menu-body]');
+    const screens = Array.from(overlay.querySelectorAll<HTMLElement>('[data-screen]'));
+
+    const state = {
+      classSlug: '',
+      classTitle: '',
+      boardSlug: '',
+      boardTitle: '',
+      subjectSlug: '',
+      subjectTitle: ''
+    };
+
+    const isOpen = () => overlay.getAttribute('data-open') === 'true';
+
+    const activeScreen = () => {
+      if (state.classSlug && state.boardSlug && state.subjectSlug) {
+        return overlay.querySelector<HTMLElement>(
+          `[data-screen="resource"][data-class="${state.classSlug}"][data-board="${state.boardSlug}"][data-subject="${state.subjectSlug}"]`
+        );
+      }
+      if (state.classSlug && state.boardSlug) {
+        return overlay.querySelector<HTMLElement>(
+          `[data-screen="subject"][data-class="${state.classSlug}"][data-board="${state.boardSlug}"]`
+        );
+      }
+      if (state.classSlug) {
+        return overlay.querySelector<HTMLElement>(
+          `[data-screen="board"][data-class="${state.classSlug}"]`
+        );
+      }
+      return overlay.querySelector<HTMLElement>('[data-screen="class"]');
+    };
+
+    const renderCrumbs = () => {
+      if (!crumbsEl) return;
+      const items: Array<{ key: string; label: string }> = [{ key: 'root', label: 'Classes' }];
+      if (state.classSlug) items.push({ key: 'class', label: state.classTitle });
+      if (state.boardSlug) items.push({ key: 'board', label: state.boardTitle });
+      if (state.subjectSlug) items.push({ key: 'subject', label: state.subjectTitle });
+
+      crumbsEl.replaceChildren();
+      items.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = 'inline-flex items-center gap-1';
+        if (index > 0) {
+          const sep = document.createElement('span');
+          sep.className = 'tm-crumb-sep';
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '/';
+          li.appendChild(sep);
+        }
+        if (index === items.length - 1) {
+          const current = document.createElement('span');
+          current.className = 'tm-crumb-current';
+          current.setAttribute('aria-current', 'step');
+          current.textContent = item.label;
+          li.appendChild(current);
+        } else {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'tm-crumb';
+          button.dataset.crumb = item.key;
+          button.textContent = item.label;
+          li.appendChild(button);
+        }
+        crumbsEl.appendChild(li);
+      });
+
+      if (backBtn) backBtn.hidden = items.length <= 1;
+    };
+
+    const render = (moveFocus = true) => {
+      const target = activeScreen();
+      if (!target) return;
+      screens.forEach((screen) => {
+        screen.hidden = screen !== target;
+      });
+      renderCrumbs();
+      if (body) body.scrollTop = 0;
+      if (moveFocus) target.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+    };
+
+    const clearBelowClass = () => {
+      state.boardSlug = '';
+      state.boardTitle = '';
+      state.subjectSlug = '';
+      state.subjectTitle = '';
+    };
+
+    const go = (key: string | undefined) => {
+      if (key === 'root') {
+        state.classSlug = '';
+        state.classTitle = '';
+        clearBelowClass();
+      } else if (key === 'class') {
+        clearBelowClass();
+      } else if (key === 'board') {
+        state.subjectSlug = '';
+        state.subjectTitle = '';
+      }
+      render();
+    };
+
+    const setOpen = (open: boolean) => {
+      overlay.setAttribute('data-open', String(open));
+      overlay.toggleAttribute('inert', !open);
+      overlay.setAttribute('aria-hidden', String(!open));
+      openBtn?.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        state.classSlug = '';
+        state.classTitle = '';
+        clearBelowClass();
+        render(false);
+        closeBtn?.focus();
+      } else {
+        openBtn?.focus();
+      }
+    };
+
+    openBtn?.addEventListener('click', () => setOpen(true));
+    closeBtn?.addEventListener('click', () => setOpen(false));
+
+    overlay.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const pickClass = target.closest<HTMLElement>('[data-pick-class]');
+      if (pickClass) {
+        event.preventDefault();
+        state.classSlug = pickClass.dataset.class ?? '';
+        state.classTitle = pickClass.dataset.title ?? '';
+        clearBelowClass();
+        render();
+        return;
+      }
+
+      const pickBoard = target.closest<HTMLElement>('[data-pick-board]');
+      if (pickBoard) {
+        event.preventDefault();
+        state.boardSlug = pickBoard.dataset.board ?? '';
+        state.boardTitle = pickBoard.dataset.title ?? '';
+        state.subjectSlug = '';
+        state.subjectTitle = '';
+        render();
+        return;
+      }
+
+      const pickSubject = target.closest<HTMLElement>('[data-pick-subject]');
+      if (pickSubject) {
+        event.preventDefault();
+        state.subjectSlug = pickSubject.dataset.subject ?? '';
+        state.subjectTitle = pickSubject.dataset.title ?? '';
+        render();
+        return;
+      }
+
+      const crumb = target.closest<HTMLElement>('[data-crumb]');
+      if (crumb) {
+        go(crumb.dataset.crumb);
+        return;
+      }
+
+      if (target.closest('[data-menu-back]')) {
+        if (state.subjectSlug) go('board');
+        else if (state.boardSlug) go('class');
+        else if (state.classSlug) go('root');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!isOpen()) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      // Keep keyboard focus inside the open menu.
+      const focusables = Array.from(
+        overlay.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]):not([hidden]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  function bootNavbar() {
+    initNavbar();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootNavbar);
+  } else {
+    bootNavbar();
+  }
+  document.addEventListener('astro:page-load', bootNavbar);
+</script>

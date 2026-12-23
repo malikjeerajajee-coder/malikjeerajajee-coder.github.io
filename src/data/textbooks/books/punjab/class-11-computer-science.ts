@@ -33,7 +33,8 @@ export const class11ComputerScience: TextbookBook = {
         'Differentiate Waterfall and Agile software development methodologies',
         'Identify key quality assurance, testing, and project-planning practices'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Computer%20Science%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11ComputerScience: TextbookBook = {
         'Apply conditional branching and iterative loops to solve structured programming tasks',
         'Define modular functions and manipulate basic Python collections'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Computer%20Science%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11ComputerScience: TextbookBook = {
         'Trace standard searching and sorting algorithms on sample datasets',
         'Evaluate algorithm correctness and compare efficiency trade-offs'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Computer%20Science%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11ComputerScience: TextbookBook = {
         'Differentiate how data organization affects insertion, access, and traversal operations',
         'Select appropriate computational structures for specific problem scenarios'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Computer%20Science%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11ComputerScience: TextbookBook = {
         'Calculate basic descriptive metrics and interpret charts and distributions',
         'Apply data-cleaning principles to identify missing or inconsistent records'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Computer%20Science%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11ComputerScience: TextbookBook = {
         'Explain real-world applications and benefits of modern computing paradigms',
         'Analyze technical challenges and limitations associated with emerging technologies'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Computer%20Science%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11ComputerScience: TextbookBook = {
         'Explain privacy, cybersecurity, and ethical responsibilities of software developers and users',
         'Analyze social impacts of computing including misinformation and the digital divide'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Computer%20Science%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11ComputerScience: TextbookBook = {
         'Define value proposition, target market, and minimum viable product concepts',
         'Apply basic digital business planning principles to a technology startup idea'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Computer%20Science%20Punjab%20Board%20Book%20Chapter%209.pdf'
     }
   ],
 
@@ -140,10 +148,15 @@ export const class11ComputerScience: TextbookBook = {
       label: 'PECTAA Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Computer Science — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/computer_science-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1eWO5ULWhPVDUyBbKX1WM8vymr2YxmYps/view',
 
   faqs: [
     {

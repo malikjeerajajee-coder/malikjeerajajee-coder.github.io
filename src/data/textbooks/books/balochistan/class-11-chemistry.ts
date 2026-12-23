@@ -34,7 +34,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Analyze periodic trends across periods and down groups for atomic size, ionization energy, electron affinity, and electronegativity.',
         'Compare acid-base and bonding trends across period oxides and chlorides.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -47,7 +48,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Use quantum numbers to specify orbital shells, subshells, shapes, and orientations.',
         'Write electronic configurations for atoms and ions and explain basic semiconductor behavior.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -60,7 +62,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Predict molecular shapes using VSEPR theory and explain orbital overlap and hybridization under VBT.',
         'Apply Molecular Orbital Theory to evaluate bond order and magnetic behavior of simple diatomic species.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -73,7 +76,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Identify limiting reactants from balanced chemical equations and calculate theoretical and percentage yields.',
         'Apply stoichiometric ratios to quantitative laboratory and applied dosage problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -86,7 +90,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Relate liquid properties—such as vapor pressure, viscosity, and surface tension—to intermolecular forces and hydrogen bonding.',
         'Distinguish crystalline and amorphous solids and describe crystal lattice units and liquid crystals.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -99,7 +104,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Calculate reaction enthalpies using Hess’s law, bond energies, and the Born-Haber cycle.',
         'Evaluate spontaneity and thermodynamic feasibility using entropy and Gibbs free energy changes.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -112,7 +118,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Determine rate laws, order of reaction, and half-life relationships from experimental data.',
         'Interpret activation energy barriers, potential energy profiles, and elementary steps in reaction mechanisms.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -125,7 +132,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Write equilibrium constant expressions and solve equilibrium concentration or pressure problems.',
         'Predict equilibrium shifts using Le Chatelier’s principle and evaluate industrial synthesis conditions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -138,7 +146,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Calculate pH, pOH, and degree of ionization for strong and weak electrolytes.',
         'Explain buffer action, common ion effect, salt hydrolysis, and solubility product equilibrium.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -151,7 +160,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Perform quantitative electrolysis calculations and distinguish electrolytic and galvanic cells.',
         'Calculate cell potentials using standard reduction potentials and the Nernst equation.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -164,7 +174,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Describe preparation routes and key chemical reactions of alkanes, alkenes, and alkynes.',
         'Explain isomerism and addition patterns in unsaturated hydrocarbons.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -177,7 +188,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Outline industrial preparation and key reactions of ammonia, nitric acid, and sulfuric acid.',
         'Evaluate environmental and practical applications of nitrogen and sulfur compounds.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -190,7 +202,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Describe preparation, properties, and uses of hydrogen halides and common halogen compounds.',
         'Identify halide tests and redox behavior among halogen species.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%2013.pdf'
     },
     {
       number: 14,
@@ -203,7 +216,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Explain ozone formation and stratospheric ozone depletion alongside smog and greenhouse effects.',
         'Evaluate practical approaches to reducing atmospheric emissions and air pollution.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -216,7 +230,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Explain the underlying principles of solvent extraction and chromatographic separation.',
         'Assess factors affecting crystal purity, yield, and separation efficiency.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%2015.pdf'
     },
     {
       number: 16,
@@ -229,7 +244,8 @@ export const class11ChemistryPunjab: TextbookBook = {
         'Use volumetric and analytical apparatus accurately to minimize experimental error.',
         'Record observations systematically and interpret basic laboratory measurements.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Chemistry%20Punjab%20Board%20Book%20Chapter%2016.pdf'
     }
   ],
 
@@ -253,7 +269,7 @@ export const class11ChemistryPunjab: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=459',
 
   faqs: [
     {

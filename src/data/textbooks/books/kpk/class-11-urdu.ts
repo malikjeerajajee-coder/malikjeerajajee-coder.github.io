@@ -32,6 +32,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Identify important vocabulary and expressions from the lesson.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -45,6 +46,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Write a concise summary using clear Urdu.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -58,6 +60,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Prepare a coherent summary of the selection.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -71,6 +74,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Express the main points in well-organised Urdu.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -84,6 +88,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Develop comprehension through short and extended answers.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -97,6 +102,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Write a structured summary of the lesson.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -110,6 +116,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Describe the characters and central idea after studying the complete text.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -123,6 +130,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Prepare a concise account of the prescribed text.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -136,6 +144,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Discuss the central idea using evidence from the text.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -149,6 +158,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Write a clear summary in their own words.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -162,6 +172,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Organise the important points into a coherent summary.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -175,6 +186,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Summarise the selection in accurate Urdu.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -188,6 +200,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Write short answers and a summary based on the prescribed text.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2013.pdf'
     },
     {
       number: 14,
@@ -201,6 +214,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Describe the purpose and central ideas of the prescribed letters.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -214,6 +228,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Compare the communicative features of the prescribed letters.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2015.pdf'
     },
     {
       number: 16,
@@ -227,6 +242,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Identify important poetic expressions and vocabulary.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2016.pdf'
     },
     {
       number: 17,
@@ -240,6 +256,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Identify important vocabulary and poetic expressions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2017.pdf'
     },
     {
       number: 18,
@@ -253,6 +270,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Interpret selected verses and identify important expressions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2018.pdf'
     },
     {
       number: 19,
@@ -266,6 +284,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Interpret selected verses in their literary context.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2019.pdf'
     },
     {
       number: 20,
@@ -279,6 +298,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Interpret important poetic expressions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2020.pdf'
     },
     {
       number: 21,
@@ -292,6 +312,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Recognise important features of Marsiya poetry.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2021.pdf'
     },
     {
       number: 22,
@@ -305,6 +326,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Interpret selected verses and identify their message.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2022.pdf'
     },
     {
       number: 23,
@@ -318,6 +340,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Write a short interpretation of the poem.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2023.pdf'
     },
     {
       number: 24,
@@ -331,6 +354,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Explain selected verses in clear Urdu.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2024.pdf'
     },
     {
       number: 25,
@@ -344,6 +368,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Interpret selected verses in their own words.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2025.pdf'
     },
     {
       number: 26,
@@ -357,6 +382,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Prepare a brief interpretation of the prescribed verses.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2025.pdf'
     },
     {
       number: 27,
@@ -370,6 +396,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Explain selected vocabulary and poetic expressions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2027.pdf'
     },
     {
       number: 28,
@@ -383,6 +410,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Identify the vocabulary needed to understand the selection.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2028.pdf'
     },
     {
       number: 29,
@@ -396,6 +424,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Interpret important imagery and poetic expressions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2029.pdf'
     },
     {
       number: 30,
@@ -409,6 +438,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Identify important vocabulary and poetic devices.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2030.pdf'
     },
     {
       number: 31,
@@ -422,6 +452,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Discuss the poet’s choice of language and expression.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2031.pdf'
     },
     {
       number: 32,
@@ -435,6 +466,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Identify vocabulary and literary features in the ghazal.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2032.pdf'
     },
     {
       number: 33,
@@ -448,6 +480,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Describe important features of the ghazal form.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2033.pdf'
     },
     {
       number: 34,
@@ -461,6 +494,7 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
         'Use newly learned words correctly in sentences.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011th%20Kpk%20Board%20Chapter%2034.pdf'
     },
   ],
   studyGuidance: [
@@ -495,8 +529,13 @@ This record describes the available KPTBB Urdu compulsory textbook. Students sho
       url: 'https://study.softhat.pk/class-11/urdu',
       verifiedOn: '2026-12-05',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Urdu Lazmi (اردو لازمی) — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/urdu-kpk-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1deVq6uUDOoKo67bpf_nV2XXvOkc3mdSe/view',
   faqs: [
     {
       question: 'What is the name of the KPK Class 11 Urdu textbook?',

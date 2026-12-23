@@ -395,7 +395,7 @@ export const class11SaleesUrduSindh: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=323',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

@@ -27,7 +27,8 @@ export const class10ComputerScience: TextbookBook = {
         'Describe the structure and essential services of operating systems.',
         'Understand how operating systems manage computing resources.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Computer%20Science%20New%20Syllabus%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -40,7 +41,8 @@ export const class10ComputerScience: TextbookBook = {
         'Identify common computer problems and suitable troubleshooting approaches.',
         'Describe system recovery and preventive maintenance concepts.'
       ],
-      estimatedHours: 7
+      estimatedHours: 7,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Computer%20New%20Syllabus%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -53,7 +55,8 @@ export const class10ComputerScience: TextbookBook = {
         'Use variables, data types and operators in Python.',
         'Write and execute simple Python programs.'
       ],
-      estimatedHours: 10
+      estimatedHours: 10,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Computer%20New%20Syllabus%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -66,7 +69,8 @@ export const class10ComputerScience: TextbookBook = {
         'Use conditional statements to control program execution.',
         'Apply repetition structures to solve programming problems.'
       ],
-      estimatedHours: 10
+      estimatedHours: 10,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Computer%20New%20Syllabus%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -79,7 +83,8 @@ export const class10ComputerScience: TextbookBook = {
         'Describe methods of organising and analysing data.',
         'Interpret data and understand how it supports decision-making.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Computer%20New%20Syllabus%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -92,7 +97,8 @@ export const class10ComputerScience: TextbookBook = {
         'Differentiate between traditional programming and basic machine learning concepts.',
         'Identify examples of AI and machine learning applications.'
       ],
-      estimatedHours: 9
+      estimatedHours: 9,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Computer%20New%20Syllabus%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -105,7 +111,8 @@ export const class10ComputerScience: TextbookBook = {
         'Explain how AI can assist in solving real-world problems.',
         'Discuss the opportunities and limitations of AI applications.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Computer%20New%20Syllabus%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -118,7 +125,8 @@ export const class10ComputerScience: TextbookBook = {
         'Identify digital business opportunities and business models.',
         'Describe the basic steps involved in developing a digital business idea.'
       ],
-      estimatedHours: 8
+      estimatedHours: 8,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Computer%20New%20Syllabus%20Chapter%208.pdf'
     }
   ],
 
@@ -146,10 +154,15 @@ export const class10ComputerScience: TextbookBook = {
       label: 'Class 10 Computer Science Textbook – Chapter Listing (Cross-check)',
       url: 'https://smartsyllabus.study/10th-class-computer-science-book/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Class 10 Computer Science and Entrepreneurship Textbook',
+      url: 'https://www.ilmkidunya.com/10th-class/books/computer_science-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: '',
+  pdfUrl: 'https://drive.google.com/file/d/18yAlMJGha8YMttPs8s5York6jYSRua3I/view',
 
   faqs: [
     {

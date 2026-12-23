@@ -33,7 +33,8 @@ export const class11TarjumaTulQuran: TextbookBook = {
         'Explain key Quranic word meanings, themes, and contextual points from the Surah',
         'Answer short, long, and exercise questions based on the prescribed text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Tarjuma%20tul%20Quran%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11TarjumaTulQuran: TextbookBook = {
         'Identify major themes, lessons, and vocabulary terms from the prescribed passages',
         'Respond accurately to short, long, and mashaq questions from the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Tarjuma%20tul%20Quran%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11TarjumaTulQuran: TextbookBook = {
         'Explain core themes, key terms, and contextual messages of the Surah',
         'Answer objective, short, and long questions based on the chapter text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Tarjuma%20tul%20Quran%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11TarjumaTulQuran: TextbookBook = {
         'Explain key vocabulary, themes, and lessons highlighted in the prescribed passages',
         'Complete short, long, and exercise questions from the chapter accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Tarjuma%20tul%20Quran%20Punjab%20Board%20Book%20Chapter%204.pdf'
     }
   ],
 
@@ -98,10 +102,15 @@ export const class11TarjumaTulQuran: TextbookBook = {
       label: 'Class 11 Tarjuma tul Quran Syllabus Overview',
       url: 'https://www.freeilm.com/class-11-tarjuma-tul-quran-notes/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Tarjuma tul Quran — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/tarjuma_ul_quran-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/13-5E7OTI7SXT_n8n3JVr2w1FoA-3YC5k/view',
 
   faqs: [
     {

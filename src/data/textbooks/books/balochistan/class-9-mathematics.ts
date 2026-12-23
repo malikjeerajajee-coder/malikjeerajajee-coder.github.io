@@ -211,7 +211,7 @@ This TaleemMarkaz record provides original unit descriptions, learning objective
   ],
 
   // ─── DOWNLOAD ───────────────────────────────────────────────────────────
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=453',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

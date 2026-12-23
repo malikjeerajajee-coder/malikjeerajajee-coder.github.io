@@ -33,7 +33,8 @@ export const class12Economics: TextbookBook = {
         'Differentiate related concepts such as GDP vs. GNP, autonomous vs. induced investment, and transfer payments vs. earned income',
         'Explain methods and conceptual considerations used in measuring national income'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class12Economics: TextbookBook = {
         'Differentiate types of money, cheques, and monetary instruments covered in the chapter',
         'Analyze how changes in money supply and price levels affect the value of money'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class12Economics: TextbookBook = {
         'Differentiate types of deposits and banking instruments such as demand and saving deposits',
         'Describe how banks facilitate payments, savings mobilization, and credit expansion'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class12Economics: TextbookBook = {
         'Distinguish direct and indirect taxes and explain canons of taxation',
         'Analyze roles of public expenditure, taxation, and deficit policy in economic stability'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class12Economics: TextbookBook = {
         'Distinguish current account and capital account items in the balance of payments',
         'Evaluate arguments for free trade versus protective trade policies'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class12Economics: TextbookBook = {
         'Compare contributions of major sectors such as agriculture and industry to economic output',
         'Identify major economic challenges and opportunities facing Pakistan'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class12Economics: TextbookBook = {
         'Describe sectoral shares in Pakistan’s national income/GNP',
         'Identify practical difficulties encountered in measuring national income in Pakistan'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class12Economics: TextbookBook = {
         'Explain the purpose and role of economic planning in developing economies',
         'Identify major challenges in key sectors such as agriculture in Pakistan'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -137,7 +145,8 @@ export const class12Economics: TextbookBook = {
         'Define key human resource and labor concepts such as labor force and human capital',
         'Analyze how human resource development supports sustainable economic progress'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -150,7 +159,8 @@ export const class12Economics: TextbookBook = {
         'Trace major milestones and institutions in Pakistan’s banking sector',
         'Describe how specialized credit institutions support sectors such as agriculture'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -163,7 +173,8 @@ export const class12Economics: TextbookBook = {
         'Explain how tax and non-tax revenues finance public services and development',
         'Identify key fiscal challenges and principles in Pakistan’s public finance'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -176,7 +187,8 @@ export const class12Economics: TextbookBook = {
         'Explain balance of payments concepts and conditions for favorable versus unfavorable balances',
         'Analyze key factors affecting Pakistan’s foreign trade performance'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -189,7 +201,8 @@ export const class12Economics: TextbookBook = {
         'Analyze harms of concentration of wealth and unjust economic practices',
         'Describe the economic welfare role of an Islamic state'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Economics%20Punjab%20Board-pages-13.pdf'
     }
   ],
 
@@ -218,7 +231,7 @@ export const class12Economics: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1hpdlUNGLZn6LPFIawwUlB3apxin2P6EU/view',
 
   faqs: [
     {

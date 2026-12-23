@@ -34,7 +34,8 @@ This record describes the identifiable English-medium KPTBB edition printed for 
         'Discuss Quaid-e-Azam Muhammad Ali Jinnah’s statements about the Ideology of Pakistan.',
         'Summarise the role of ideology in national identity and collective objectives.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Pak%20Study%209th%20class%20EM%20Kpk.-pages-1.pdf'
     },
     {
       number: 2,
@@ -48,7 +49,8 @@ This record describes the identifiable English-medium KPTBB edition printed for 
         'Arrange the major developments covered in the chapter chronologically.',
         'Explain the contribution of important political decisions to the making of Pakistan.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Pak%20Study%209th%20class%20EM%20Kpk.-pages-2.pdf'
     },
     {
       number: 3,
@@ -62,7 +64,8 @@ This record describes the identifiable English-medium KPTBB edition printed for 
         'Identify major environmental problems discussed in the chapter.',
         'Describe how environmental problems can affect people and natural resources.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Pak%20Study%209th%20class%20EM%20Kpk.-pages-3.pdf'
     },
     {
       number: 4,
@@ -76,7 +79,8 @@ This record describes the identifiable English-medium KPTBB edition printed for 
         'Summarise the political situation during General Yahya Khan’s era.',
         'Identify major events and dates covered in the chapter.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Pak%20Study%209th%20class%20EM%20Kpk.-pages-4.pdf'
     }
   ],
   studyGuidance: [
@@ -103,9 +107,14 @@ This record describes the identifiable English-medium KPTBB edition printed for 
       label: 'Directorate of Curriculum and Teacher Education, Khyber Pakhtunkhwa',
       url: 'https://dcte.kp.gov.pk/',
       verifiedOn: '2026-12-05'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Pakistan Studies — Class 9',
+      url: 'https://www.ilmkidunya.com/9th-class/books/pak_studies-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1-IfXwFa3iL0M67_ahn4K31AXblr0rham/view',
   faqs: [
     {
       question: 'How many chapters are in the KPK Class 9 Pakistan Studies textbook?',

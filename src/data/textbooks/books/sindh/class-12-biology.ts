@@ -32,6 +32,7 @@ export const class12BiologySindh: TextbookBook = {
         'Describe thermoregulation and its biological importance.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-1.pdf'
     },
     {
       number: 16,
@@ -46,6 +47,7 @@ export const class12BiologySindh: TextbookBook = {
         'Explain the structure and function of muscles in movement.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-2.pdf'
     },
     {
       number: 17,
@@ -60,6 +62,7 @@ export const class12BiologySindh: TextbookBook = {
         'Identify and describe selected nervous system disorders.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-3.pdf'
     },
     {
       number: 18,
@@ -74,6 +77,7 @@ export const class12BiologySindh: TextbookBook = {
         'Explain feedback mechanisms in hormonal regulation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-4.pdf'
     },
     {
       number: 19,
@@ -88,6 +92,7 @@ export const class12BiologySindh: TextbookBook = {
         'Explain relationships between behaviour and environmental conditions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-5.pdf'
     },
     {
       number: 20,
@@ -102,6 +107,7 @@ export const class12BiologySindh: TextbookBook = {
         'Explain relevant reproductive biological concepts.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-6.pdf'
     },
     {
       number: 21,
@@ -116,6 +122,7 @@ export const class12BiologySindh: TextbookBook = {
         'Identify factors influencing development and aging.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-7.pdf'
     },
     {
       number: 22,
@@ -130,6 +137,7 @@ export const class12BiologySindh: TextbookBook = {
         'Explain relevant molecular biological processes.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-8.pdf'
     },
     {
       number: 23,
@@ -144,6 +152,7 @@ export const class12BiologySindh: TextbookBook = {
         'Apply genetic principles to appropriate problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-9.pdf'
     },
     {
       number: 24,
@@ -158,6 +167,7 @@ export const class12BiologySindh: TextbookBook = {
         'Explain the significance of evolution in biological diversity.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-10.pdf'
     },
     {
       number: 25,
@@ -172,6 +182,7 @@ export const class12BiologySindh: TextbookBook = {
         'Explain the significance of environmental conservation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-11.pdf'
     },
     {
       number: 26,
@@ -186,6 +197,7 @@ export const class12BiologySindh: TextbookBook = {
         'Explain the biological principles underlying biotechnology applications.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-12.pdf'
     },
     {
       number: 27,
@@ -200,6 +212,7 @@ export const class12BiologySindh: TextbookBook = {
         'Explain the importance of biological research and applications.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-biology-full-book-12th-class-pages-13.pdf'
     },
   ],
 
@@ -246,9 +259,14 @@ export const class12BiologySindh: TextbookBook = {
       url: 'https://dcar.gos.pk/other_notifications/HSC%20Science%20Group.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Biology XII — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/biology-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=228',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

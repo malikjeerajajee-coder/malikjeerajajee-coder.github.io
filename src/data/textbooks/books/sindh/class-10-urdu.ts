@@ -30,6 +30,7 @@ export const class10UrduSindh: TextbookBook = {
         'Explain vocabulary and expressions in context.',
         'Develop written responses to prose passages.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-1.pdf'
     },
     {
       number: 2,
@@ -42,6 +43,7 @@ export const class10UrduSindh: TextbookBook = {
         'Develop coherent written expression.',
         'Organize ideas into meaningful paragraphs.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-2.pdf'
     },
     {
       number: 3,
@@ -54,6 +56,7 @@ export const class10UrduSindh: TextbookBook = {
         'Develop comprehension and summary-writing skills.',
         'Explain key ideas in Urdu.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-3.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ export const class10UrduSindh: TextbookBook = {
         'Interpret the writer’s ideas.',
         'Develop analytical reading skills.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-4.pdf'
     },
     {
       number: 5,
@@ -78,6 +82,7 @@ export const class10UrduSindh: TextbookBook = {
         'Explain important poetic expressions.',
         'Develop appreciation of Urdu poetic language.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-5.pdf'
     },
     {
       number: 6,
@@ -90,6 +95,7 @@ export const class10UrduSindh: TextbookBook = {
         'Identify important poetic themes.',
         'Develop Urdu literary vocabulary.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-6.pdf'
     },
     {
       number: 7,
@@ -102,6 +108,7 @@ export const class10UrduSindh: TextbookBook = {
         'Interpret descriptive writing.',
         'Develop written expression.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-7.pdf'
     },
     {
       number: 8,
@@ -114,6 +121,7 @@ export const class10UrduSindh: TextbookBook = {
         'Interpret conversational expressions.',
         'Develop reading fluency and comprehension.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-8.pdf'
     },
     {
       number: 9,
@@ -126,6 +134,7 @@ export const class10UrduSindh: TextbookBook = {
         'Develop vocabulary and language accuracy.',
         'Practise Urdu writing conventions.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-9.pdf'
     },
     {
       number: 10,
@@ -138,6 +147,7 @@ export const class10UrduSindh: TextbookBook = {
         'Use appropriate expressions in sentences.',
         'Improve written Urdu.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-10.pdf'
     },
     {
       number: 11,
@@ -150,6 +160,7 @@ export const class10UrduSindh: TextbookBook = {
         'Develop structured explanatory answers.',
         'Improve literary comprehension.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-11.pdf'
     },
     {
       number: 12,
@@ -162,6 +173,7 @@ export const class10UrduSindh: TextbookBook = {
         'Improve vocabulary and sentence construction.',
         'Practise appropriate writing formats.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Urdu%20lazmi%20IX%20-%20X-pages-12.pdf'
     },
   ],
 
@@ -193,7 +205,7 @@ export const class10UrduSindh: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=22',
 
   faqs: [
     {

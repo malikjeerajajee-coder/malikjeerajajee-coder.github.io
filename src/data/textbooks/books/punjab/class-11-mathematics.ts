@@ -33,7 +33,8 @@ export const class11Mathematics: TextbookBook = {
         'Calculate the conjugate and modulus of a complex number and represent it on an Argand plane',
         'Apply De Moivre’s theorem and complex root concepts to solve algebraic equations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Mathematics: TextbookBook = {
         'Find composite and inverse functions algebraically and verify symmetry across y = x',
         'Sketch and interpret transformations of standard algebraic and transcendental graphs'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Mathematics: TextbookBook = {
         'Derive relationships between roots and coefficients to evaluate symmetric expressions',
         'Solve reducible equations and simultaneous systems involving quadratic equations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Mathematics: TextbookBook = {
         'Evaluate determinants using cofactor expansion and row or column properties',
         'Solve systems of linear equations using matrix inversion, Cramer’s rule, and row reduction'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11Mathematics: TextbookBook = {
         'Resolve rational fractions with non-repeated and repeated linear factors into partial fractions',
         'Decompose rational fractions containing non-repeated and repeated irreducible quadratic factors'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11Mathematics: TextbookBook = {
         'Determine the sum to infinity of convergent geometric series and apply it to recurring decimals',
         'Evaluate sums of finite series using standard summation formulas'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -124,7 +130,8 @@ export const class11Mathematics: TextbookBook = {
         'Expand binomial expressions for positive integer exponents and find general or middle terms',
         'Apply the binomial series for negative and fractional indices within valid convergence intervals'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -137,7 +144,8 @@ export const class11Mathematics: TextbookBook = {
         'Apply the Remainder Theorem and Factor Theorem to find unknown coefficients and factors',
         'Factorize cubic and higher-degree polynomials completely'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -150,7 +158,8 @@ export const class11Mathematics: TextbookBook = {
         'Derive and apply fundamental, allied-angle, and compound-angle trigonometric identities',
         'Prove multi-step trigonometric identities using double-angle, half-angle, and product-to-sum formulas'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -163,7 +172,8 @@ export const class11Mathematics: TextbookBook = {
         'Sketch graphs of transformed trigonometric functions over specified intervals',
         'Find principal and general solutions of trigonometric equations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -176,7 +186,8 @@ export const class11Mathematics: TextbookBook = {
         'Apply standard trigonometric and exponential limit theorems to indeterminate forms',
         'Test whether a function is continuous or discontinuous at a given point'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Mathematics%20Punjab%20Board%20Book%20Chapter%2012.pdf'
     }
   ],
 
@@ -192,10 +203,15 @@ export const class11Mathematics: TextbookBook = {
       label: 'PECTAA Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Mathematics — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/math-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/12KTRPM54MV7_Nc9ifN_kjPMek6wT1oRX/view',
 
   faqs: [
     {

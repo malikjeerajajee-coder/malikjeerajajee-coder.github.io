@@ -118,7 +118,7 @@ export const class11IslamicStudies: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1vzB0IOxkuFyV-oBRtMLcORg-9zeA2AvK/view',
 
   faqs: [
     {

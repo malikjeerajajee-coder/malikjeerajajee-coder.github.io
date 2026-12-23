@@ -196,6 +196,9 @@ export const class9PakistanStudiesSindh: TextbookBook = {
   relatedBooks: [],
   relatedResources: [],
 
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=183',
+
+
   status: 'verified',
 
   verificationNotes:

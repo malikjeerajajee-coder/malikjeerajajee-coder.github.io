@@ -165,7 +165,7 @@ export const class9EnglishPunjab: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1mWBO-wzXqv0Oq9oazcjM-Y16EqmPqBtj/view',
 
   faqs: [
     {

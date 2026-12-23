@@ -117,7 +117,7 @@ export const class11Geography: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1sMaQFMCdHugq24NPlb4e_R35g3143C5Y/view',
 
   faqs: [
     {

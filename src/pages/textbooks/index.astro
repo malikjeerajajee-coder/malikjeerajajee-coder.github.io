@@ -24,10 +24,15 @@ const localUrl = (path = '') => `${base}${String(path).replace(/^\/+/, '')}`;
 
 const boardStats = TEXTBOOK_BOARDS.map((board) => ({
   ...board,
-  bookCount: VERIFIED_BOOKS.filter((b) => b.boardSlug === board.slug).length
+  bookCount: VERIFIED_BOOKS.filter((b) => b.boardSlug === board.slug).length,
+  href: VERIFIED_BOOKS.some((b) => b.boardSlug === board.slug)
+    ? `textbooks/${board.slug}/`
+    : 'boards/ajk-board/'
 }));
 
 const uniqueSubjectsCount = new Set(textbooks.map((t) => t.subjectSlug)).size;
+const totalChapters = VERIFIED_BOOKS.reduce((sum, b) => sum + b.chapters.length, 0);
+const onlineCount = VERIFIED_BOOKS.filter((b) => !!b.pdfUrl).length;
 
 const verificationChecks = [
   'Verify the official publisher mark (PECTAA/PCTB, NBF, STBB, KPTBB, BTBB, or AJKTB)',
@@ -39,10 +44,10 @@ const verificationChecks = [
 ];
 
 const faqs = [
-  { q: 'Where can I find official Matric and Intermediate textbooks in Pakistan?', a: 'Select your textbook authority from the directory on this page—Punjab (PECTAA / PCTB), Federal (National Book Foundation), Sindh (STBB), KPK (KPTBB), Balochistan (BTBB), or AJK—to view all Class 9, Class 10, 1st Year, and 2nd Year books, syllabus chapters, and official e-book portal links in one place.' },
+  { q: 'Where can I find official Matric and Intermediate textbooks in Pakistan?', a: 'Select your textbook authority from the directory on this page—Punjab (PECTAA / PCTB), Federal (National Book Foundation), Sindh (STBB), KPK (KPTBB), Balochistan (BTBB), or AJK—to view all Class 9, Class 10, 1st Year, and 2nd Year books, syllabus chapters, and online reading links in one place.' },
   { q: 'What happened to PCTB (Punjab Curriculum & Textbook Board)?', a: 'Punjab integrated PCTB, QAED, and PEC into the Punjab Education, Curriculum, Training and Assessment Authority (PECTAA). Official Punjab textbooks for Pre-1 through Class 12 are published through PECTAA at pectaa.edu.pk.' },
   { q: 'Which textbooks are used by Federal Board (FBISE) students?', a: 'FBISE students primarily study National Book Foundation (NBF) Federal Textbooks aligned with the National Curriculum of Pakistan (NCP 2022–23) and Student Learning Outcomes (SLOs).' },
-  { q: 'Are all textbooks and guides on TaleemMarkaz free?', a: 'Yes. All textbook directories, chapter guides, marks breakdowns, and links to official government e-book portals are completely free without subscriptions or sign-ups.' },
+  { q: 'Are all textbooks and guides on TaleemMarkaz free?', a: 'Yes. All textbook directories, chapter guides, marks breakdowns, and reading links are completely free without subscriptions or sign-ups.' },
   { q: 'Should I verify my textbook edition before preparing for 2027 board exams?', a: 'Yes. Textbook authorities updated multiple Class 9, 10, 11, and 12 editions between 2025 and 2026—especially Physics, Chemistry, Biology, Mathematics, Computer Science, and Urdu. Always confirm your edition against your board’s latest notice.' },
   { q: 'Can students in Karachi and Interior Sindh use the same textbooks?', a: 'Yes. BSEK, BIEK, and all regional Sindh boards (Hyderabad, Sukkur, Larkana, Mirpurkhas, and Shaheed Benazirabad) prescribe Sindh Textbook Board (STBB), Jamshoro textbooks.' }
 ];
@@ -58,7 +63,7 @@ const schema = {
       description: 'Browse Pakistani Matric and Intermediate textbooks across Punjab (PECTAA/PCTB), Federal (NBF), Sindh (STBB), KPK (KPTBB), Balochistan (BTBB), and AJK.',
       inLanguage: ['en-PK', 'ur-PK'],
       datePublished: '2026-11-22',
-      dateModified: '2026-11-28',
+      dateModified: '2026-12-22',
       isPartOf: { '@id': `${siteUrl}/#website` },
       publisher: { '@id': `${siteUrl}/#organization` },
       mainEntity: {
@@ -99,17 +104,17 @@ const schema = {
     ]}
   />
 
-  <section class="border-b border-slate-200 bg-white px-4 py-12 md:py-16">
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50/80 via-white to-white px-4 py-12 md:py-16">
     <div class="mx-auto max-w-6xl">
       <div class="max-w-4xl">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">
+          <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-bold text-blue-800">
             <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
             Digital Textbooks Library · Session 2026–27
           </span>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700">
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" /></svg>
-            Updated 28 Nov 2026
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700">
+            <svg class="h-3.5 w-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" /></svg>
+            Updated 22 Dec 2026
           </span>
         </div>
 
@@ -119,10 +124,10 @@ const schema = {
         </h1>
 
         <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg md:leading-8">
-          Find updated Matric (SSC) and Intermediate (HSSC) textbooks in one click across
+          Find updated Matric (SSC) and Intermediate (HSSC) textbooks for every major board in one place:
           <strong class="text-slate-800">Punjab (PECTAA / PCTB)</strong>, <strong class="text-slate-800">Federal (NBF)</strong>, <strong class="text-slate-800">Sindh (STBB)</strong>,
-          <strong class="text-slate-800">KPK (KPTBB)</strong>, <strong class="text-slate-800">Balochistan (BTBB)</strong>, and <strong class="text-slate-800">AJK</strong>—complete with
-          2026–27 editions, chapter lists, marks breakdowns, and official e-book portals.
+          <strong class="text-slate-800">KPK (KPTBB)</strong>, <strong class="text-slate-800">Balochistan (BTBB)</strong>, and <strong class="text-slate-800">AJK</strong>.
+          Each book has a chapter list, study guide, and an online reader where a copy is available.
         </p>
 
         <div class="mt-7 flex flex-wrap gap-3">
@@ -137,73 +142,61 @@ const schema = {
         </div>
 
         <dl class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div class="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
-            <dt class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-blue-50 text-blue-700"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14" /></svg></span>
-              Authorities
-            </dt>
-            <dd class="mt-1.5 text-xl font-extrabold text-slate-950">{TEXTBOOK_BOARDS.length} Boards</dd>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Authorities</dt>
+            <dd class="mt-1 text-2xl font-extrabold text-slate-950">{TEXTBOOK_BOARDS.length}</dd>
+            <p class="mt-0.5 text-xs text-slate-500">Provincial &amp; federal boards</p>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
-            <dt class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-blue-50 text-blue-700"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13" /></svg></span>
-              Classes
-            </dt>
-            <dd class="mt-1.5 text-xl font-extrabold text-slate-950">9th – 12th</dd>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Textbooks</dt>
+            <dd class="mt-1 text-2xl font-extrabold text-slate-950">{VERIFIED_BOOKS.length}</dd>
+            <p class="mt-0.5 text-xs text-slate-500">Verified chapter lists</p>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
-            <dt class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-blue-50 text-blue-700"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13" /></svg></span>
-              Cataloged Books
-            </dt>
-            <dd class="mt-1.5 text-xl font-extrabold text-slate-950">{VERIFIED_BOOKS.length}</dd>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Online Books</dt>
+            <dd class="mt-1 text-2xl font-extrabold text-slate-950">{onlineCount}</dd>
+            <p class="mt-0.5 text-xs text-slate-500">Ready to read now</p>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
-            <dt class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-blue-50 text-blue-700"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-              Core Subjects
-            </dt>
-            <dd class="mt-1.5 text-xl font-extrabold text-slate-950">{uniqueSubjectsCount}</dd>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Chapters</dt>
+            <dd class="mt-1 text-2xl font-extrabold text-slate-950">{totalChapters}</dd>
+            <p class="mt-0.5 text-xs text-slate-500">Across {uniqueSubjectsCount} subject areas</p>
           </div>
         </dl>
-
-        <div role="search" class="mt-6 rounded-xl border border-slate-200 bg-white p-4 md:p-5">
-          <div class="flex flex-col gap-3 sm:flex-row">
-            <div class="relative flex-1">
-              <label for="textbook-board-search" class="sr-only">Search textbook boards or regions</label>
-              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
-              <input id="textbook-board-search" type="search" autocomplete="off" placeholder="Search board, city, or authority (e.g. Punjab, PECTAA, NBF, Sindh, KPK) — press /" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 pl-11 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" />
-            </div>
-            <button id="clear-tb-search" type="button" disabled class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45">Clear</button>
-          </div>
-          <p id="tb-search-status" aria-live="polite" class="mt-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-            Showing all {TEXTBOOK_BOARDS.length} provincial &amp; federal textbook boards
-          </p>
-        </div>
       </div>
     </div>
   </section>
 
-  <div class="mx-auto max-w-6xl px-4 py-12">
+  <div class="mx-auto max-w-6xl px-4 py-10 md:py-12">
     <section class="mb-10">
-      <AuthorBox name="Malik Muhammad Ahsan Jahangir" role="Lead Academic Author" qualifications="BS (Hons) Microbiology & MPhil Biotechnology" initials="MA" theme="blue" publishedDate="22 Nov 2026" updatedDate="28 Nov 2026" authorUrl={localUrl('authors/')} />
+      <AuthorBox name="Malik Muhammad Ahsan Jahangir" role="Lead Academic Author" qualifications="BS (Hons) Microbiology & MPhil Biotechnology" initials="MA" theme="blue" publishedDate="22 Nov 2026" updatedDate="22 Dec 2026" authorUrl={localUrl('authors/')} />
     </section>
 
-    <section id="textbook-boards" class="mb-16 scroll-mt-24">
-      <div class="mb-8 flex flex-col gap-3 border-b border-slate-200 pb-5 md:flex-row md:items-end md:justify-between">
+    <section id="textbook-boards" class="mb-14 scroll-mt-24">
+      <div class="mb-6 flex flex-col gap-3 border-b border-slate-200 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700">
             <span class="flex h-5 w-5 items-center justify-center rounded-full bg-blue-700 text-[10px] text-white">1</span>
             Select Your Textbook Authority
           </p>
           <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">Browse Textbooks by Education Board</h2>
-          <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Each board page contains all Class 9, Class 10, 1st Year, and 2nd Year textbooks with live subject filters, chapter breakdowns, and official e-book portal links.</p>
+          <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Pick your board to see Class 9, Class 10, 1st Year, and 2nd Year books. Filter by class and search by subject on the board page.</p>
         </div>
-        <div class="hidden shrink-0 text-right md:block">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total</span>
-          <p class="text-2xl font-extrabold text-slate-950">{TEXTBOOK_BOARDS.length}</p>
+      </div>
+
+      <div role="search" class="mb-6 rounded-2xl border border-slate-200 bg-white p-4">
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <div class="relative flex-1">
+            <label for="textbook-board-search" class="sr-only">Search textbook boards or regions</label>
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
+            <input id="textbook-board-search" type="search" autocomplete="off" placeholder="Search board, city, or authority (e.g. Punjab, PECTAA, NBF, Sindh, KPK)" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 pl-11 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none" />
+          </div>
+          <button id="clear-tb-search" type="button" disabled class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45">Clear</button>
         </div>
+        <p id="tb-search-status" aria-live="polite" class="mt-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          Showing all {TEXTBOOK_BOARDS.length} provincial &amp; federal textbook boards
+        </p>
       </div>
 
       <div id="tb-board-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -211,67 +204,67 @@ const schema = {
           <article
             data-tb-board-card
             data-search={`${board.name} ${board.shortName} ${board.authorityName} ${board.authorityAcronym} ${board.regions} ${board.headquarters}`.toLowerCase()}
-            class="flex flex-col rounded-xl border border-slate-200 bg-white transition-colors hover:border-blue-300"
+            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:border-blue-300"
           >
             <div class="flex-1 p-5">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[10px] font-extrabold tracking-wider text-blue-700">
+                <div class="flex h-11 min-w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 px-2 text-[10px] font-extrabold tracking-wider text-white">
                   {board.authorityAcronym.split('/')[0].trim()}
                 </div>
                 <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">{board.highlightBadge}</span>
               </div>
               <h3 class="mt-4 text-lg font-bold leading-tight text-slate-950">
-                <a href={localUrl(board.bookCount > 0 ? `textbooks/${board.slug}/` : '/boards/ajk-board/')} class="transition-colors hover:text-blue-700">{board.shortName} Textbooks</a>
+                <a href={localUrl(board.href)} class="transition-colors hover:text-blue-700">{board.shortName} Textbooks</a>
               </h3>
               <p class="mt-0.5 text-xs font-semibold text-slate-500">{board.authorityName}</p>
               <p class="mt-3 text-sm leading-6 text-slate-600">{board.description}</p>
               <div class="mt-4 flex flex-wrap gap-1.5">
                 {TEXTBOOK_GRADES.map((g) => (
-                  <a href={localUrl(board.bookCount > 0 ? `textbooks/${board.slug}/#class-${g.number}` : '/boards/ajk-board/')} class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
+                  <a href={localUrl(board.bookCount > 0 ? `textbooks/${board.slug}/#class-${g.number}` : board.href)} class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
                     {g.title}
                   </a>
                 ))}
               </div>
             </div>
-            <div class="flex items-center justify-between border-t border-slate-100 px-5 py-3">
+            <div class="flex items-center justify-between border-t border-slate-100 bg-slate-50/60 px-5 py-3">
               <span class="text-xs text-slate-500"><strong class="text-slate-700">{board.bookCount}</strong> books · {board.regions}</span>
-              <a href={localUrl(board.bookCount > 0 ? `textbooks/${board.slug}/` : '/boards/ajk-board/')} class="inline-flex items-center gap-1 text-sm font-bold text-blue-700 hover:underline">
-                View
-                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              <a href={localUrl(board.href)} class="inline-flex items-center gap-1 text-sm font-bold text-blue-700 hover:underline">
+                {board.bookCount > 0 ? 'View Books' : 'View Board'}
+                <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
               </a>
             </div>
           </article>
         ))}
       </div>
 
-      <div id="tb-no-results" hidden class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-6 text-center">
+      <div id="tb-no-results" hidden class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center">
         <h3 class="font-bold text-slate-900">No textbook board matched your search</h3>
         <p class="mt-1 text-sm text-slate-600">Try searching Punjab, PECTAA, Federal, NBF, Sindh, KPK, Balochistan, or AJK.</p>
       </div>
     </section>
 
-    <section id="quick-finder" class="mb-16 scroll-mt-24">
-      <div class="rounded-xl border border-slate-800 bg-slate-900 p-6 text-white md:p-8">
+    <section id="quick-finder" class="mb-14 scroll-mt-24">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white md:p-8">
         <div class="max-w-2xl">
           <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-300">
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
             Fast Textbook Jump
           </p>
           <h2 class="mt-2 text-2xl font-extrabold text-white md:text-3xl">Go Directly to Your Board &amp; Class</h2>
-          <p class="mt-2 text-sm leading-6 text-slate-300">Select your textbook board and class below to jump straight to your prescribed books.</p>
+          <p class="mt-2 text-sm leading-6 text-slate-300">Select your textbook board and class. We take you straight to your prescribed books.</p>
         </div>
 
         <form id="tb-quick-finder" data-base={base} class="mt-6 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
           <div>
             <label for="finder-board" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">Board / Authority</label>
-            <select id="finder-board" required class="w-full rounded-lg border border-slate-600 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-400 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+            <select id="finder-board" required class="w-full rounded-lg border border-slate-600 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-400 focus:outline-none">
               <option value="">Choose Board</option>
               {TEXTBOOK_BOARDS.map((b) => (<option value={b.slug}>{b.shortName} ({b.authorityAcronym})</option>))}
             </select>
           </div>
           <div>
             <label for="finder-grade" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">Class</label>
-            <select id="finder-grade" required class="w-full rounded-lg border border-slate-600 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-400 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+            <select id="finder-grade" required class="w-full rounded-lg border border-slate-600 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-400 focus:outline-none">
               <option value="">Choose Class</option>
               {TEXTBOOK_GRADES.map((g) => (<option value={g.number}>{g.title} — {g.level}</option>))}
             </select>
@@ -279,7 +272,7 @@ const schema = {
           <div class="flex items-end">
             <button type="submit" class="w-full rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-500 sm:w-auto">
               Open Books
-              <svg class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              <svg class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
             </button>
           </div>
         </form>
@@ -288,10 +281,10 @@ const schema = {
 
         <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-700 pt-4">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Popular:</span>
-          {TEXTBOOK_BOARDS.slice(0, 4).map((b, i) => {
+          {TEXTBOOK_BOARDS.filter((b) => boardStats.find((s) => s.slug === b.slug)?.bookCount).slice(0, 4).map((b, i) => {
             const grade = TEXTBOOK_GRADES[i % TEXTBOOK_GRADES.length];
             return (
-              <a href={localUrl(b.slug === 'ajk' ? '/boards/ajk-board/' : `textbooks/${b.slug}/#class-${grade.number}`)} class="rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 transition-colors hover:border-blue-500 hover:text-white">
+              <a href={localUrl(`textbooks/${b.slug}/#class-${grade.number}`)} class="rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 transition-colors hover:border-blue-500 hover:text-white">
                 {b.authorityAcronym.split('/')[0].trim()} · {grade.title}
               </a>
             );
@@ -300,10 +293,10 @@ const schema = {
       </div>
     </section>
 
-    <section class="mb-16 rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+    <section class="mb-14 rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
       <div class="mb-6 border-b border-slate-200 pb-4">
         <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
           Fresh Academic Session Data
         </p>
         <h2 class="mt-1.5 text-2xl font-extrabold text-slate-950">2026–27 Textbook &amp; Curriculum Updates Across Pakistan</h2>
@@ -311,32 +304,32 @@ const schema = {
       </div>
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {TEXTBOOK_BOARDS.map((b) => (
-          <div class="rounded-lg border border-slate-200 bg-slate-50/50 p-5 transition-colors hover:border-blue-300">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-5 transition-colors hover:border-blue-300">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-bold text-slate-950">{b.shortName}</h3>
               <span class="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700">{b.authorityAcronym}</span>
             </div>
             <p class="mt-2.5 text-sm leading-6 text-slate-600">{b.freshUpdates2026[0]}</p>
-            <a href={localUrl(b.slug === 'ajk' ? '/boards/ajk-board/' : `textbooks/${b.slug}/`)} class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline">
+            <a href={localUrl(b.slug === 'ajk' ? 'boards/ajk-board/' : `textbooks/${b.slug}/`)} class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline">
               View {b.shortName} Books
-              <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
             </a>
           </div>
         ))}
       </div>
     </section>
 
-    <section id="authorities-table" class="mb-16 scroll-mt-24 rounded-xl border border-slate-200 bg-white p-4 sm:p-6 md:p-8">
+    <section id="authorities-table" class="mb-14 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-8">
       <div class="mb-6 border-b border-slate-200 pb-4">
         <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14" /></svg>
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14" /></svg>
           Official Curriculum Publishers
         </p>
         <h2 class="mt-1.5 text-2xl font-extrabold text-slate-950">Pakistani Provincial &amp; Federal Textbook Authorities</h2>
-        <p class="mt-2 text-sm text-slate-600">Every board prints and updates its own prescribed textbooks. Always download books from the authority assigned to your examination board.</p>
+        <p class="mt-2 text-sm text-slate-600">Every board prints and updates its own prescribed textbooks. Always use books from the authority assigned to your examination board.</p>
       </div>
 
-      <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
         <table class="block w-full border-collapse text-left text-sm md:table">
           <thead class="hidden border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600 md:table-header-group">
             <tr>
@@ -350,7 +343,7 @@ const schema = {
             {TEXTBOOK_BOARDS.map((b, idx) => (
               <tr class={`block transition-colors hover:bg-blue-50/40 md:table-row ${idx % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'}`}>
                 <td class="block px-4 py-3 font-bold text-slate-950 md:table-cell md:py-3.5">
-                  <a href={localUrl(b.slug === 'ajk' ? '/boards/ajk-board/' : `textbooks/${b.slug}/`)} class="text-blue-700 hover:underline">{b.shortName}</a>
+                  <a href={localUrl(b.slug === 'ajk' ? 'boards/ajk-board/' : `textbooks/${b.slug}/`)} class="text-blue-700 hover:underline">{b.shortName}</a>
                 </td>
                 <td class="block px-4 pb-3 md:table-cell md:px-4 md:py-3.5">
                   <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400 md:hidden">Publisher</span>
@@ -363,7 +356,7 @@ const schema = {
                 <td class="block px-4 pb-4 md:table-cell md:px-4 md:py-3.5 md:text-right">
                   <a href={b.ebooksPortalUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 transition-colors hover:border-blue-400 hover:bg-blue-100">
                     Official Portal
-                    <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                   </a>
                 </td>
               </tr>
@@ -373,10 +366,10 @@ const schema = {
       </div>
     </section>
 
-    <section class="mb-16 rounded-xl border border-slate-200 bg-slate-50 p-6 md:p-8">
+    <section class="mb-14 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">
       <div class="mb-6 max-w-3xl border-b border-slate-200 pb-4">
         <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
           Exam Safety Checklist
         </p>
         <h2 class="mt-1.5 text-2xl font-extrabold text-slate-950">How to Verify Your Textbook Edition Before Studying</h2>
@@ -384,7 +377,7 @@ const schema = {
       </div>
       <ol class="grid gap-3 sm:grid-cols-2">
         {verificationChecks.map((item, i) => (
-          <li class="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
+          <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300">
             <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-700 text-xs font-extrabold text-white">{String(i + 1).padStart(2, '0')}</span>
             <span class="text-sm font-semibold leading-6 text-slate-700">{item}</span>
           </li>
@@ -392,10 +385,10 @@ const schema = {
       </ol>
     </section>
 
-    <section class="mb-16 rounded-xl border border-emerald-200 bg-emerald-50/40 p-6 md:p-8 font-urdu" dir="rtl" lang="ur">
+    <section class="mb-14 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 font-urdu md:p-8" dir="rtl" lang="ur">
       <h2 class="mb-4 flex items-center gap-2 border-b border-emerald-200 pb-2 text-2xl font-bold text-slate-900">
         <span class="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-100 text-emerald-700">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13" /></svg>
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13" /></svg>
         </span>
         نصابی کتب سے امتحان کی تیاری کے لیے رہنمائی
       </h2>

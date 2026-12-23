@@ -33,7 +33,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain difficult Punjabi words and phrases from the prose passage',
         'Answer short and analytical exercise questions based on the text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Punjabi: TextbookBook = {
         'Identify major linguistic and cultural influences highlighted in the text',
         'Explain key concepts and answer exercise questions on the history of Punjabi'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain key moral and historical points highlighted in the chapter',
         'Answer short and long questions accurately from the prose selection'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -98,7 +101,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain how his poetic themes connect with universal human values',
         'Answer exercise questions on his biography and literary contribution'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +115,8 @@ export const class11Punjabi: TextbookBook = {
         'Define key vocabulary and idiomatic expressions from the lesson',
         'Answer short and analytical questions based on the prose text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -137,7 +142,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain the courage and historical context highlighted in the text',
         'Answer short and long questions accurately from the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -150,7 +156,8 @@ export const class11Punjabi: TextbookBook = {
         'Identify regional vocabulary and descriptive details from the passage',
         'Answer exercise questions based on the text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -163,7 +170,8 @@ export const class11Punjabi: TextbookBook = {
         'Identify key themes and cultural emotions expressed in folk songs',
         'Answer short and long questions from the chapter exercises'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -176,7 +184,8 @@ export const class11Punjabi: TextbookBook = {
         'Identify key vocabulary and thematic points from the passage',
         'Answer short and analytical exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -202,7 +211,8 @@ export const class11Punjabi: TextbookBook = {
         'Write clear explanations of selected couplets',
         'Answer short and explanatory questions based on the poem'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -215,7 +225,8 @@ export const class11Punjabi: TextbookBook = {
         'Interpret figurative expressions and key vocabulary in the poem',
         'Answer comprehension and explanation questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2015.pdf'
     },
     {
       number: 16,
@@ -228,7 +239,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain key stanzas and poetic imagery clearly',
         'Answer short and explanatory questions from the exercise'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2016.pdf'
     },
     {
       number: 17,
@@ -267,7 +279,8 @@ export const class11Punjabi: TextbookBook = {
         'Paraphrase selected lines and explain key terms',
         'Answer short and analytical questions from the lesson'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2019.pdf'
     },
     {
       number: 20,
@@ -280,7 +293,8 @@ export const class11Punjabi: TextbookBook = {
         'Write clear explanations of key lines and stanzas',
         'Answer comprehension and vocabulary questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2020.pdf'
     },
     {
       number: 21,
@@ -293,7 +307,8 @@ export const class11Punjabi: TextbookBook = {
         'Paraphrase key verses and identify important vocabulary',
         'Answer short and explanation questions from the exercise'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2021.pdf'
     },
     {
       number: 22,
@@ -319,7 +334,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain key verses and vocabulary in clear prose',
         'Answer short and explanatory questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2023.pdf'
     },
     {
       number: 24,
@@ -332,7 +348,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain key stanzas and expressive imagery in the narrative',
         'Answer short and explanation questions from the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2024.pdf'
     },
     {
       number: 25,
@@ -345,7 +362,8 @@ export const class11Punjabi: TextbookBook = {
         'Paraphrase selected verses and clarify key poetic terms',
         'Answer comprehension and explanation questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2025.pdf'
     },
     {
       number: 26,
@@ -358,7 +376,8 @@ export const class11Punjabi: TextbookBook = {
         'Write clear explanations of selected lines',
         'Answer short and explanatory exercise questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2025.pdf'
     },
     {
       number: 27,
@@ -371,7 +390,8 @@ export const class11Punjabi: TextbookBook = {
         'Interpret selected sher/couplets clearly and accurately',
         'Answer short and explanation questions from the exercise'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2027.pdf'
     },
     {
       number: 28,
@@ -384,7 +404,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain the central message of courage and sacrifice',
         'Answer short and explanation questions based on the text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2028.pdf'
     },
     {
       number: 29,
@@ -397,7 +418,8 @@ export const class11Punjabi: TextbookBook = {
         'Identify key imagery and vocabulary from the poem',
         'Answer comprehension and explanation questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2029.pdf'
     },
     {
       number: 30,
@@ -410,7 +432,8 @@ export const class11Punjabi: TextbookBook = {
         'Paraphrase selected verses and explain key terms',
         'Answer short and explanation questions from the exercise'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2030.pdf'
     },
     {
       number: 31,
@@ -423,7 +446,8 @@ export const class11Punjabi: TextbookBook = {
         'Interpret key lines and vocabulary accurately',
         'Answer exercise questions based on the poem'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2031.pdf'
     },
     {
       number: 32,
@@ -449,7 +473,8 @@ export const class11Punjabi: TextbookBook = {
         'Identify key poetic terms and themes from the verses',
         'Answer comprehension and explanation questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2033.pdf'
     },
     {
       number: 34,
@@ -462,7 +487,8 @@ export const class11Punjabi: TextbookBook = {
         'Interpret key verses and vocabulary from the poem',
         'Answer short and explanation questions from the exercise'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2034.pdf'
     },
     {
       number: 35,
@@ -475,7 +501,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain key stanzas and vocabulary across the selections',
         'Answer short and explanation questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2035.pdf'
     },
     {
       number: 36,
@@ -488,7 +515,8 @@ export const class11Punjabi: TextbookBook = {
         'Explain key verses and vocabulary from the poem',
         'Answer comprehension and explanation questions from the exercise'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Punjabi%20Punjab%20Board%20Book%20Chapter%2036.pdf'
     }
   ],
 
@@ -517,7 +545,7 @@ export const class11Punjabi: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1WUraJ-KY41PRDW0SyDN_qmf45rOxyHeG/view',
 
   faqs: [
     {

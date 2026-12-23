@@ -140,19 +140,19 @@ const schema = {
 
       <!-- STATS STRIP -->
       <dl class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
           <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Boards listed</dt>
           <dd class="mt-1 text-base font-extrabold text-slate-950">{region.boards.length} {region.boards.length === 1 ? 'board' : 'boards'}</dd>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
           <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Subject archives</dt>
           <dd class="mt-1 text-base font-extrabold text-slate-950">{totalArchives} online now</dd>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
           <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Boards with archives</dt>
           <dd class="mt-1 text-base font-extrabold text-slate-950">{availableCount} of {region.boards.length}</dd>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
           <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Classes covered</dt>
           <dd class="mt-1 text-base font-extrabold text-slate-950">
             {classesWithArchives.length > 0 ? classesWithArchives.map((c) => `Class ${c}`).join(', ') : 'Class 9, 10, 11 & 12'}
@@ -185,7 +185,7 @@ const schema = {
         {boardCards.map((board) => (
           <a
             href={`/past-papers/${board.slug}/`}
-            class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/30 hover:shadow-md hover:shadow-blue-950/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             <div class="mb-4 flex items-start justify-between gap-2">
               <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xs font-extrabold tracking-wide text-blue-700 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">

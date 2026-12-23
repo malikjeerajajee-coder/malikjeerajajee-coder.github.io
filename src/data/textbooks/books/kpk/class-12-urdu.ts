@@ -37,7 +37,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify the different periods of Muslim educational development described by the writer.',
         'Analyse the writer’s observations about traditional learning and education.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -50,7 +51,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify the qualities and ideas associated with Socrates in the lesson.',
         'Summarize the central message and important details of the prose selection.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -63,7 +65,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Describe the writer’s observations about hunger and fasting.',
         'Identify the moral and reflective aspects of the prose selection.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -76,7 +79,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Summarize the writer’s views about national identity.',
         'Discuss the importance of responsibility towards one’s homeland.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -89,7 +93,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain the descriptive and literary features of the writer’s style.',
         'Summarize important ideas using clear Urdu expression.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -102,7 +107,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify elements of humour and observation in the writer’s style.',
         'Explain how the writer develops the central idea through description.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -115,7 +121,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify important characters and their roles in the narrative.',
         'Analyse the social observations presented through the story.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -128,7 +135,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain the central idea and message of the selection.',
         'Identify narrative techniques used by the writer.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -141,7 +149,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify the main characters and their relationships.',
         'Explain the central theme and human concerns presented in the lesson.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -154,7 +163,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Describe the characters and important developments in the narrative.',
         'Discuss the social concerns presented through the prose.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -167,7 +177,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify the central character and important events.',
         'Explain the social and moral ideas conveyed by the writer.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -180,7 +191,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain the central idea using relevant details from the lesson.',
         'Identify features of the writer’s narrative style.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -193,7 +205,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify the central idea and the role of its characters.',
         'Explain the writer’s style and use of narrative detail.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-13.pdf'
     },
     {
       number: 14,
@@ -206,7 +219,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain Iqbal’s significance in Urdu literature and intellectual history.',
         'Summarize the selection using organized and accurate Urdu.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-14.pdf'
     },
     {
       number: 15,
@@ -219,7 +233,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify important details and literary features in the text.',
         'Prepare a coherent summary using appropriate Urdu vocabulary.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-15.pdf'
     },
     {
       number: 16,
@@ -232,7 +247,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify the use of humour and characterization in the text.',
         'Explain how the writer develops comic effects through language and situation.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-16.pdf'
     },
     {
       number: 17,
@@ -245,7 +261,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify examples of humour and satire in the prose.',
         'Explain the writer’s approach to characterization and description.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-17.pdf'
     },
     {
       number: 18,
@@ -258,7 +275,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain selected verses in their literary and contextual setting.',
         'Recognize important rhetorical and poetic features in the text.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-18.pdf'
     },
     {
       number: 19,
@@ -271,7 +289,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Describe the tone and emotional quality of the poetic expression.',
         'Interpret selected verses using their context and vocabulary.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-19.pdf'
     },
     {
       number: 20,
@@ -284,7 +303,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify imagery and descriptive expressions.',
         'Explain selected verses in simple and accurate Urdu.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-20.pdf'
     },
     {
       number: 21,
@@ -297,7 +317,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Interpret selected verses in their poetic context.',
         'Recognize imagery and expressive features used by the poet.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-21.pdf'
     },
     {
       number: 22,
@@ -310,7 +331,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify imagery and symbolic language in selected verses.',
         'Describe the poet’s tone and style using textual examples.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-22.pdf'
     },
     {
       number: 23,
@@ -323,7 +345,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain selected verses in their context.',
         'Recognize poetic language and expressive techniques.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-23.pdf'
     },
     {
       number: 24,
@@ -336,7 +359,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Interpret selected verses using appropriate context.',
         'Identify imagery and expressive features in the poem.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-24.pdf'
     },
     {
       number: 25,
@@ -349,7 +373,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain selected verses in clear Urdu.',
         'Recognize the poet’s use of expressive and figurative language.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-25.pdf'
     },
     {
       number: 26,
@@ -362,7 +387,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain selected couplets with reference to their context.',
         'Recognize features of the ghazal form and Iqbal’s poetic expression.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-26.pdf'
     },
     {
       number: 27,
@@ -375,7 +401,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Interpret selected couplets in their poetic context.',
         'Identify imagery, tone and expressive vocabulary.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-27.pdf'
     },
     {
       number: 28,
@@ -388,7 +415,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain individual couplets in clear Urdu.',
         'Identify literary features and expressive vocabulary.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-28.pdf'
     },
     {
       number: 29,
@@ -401,7 +429,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain selected couplets with appropriate context.',
         'Recognize imagery and stylistic features in the verses.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-29.pdf'
     },
     {
       number: 30,
@@ -414,7 +443,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify the central themes and tone of the ghazal.',
         'Recognize the use of imagery and expressive language.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-30.pdf'
     },
     {
       number: 31,
@@ -427,7 +457,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Interpret selected couplets in their context.',
         'Explain the tone and literary expression of the poet.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-31.pdf'
     },
     {
       number: 32,
@@ -440,7 +471,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Identify the central ideas and poetic tone.',
         'Recognize stylistic features of the selected ghazal.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-32.pdf'
     },
     {
       number: 33,
@@ -453,7 +485,8 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
         'Explain selected couplets in simple Urdu.',
         'Identify important features of poetic expression and imagery.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Class%20Urdu%20KPK%20Board-pages-33.pdf'
     },
     {
       number: 34,
@@ -519,6 +552,11 @@ The accessible online chapter index lists 35 units: 17 prose lessons, 8 poems, 8
       label: 'Khyber Pakhtunkhwa Textbook Board — official website',
       url: 'https://tbb.kp.gov.pk/',
       verifiedOn: '2026-12-05'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Urdu — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/urdu-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

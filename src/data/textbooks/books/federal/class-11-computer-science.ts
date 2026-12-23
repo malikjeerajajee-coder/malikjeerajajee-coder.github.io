@@ -33,6 +33,7 @@ This textbook supports the development of computational thinking, digital compet
         'Explain basic computer-system concepts',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Computers%20Science%20Federal%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -44,6 +45,7 @@ This textbook supports the development of computational thinking, digital compet
         'Interpret and represent algorithms',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Computers%20Science%20Federal%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -55,6 +57,7 @@ This textbook supports the development of computational thinking, digital compet
         'Apply logical reasoning to programming problems',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Computers%20Science%20Federal%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ This textbook supports the development of computational thinking, digital compet
         'Interpret data in computing contexts',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Computers%20Science%20Federal%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -77,6 +81,7 @@ This textbook supports the development of computational thinking, digital compet
         'Relate computing concepts to practical applications',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Computers%20Science%20Federal%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -88,6 +93,7 @@ This textbook supports the development of computational thinking, digital compet
         'Evaluate computing-related issues',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Computers%20Science%20Federal%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -99,6 +105,7 @@ This textbook supports the development of computational thinking, digital compet
         'Apply critical thinking to digital information',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Computers%20Science%20Federal%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -110,6 +117,7 @@ This textbook supports the development of computational thinking, digital compet
         'Describe the role of computing in innovation',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Computers%20Science%20Federal%20Board-pages-8.pdf'
     },
   ],
 
@@ -131,6 +139,11 @@ This textbook supports the development of computational thinking, digital compet
       url: 'https://www.studyplusplus.com/fbise/books/11/computer-science',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Computer Science — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/computer_science-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

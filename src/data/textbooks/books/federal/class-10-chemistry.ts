@@ -127,7 +127,8 @@ The 2026–2027 edition details and chapter wording should be confirmed against 
         'Identify selected organic structures and functional concepts',
         'Describe the importance of organic chemistry in everyday life'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/FBISE%2010th%20Chemistry%20PDF%20TextBook%20New%20Edition-pages-3.pdf'
     },
     {
       number: 9,
@@ -140,7 +141,8 @@ The 2026–2027 edition details and chapter wording should be confirmed against 
         'Explain important chemical properties of hydrocarbon groups',
         'Describe selected applications of hydrocarbons'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/FBISE%2010th%20Chemistry%20PDF%20TextBook%20New%20Edition-pages-4.pdf'
     },
     {
       number: 10,
@@ -192,7 +194,8 @@ The 2026–2027 edition details and chapter wording should be confirmed against 
         'Describe the chemical role of selected biological compounds',
         'Explain connections between chemistry and biological processes'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/FBISE%2010th%20Chemistry%20PDF%20TextBook%20New%20Edition-pages-5.pdf'
     }
   ],
 
@@ -221,6 +224,11 @@ The 2026–2027 edition details and chapter wording should be confirmed against 
       label: 'Qalam Paper — FBISE Class 10 Chemistry Chapters',
       url: 'https://qalampaper.com/fbise/10/chemistry',
       verifiedOn: '2026-12-01'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/chemistry-federal-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

@@ -226,7 +226,7 @@ This TaleemMarkaz entry documents the identified English-medium BTBB textbook ed
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=178',
 
   faqs: [
     {

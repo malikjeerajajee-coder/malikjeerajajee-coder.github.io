@@ -296,7 +296,7 @@ export const class12HomeEconomics: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/19Y6fX5qTKvJDxS4k4tPVq3c2cAtbPKTX/view',
 
   faqs: [
     {

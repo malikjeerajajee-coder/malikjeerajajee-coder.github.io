@@ -1,47 +1,203 @@
 ---
+interface Props {
+  pdfUrl?: string;
+  title?: string;
+  subtitle?: string;
+  downloadName?: string;
+  height?: string;
+  fallbackUrl?: string;
+  fallbackLabel?: string;
+}
+
 const {
   pdfUrl,
   title = 'Document Viewer',
+  subtitle = 'Official digital edition',
   downloadName = 'document.pdf',
-  height = 'h-[520px] md:h-[640px]'
+  height = 'h-[520px] md:h-[680px]',
+  fallbackUrl = '',
+  fallbackLabel = 'Open official e-library'
 } = Astro.props;
-// External PDFs often block direct iframes — use Google viewer wrapper
-const embedSrc = `https://docs.google.com/gview?url=${encodeURIComponent(pdfUrl)}&embedded=true`;
+
+const rawUrl = typeof pdfUrl === 'string' ? pdfUrl.trim() : '';
+const isDriveHost = /drive\.google\.com/i.test(rawUrl);
+const driveMatch = isDriveHost
+  ? rawUrl.match(/\/file\/d\/([\w-]+)/) || rawUrl.match(/[?&]id=([\w-]+)/)
+  : null;
+const driveId = driveMatch ? driveMatch[1] : '';
+const isDirectPdf = /\.pdf(\?|#|$)/i.test(rawUrl);
+const isReaderPage = !!rawUrl && !driveId && !isDirectPdf;
+const canEmbed = !!rawUrl && !isReaderPage;
+
+const embedSrc = driveId
+  ? `https://drive.google.com/file/d/${driveId}/preview`
+  : `https://docs.google.com/gview?url=${encodeURIComponent(rawUrl)}&embedded=true`;
+
+const downloadUrl = driveId
+  ? `https://drive.google.com/uc?export=download&id=${driveId}`
+  : rawUrl;
+
+const openUrl = rawUrl;
 ---
-<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden my-8">
-  <!-- Toolbar -->
-  <div class="bg-slate-50 border-b border-slate-200 p-4 md:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-    <div class="flex items-center gap-3 min-w-0">
-      <span class="w-10 h-10 bg-red-50 text-red-600 rounded-lg flex items-center justify-center shrink-0 border border-red-100">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+
+<div id="pdf" class="mb-12 scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+  <div class="flex flex-col gap-4 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white p-4 sm:flex-row sm:items-center sm:justify-between md:p-5">
+    <div class="flex min-w-0 items-center gap-3">
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-100 bg-red-50 text-red-600">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
       </span>
       <div class="min-w-0">
-        <h3 class="!mt-0 !mb-0 text-sm md:text-base font-bold text-slate-900 truncate">{title}</h3>
-        <p class="text-xs text-slate-500 mb-0 mt-0.5">Official PDF Document</p>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-blue-700">Read Online</p>
+        <h3 class="truncate text-base font-bold text-slate-950 md:text-lg">{title}</h3>
+        <p class="truncate text-xs text-slate-500">{subtitle}</p>
       </div>
     </div>
-    <div class="flex flex-wrap gap-2 shrink-0">
-      <a href={pdfUrl} target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 !text-white px-4 py-2.5 text-sm font-bold transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        Open PDF
-      </a>
-      <a href={pdfUrl} download={downloadName}
-         class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 !text-slate-800 px-4 py-2.5 text-sm font-bold transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-        Download
-      </a>
+
+    <div class="flex flex-wrap items-center gap-2">
+      {rawUrl && (
+        <a
+          href={openUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+          Open in new tab
+        </a>
+      )}
+      {canEmbed && (
+        <>
+          <a
+            href={downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            download={driveId ? undefined : downloadName}
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            Download
+          </a>
+          <button
+            type="button"
+            data-pdf-fullscreen
+            data-pdf-target="pdf-frame-wrap"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800"
+            aria-label="Toggle full screen viewer"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" /></svg>
+            <span data-pdf-fullscreen-label>Full screen</span>
+          </button>
+        </>
+      )}
     </div>
   </div>
-  <!-- Embedded viewer -->
-  <div class={`w-full ${height} bg-slate-100`}>
-    <iframe src={embedSrc} class="w-full h-full border-0" title={title} loading="lazy"></iframe>
-  </div>
-  <!-- Fallback notice -->
-  <div class="bg-slate-50 border-t border-slate-200 px-4 py-3">
-    <p class="text-xs text-slate-500 mb-0 text-center">
-      PDF not loading?
-      <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 hover:underline">Open the official PDF directly in a new tab →</a>
-    </p>
-  </div>
+
+  {canEmbed ? (
+    <div id="pdf-frame-wrap" class={`relative w-full ${height} bg-slate-100`}>
+      <iframe
+        src={embedSrc}
+        class="h-full w-full border-0"
+        title={`${title} — online book viewer`}
+        loading="lazy"
+        allow="fullscreen"
+        allowfullscreen
+      ></iframe>
+    </div>
+  ) : rawUrl ? (
+    <div class="flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-slate-50 to-white px-6 py-14 text-center">
+      <span class="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-700">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+      </span>
+      <div class="max-w-md">
+        <h3 class="text-lg font-bold text-slate-950">Open this book in the official reader</h3>
+        <p class="mt-1.5 text-sm leading-6 text-slate-600">
+          This textbook is hosted by the publishing authority. Open the official reader to view every page online.
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2">
+        <a
+          href={openUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800"
+        >
+          Open Official Reader
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+        </a>
+        {fallbackUrl && fallbackUrl !== openUrl && (
+          <a
+            href={fallbackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800"
+          >
+            {fallbackLabel}
+          </a>
+        )}
+      </div>
+    </div>
+  ) : (
+    <div class="flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-slate-50 to-white px-6 py-14 text-center">
+      <span class="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-500">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+      </span>
+      <div class="max-w-md">
+        <h3 class="text-lg font-bold text-slate-950">Online copy is not added yet</h3>
+        <p class="mt-1.5 text-sm leading-6 text-slate-600">
+          Use the chapter list and study guide on this page. To read the full book now, open the official e-library of the publishing board.
+        </p>
+      </div>
+      {fallbackUrl && (
+        <a
+          href={fallbackUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800"
+        >
+          {fallbackLabel}
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+        </a>
+      )}
+    </div>
+  )}
+
+  {canEmbed && (
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-500">
+      <span>If the viewer does not load, open the book in a new tab.</span>
+      <a href={openUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 hover:underline">Open directly →</a>
+    </div>
+  )}
 </div>
+
+<script>
+  function initPdfFullscreen() {
+    document.querySelectorAll('[data-pdf-fullscreen]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', async () => {
+        const targetId = btn.dataset.pdfTarget || '';
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+          } else {
+            await target.requestFullscreen();
+          }
+        } catch {
+          /* Fullscreen is not available in this browser. */
+        }
+      });
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const active = !!document.fullscreenElement;
+      document.querySelectorAll('[data-pdf-fullscreen-label]').forEach((label) => {
+        label.textContent = active ? 'Exit full screen' : 'Full screen';
+      });
+    });
+  }
+  initPdfFullscreen();
+  document.addEventListener('astro:page-load', initPdfFullscreen);
+</script>

@@ -32,7 +32,8 @@ export const class12Psychology: TextbookBook = {
         'Summarize key stages and concepts of major developmental theories covered in the chapter',
         'Explain physical, cognitive, and psychosocial characteristics across developmental stages'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Nafsiyat%2012-pages-1.pdf'
     },
     {
       number: 2,
@@ -45,7 +46,8 @@ export const class12Psychology: TextbookBook = {
         'Differentiate major psychological disorders and their key symptoms covered in the chapter',
         'Identify healthy coping mechanisms and protective factors for mental health'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Nafsiyat%2012-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,7 +60,8 @@ export const class12Psychology: TextbookBook = {
         'Differentiate social influence processes and attitude measurement concepts covered in the chapter',
         'Analyze how groups, leadership, and social context shape human behavior'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Nafsiyat%2012-pages-3.pdf'
     },
     {
       number: 4,
@@ -71,7 +74,8 @@ export const class12Psychology: TextbookBook = {
         'Identify major types of guidance and counseling approaches covered in the chapter',
         'Explain the role of the counselor and ethical or practical principles in helping relationships'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Nafsiyat%2012-pages-4.pdf'
     }
   ],
 
@@ -100,7 +104,7 @@ export const class12Psychology: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1ZRZtic47vymASUoqb6FUZ_R5L12oXObW/view',
 
   faqs: [
     {

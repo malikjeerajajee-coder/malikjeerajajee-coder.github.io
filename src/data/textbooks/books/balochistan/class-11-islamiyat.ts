@@ -228,7 +228,7 @@ export const class11IslamicStudiesBalochistan: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=462',
 
   faqs: [
     {

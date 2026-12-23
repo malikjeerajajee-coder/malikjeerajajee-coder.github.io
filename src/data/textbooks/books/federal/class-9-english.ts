@@ -43,6 +43,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Apply conditional sentences in appropriate contexts.',
         'Write paragraphs using organised main points.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-1.pdf.pdf'
     },
     {
       number: 2,
@@ -57,6 +58,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Recognise and interpret figures of speech.',
         'Develop a paragraph using the process approach to writing.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-2.pdf.pdf'
     },
     {
       number: 3,
@@ -71,6 +73,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Prepare a short book review report.',
         'Paraphrase information while preserving its meaning.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-3.pdf.pdf'
     },
     {
       number: 4,
@@ -84,6 +87,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Participate in interviews and group activities.',
         'Write meaningful dialogues using appropriate expressions.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-4.pdf.pdf'
     },
     {
       number: 5,
@@ -98,6 +102,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Write summaries and organised paragraphs.',
         'Develop autobiography and book-review writing skills.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-5.pdf.pdf'
     },
     {
       number: 6,
@@ -112,6 +117,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Apply conjunctions and transitional devices.',
         'Proofread and revise written work.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-6.pdf.pdf'
     },
     {
       number: 7,
@@ -126,6 +132,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Prepare a mind map to organise a summary.',
         'Narrate a personal experience in a coherent sequence.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-7.pdf.pdf'
     },
     {
       number: 8,
@@ -140,6 +147,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Paraphrase the poem in clear language.',
         'Write a concise summary of the poem.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-8.pdf.pdf'
     },
     {
       number: 9,
@@ -154,6 +162,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Use deductive meanings to interpret contextual language.',
         'Write guided summaries and travel-related chronicles.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-9.pdf.pdf'
     },
     {
       number: 10,
@@ -168,6 +177,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Write a narrative essay using relevant details.',
         'Evaluate a text using evidence from the reading.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-10.pdf.pdf'
     },
     {
       number: 11,
@@ -182,6 +192,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Write argumentative responses using cause-and-effect relationships.',
         'Express interpretations clearly in written form.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-11.pdf.pdf'
     },
     {
       number: 12,
@@ -196,6 +207,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Use contextual and dictionary meanings of words.',
         'Write argumentative essays and analyse written texts.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20English%20Federal%20Board-pages-12.pdf.pdf'
     }
   ],
 
@@ -230,6 +242,11 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
       label: 'StudyPlusPlus — Federal Board Class 9 English Book Listing',
       url: 'https://www.studyplusplus.com/fbise/books/9/english',
       verifiedOn: '2026-12-01'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for English — Class 9',
+      url: 'https://www.ilmkidunya.com/9th-class/books/english-federal-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

@@ -32,6 +32,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Apply properties of complex numbers to solve mathematical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Solve mathematical problems using matrix techniques.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -60,6 +62,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Interpret vector relationships geometrically.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -74,6 +77,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Apply sequence and series formulas to solve problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -88,6 +92,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Review and consolidate series-related mathematical techniques.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -102,6 +107,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Apply probability concepts to appropriate mathematical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -116,6 +122,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Work with relevant binomial series problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -130,6 +137,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Analyze intersecting graphs in mathematical situations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -144,6 +152,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Interpret graphical solutions to linear programming problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -158,6 +167,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Simplify trigonometric expressions using identities.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -172,6 +182,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Solve appropriate application-based trigonometric problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -187,6 +198,7 @@ export const class11MathematicsSindh: TextbookBook = {
         'Solve relevant trigonometric equations using graphical methods.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%2011%20Sindh%20Board-pages-12.pdf'
     },
   ],
 
@@ -231,9 +243,14 @@ export const class11MathematicsSindh: TextbookBook = {
       url: 'https://ebooks.stbb.edu.pk/storage/uploads/books/229669623.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Mathematics XI — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/math-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=207',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

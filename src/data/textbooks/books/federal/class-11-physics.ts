@@ -34,6 +34,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Apply measurement principles to scientific problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Apply vector operations to physical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,6 +60,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Apply equations of motion to numerical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -70,6 +73,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Apply circular motion principles to problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -82,6 +86,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Apply energy principles to physical situations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -94,6 +99,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Solve problems involving fluid mechanics.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -118,6 +124,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Apply thermodynamic relationships to problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -130,6 +137,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Solve problems involving wave quantities.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -142,6 +150,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Apply electrostatic principles to numerical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -154,6 +163,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Analyse basic electrical relationships mathematically.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -166,6 +176,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Apply magnetic principles to physics problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -178,6 +189,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Understand the implications of relativity for physical models.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-13.pdf'
     },
     {
       number: 14,
@@ -190,6 +202,7 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
         'Explain the role of particle physics in understanding matter.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Physics%20Federal%20Board-pages-14.pdf'
     },
   ],
 
@@ -218,6 +231,11 @@ This textbook is intended for Class 11 and HSSC-I students following the Federal
       url: 'https://maps.edu.pk/wp-content/uploads/2025/10/Grade-XI-FBISE-2025-Syllabus.pdf',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/physics-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

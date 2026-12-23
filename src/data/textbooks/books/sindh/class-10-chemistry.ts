@@ -54,6 +54,7 @@ export const class10ChemistrySindh: TextbookBook = {
         'Classify selected organic compounds.',
         'Explain the importance of organic compounds in daily life.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Chemistry%20Sindh%20Board-pages-7.pdf'
     },
     {
       number: 4,
@@ -149,9 +150,14 @@ export const class10ChemistrySindh: TextbookBook = {
       url: 'https://dcar.gos.pk/Sindh-Curriculum/Chemistry%20Curriculum%20%20Grade%20IX-XII%2019%20August%202024%20with%20Notification.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/chemistry-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=198',
 
   // ─── FAQ ────────────────────────────────────────────────────────────────
   faqs: [

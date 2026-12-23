@@ -207,7 +207,7 @@ const schema = {
 
       <div class="grid gap-4 md:grid-cols-2">
         {subjects.map((s) => (
-          <a href={subjectUrl(classNumber, s.slug)} class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-blue-400 hover:shadow-md">
+          <a href={subjectUrl(classNumber, s.slug)} class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-blue-400">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Class {classNumber} · {s.itemBank.label.includes('Full Book') ? 'Full Book' : 'Smart Syllabus'}</span>
             <h3 class="mt-1 text-lg font-extrabold text-slate-950 group-hover:text-blue-700">{s.name}</h3>
             <p class="mt-2 text-sm font-semibold text-slate-700">

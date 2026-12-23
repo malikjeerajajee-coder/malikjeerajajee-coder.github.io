@@ -28,6 +28,7 @@ export const class9GeneralScienceKPK: TextbookBook = {
         'Differentiate between scientific evidence, pseudoscience and superstition.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/General%20Science%209th%20book%20EM-pages-1.pdf'
     },
     {
       number: 2,
@@ -42,6 +43,7 @@ export const class9GeneralScienceKPK: TextbookBook = {
         'Explain the basic function of enzymes in biological reactions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/General%20Science%209th%20book%20EM-pages-2.pdf'
     },
     {
       number: 3,
@@ -57,6 +59,7 @@ export const class9GeneralScienceKPK: TextbookBook = {
         'Identify basic principles of first aid and responsible healthcare.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/General%20Science%209th%20book%20EM-pages-3.pdf'
     },
     {
       number: 4,
@@ -72,6 +75,7 @@ export const class9GeneralScienceKPK: TextbookBook = {
         'Explain the importance of sustainable development and ecological balance.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/General%20Science%209th%20book%20EM-pages-4.pdf'
     },
     {
       number: 5,
@@ -87,6 +91,7 @@ export const class9GeneralScienceKPK: TextbookBook = {
         'Identify ways to conserve energy and reduce environmental impacts.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/General%20Science%209th%20book%20EM-pages-5.pdf'
     },
   ],
 
@@ -125,7 +130,7 @@ export const class9GeneralScienceKPK: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1LTKIElHqgskW6fAbgsOpGpLZa80ASJu8/view',
 
   faqs: [
     {

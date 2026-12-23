@@ -32,6 +32,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Relate symbolic computation to mathematical problem-solving.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Apply limit concepts to mathematical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-2.pdf'
     },
     {
       number: 3,
@@ -60,6 +62,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Solve problems involving differentiation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-3.pdf'
     },
     {
       number: 4,
@@ -74,6 +77,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Solve mathematical problems involving higher derivatives.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-4.pdf'
     },
     {
       number: 5,
@@ -88,6 +92,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Solve mathematical problems involving vector differentiation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-5.pdf'
     },
     {
       number: 6,
@@ -102,6 +107,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Use integration to solve mathematical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-6.pdf'
     },
     {
       number: 7,
@@ -116,6 +122,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Solve problems involving straight-line geometry.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-7.pdf'
     },
     {
       number: 8,
@@ -130,6 +137,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Solve mathematical problems involving circles.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-8.pdf'
     },
     {
       number: 9,
@@ -144,6 +152,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Solve analytical geometry problems involving conics.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-9.pdf'
     },
     {
       number: 10,
@@ -158,6 +167,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Interpret mathematical solutions of differential equations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-10.pdf'
     },
     {
       number: 11,
@@ -172,6 +182,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Solve mathematical problems involving partial derivatives.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-11.pdf'
     },
     {
       number: 12,
@@ -186,6 +197,7 @@ export const class12MathematicsSindh: TextbookBook = {
         'Interpret approximate mathematical solutions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math%20EM%20%20STBB-pages-12.pdf'
     },
   ],
 
@@ -234,9 +246,14 @@ export const class12MathematicsSindh: TextbookBook = {
       url: 'https://dcar.gos.pk/Sindh-Curriculum/Maths%20Curriculum%202024%20Grade%20IX-XII-15%20JULY%202024.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Mathematics XII — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/math-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=225',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

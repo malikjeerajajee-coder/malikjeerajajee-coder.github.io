@@ -290,7 +290,7 @@ export const class9UrduPunjab: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1JPgnI_hL6D0EMPG36IdjcqB2OFBHLp52/view',
 
   // ─── FAQs ───────────────────────────────────────────────────────────────
   faqs: [

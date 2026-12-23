@@ -30,6 +30,7 @@ export const class10ComputerScienceSindh: TextbookBook = {
         'Construct and interpret flowcharts.',
         'Explain basic concepts of data structures.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Computer%20Science%20Sindh%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -42,6 +43,7 @@ export const class10ComputerScienceSindh: TextbookBook = {
         'Identify fundamental elements of C++ programs.',
         'Explain constants and variables in programming.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Computer%20Science%20Sindh%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -54,6 +56,7 @@ export const class10ComputerScienceSindh: TextbookBook = {
         'Explain the purpose of comments in code.',
         'Identify and use programming operators conceptually.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Computer%20Science%20Sindh%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ export const class10ComputerScienceSindh: TextbookBook = {
         'Explain iteration and loop structures.',
         'Trace the execution of simple programs containing control structures.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Computer%20Science%20Sindh%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -78,6 +82,7 @@ export const class10ComputerScienceSindh: TextbookBook = {
         'Explain how functions are called and used.',
         'Identify the advantages of modular programming.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Computer%20Science%20Sindh%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -90,6 +95,7 @@ export const class10ComputerScienceSindh: TextbookBook = {
         'Describe the behaviour of basic logic gates.',
         'Interpret simple logic expressions and truth tables.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Computer%20Science%20Sindh%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -102,6 +108,7 @@ export const class10ComputerScienceSindh: TextbookBook = {
         'Explain the role of blocks and sprites.',
         'Understand the logic of simple Scratch projects.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Computer%20Science%20Sindh%20Board-pages-7.pdf'
     },
   ],
 
@@ -143,9 +150,14 @@ export const class10ComputerScienceSindh: TextbookBook = {
       url: 'https://dcar.gos.pk/Sindh-Curriculum/Computer%20Science%20Curriculum%20with%20NOC-2024.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Computer Science — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/computer_science-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=204',
 
   // ─── FAQ ────────────────────────────────────────────────────────────────
   faqs: [

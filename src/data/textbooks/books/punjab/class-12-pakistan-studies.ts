@@ -32,7 +32,8 @@ export const class12PakistanStudies: TextbookBook = {
         'Describe key Islamic principles and welfare concepts covered in the chapter',
         'Analyze how ideological values guide national cohesion and civic responsibility'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Pakistan%20studies%2012%20EM%20-updated-pages-1.pdf'
     },
     {
       number: 2,
@@ -84,7 +85,8 @@ export const class12PakistanStudies: TextbookBook = {
         'Explain the role of sports in youth development and national representation',
         'Analyze tourism assets, challenges, and growth potential in Pakistan'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Pakistan%20studies%2012%20EM%20-updated-pages-6.pdf'
     },
     {
       number: 6,
@@ -123,10 +125,15 @@ export const class12PakistanStudies: TextbookBook = {
       label: '12th Class Pakistan Studies Book Punjab Board 2026-2027 - Study++',
       url: 'https://studyplusplus.com/punjab-board/books/12/pakistan-studies',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Pakistan Studies — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/pak_studies-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/10yBVAqMslJgrVPyW7QEbSOHwekpukJNJ/view',
 
   faqs: [
     {

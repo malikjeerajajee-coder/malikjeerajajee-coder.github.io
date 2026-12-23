@@ -33,7 +33,8 @@ export const class11Education: TextbookBook = {
         'Differentiate formal, informal, and non-formal modes of education',
         'Explain the functions and importance of education in individual and national life'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Education%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Education: TextbookBook = {
         'Explain moral, character-building, and vocational goals of schooling',
         'Identify key educational aims emphasized in Pakistan\'s policy and ideology'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Education%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Education: TextbookBook = {
         'Explain how psychological insights inform age-appropriate teaching and assessment',
         'Analyze how cultural and ideological values anchor educational systems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Education%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Education: TextbookBook = {
         'Explain physical, mental, emotional, and social characteristics across developmental stages',
         'Identify hereditary and environmental factors affecting human development'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Education%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11Education: TextbookBook = {
         'Compare core learning principles and types of transfer of learning',
         'Explain how motivation, readiness, attention, and practice influence retention'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Education%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11Education: TextbookBook = {
         'Differentiate the roles of family, community, and educational institutions in socialization',
         'Analyze how education contributes to social cohesion and constructive social change'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Education%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11Education: TextbookBook = {
         'Differentiate educational, vocational, and personal-social guidance',
         'Identify basic principles and roles of teachers and counsellors in student support'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Education%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11Education: TextbookBook = {
         'Explain key principles and stages of curriculum planning and organization',
         'Identify qualities of an effective textbook for teaching and student self-study'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Education%20Punjab%20Board%20Book%20Chapter%208.pdf'
     }
   ],
 
@@ -140,10 +148,15 @@ export const class11Education: TextbookBook = {
       label: 'PECTAA Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Education — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/education-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1aLZM3juxqvFbXFpv11MVLWuhaLwe86g-/view',
 
   faqs: [
     {

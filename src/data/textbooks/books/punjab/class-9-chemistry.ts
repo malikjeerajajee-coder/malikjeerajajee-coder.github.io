@@ -189,7 +189,7 @@ export const class9ChemistryPunjab: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1OY1Unpm8VkLCGQfbLFrE8wLn3fzXmZpc/view',
 
   faqs: [
     {

@@ -165,7 +165,7 @@ export const class9BiologyPunjab: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1rH5qC3FM12nPcH1zIVbm25tMKWxMv-3P/view',
 
   faqs: [
     {

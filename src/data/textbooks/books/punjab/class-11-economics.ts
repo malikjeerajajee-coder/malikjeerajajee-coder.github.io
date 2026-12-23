@@ -33,7 +33,8 @@ export const class11Economics: TextbookBook = {
         'Differentiate between microeconomics and macroeconomics with relevant examples',
         'Explain the nature of economic laws and inductive versus deductive methods'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Economics%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Economics: TextbookBook = {
         'Derive consumer equilibrium using the Law of Equi-Marginal Utility and indifference curves',
         'Differentiate cardinal utility analysis from ordinal indifference-curve analysis'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Economics%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Economics: TextbookBook = {
         'Plot economic schedules on Cartesian graphs and calculate positive or negative slopes',
         'Apply basic statistical averages and tabular representations to economic data'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Economics%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Economics: TextbookBook = {
         'Differentiate extension and contraction of demand from rise and fall in demand',
         'Calculate price elasticity of demand using percentage, total expenditure, and geometric methods'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Economics%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11Economics: TextbookBook = {
         'Identify factors causing shifts in the supply curve such as input costs and technology',
         'Calculate and interpret elasticity of supply across short-run and long-run periods'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Economics%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11Economics: TextbookBook = {
         'Explain how market forces eliminate excess demand (shortage) and excess supply (surplus)',
         'Predict changes in equilibrium price and quantity when demand or supply curves shift'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Economics%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11Economics: TextbookBook = {
         'Differentiate characteristics of land, labor, capital, and entrepreneurship',
         'Explain division of labor, capital formation, and efficiency of labor'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Economics%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11Economics: TextbookBook = {
         'Explain the Law of Diminishing Marginal Returns using total, average, and marginal product schedules',
         'Compare increasing, constant, and diminishing returns to scale'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Economics%20Punjab%20Board%20Book%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -150,7 +158,8 @@ export const class11Economics: TextbookBook = {
         'Explain the Marginal Productivity Theory of factor pricing and its assumptions',
         'Differentiate Ricardian rent, real versus nominal wages, interest, and gross versus net profit'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Economics%20Punjab%20Board%20Book%20Chapter%2012.pdf'
     }
   ],
 
@@ -166,10 +175,15 @@ export const class11Economics: TextbookBook = {
       label: 'PECTAA Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Economics — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/economics-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1TyV2p2dxexTpbTvL-PqK5kLfn2XmSD6A/view',
 
   faqs: [
     {

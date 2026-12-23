@@ -33,7 +33,8 @@ export const class11Urdu: TextbookBook = {
         'Write clear literary explanations (*tashreeh*) of selected verses',
         'Identify key poetic vocabulary and answer exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Urdu: TextbookBook = {
         'Paraphrase and explain selected couplets clearly in Urdu',
         'Define key vocabulary and answer short exercise questions based on the poem'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Urdu: TextbookBook = {
         'Explain difficult words and phrases and write contextual paragraph explanations',
         'Answer short and analytical exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Urdu: TextbookBook = {
         'Interpret key vocabulary and explain selected prose passages',
         'Respond to short and long exercise questions based on the text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11Urdu: TextbookBook = {
         'Interpret key phrases and explain selected passages from Ghalib’s letters',
         'Answer short and explanatory exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11Urdu: TextbookBook = {
         'Explain key vocabulary and write clear explanations of selected paragraphs',
         'Answer short and long exercise questions based on the text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11Urdu: TextbookBook = {
         'Explain key vocabulary and selected prose paragraphs accurately',
         'Answer exercise questions based on the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11Urdu: TextbookBook = {
         'Explain key vocabulary and write contextual explanations of selected passages',
         'Answer short and long exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -137,7 +145,8 @@ export const class11Urdu: TextbookBook = {
         'Explain difficult vocabulary and write explanations of selected passages',
         'Answer short and analytical exercise questions based on the story'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -150,7 +159,8 @@ export const class11Urdu: TextbookBook = {
         'Define key vocabulary and write clear explanations of selected paragraphs',
         'Answer short and exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -163,7 +173,8 @@ export const class11Urdu: TextbookBook = {
         'Identify key vocabulary and explain selected prose passages',
         'Answer short and long exercise questions based on the lesson'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -176,7 +187,8 @@ export const class11Urdu: TextbookBook = {
         'Identify key linguistic and cultural points highlighted in the chapter',
         'Answer short and long exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -189,7 +201,8 @@ export const class11Urdu: TextbookBook = {
         'Write clear stanza explanations (*tashreeh*) and summarize the poem’s message',
         'Answer short and vocabulary exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2013.pdf'
     },
     {
       number: 14,
@@ -202,7 +215,8 @@ export const class11Urdu: TextbookBook = {
         'Write accurate explanations (*tashreeh*) of selected stanzas',
         'Answer short and explanatory exercise questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -215,7 +229,8 @@ export const class11Urdu: TextbookBook = {
         'Paraphrase and explain selected stanzas clearly in Urdu',
         'Answer short and analytical exercise questions based on the poem'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2015.pdf'
     },
     {
       number: 16,
@@ -228,7 +243,8 @@ export const class11Urdu: TextbookBook = {
         'Write clear explanations (*tashreeh*) of selected stanzas',
         'Answer short and vocabulary questions from the exercise'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2016.pdf'
     },
     {
       number: 17,
@@ -241,7 +257,8 @@ export const class11Urdu: TextbookBook = {
         'Explain selected stanzas and key poetic vocabulary accurately',
         'Answer short and explanatory exercise questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2017.pdf'
     },
     {
       number: 18,
@@ -254,7 +271,8 @@ export const class11Urdu: TextbookBook = {
         'Write clear couplet explanations (*tashreeh*) maintaining poetic nuance',
         'Answer short and vocabulary exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2018.pdf'
     },
     {
       number: 19,
@@ -267,7 +285,8 @@ export const class11Urdu: TextbookBook = {
         'Write clear couplet explanations (*tashreeh*)',
         'Answer short and explanatory exercise questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2019.pdf'
     },
     {
       number: 20,
@@ -280,7 +299,8 @@ export const class11Urdu: TextbookBook = {
         'Write accurate couplet explanations (*tashreeh*)',
         'Answer short and vocabulary questions from the exercise'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2020.pdf'
     },
     {
       number: 21,
@@ -293,7 +313,8 @@ export const class11Urdu: TextbookBook = {
         'Write clear explanations (*tashreeh*) of selected couplets',
         'Answer short and explanatory exercise questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2021.pdf'
     },
     {
       number: 22,
@@ -306,7 +327,8 @@ export const class11Urdu: TextbookBook = {
         'Write clear couplet explanations (*tashreeh*)',
         'Answer short and vocabulary exercise questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Urdu%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%2022.pdf'
     }
   ],
 
@@ -332,10 +354,15 @@ export const class11Urdu: TextbookBook = {
       label: '11th Class Urdu Book Punjab Board Chapters',
       url: 'https://studyplusplus.com/punjab-board/books/11/urdu',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Urdu — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/urdu-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1eBSJe5LtViw1I078FVOT121OGJeljPVb/view',
 
   faqs: [
     {

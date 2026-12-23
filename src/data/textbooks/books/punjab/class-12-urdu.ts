@@ -32,7 +32,8 @@ export const class12Urdu: TextbookBook = {
         'Explain key verses with context and poetic imagery in Urdu',
         'Answer short questions and objective items on the Hamd accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-1.pdf'
     },
     {
       number: 2,
@@ -45,7 +46,8 @@ export const class12Urdu: TextbookBook = {
         'Explain selected verses and poetic expressions clearly in Urdu',
         'Write concise short answers based on the poem'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,7 +60,8 @@ export const class12Urdu: TextbookBook = {
         'Summarize the main points and lessons of the prose selection',
         'Answer short questions and contextual items accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-3.pdf'
     },
     {
       number: 4,
@@ -97,7 +100,8 @@ export const class12Urdu: TextbookBook = {
         'Identify central themes and dramatic moments in the selection',
         'Respond accurately to short and contextual questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-6.pdf'
     },
     {
       number: 7,
@@ -110,7 +114,8 @@ export const class12Urdu: TextbookBook = {
         'Explain selected verses with context in clear Urdu',
         'Answer short questions on the poem accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-7.pdf'
     },
     {
       number: 8,
@@ -149,7 +154,8 @@ export const class12Urdu: TextbookBook = {
         'Summarize central ideas and themes of the prose lesson',
         'Answer short and contextual questions clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-10.pdf'
     },
     {
       number: 11,
@@ -162,7 +168,8 @@ export const class12Urdu: TextbookBook = {
         'Summarize the main points and prose style of the selection',
         'Answer short questions and contextual items accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-11.pdf'
     },
     {
       number: 12,
@@ -175,7 +182,8 @@ export const class12Urdu: TextbookBook = {
         'Summarize key arguments and points clearly for short and long answers',
         'Respond accurately to contextual and objective questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-12.pdf'
     },
     {
       number: 13,
@@ -188,7 +196,8 @@ export const class12Urdu: TextbookBook = {
         'Explain important vocabulary and passages in context',
         'Answer short questions and chapter summaries clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-13.pdf'
     },
     {
       number: 14,
@@ -201,7 +210,8 @@ export const class12Urdu: TextbookBook = {
         'Identify central themes and stylistic features of the writing',
         'Answer short and contextual questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-14.pdf'
     },
     {
       number: 15,
@@ -214,7 +224,8 @@ export const class12Urdu: TextbookBook = {
         'Summarize key points and explain selected lines in context',
         'Answer short questions clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-15.pdf'
     },
     {
       number: 16,
@@ -227,7 +238,8 @@ export const class12Urdu: TextbookBook = {
         'Explain selected verses with context in clear Urdu',
         'Answer short questions on the poem accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20Urdu%20New%20Syllabus%20Book-pages-16.pdf'
     },
     {
       number: 17,
@@ -334,7 +346,7 @@ export const class12Urdu: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1a3SaO60Oy2U79OlCIFPFPq1PKFMp4159/view',
 
   faqs: [
     {

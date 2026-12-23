@@ -7,14 +7,13 @@ import FAQSection from '@/components/FAQSection.astro';
 import CTASection from '@/components/CTASection.astro';
 import TuitionAd from '@/components/TuitionAd.astro';
 import QuickAnswer from '@/components/QuickAnswer.astro';
-import MetaGrid from '@/components/MetaGrid.astro';
 import PDFViewer from '@/components/PDFViewer.astro';
 import ProseSection from '@/components/ProseSection.astro';
 import NumberedTips from '@/components/NumberedTips.astro';
-import SourcesList from '@/components/SourcesList.astro';
 import HubLink from '@/components/HubLink.astro';
 import PlatformNotice from '@/components/PlatformNotice.astro';
 import BookContents from '@/components/books/BookContents.astro';
+import SourcesList from '@/components/SourcesList.astro';
 import { TEXTBOOK_BOARDS, TEXTBOOK_GRADES } from '@/data/textbooks';
 import { VERIFIED_BOOKS, getVerifiedBooksForBoard } from '@/data/textbooks/registry';
 import { assertValidBooks } from '@/data/textbooks/validation';
@@ -40,25 +39,45 @@ const board = TEXTBOOK_BOARDS.find((b) => b.slug === book.boardSlug)!;
 const grade = TEXTBOOK_GRADES.find((g) => g.number === book.gradeNumber)!;
 const boardBookCount = getVerifiedBooksForBoard(board.slug).length;
 
+const mediumLabel = book.medium.charAt(0).toUpperCase() + book.medium.slice(1);
+const hasReader = !!book.pdfUrl;
+const authorityShort = board.authorityAcronym.split('/')[0].trim();
+
 const pageUrl = `${siteUrl}/textbooks/${board.slug}/${book.slug}/`;
 
 const quickAnswer =
   `${book.title} is the ${book.publisher} textbook prescribed for ${grade.title} (${grade.level}) ` +
   `under ${board.authorityName}. ${book.pageCount ? `It runs ${book.pageCount} pages across ` : 'It covers '}` +
-  `${book.chapters.length} chapters in ${book.medium === 'urdu' ? 'Urdu' : book.medium === 'sindhi' ? 'Sindhi' : 'English'} medium, ` +
+  `${book.chapters.length} chapters in ${mediumLabel} medium, ` +
   `valid for the ${book.validForYear ?? book.edition} academic session.`;
 
-const metaItems = [
+const facts = [
   { label: 'Board', value: board.shortName },
   { label: 'Class', value: grade.title },
-  { label: 'Medium', value: book.medium.charAt(0).toUpperCase() + book.medium.slice(1) },
-  { label: 'Chapters', value: book.chapters.length },
-  { label: 'Pages', value: book.pageCount ?? undefined },
+  { label: 'Medium', value: mediumLabel },
   { label: 'Edition', value: book.edition },
   { label: 'Publisher', value: book.publisher },
-  { label: 'Valid for', value: book.validForYear ?? book.publishYear },
-  { label: 'Book Author', value: book.bookAuthor },
-  { label: 'Reviewed by', value: book.reviewer }
+  { label: 'Chapters', value: String(book.chapters.length) },
+  { label: 'Pages', value: book.pageCount ? String(book.pageCount) : '' },
+  { label: 'Valid for', value: book.validForYear ?? book.publishYear }
+].filter((f) => f.value !== '' && f.value !== undefined);
+
+const heroChips = [
+  board.shortName,
+  grade.title,
+  `Session ${book.validForYear ?? book.edition}`,
+  `${book.chapters.length} chapters`,
+  book.pageCount ? `${book.pageCount} pages` : '',
+  `${mediumLabel} medium`
+].filter(Boolean);
+
+const navItems = [
+  { href: '#overview', label: 'Overview' },
+  { href: '#pdf', label: hasReader ? 'Read Online' : 'Book Access' },
+  { href: '#chapters', label: `Chapters (${book.chapters.length})` },
+  { href: '#study-tips', label: 'Study Tips' },
+  { href: '#sources', label: 'Sources' },
+  { href: '#resources', label: 'Related Resources' }
 ];
 
 const breadcrumbItems = [
@@ -119,113 +138,197 @@ const schema = {
 <Layout title={book.seo.title} description={book.seo.description} canonical={pageUrl} schema={schema}>
   <Breadcrumbs emitSchema={false} items={breadcrumbItems} />
 
-  <section class="border-b border-slate-200 bg-white px-4 py-12 md:py-14">
-    <div class="mx-auto max-w-6xl">
-      <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700">
-        <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
-        {grade.title} · {book.publisher} · {book.edition}
-      </p>
-      <h1 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-4xl">
-        {book.title} PDF
-        <span class="mt-2 block text-blue-700">Chapter List, Study Guide &amp; Download</span>
-      </h1>
-      <p class="mt-4 max-w-3xl text-base leading-7 text-slate-600">
-        {board.shortName} · {grade.level} · {book.validForYear ?? book.edition} session.
-        Read online, download the PDF, or browse the full chapter list below.
-      </p>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50/70 via-white to-white px-4 py-10 md:py-14">
+    <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-center">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-bold text-blue-800">
+            <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+            {book.publisher} Textbook
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" /></svg>
+            Verified edition
+          </span>
+        </div>
 
-      <div class="mt-6">
-        <MetaGrid items={metaItems} />
-      </div>
+        <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-4xl">
+          {book.title}
+          <span class="mt-2 block text-blue-700">{hasReader ? 'Read Online, Chapters & Study Guide' : 'Chapters, Study Guide & Book Details'}</span>
+        </h1>
 
-      <div class="mt-6 flex flex-wrap gap-2">
-        {book.pdfUrl ? (
-          <a href="#pdf" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
-            Read Online
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13" />
+        <p class="mt-4 max-w-3xl text-base leading-7 text-slate-600">
+          {board.shortName} · {grade.title} ({grade.level}) · {book.edition}.
+          {hasReader
+            ? ' Open the book in the reader, check the chapter list, and plan your study with the guide below.'
+            : ' Check the full chapter list, book details, and study guidance below.'}
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          {heroChips.map((chip) => (
+            <span class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700">{chip}</span>
+          ))}
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <a href={hasReader ? '#pdf' : board.ebooksPortalUrl} {...(!hasReader ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+             class="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
+            {hasReader ? 'Read Online' : `Find on ${authorityShort} E-Library`}
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              {hasReader
+                ? <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13" />
+                : <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />}
             </svg>
           </a>
-        ) : (
-          <a href={board.ebooksPortalUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
-            Find on {board.authorityAcronym} E-Library
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
+          <a href="#chapters" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+            View Chapters
           </a>
-        )}
-        <a href={localUrl(`textbooks/${board.slug}/`)} class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
-          All {board.shortName} Books
-        </a>
+          <a href={localUrl(`textbooks/${board.slug}/`)} class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+            All {board.shortName} Books
+          </a>
+        </div>
       </div>
+
+      <aside class="hidden lg:block">
+        <div class="relative mx-auto flex aspect-[3/4] w-full max-w-[210px] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-blue-900 to-blue-800 p-5 text-white ring-1 ring-white/10">
+          <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-blue-400/20 blur-2xl"></div>
+          <div class="relative">
+            <span class="inline-flex rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-blue-100">{authorityShort}</span>
+            <p class="mt-3 text-[10px] font-bold uppercase tracking-widest text-blue-200">{grade.level} · {grade.title}</p>
+            <h2 class="mt-2 line-clamp-4 text-lg font-extrabold leading-snug">{book.title}</h2>
+          </div>
+          <div class="relative">
+            <svg class="mb-3 h-8 w-8 text-blue-200" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            <p class="text-[11px] font-semibold text-blue-100">{book.edition}</p>
+            <p class="text-[10px] text-blue-200/80">{book.publisher}</p>
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 
-  <div class="mx-auto max-w-6xl px-4 py-12">
-    <section class="mb-10">
-      <AuthorBox
-        name={book.author.name}
-        role={book.author.role}
-        qualifications={book.author.qualifications}
-        initials={book.author.initials}
-        theme="blue"
-        publishedDate={new Date(book.publishedDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })}
-        updatedDate={new Date(book.updatedDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })}
-        authorUrl={book.author.profileUrl}
-      />
-    </section>
+  <div class="mx-auto max-w-6xl px-4 py-10 md:py-12">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start">
+      <main class="min-w-0">
+        <section class="mb-10">
+          <AuthorBox
+            name={book.author.name}
+            role={book.author.role}
+            qualifications={book.author.qualifications}
+            initials={book.author.initials}
+            theme="blue"
+            publishedDate={new Date(book.publishedDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })}
+            updatedDate={new Date(book.updatedDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })}
+            authorUrl={book.author.profileUrl}
+          />
+        </section>
 
-    <QuickAnswer question={`What is the ${book.title} textbook?`} answer={quickAnswer} />
+        <QuickAnswer question={`What is the ${book.title} textbook?`} answer={quickAnswer} />
 
-    <PDFViewer
-      pdfUrl={book.pdfUrl}
-      title={book.title}
-      fallbackUrl={board.ebooksPortalUrl}
-      fallbackLabel={`View on ${board.authorityAcronym} E-Library`}
-    />
+        <section id="overview" class="scroll-mt-24">
+          <ProseSection heading="Overview" content={book.overview} />
+        </section>
 
-    <ProseSection heading="Overview" content={book.overview} />
+        <PDFViewer
+          pdfUrl={book.pdfUrl}
+          title={book.title}
+          subtitle={`${book.publisher} · ${book.edition}`}
+          downloadName={`${book.slug}.pdf`}
+          fallbackUrl={board.ebooksPortalUrl}
+          fallbackLabel={`View on ${authorityShort} E-Library`}
+        />
 
-    <BookContents chapters={book.chapters} pageCount={book.pageCount} />
+        <BookContents chapters={book.chapters} pageCount={book.pageCount} />
 
-    <NumberedTips
-      tips={book.studyGuidance}
-      heading={`How to Study ${book.title} Effectively`}
-    />
+        <div id="study-tips" class="scroll-mt-24">
+          <NumberedTips
+            tips={book.studyGuidance}
+            heading={`How to Study ${book.title} Effectively`}
+          />
+        </div>
 
-    <SourcesList sources={book.sources} />
+        <div class="mb-12">
+          <HubLink
+            href={localUrl(`textbooks/${board.slug}/`)}
+            label={`All ${board.shortName} Textbooks`}
+            description="Verified chapter lists, study tips, and online reading."
+            count={boardBookCount}
+            countLabel="book"
+          />
+        </div>
 
-    <div class="mb-12">
-      <HubLink
-        href={localUrl(`textbooks/${board.slug}/`)}
-        label={`All ${board.shortName} Textbooks`}
-        description="Verified chapter lists, study tips, and official e-library links."
-        count={boardBookCount}
-        countLabel="book"
-      />
+        <div id="resources" class="scroll-mt-24">
+          <RelatedLinks
+            title="Related Study Resources"
+            subtitle={`Additional resources for ${board.shortName} ${grade.title} students.`}
+            links={[
+              ...(book.relatedResources ?? []).map((item) => ({
+                title: item.label,
+                desc: `Official ${board.shortName} reference for ${book.title}.`,
+                url: item.url
+              })),
+              { title: `${board.shortName} Past Papers`, desc: `Previous board papers for ${grade.title}.`, url: '/past-papers/' },
+              { title: 'Pairing Schemes 2027', desc: 'Chapter weightage and ALP deleted topics.', url: '/pairing-schemes/' }
+            ]}
+          />
+        </div>
+
+        <div id="sources" class="scroll-mt-24">
+          <SourcesList
+            sources={book.sources}
+            heading={`Sources for ${book.title}`}
+            eyebrow="References & Research"
+          />
+        </div>
+
+        <PlatformNotice
+          orgName={board.authorityName}
+          verifyUrl={board.ebooksPortalUrl}
+          extraText={`Always verify the ${book.edition} edition and any syllabus updates.`}
+        />
+
+        <TuitionAd subject={book.title} classLevel={grade.title} />
+      </main>
+
+      <aside class="hidden lg:block">
+        <div class="sticky top-24 space-y-4">
+          <nav aria-label="On this page" class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500">On This Page</p>
+            <ul class="mt-3 space-y-1">
+              {navItems.map((item) => (
+                <li>
+                  <a href={item.href} class="group flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-800">
+                    <span class="h-1.5 w-1.5 rounded-full bg-slate-300 transition-colors group-hover:bg-blue-600"></span>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Book Details</p>
+            <dl class="mt-3 space-y-3">
+              {facts.map((fact) => (
+                <div>
+                  <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{fact.label}</dt>
+                  <dd class="mt-0.5 text-sm font-semibold leading-snug text-slate-900">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <a href={localUrl(`textbooks/${board.slug}/`)} class="group flex items-center justify-between rounded-2xl border border-blue-200 bg-blue-50 p-5 transition-colors hover:border-blue-400 hover:bg-blue-100/70">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-blue-700">Browse</p>
+              <p class="mt-1 text-sm font-bold text-slate-950">All {board.shortName} Books</p>
+              <p class="mt-0.5 text-xs text-slate-600">{boardBookCount} textbook{boardBookCount === 1 ? '' : 's'} available</p>
+            </div>
+            <svg class="h-5 w-5 text-blue-700 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </aside>
     </div>
-
-    <RelatedLinks
-      title="Related Study Resources"
-      subtitle={`Additional resources for ${board.shortName} ${grade.title} students.`}
-      links={[
-        ...(book.relatedResources ?? []).map((item) => ({
-          title: item.label,
-          desc: `Official ${board.shortName} reference for ${book.title}.`,
-          url: item.url
-        })),
-        { title: `${board.shortName} Past Papers`, desc: `Previous board papers for ${grade.title}.`, url: '/past-papers/' },
-        { title: 'Pairing Schemes 2027', desc: 'Chapter weightage and ALP deleted topics.', url: '/pairing-schemes/' }
-      ]}
-    />
-
-    <PlatformNotice
-      orgName={board.authorityName}
-      verifyUrl={board.ebooksPortalUrl}
-      extraText={`Always verify the ${book.edition} edition and any syllabus updates.`}
-    />
-
-    <TuitionAd subject={book.title} classLevel={grade.title} />
   </div>
 
   <FAQSection

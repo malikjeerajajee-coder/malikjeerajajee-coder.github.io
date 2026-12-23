@@ -23,6 +23,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Describe the kinetic interpretation of gas properties.',
         'Apply relevant mathematical relationships to gas problems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/1.pdf'
     },
     {
       number: 16,
@@ -35,6 +36,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Apply the first law to different thermodynamic processes.',
         'Interpret energy changes in thermodynamic systems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2.pdf'
     },
     {
       number: 17,
@@ -47,6 +49,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Define thermal efficiency and apply its mathematical expression.',
         'Explain the significance of the Carnot cycle.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/3.pdf'
     },
     {
       number: 18,
@@ -59,6 +62,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Analyse the force on current-carrying conductors.',
         'Apply magnetic field relationships to numerical problems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/4.pdf'
     },
     {
       number: 19,
@@ -71,6 +75,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Apply Faraday’s law of electromagnetic induction.',
         'Explain Lenz’s law and its physical significance.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/5.pdf'
     },
     {
       number: 20,
@@ -83,6 +88,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Explain the basic behaviour of AC circuits.',
         'Apply mathematical relationships involving AC quantities.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/6.pdf'
     },
     {
       number: 21,
@@ -95,6 +101,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Distinguish between different material properties.',
         'Relate microscopic structure to the behaviour of solids.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/7.pdf'
     },
     {
       number: 22,
@@ -107,6 +114,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Explain rectification and transistor characteristics.',
         'Describe the basic principles of operational amplifiers.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/8.pdf'
     },
     {
       number: 23,
@@ -119,6 +127,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Describe basic AND and OR logic operations.',
         'Interpret simple digital logic demonstrations.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9.pdf'
     },
     {
       number: 24,
@@ -131,6 +140,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Describe the postulates of special relativity.',
         'Explain major consequences of special relativity.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/10.pdf'
     },
     {
       number: 25,
@@ -143,6 +153,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Explain the photoelectric effect using quantum theory.',
         'Relate photon energy to frequency.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11.pdf'
     },
     {
       number: 26,
@@ -155,6 +166,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Relate atomic transitions to radiation.',
         'Interpret fundamental concepts in atomic physics.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12.pdf'
     },
     {
       number: 27,
@@ -167,6 +179,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Describe radioactive decay and its characteristics.',
         'Explain the basic principles of nuclear energy.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/13.pdf'
     },
     {
       number: 28,
@@ -179,6 +192,7 @@ export const class12PhysicsSindh: TextbookBook = {
         'Explain the broad principles of particle interactions.',
         'Describe the role of particle physics in modern science.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/14.pdf'
     },
   ],
 
@@ -199,7 +213,7 @@ This book is intended for Class 12 Intermediate science students following the S
     'Use the prescribed textbook as the primary study resource and check the applicable board syllabus before examination preparation.',
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=215',
 
   sources: [
     {
@@ -222,6 +236,11 @@ This book is intended for Class 12 Intermediate science students following the S
       url: 'https://dcar.gos.pk/other_notifications/HSC%20Science%20Group.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics XII',
+      url: 'https://www.ilmkidunya.com/12th-class/books/physics-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   faqs: [

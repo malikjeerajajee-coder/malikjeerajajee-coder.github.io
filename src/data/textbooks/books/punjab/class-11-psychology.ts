@@ -33,7 +33,8 @@ export const class11Psychology: TextbookBook = {
         'Differentiate major branches and perspectives of psychology covered in the chapter',
         'Explain how psychological principles apply to everyday human life'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Psychology%20Punjab%20baord%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Psychology: TextbookBook = {
         'Differentiate observational, experimental, and descriptive research approaches',
         'Identify strengths and limitations of different research methods in psychology'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Psychology%20Punjab%20baord%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Psychology: TextbookBook = {
         'Explain how nerve impulses and neural pathways support behavioral responses',
         'Relate central and peripheral nervous system roles to everyday actions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Psychology%20Punjab%20baord%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Psychology: TextbookBook = {
         'Explain how sensory organs detect stimuli and transmit signals for interpretation',
         'Identify factors and principles that shape how people perceive their environment'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Psychology%20Punjab%20baord%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11Psychology: TextbookBook = {
         'Differentiate stages and processes involved in memory retention and retrieval',
         'Identify factors that improve recall or contribute to forgetting'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Psychology%20Punjab%20baord%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11Psychology: TextbookBook = {
         'Differentiate biological/physiological drives from psychological and social motives',
         'Analyze how internal needs and external incentives influence goal-directed action'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Psychology%20Punjab%20baord%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11Psychology: TextbookBook = {
         'Differentiate hereditary and environmental influences on personality development',
         'Explain how personality characteristics appear in consistent behavioral patterns'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Psychology%20Punjab%20baord%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11Psychology: TextbookBook = {
         'Differentiate physiological arousal, expressive behavior, and subjective feeling in emotion',
         'Analyze how emotional states affect attention, decision-making, and conduct'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Psychology%20Punjab%20baord%20Book%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -137,7 +145,8 @@ export const class11Psychology: TextbookBook = {
         'Differentiate structured problem-solving steps from routine or trial-and-error responses',
         'Apply cognitive strategies to analyze and solve conceptual problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Psychology%20Punjab%20baord%20Book%20Chapter%209.pdf'
     }
   ],
 
@@ -166,7 +175,7 @@ export const class11Psychology: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1Nkedemd417cLWoNL488eufMLdtqxohk3/view',
 
   faqs: [
     {

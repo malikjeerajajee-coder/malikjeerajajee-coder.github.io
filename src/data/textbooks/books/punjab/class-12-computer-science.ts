@@ -33,7 +33,8 @@ export const class12ComputerScience: TextbookBook = {
         'Differentiate network devices, addressing mechanisms, and transmission concepts',
         'Identify basic network security threats and protective measures'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20%20Year%20Computer%20New%20Book%20By%20Pecktaa-Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class12ComputerScience: TextbookBook = {
         'Construct truth tables and evaluate propositional and predicate logic statements',
         'Apply logical reasoning to verify conditions and solve computational problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20%20Year%20Computer%20New%20Book%20By%20Pecktaa-Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class12ComputerScience: TextbookBook = {
         'Differentiate encapsulation, inheritance, and polymorphism in object-oriented design',
         'Read, trace, and write modular Python code using object-oriented structures'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20%20Year%20Computer%20New%20Book%20By%20Pecktaa-Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class12ComputerScience: TextbookBook = {
         'Relate user events and handlers to interactive application behavior',
         'Identify common GUI design considerations and error conditions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20%20Year%20Computer%20New%20Book%20By%20Pecktaa-Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class12ComputerScience: TextbookBook = {
         'Apply systematic testing and debugging steps to locate and resolve defects',
         'Explain how structured testing improves code reliability and maintainability'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20%20Year%20Computer%20New%20Book%20By%20Pecktaa-Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class12ComputerScience: TextbookBook = {
         'Differentiate descriptive analysis, modeling, and evaluation concepts in data workflows',
         'Interpret visual summaries and quantitative patterns accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20%20Year%20Computer%20New%20Book%20By%20Pecktaa-Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class12ComputerScience: TextbookBook = {
         'Explain test logic, significance levels, and decision conclusions in hypothesis testing',
         'Avoid common misinterpretations when drawing conclusions from sample evidence'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20%20Year%20Computer%20New%20Book%20By%20Pecktaa-Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class12ComputerScience: TextbookBook = {
         'Differentiate how modern computing architectures support scalable digital systems',
         'Evaluate practical benefits and broader implications of computing applications'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20%20Year%20Computer%20New%20Book%20By%20Pecktaa-Chapter%208.pdf'
     },
     {
       number: 9,
@@ -137,7 +145,8 @@ export const class12ComputerScience: TextbookBook = {
         'Apply safe collaboration habits when sharing data and working in digital environments',
         'Explain key ethical, legal, and responsible computing principles'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20%20Year%20Computer%20New%20Book%20By%20Pecktaa-Chapter%209.pdf'
     }
   ],
 
@@ -166,7 +175,7 @@ export const class12ComputerScience: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1cb7vS2EPLxdBJw_JWifjXZB1NriBoRJB/view',
 
   faqs: [
     {

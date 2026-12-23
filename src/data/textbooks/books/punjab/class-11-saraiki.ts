@@ -33,7 +33,8 @@ export const class11Statistics: TextbookBook = {
         'Differentiate population from sample, parameter from statistic, and qualitative from quantitative variables',
         'Identify primary and secondary data sources and basic statistical notations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Statistics: TextbookBook = {
         'Represent data clearly using bar charts, pie charts, histograms, frequency polygons, and ogives',
         'Interpret visual distributions and frequency curves accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Statistics: TextbookBook = {
         'Compute weighted and combined means across multiple datasets',
         'Select appropriate measures of location for symmetric, skewed, or open-ended distributions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Statistics: TextbookBook = {
         'Compute coefficients of dispersion and compare consistency across distributions',
         'Explain how dispersion complements central tendency in describing data spread'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11Statistics: TextbookBook = {
         'Calculate unweighted and weighted price, quantity, and value index numbers',
         'Interpret index values to measure relative price or quantity changes over time'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11Statistics: TextbookBook = {
         'Apply addition, multiplication, and conditional probability laws accurately',
         'Differentiate mutually exclusive, complementary, and independent events in probability problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11Statistics: TextbookBook = {
         'Calculate expected value and variance of random variables',
         'Apply properties of expectation and variance to linear transformations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11Statistics: TextbookBook = {
         'Calculate mean, variance, and probabilities over specified intervals from a distribution',
         'Connect probability distributions to real-world chance processes'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Book%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -137,7 +145,8 @@ export const class11Statistics: TextbookBook = {
         'Calculate probabilities, expected values, and variances for binomial and hypergeometric trials',
         'Differentiate sampling with replacement (binomial) from sampling without replacement (hypergeometric)'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Statistics%20Punjab%20Board%20Book%20Chapter%209.pdf'
     }
   ],
 

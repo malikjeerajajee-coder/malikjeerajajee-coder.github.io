@@ -55,7 +55,8 @@ This English-medium textbook is intended for Class 9 students studying Chemistry
         'Describe atomic models and their development',
         'Determine electron arrangements using appropriate models'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Chemistry%20Sindh%20Board%20Chapter%203.pdf'
     },
     {
       number: 3,
@@ -85,7 +86,8 @@ This English-medium textbook is intended for Class 9 students studying Chemistry
         'Represent chemical bonds using suitable diagrams',
         'Relate bonding to selected properties of chemical substances'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Chemistry%20Sindh%20Board%20Chapter%205.pdf'
     },
     {
       number: 5,
@@ -115,7 +117,8 @@ This English-medium textbook is intended for Class 9 students studying Chemistry
         'Calculate selected solution-concentration quantities',
         'Describe the properties of solutions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Chemistry%20Sindh%20Board%20Chapter%207.pdf'
     },
     {
       number: 7,
@@ -130,7 +133,8 @@ This English-medium textbook is intended for Class 9 students studying Chemistry
         'Explain selected applications of electrochemistry',
         'Relate electrochemical principles to everyday technologies'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Chemistry%20Sindh%20Board%20Chapter%208.pdf'
     },
     {
       number: 8,
@@ -187,7 +191,7 @@ This English-medium textbook is intended for Class 9 students studying Chemistry
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=195',
 
   faqs: [
     {

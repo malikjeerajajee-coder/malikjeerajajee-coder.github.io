@@ -30,6 +30,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Explain the concept of a function.',
         'Represent and interpret mathematical relationships.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%201.pdf'
     },
     {
       number: 18,
@@ -42,6 +43,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Represent variation relationships mathematically.',
         'Solve problems involving variation.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%202.pdf'
     },
     {
       number: 19,
@@ -54,6 +56,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Calculate determinants of appropriate matrices.',
         'Apply matrix concepts to mathematical problems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%203.pdf'
     },
     {
       number: 20,
@@ -66,6 +69,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Determine and interpret roots of quadratic equations.',
         'Apply quadratic equation concepts to mathematical problems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%204.pdf'
     },
     {
       number: 21,
@@ -78,6 +82,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Decompose selected rational expressions.',
         'Verify partial fraction representations algebraically.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%205.pdf'
     },
     {
       number: 22,
@@ -90,6 +95,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Calculate selected statistical measures.',
         'Interpret statistical information and results.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%206.pdf'
     },
     {
       number: 23,
@@ -102,6 +108,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Apply the theorem to calculate unknown lengths.',
         'Solve problems involving right-angled triangles.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%207.pdf'
     },
     {
       number: 24,
@@ -114,6 +121,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Solve mathematical problems involving proportions.',
         'Apply ratio and proportion concepts to practical problems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%208.pdf'
     },
     {
       number: 25,
@@ -126,6 +134,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Apply chord-related theorems to geometric problems.',
         'Construct and interpret diagrams involving chords.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%209.pdf'
     },
     {
       number: 26,
@@ -138,6 +147,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Apply tangent-related theorems.',
         'Solve geometric problems involving tangents.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%2010.pdf'
     },
     {
       number: 27,
@@ -150,6 +160,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Apply selected chord and arc properties.',
         'Solve geometric problems involving arcs and chords.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%2011.pdf'
     },
     {
       number: 28,
@@ -162,6 +173,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Apply circle angle theorems.',
         'Solve problems involving angles in circle segments.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%2012.pdf'
     },
     {
       number: 29,
@@ -174,6 +186,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Construct figures involving circles and related elements.',
         'Interpret and verify geometric constructions.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%2013.pdf'
     },
     {
       number: 30,
@@ -186,6 +199,7 @@ export const class10MathematicsSindh: TextbookBook = {
         'Apply trigonometric relationships to solve problems.',
         'Interpret mathematical situations involving trigonometry.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Math%20Sindh%20Board%20Chapter%2014.pdf'
     },
   ],
 
@@ -222,9 +236,14 @@ export const class10MathematicsSindh: TextbookBook = {
       url: 'https://educationinkarachi.net/pdf-books/sindh-board-class-10-books/?subject=math',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Mathematics X',
+      url: 'https://www.ilmkidunya.com/10th-class/books/math-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=205',
 
   // ─── FAQ ────────────────────────────────────────────────────────────────
   faqs: [

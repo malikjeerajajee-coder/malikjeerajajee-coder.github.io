@@ -45,7 +45,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Identify the main branches of science',
         'Explain relationships between different branches of science',
         'Describe why science is a collaborative field'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-1.pdf.pdf'
     },
     {
       number: 2,
@@ -58,7 +59,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Differentiate between plant and animal cells',
         'Identify basic plant and animal tissues',
         'Explain how models can represent cell structures'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-2.pdf.pdf'
     },
     {
       number: 3,
@@ -72,7 +74,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Describe ways to conserve biodiversity',
         'Explain the purpose of biological classification',
         'Identify the role of classification systems'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-3.pdf.pdf'
     },
     {
       number: 4,
@@ -86,7 +89,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Describe Rutherford’s experiment',
         'Identify limitations of Rutherford’s atomic model',
         'Explain the basic features of Bohr’s atomic model'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-4.pdf.pdf'
     },
     {
       number: 5,
@@ -100,7 +104,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Explain the formation of ionic bonds',
         'Describe the formation and properties of covalent compounds',
         'Differentiate between polar and non-polar bonds'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-5.pdf.pdf'
     },
     {
       number: 6,
@@ -114,7 +119,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Discuss the effects of smog on human health',
         'Explain the importance of greening education and green skills',
         'Relate green skills to future opportunities'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-6.pdf.pdf'
     },
     {
       number: 7,
@@ -127,7 +133,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Compare solids, liquids and gases',
         'Explain changes between physical states',
         'Relate the behaviour of matter to everyday examples'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-7.pdf.pdf'
     },
     {
       number: 8,
@@ -140,7 +147,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Differentiate between standard and non-standard units',
         'Use appropriate units when recording measurements',
         'Explain why accurate measurement matters in scientific work'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-8.pdf.pdf'
     },
     {
       number: 9,
@@ -153,7 +161,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Explain the effects of forces on objects',
         'Describe the role of energy in physical processes',
         'Relate force and energy concepts to everyday situations'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-9.pdf.pdf'
     },
     {
       number: 10,
@@ -166,7 +175,8 @@ The remaining chapters develop understanding of measurement, force, energy and h
         'Describe common effects of heating',
         'Identify everyday examples of heat transfer',
         'Relate thermal concepts to familiar situations'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20General%20Science%20Federal%20Board-pages-10.pdf.pdf'
     }
   ],
 
@@ -198,6 +208,11 @@ The remaining chapters develop understanding of measurement, force, energy and h
       label: 'FBISE — Detail of Textbooks at SSC Level',
       url: 'https://www.fbise.edu.pk/notifications/ssc/Detail_Text_Book_SSC_Level_New.pdf',
       verifiedOn: '2026-12-01'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for General Science — Class 9',
+      url: 'https://www.ilmkidunya.com/9th-class/books/general_science-federal-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

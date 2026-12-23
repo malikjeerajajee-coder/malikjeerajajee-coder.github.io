@@ -33,6 +33,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Describe major initial challenges faced by Pakistan.',
         'Analyse historical developments associated with the establishment of Pakistan.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -44,6 +45,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Explain the evolution of political institutions.',
         'Analyse significant events in Pakistan’s political history.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -55,6 +57,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Identify important environmental hazards.',
         'Explain the relationship between geography and environmental challenges.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Explain factors influencing vegetation distribution.',
         'Discuss the importance of forest conservation.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -77,6 +81,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Explain the role of resources in economic development.',
         'Describe the importance of telecommunication infrastructure.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -88,6 +93,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Explain the significance of livestock and fish farming.',
         'Relate production sectors to national economic development.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -99,6 +105,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Identify factors supporting national unity.',
         'Discuss the importance of social harmony in Pakistan.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -110,6 +117,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Explain the economic and cultural significance of tourism.',
         'Discuss factors affecting tourism development.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -121,6 +129,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Explain important constitutional milestones.',
         'Analyse the evolution of constitutional governance.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -132,6 +141,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Describe the importance of responsible citizenship.',
         'Relate civic responsibilities to social and national development.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -143,6 +153,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Identify important factors influencing foreign relations.',
         'Analyse Pakistan’s international relationships.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -154,6 +165,7 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
         'Explain Pakistan’s role in international cooperation.',
         'Discuss the significance of international organisations.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Pak%20Studies%20Federal%20Board%20Chapter%2012.pdf'
     },
   ],
 
@@ -187,6 +199,11 @@ This textbook is intended for Federal Board Class 12 students, Pakistan Studies 
       url: 'https://www.fbise.edu.pk/notifications/CamScanner%2003-14-2024%2012.48.pdf',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Pakistan Studies — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/pak_studies-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

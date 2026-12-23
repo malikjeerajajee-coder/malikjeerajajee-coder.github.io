@@ -35,7 +35,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Use basic MAPLE commands for mathematical calculations and polynomial operations.',
         'Apply MAPLE tools to plot graphs and perform basic matrix operations.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%201.pdf'
     },
     {
       number: 2,
@@ -48,7 +49,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Explain the concept of a limit using mathematical notation and examples.',
         'Evaluate limits by applying appropriate algebraic techniques.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%202.pdf'
     },
     {
       number: 3,
@@ -61,7 +63,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Differentiate algebraic and other standard functions using suitable rules.',
         'Apply differentiation techniques to solve textbook exercises.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%203.pdf'
     },
     {
       number: 4,
@@ -74,7 +77,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Differentiate between first-order and higher-order derivatives.',
         'Apply derivative techniques to solve problems involving functions and their behaviour.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%204.pdf'
     },
     {
       number: 5,
@@ -87,7 +91,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Differentiate vector functions using appropriate differentiation rules.',
         'Apply vector differentiation techniques to relevant mathematical exercises.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%205.pdf'
     },
     {
       number: 6,
@@ -100,7 +105,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Evaluate integrals using suitable integration techniques.',
         'Apply integration methods to solve mathematical problems from the textbook.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%206.pdf'
     },
     {
       number: 7,
@@ -113,7 +119,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Determine and interpret important properties of straight lines.',
         'Apply analytic geometry techniques to solve straight-line problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%207.pdf'
     },
     {
       number: 8,
@@ -126,7 +133,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Explain the properties and equations of conics covered in the unit.',
         'Solve analytical geometry problems involving the relevant conic forms.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%208.pdf'
     },
     {
       number: 9,
@@ -139,7 +147,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Apply appropriate equations and properties to conic-related problems.',
         'Solve textbook exercises involving analytical representations of conics.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%209.pdf'
     },
     {
       number: 10,
@@ -152,7 +161,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Recognize the order of a differential equation from its derivatives.',
         'Apply suitable methods to solve differential equations covered in the unit.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%2010.pdf'
     },
     {
       number: 11,
@@ -165,7 +175,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Calculate partial derivatives with respect to specified variables.',
         'Apply partial differentiation techniques to solve mathematical exercises.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%2011.pdf'
     },
     {
       number: 12,
@@ -178,7 +189,8 @@ This record follows the twelve-unit contents list in the copy identified as prin
         'Recognize the numerical techniques introduced in the textbook.',
         'Apply the prescribed numerical procedures to solve suitable problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Math-KPK-for-12th-chapter%2012.pdf'
     }
   ],
 
@@ -203,10 +215,15 @@ This record follows the twelve-unit contents list in the copy identified as prin
       label: 'Khyber Pakhtunkhwa Textbook Board — official website',
       url: 'https://tbb.kp.gov.pk/',
       verifiedOn: '2026-12-05'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Mathematics — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/math-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1p3S2EpZJlt3mDyVIquScTSpRWqawFLkF/view',
 
   faqs: [
     {

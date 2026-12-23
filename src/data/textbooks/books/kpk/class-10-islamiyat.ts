@@ -36,7 +36,8 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
         'Explain the importance of Quranic guidance in personal and social life.',
         'Relate Quranic teachings to practical examples and everyday conduct.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Islamiat%20Elective%20book%2010th%20kpk.pdf-pages-1.pdf'
     },
     {
       number: 2,
@@ -48,7 +49,8 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
         'Describe the spiritual and social benefits of acts of worship.',
         'Relate Islamic worship to discipline and responsible behaviour.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Islamiat%20Elective%20book%2010th%20kpk.pdf-pages-2.pdf'
     },
     {
       number: 3,
@@ -60,7 +62,8 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
         'Explain the importance of following the Prophet’s teachings and example.',
         'Identify lessons from the Seerah that promote honesty, kindness and justice.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Islamiat%20Elective%20book%2010th%20kpk.pdf-pages-3.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
         'Explain the meanings and translations of the selected verses.',
         'Identify the practical lessons and guidance contained in the verses.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Islamiat%20Elective%20book%2010th%20kpk.pdf-pages-4.pdf'
     },
     {
       number: 5,
@@ -84,7 +88,8 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
         'Understand the meanings and lessons of the prescribed Ahadith.',
         'Relate the teachings of Hadith and Sunnah to everyday behaviour.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Islamiat%20Elective%20book%2010th%20kpk.pdf-pages-5.pdf'
     },
     {
       number: 6,
@@ -96,7 +101,8 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
         'Describe the contributions of Muslim scholars to knowledge and education.',
         'Explain the value of learning and scholarship in Islamic civilisation.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Islamiat%20Elective%20book%2010th%20kpk.pdf-pages-6.pdf'
     },
     {
       number: 7,
@@ -108,7 +114,8 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
         'Explain the role of Islamic values in family and community life.',
         'Recognise the importance of justice, equality and mutual respect.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Islamiat%20Elective%20book%2010th%20kpk.pdf-pages-7.pdf'
     },
     {
       number: 8,
@@ -120,7 +127,8 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
         'Discuss how Islamic values guide responsible personal and social decisions.',
         'Identify examples of applying Islamic principles to modern challenges.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Islamiat%20Elective%20book%2010th%20kpk.pdf-pages-8.pdf'
     },
     {
       number: 9,
@@ -132,7 +140,8 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
         'Understand the meanings of important Arabic vocabulary.',
         'Connect basic Arabic language learning with the study of Quranic and Islamic texts.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Islamiat%20Elective%20book%2010th%20kpk.pdf-pages-9.pdf'
     }
   ],
 
@@ -172,7 +181,7 @@ This TaleemMarkaz record is prepared for students following the KPK Class 10 com
   ],
 
   // ─── DOWNLOAD ────────────────────────────────────────────────────────────
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/10CF_qTQrO8SqDqxamEuf9wsDtcIcGqjo/view',
 
   // ─── FAQs ─────────────────────────────────────────────────────────────────
   faqs: [

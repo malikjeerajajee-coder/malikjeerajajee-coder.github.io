@@ -40,7 +40,8 @@ This English-medium textbook is intended for Class 9 students studying Computer 
         'Explain the basic operations of a computer',
         'Differentiate between system software and application software'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Computer%20Science%20Sindh%20Textbook%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -54,7 +55,8 @@ This English-medium textbook is intended for Class 9 students studying Computer 
         'Identify the role of an operating system in user interaction',
         'Explain the relationship between operating systems and applications'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Computer%20Science%20Sindh%20Textbook%20Board%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -69,7 +71,8 @@ This English-medium textbook is intended for Class 9 students studying Computer 
         'Apply spreadsheet formulas to appropriate tasks',
         'Create and interpret basic spreadsheet charts'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Computer%20Science%20Sindh%20Textbook%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -84,7 +87,8 @@ This English-medium textbook is intended for Class 9 students studying Computer 
         'Identify common networking devices and their functions',
         'Differentiate between physical and logical addressing concepts'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Computer%20Science%20Sindh%20Textbook%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -99,7 +103,8 @@ This English-medium textbook is intended for Class 9 students studying Computer 
         'Identify ethical issues associated with computing',
         'Demonstrate awareness of responsible digital behaviour'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Computer%20Science%20Sindh%20Textbook%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -114,7 +119,8 @@ This English-medium textbook is intended for Class 9 students studying Computer 
         'Organise web content using appropriate structural elements',
         'Develop understanding of basic web-page creation'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Computer%20Science%20Sindh%20Textbook%20Board%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -129,7 +135,8 @@ This English-medium textbook is intended for Class 9 students studying Computer 
         'Explain the basic organisation of data',
         'Identify everyday applications of database systems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Computer%20Science%20Sindh%20Textbook%20Board%20Chapter%207.pdf'
     }
   ],
 
@@ -168,10 +175,15 @@ This English-medium textbook is intended for Class 9 students studying Computer 
       label: 'Sindh Curriculum for Computer Science & Entrepreneurship 2024',
       url: 'https://dcar.gos.pk/Sindh-Curriculum/Computer%20Science%20Curriculum%20with%20NOC-2024.pdf',
       verifiedOn: '2026-11-30'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Computer Science — Class 9',
+      url: 'https://www.ilmkidunya.com/9th-class/books/computer_science-sindh-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=121',
 
   faqs: [
     {

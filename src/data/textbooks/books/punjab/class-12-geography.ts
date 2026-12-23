@@ -126,7 +126,7 @@ export const class12Geography: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1KKzcZDp6GR3Jqs3PGDfHmwomU9bwJz5h/view',
 
   faqs: [
     {

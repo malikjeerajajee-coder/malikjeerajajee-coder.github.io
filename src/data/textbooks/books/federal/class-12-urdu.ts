@@ -38,7 +38,8 @@ export const class12UrduFederal: TextbookBook = {
         'Identify important vocabulary and expressions',
         'Summarise the main ideas in clear Urdu'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -51,7 +52,8 @@ export const class12UrduFederal: TextbookBook = {
         'Explain important passages in their context',
         'Identify significant literary expressions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -64,7 +66,8 @@ export const class12UrduFederal: TextbookBook = {
         'Explain the main theme of the lesson',
         'Interpret selected passages in context'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -77,7 +80,8 @@ export const class12UrduFederal: TextbookBook = {
         'Describe the principal characters',
         'Explain the central themes and important events'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -90,7 +94,8 @@ export const class12UrduFederal: TextbookBook = {
         'Explain difficult words and expressions',
         'Summarise important passages in their own words'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -103,7 +108,8 @@ export const class12UrduFederal: TextbookBook = {
         'Explain the sequence of ideas and events',
         'Identify important expressions and vocabulary'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -116,7 +122,8 @@ export const class12UrduFederal: TextbookBook = {
         'Summarise the account in an organised manner',
         'Explain selected passages and their context'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -129,7 +136,8 @@ export const class12UrduFederal: TextbookBook = {
         'Explain the central ideas of the selection',
         'Identify important poetic expressions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -142,7 +150,8 @@ export const class12UrduFederal: TextbookBook = {
         'Interpret important expressions in context',
         'Summarise the central message'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -155,7 +164,8 @@ export const class12UrduFederal: TextbookBook = {
         'Identify important historical and conceptual terms',
         'Summarise the writer’s explanation in clear Urdu'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -168,7 +178,8 @@ export const class12UrduFederal: TextbookBook = {
         'Interpret selected verses in their context',
         'Identify important poetic expressions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -181,7 +192,8 @@ export const class12UrduFederal: TextbookBook = {
         'Explain the meanings of selected verses',
         'Identify significant expressions and vocabulary'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -194,7 +206,8 @@ export const class12UrduFederal: TextbookBook = {
         'Explain selected verses in context',
         'Identify the tone and important expressions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2013.pdf'
     },
     {
       number: 14,
@@ -207,7 +220,8 @@ export const class12UrduFederal: TextbookBook = {
         'Interpret imagery and important expressions',
         'Paraphrase selected verses in simple Urdu'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -220,7 +234,8 @@ export const class12UrduFederal: TextbookBook = {
         'Identify the qualities discussed in the selection',
         'Interpret important verses in their context'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2015.pdf'
     },
     {
       number: 16,
@@ -233,7 +248,8 @@ export const class12UrduFederal: TextbookBook = {
         'Explain the poet’s message and tone',
         'Interpret selected verses accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2016.pdf'
     },
     {
       number: 17,
@@ -246,7 +262,8 @@ export const class12UrduFederal: TextbookBook = {
         'Identify imagery and significant expressions',
         'Explain selected verses in simple Urdu'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2017.pdf'
     },
     {
       number: 18,
@@ -259,7 +276,8 @@ export const class12UrduFederal: TextbookBook = {
         'Identify important poetic expressions',
         'Describe the central ideas conveyed in the ghazal'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2018.pdf'
     },
     {
       number: 19,
@@ -272,7 +290,8 @@ export const class12UrduFederal: TextbookBook = {
         'Interpret imagery and figurative expressions',
         'Explain the ideas conveyed through the verses'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2019.pdf'
     },
     {
       number: 20,
@@ -285,7 +304,8 @@ export const class12UrduFederal: TextbookBook = {
         'Interpret selected couplets in context',
         'Identify significant poetic expressions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2020.pdf'
     },
     {
       number: 21,
@@ -298,7 +318,8 @@ export const class12UrduFederal: TextbookBook = {
         'Identify the imagery and tone of the verses',
         'Paraphrase difficult expressions in simple Urdu'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2021.pdf'
     },
     {
       number: 22,
@@ -311,7 +332,8 @@ export const class12UrduFederal: TextbookBook = {
         'Explain important words and expressions',
         'Interpret the literary meaning of the verses'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/12th%20Urdu%20Federal%20Board%20Chapter%2022.pdf'
     }
   ],
 
@@ -341,6 +363,11 @@ export const class12UrduFederal: TextbookBook = {
       label: 'FBISE — Detail of Textbooks at HSSC Level',
       url: 'https://fbise.edu.pk/notifications/notification_details_text_book_hssc.pdf',
       verifiedOn: '2026-12-01'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Urdu — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/urdu-federal-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

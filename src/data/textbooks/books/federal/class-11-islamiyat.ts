@@ -34,6 +34,7 @@ This textbook is listed for Federal Board Class 11 students in the 2026–2027 t
         'Identify the basic principles presented in the chapter.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Islamiat%20Federal%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ This textbook is listed for Federal Board Class 11 students in the 2026–2027 t
         'Relate Islamic beliefs and worship to personal responsibilities.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Islamiat%20Federal%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,6 +60,7 @@ This textbook is listed for Federal Board Class 11 students in the 2026–2027 t
         'Apply lessons of Seerat to ethical and social conduct.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Islamiat%20Federal%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -70,6 +73,7 @@ This textbook is listed for Federal Board Class 11 students in the 2026–2027 t
         'Apply ethical principles to everyday situations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Islamiat%20Federal%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -82,6 +86,7 @@ This textbook is listed for Federal Board Class 11 students in the 2026–2027 t
         'Identify ways to maintain respectful social relationships.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Islamiat%20Federal%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -94,6 +99,7 @@ This textbook is listed for Federal Board Class 11 students in the 2026–2027 t
         'Explain the importance of Islamic historical and scholarly traditions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Islamiat%20Federal%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -106,6 +112,7 @@ This textbook is listed for Federal Board Class 11 students in the 2026–2027 t
         'Discuss responsible application of Islamic guidance.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Islamiat%20Federal%20Board-pages-7.pdf'
     },
   ],
 

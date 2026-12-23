@@ -1,0 +1,132 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/blog/`;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+];
+
+const posts = [
+  {
+    title: 'Matric Exam Preparation in Pakistan 2027: Complete Study Plan, Notes, Past Papers & Expert Tips for Class 9 and 10',
+    slug: 'matric-exam-preparation-pakistan-2027',
+    description:
+      'A complete guide to preparing for Matric exams in Pakistan for Class 9 and 10. Includes study plan, subject strategy, past papers, online resources, pairing schemes, and exam tips.',
+    date: '2026-12-23',
+    readTime: '15 min read',
+    tag: 'Study Guide',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'TaleemMarkaz Blog',
+  description: 'Study guides, exam preparation tips, and educational resources for Pakistani board students.',
+  url: pageUrl,
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.title,
+    description: p.description,
+    datePublished: p.date,
+    url: `${pageUrl}${p.slug}/`,
+  })),
+};
+---
+
+<Layout
+  title="Blog — Study Guides & Exam Tips | TaleemMarkaz"
+  description="Study guides, exam preparation tips, and educational resources for Pakistani Matric and Intermediate students."
+  canonical={pageUrl}
+  schema={schema}
+  type="website"
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="blog-index-hero">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 text-center">
+      <span class="blog-index-badge">TaleemMarkaz Blog</span>
+      <h1 class="blog-index-title">Study Guides &amp; Exam Tips</h1>
+      <p class="blog-index-dek">
+        Practical, board-aware study guides for Pakistani Matric and Intermediate students. Clear plans, real resources, no fluff.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {posts.map((p) => (
+        <article class="blog-post-card group">
+          <div class="blog-post-card-top">
+            <span class="blog-post-tag">{p.tag}</span>
+            <span class="blog-post-read">{p.readTime}</span>
+          </div>
+          <h2 class="blog-post-title">
+            <a href={`/blog/${p.slug}/`}>{p.title}</a>
+          </h2>
+          <p class="blog-post-desc">{p.description}</p>
+          <div class="blog-post-footer">
+            <time datetime={p.date} class="blog-post-date">
+              {new Date(p.date).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })}
+            </time>
+            <a href={`/blog/${p.slug}/`} class="blog-post-link">Read article →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <style is:global>
+    .blog-index-hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 50%, #f5f3ff 100%);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .blog-index-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .3rem .85rem; border-radius: 999px;
+      background: #fff; color: #1d4ed8; border: 1px solid #dbeafe;
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: .9rem;
+    }
+    .blog-index-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -.02em;
+      color: #0f172a; margin-bottom: .8rem;
+    }
+    .blog-index-dek {
+      font-size: 1.15rem; line-height: 1.6; color: #475569;
+      max-width: 40rem; margin: 0 auto;
+    }
+    .blog-post-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 1.25rem;
+      padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem;
+      transition: border-color .15s;
+    }
+    .blog-post-card:hover {
+      border-color: #93c5fd;
+    }
+    .blog-post-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    }
+    .blog-post-tag { color: #1d4ed8; background: #eff6ff; padding: .25rem .6rem; border-radius: 999px; }
+    .blog-post-read { color: #64748b; }
+    .blog-post-title { font-size: 1.25rem; font-weight: 800; line-height: 1.3; color: #0f172a; }
+    .blog-post-title a { color: inherit; text-decoration: none; }
+    .blog-post-title a:hover { color: #2563eb; }
+    .blog-post-desc { color: #475569; font-size: .95rem; line-height: 1.6; flex: 1; }
+    .blog-post-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: .75rem; border-top: 1px solid #f1f5f9;
+      font-size: .85rem;
+    }
+    .blog-post-date { color: #64748b; font-weight: 600; }
+    .blog-post-link { color: #2563eb; font-weight: 700; text-decoration: none; }
+    .blog-post-link:hover { text-decoration: underline; }
+  </style>
+</Layout>
+---

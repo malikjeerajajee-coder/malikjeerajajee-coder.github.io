@@ -36,7 +36,8 @@ This textbook is intended for Federal Board SSC-II students and supports concept
         'Describe common coding schemes including ASCII and Unicode',
         'Explain the functions of operating systems and computer software'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Computer%20Science%20Federal%20Board%2010th%20CLass%20%20Chapter%2001.pdf'
     },
     {
       number: 2,
@@ -49,7 +50,8 @@ This textbook is intended for Federal Board SSC-II students and supports concept
         'Apply logical reasoning and basic counting principles',
         'Develop, trace and evaluate algorithmic solutions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Computer%20Science%20Federal%20Board%2010th%20CLass%20%20Chapter%2002.pdf'
     },
     {
       number: 3,
@@ -62,7 +64,8 @@ This textbook is intended for Federal Board SSC-II students and supports concept
         'Understand and use selected JavaScript programming constructs',
         'Apply basic testing and debugging principles'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Computer%20Science%20Federal%20Board%2010th%20CLass%20%20Chapter%2003.pdf'
     },
     {
       number: 4,
@@ -75,7 +78,8 @@ This textbook is intended for Federal Board SSC-II students and supports concept
         'Describe stages of the data science life cycle',
         'Interpret selected data representations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Computer%20Science%20Federal%20Board%2010th%20CLass%20%20Chapter%2004.pdf'
     },
     {
       number: 5,
@@ -88,7 +92,8 @@ This textbook is intended for Federal Board SSC-II students and supports concept
         'Identify applications of cloud computing and blockchain technology',
         'Explain selected applications of artificial intelligence and robotics'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Computer%20Science%20Federal%20Board%2010th%20CLass%20%20Chapter%2005.pdf'
     },
     {
       number: 6,
@@ -101,7 +106,8 @@ This textbook is intended for Federal Board SSC-II students and supports concept
         'Describe general cybersecurity and digital safety concepts',
         'Discuss the digital divide and unequal access to technology'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Computer%20Science%20Federal%20Board%2010th%20CLass%20%20Chapter%2006.pdf'
     },
     {
       number: 7,
@@ -114,7 +120,8 @@ This textbook is intended for Federal Board SSC-II students and supports concept
         'Recognize the importance of evaluating information',
         'Apply responsible information-handling concepts'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Computer%20Science%20Federal%20Board%2010th%20CLass%20%20Chapter%2007.pdf'
     },
     {
       number: 8,
@@ -127,7 +134,8 @@ This textbook is intended for Federal Board SSC-II students and supports concept
         'Describe principles of questionnaire design and market validation',
         'Develop basic customer profiles and communicate business ideas'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Computer%20Science%20Federal%20Board%2010th%20CLass%20%20Chapter%2008.pdf'
     }
   ],
 
@@ -158,6 +166,11 @@ This textbook is intended for Federal Board SSC-II students and supports concept
       label: 'Qalam Paper — FBISE Class 10 Computer Science',
       url: 'https://qalampaper.com/fbise/10/cs',
       verifiedOn: '2026-12-01'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Computer Science — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/computer_science-federal-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

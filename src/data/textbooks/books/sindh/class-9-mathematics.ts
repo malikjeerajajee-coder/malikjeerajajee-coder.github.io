@@ -53,7 +53,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Perform operations with complex numbers',
         'Solve numerical problems using number-system concepts'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%201.pdf'
     },
     {
       number: 3,
@@ -67,7 +68,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Simplify logarithmic expressions',
         'Solve textbook exercises involving logarithms'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%202.pdf'
     },
     {
       number: 4,
@@ -81,7 +83,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Evaluate expressions using substitution',
         'Solve algebraic problems using formulas'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%203.pdf'
     },
     {
       number: 5,
@@ -95,7 +98,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Factor expressions involving relevant algebraic patterns',
         'Apply factorization to solve mathematical problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%204.pdf'
     },
     {
       number: 6,
@@ -109,7 +113,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Manipulate expressions accurately',
         'Solve problems involving algebraic manipulation'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%205.pdf'
     },
     {
       number: 7,
@@ -123,7 +128,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Represent inequality relationships mathematically',
         'Apply linear equations to word problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%206.pdf'
     },
     {
       number: 8,
@@ -137,7 +143,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Interpret graphical representations of linear relationships',
         'Apply linear graphs to mathematical problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%207.pdf'
     },
     {
       number: 9,
@@ -151,7 +158,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Apply distance-related concepts to coordinate problems',
         'Calculate the midpoint of a line segment where required'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%2016.pdf'
     },
     {
       number: 10,
@@ -165,7 +173,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Use congruence to establish geometric relationships',
         'Solve theorem-based problems involving congruent triangles'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%209.pdf'
     },
     {
       number: 11,
@@ -179,7 +188,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Establish relationships involving parallelograms and triangles',
         'Solve geometric problems using appropriate reasoning'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%2010.pdf'
     },
     {
       number: 12,
@@ -193,7 +203,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Apply related geometric theorems',
         'Solve problems involving bisectors and angles'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%2011.pdf'
     },
     {
       number: 13,
@@ -207,7 +218,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Solve problems involving triangle sides and angles',
         'Develop logical reasoning in triangle-based proofs'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%2012.pdf'
     },
     {
       number: 14,
@@ -249,7 +261,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Solve mathematical problems involving geometric areas',
         'Develop logical reasoning in area-based problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%2014.pdf'
     },
     {
       number: 17,
@@ -263,7 +276,8 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
         'Draw altitudes and perpendicular bisectors',
         'Construct medians of triangles'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Math%20Book%20Sindhi%20Board%20Chapter%2013.pdf'
     }
   ],
 
@@ -310,7 +324,7 @@ This English-medium textbook is intended for Class 9 students studying Mathemati
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=180',
 
   faqs: [
     {

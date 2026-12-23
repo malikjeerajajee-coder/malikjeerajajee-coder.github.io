@@ -33,6 +33,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Express ideas about citizenship and social responsibility through oral communication.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -48,6 +49,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Communicate ideas about nature and environmental responsibility.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -63,6 +65,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Apply relevant vocabulary and language skills in communication.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -78,6 +81,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Express opinions about technological developments through oral communication.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -93,6 +97,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Apply relevant grammatical concepts and vocabulary in practical situations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -108,6 +113,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Prepare and deliver a clear oral presentation using relevant ideas.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -123,6 +129,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Explain the importance of personal development and learning through textual interpretation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -138,6 +145,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Apply reported speech and related language structures where covered in the unit.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -153,6 +161,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Apply vocabulary and grammatical structures in professional communication.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -168,6 +177,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Discuss responsibility, professionalism and constructive workplace behaviour.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -183,6 +193,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Develop written responses to poetry using textual understanding.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -198,6 +209,7 @@ export const class11EnglishSindh: TextbookBook = {
         'Respond to comprehension and interpretation questions about the play.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/English%2011th%20Sindh%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -252,9 +264,14 @@ export const class11EnglishSindh: TextbookBook = {
       url: 'https://www.dcar.gos.pk/other_notifications/HSC%20Science%20Group.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for English — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/english-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=203',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

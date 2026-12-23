@@ -165,7 +165,7 @@ export const class9IslamicStudiesKPK: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/10CF_qTQrO8SqDqxamEuf9wsDtcIcGqjo/view',
 
   faqs: [
     {

@@ -386,7 +386,7 @@ This record follows the identified KPTBB Class 10 Urdu textbook structure. The a
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/15-dxNYNmqil73sSZpJ6PETUN-Xg3_emK/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

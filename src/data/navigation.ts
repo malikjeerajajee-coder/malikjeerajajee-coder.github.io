@@ -20,6 +20,8 @@ export interface NavLink {
   short: string;
   href: string;
   meta?: string;
+  /** Subject slug, used for textbooks so header menus can group them. */
+  subject?: string;
 }
 
 export interface NavSubject {
@@ -45,6 +47,21 @@ export interface NavColumn {
   label: string;
   href: string;
   links: NavLink[];
+}
+
+export interface NavTextbookGrade {
+  number: number;
+  label: string;
+  books: NavLink[];
+}
+
+export interface NavTextbookBoard {
+  name: string;
+  shortName: string;
+  slug: string;
+  href: string;
+  count: number;
+  grades: NavTextbookGrade[];
 }
 
 /** Pairing scheme pages that exist, read from the page folder at build time. */
@@ -241,14 +258,250 @@ export const NAV_TEXTBOOK_BOARDS = TEXTBOOK_BOARDS.map((board) => ({
   count: VERIFIED_BOOKS.filter((b) => b.boardSlug === board.slug).length
 })).filter((b) => b.count > 0);
 
+/** Sidebar: every textbook board -> class -> book, so each book is one or two clicks away. */
+const SUBJECT_WORDS: Record<string, string> = {
+  pakistan: 'Pakistan',
+  urdu: 'Urdu',
+  islamiat: 'Islamiat',
+  islamiyat: 'Islamiyat',
+  quran: 'Quran',
+  tarjuma: 'Tarjuma',
+  sindhi: 'Sindhi',
+  farsi: 'Farsi',
+  arabic: 'Arabic',
+  biology: 'Biology',
+  chemistry: 'Chemistry',
+  physics: 'Physics',
+  mathematics: 'Mathematics',
+  english: 'English',
+  'computer-science': 'Computer Science',
+  'general-science': 'General Science',
+  'islamic-studies': 'Islamic Studies',
+  'tarjama-tul-quran': 'Tarjama-tul-Quran',
+  'tarjuma-tul-quran': 'Tarjuma-tul-Quran',
+  'health-and-physical-education': 'Health & Physical Education',
+  'sehat-o-jismani-taleem': 'Sehat o Jismani Taleem',
+  'home-economics': 'Home Economics',
+  'principles-of-accounting': 'Principles of Accounting',
+  'principles-of-commerce': 'Principles of Commerce',
+  'business-maths': 'Business Maths',
+  'history-of-pakistan': 'History of Pakistan',
+  'history-of-islam': 'History of Islam',
+  'islamic-history': 'Islamic History',
+  'islamiat-ikhtiari': 'Islamiat Ikhtiari'
+};
+
+export const subjectDisplayName = (slug: string): string => {
+  const key = slug.toLowerCase();
+  if (SUBJECT_WORDS[key]) return SUBJECT_WORDS[key];
+  return key
+    .split('-')
+    .filter(Boolean)
+    .map((w) => (SUBJECT_WORDS[w] ?? w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(' ');
+};
+
+export const NAV_TEXTBOOKS: NavTextbookBoard[] = TEXTBOOK_BOARDS.map((board) => {
+  const boardBooks = VERIFIED_BOOKS.filter((b) => b.boardSlug === board.slug);
+  const grades = [9, 10, 11, 12]
+    .map((number) => {
+      const gradeBooks = boardBooks.filter((b) => b.gradeNumber === number);
+      const subjectCounts = new Map<string, number>();
+      const pairCounts = new Map<string, number>();
+      for (const b of gradeBooks) {
+        subjectCounts.set(b.subjectSlug, (subjectCounts.get(b.subjectSlug) ?? 0) + 1);
+        const pair = `${b.subjectSlug}:${b.medium}`;
+        pairCounts.set(pair, (pairCounts.get(pair) ?? 0) + 1);
+      }
+      const books: NavLink[] = gradeBooks
+        .map((book) => {
+          const subject = subjectDisplayName(book.subjectSlug);
+          const sameSubject = subjectCounts.get(book.subjectSlug) ?? 1;
+          const samePair = pairCounts.get(`${book.subjectSlug}:${book.medium}`) ?? 1;
+          const medium = book.medium.charAt(0).toUpperCase() + book.medium.slice(1);
+          const showMedium =
+            sameSubject > 1 || (book.medium === 'urdu' && book.subjectSlug !== 'urdu');
+          let label = showMedium ? `${subject} (${medium})` : subject;
+          if (samePair > 1) {
+            // Two books share subject and medium (for example a practical skills book).
+            // Add the extra words from the title so the two links are easy to tell apart.
+            let extra = book.title.split(/\s+—\s+/)[0].trim();
+            if (extra.toLowerCase().startsWith(subject.toLowerCase())) extra = extra.slice(subject.length).trim();
+            extra = extra.replace(/\s*\((?:English|Urdu|Sindhi)\s+Medium\)\s*/i, '').trim();
+            if (extra) label = `${label} — ${extra}`;
+          }
+          return {
+            label,
+            short: subject,
+            href: `/textbooks/${board.slug}/${book.slug}/`,
+            meta: medium,
+            subject: book.subjectSlug
+          };
+        })
+        .sort((a, b) => a.label.localeCompare(b.label));
+      return { number, label: `Class ${number}`, books };
+    })
+    .filter((g) => g.books.length > 0);
+
+  return {
+    name: board.shortName,
+    shortName: board.shortName,
+    slug: board.slug,
+    href: `/textbooks/${board.slug}/`,
+    count: boardBooks.length,
+    grades
+  };
+}).filter((b) => b.count > 0);
+
 /** Header menu: popular tools. */
 export const NAV_TOOLS = TOOLS.filter((t) => t.popular).map((t) => ({
   name: t.name,
   href: `/tools/${t.slug}/`
 }));
 
+/* ───────────── Cascading mega menu (Navbar.astro) ───────────── */
+
+/** One resource link (Level 4 of the mega menu). */
+export interface MegaMenuResource {
+  title: string;
+  href: string;
+}
+
+/** A subject and its resource links (Level 3). */
+export interface MegaMenuSubject {
+  title: string;
+  slug: string;
+  resources: MegaMenuResource[];
+}
+
+/** A class and its subjects (Level 2). */
+export interface MegaMenuClass {
+  title: string;
+  slug: string;
+  subjects: MegaMenuSubject[];
+}
+
+/** A board or category and its classes (Level 1). */
+export interface MegaMenuBoard {
+  title: string;
+  /** Short label shown in the top bar on medium screens. */
+  shortTitle: string;
+  slug: string;
+  /** Hub page for all resources of this board. */
+  href: string;
+  classes: MegaMenuClass[];
+}
+
+interface MegaBoardSeed {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  region: string;
+  textbookBoard: string;
+}
+
+/** Boards that have verified textbooks or past papers on the site. */
+const MEGA_BOARD_SEEDS: MegaBoardSeed[] = [
+  { slug: 'punjab', title: 'Punjab Boards', shortTitle: 'Punjab', region: 'punjab', textbookBoard: 'punjab' },
+  { slug: 'federal', title: 'Federal Board', shortTitle: 'Federal', region: 'federal', textbookBoard: 'federal' },
+  { slug: 'sindh', title: 'Sindh Boards', shortTitle: 'Sindh', region: 'sindh', textbookBoard: 'sindh' },
+  { slug: 'kpk', title: 'KPK Boards', shortTitle: 'KPK', region: 'kpk', textbookBoard: 'kpk' },
+  { slug: 'balochistan', title: 'Balochistan Board', shortTitle: 'Balochistan', region: 'balochistan', textbookBoard: 'balochistan' }
+];
+
+const MEGA_CLASS_NUMBERS = [9, 10, 11, 12] as const;
+
+/**
+ * Full board -> class -> subject -> resources menu, built from the same data
+ * as the rest of the site so every link points to a real page.
+ */
+export const MEGA_MENU: MegaMenuBoard[] = MEGA_BOARD_SEEDS.map((seed) => {
+  const regionEntry = REGIONS.find((r) => r.slug === seed.region);
+  const firstBoard = regionEntry?.boards[0];
+  const hasBooks = VERIFIED_BOOKS.some((b) => b.boardSlug === seed.textbookBoard);
+  const boardHref = hasBooks
+    ? `/textbooks/${seed.textbookBoard}/`
+    : `/past-papers/${firstBoard?.slug ?? seed.region}/`;
+
+  const classes: MegaMenuClass[] = MEGA_CLASS_NUMBERS.map((number) => {
+    const navClass = NAV_CLASSES.find((c) => c.number === number);
+    const navSubjects = navClass?.subjects ?? [];
+    const boardBooks = VERIFIED_BOOKS.filter(
+      (b) => b.boardSlug === seed.textbookBoard && b.gradeNumber === number
+    );
+    const papers = VERIFIED_PAST_PAPERS.filter(
+      (p) => p.region === seed.region && p.classNumber === number
+    );
+
+    // Collect every subject that has a real page. Punjab also gets the PECTAA
+    // resources (test papers, mock exams, pairing schemes).
+    const slugs = new Set<string>();
+    if (seed.region === 'punjab') navSubjects.forEach((s) => slugs.add(s.slug));
+    boardBooks.forEach((b) => slugs.add(b.subjectSlug));
+    papers.forEach((p) => slugs.add(p.subjectSlug));
+
+    const orderedSlugs = Array.from(slugs).sort((a, b) => {
+      if (seed.region === 'punjab') {
+        const ia = navSubjects.findIndex((s) => s.slug === a);
+        const ib = navSubjects.findIndex((s) => s.slug === b);
+        if (ia !== -1 || ib !== -1) {
+          if (ia === -1) return 1;
+          if (ib === -1) return -1;
+          return ia - ib;
+        }
+      }
+      return subjectDisplayName(a).localeCompare(subjectDisplayName(b));
+    });
+
+    const subjects: MegaMenuSubject[] = orderedSlugs
+      .map((slug) => {
+        const aliases = aliasesFor(slug);
+        const navSubject = navSubjects.find((s) => s.slug === slug);
+        const book = boardBooks.find((b) => aliases.includes(b.subjectSlug));
+        const paper = papers.find((p) => aliases.includes(p.subjectSlug));
+        const title =
+          navSubject?.name ?? (book ? subjectDisplayName(book.subjectSlug) : paper?.subjectName ?? subjectDisplayName(slug));
+
+        const resources: MegaMenuResource[] = [];
+
+        // Past papers: the subject page when one exists, otherwise the board hub.
+        resources.push({
+          title: 'Past Papers',
+          href: paper?.pagePath ?? `/past-papers/${seed.region}/`
+        });
+
+        // Punjab PECTAA resources (test papers, mock exams, pairing scheme).
+        if (seed.region === 'punjab' && navSubject) {
+          for (const r of navSubject.resources) {
+            if (r.label === 'Textbook (Punjab)') continue;
+            resources.push({ title: r.label, href: r.href });
+          }
+        }
+
+        // Verified textbook page for this board, class and subject.
+        if (book) {
+          resources.push({ title: 'Textbook', href: `/textbooks/${seed.textbookBoard}/${book.slug}/` });
+        }
+
+        return { title, slug, resources };
+      })
+      .filter((s) => s.resources.length > 0);
+
+    return { title: `Class ${number}`, slug: `class-${number}`, subjects };
+  }).filter((c) => c.subjects.length > 0);
+
+  return {
+    title: seed.title,
+    shortTitle: seed.shortTitle,
+    slug: seed.slug,
+    href: boardHref,
+    classes
+  };
+}).filter((b) => b.classes.length > 0);
+
 /** Flat hub links for the sidebar search. */
 export const NAV_QUICK_LINKS: NavLink[] = [
+  { label: 'Blog', short: 'Blog', href: '/blog/' },
   { label: 'Chapter Notes', short: 'Notes', href: '/notes/' },
   { label: 'Past Papers', short: 'Past Papers', href: '/past-papers/' },
   { label: 'Textbooks', short: 'Textbooks', href: '/textbooks/' },
@@ -262,4 +515,3 @@ export const NAV_QUICK_LINKS: NavLink[] = [
   { label: 'Updates & News', short: 'Updates', href: '/updates/' },
   { label: 'About Us', short: 'About Us', href: '/about/' }
 ];
-

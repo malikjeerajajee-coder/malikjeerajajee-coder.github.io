@@ -85,7 +85,8 @@ This page provides an organised guide to the identifiable lessons in the Balochi
         'Identify details used for character portrayal.',
         'Summarise the lesson in clear Urdu.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Urdu%20Balochistan%20Board%20Book%20Chapter%208.pdf'
     },
     {
       number: 6,
@@ -145,7 +146,8 @@ This page provides an organised guide to the identifiable lessons in the Balochi
         'Identify devotional expressions in the poem.',
         'Describe the poem’s main ideas in simple Urdu.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Urdu%20Balochistan%20Board%20Book%20Chapter%2011.pdf'
     },
     {
       number: 11,
@@ -290,10 +292,15 @@ This page provides an organised guide to the identifiable lessons in the Balochi
       label: 'Balochistan Textbook Board',
       url: 'https://btbb.com.pk/',
       verifiedOn: '2026-12-02'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Urdu Textbook for Class 9 – Balochistan Board',
+      url: 'https://www.ilmkidunya.com/9th-class/books/urdu-balochistan-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1wSP2vTCtN7P5ni7VrPdX_zrFDlIpuQ2f/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

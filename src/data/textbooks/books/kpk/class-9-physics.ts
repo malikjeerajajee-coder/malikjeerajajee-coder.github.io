@@ -31,7 +31,8 @@ This textbook record follows the nine-chapter contents of the KPTBB Class IX Phy
         'Use prefixes, scientific notation and measuring instruments appropriately.',
         'Record measurements using suitable significant figures and units.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Physics%20KPK%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -45,7 +46,8 @@ This textbook record follows the nine-chapter contents of the KPTBB Class IX Phy
         'Apply equations of motion to solve relevant numerical problems.',
         'Describe the motion of objects under the influence of gravity.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Physics%20KPK%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,7 +60,8 @@ This textbook record follows the nine-chapter contents of the KPTBB Class IX Phy
         'Differentiate between mass and weight where relevant.',
         'Apply the relevant laws and equations to solve basic dynamics problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Physics%20KPK%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ This textbook record follows the nine-chapter contents of the KPTBB Class IX Phy
         'Explain couples, equilibrium and the factors affecting stability.',
         'Relate the centre of mass to the balance of objects.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Physics%20KPK%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -100,7 +104,8 @@ This textbook record follows the nine-chapter contents of the KPTBB Class IX Phy
         'Explain energy conversion and the principle of conservation of energy.',
         'Describe energy sources and explain the meaning of efficiency.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Physics%20KPK%20Board-pages-5.pdf'
     },
     {
       number: 7,
@@ -128,7 +133,8 @@ This textbook record follows the nine-chapter contents of the KPTBB Class IX Phy
         'Define heat capacity and latent heat.',
         'Explain evaporation and identify factors that influence it.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Physics%20KPK%20Board-pages-7.pdf'
     },
     {
       number: 9,
@@ -174,9 +180,14 @@ This textbook record follows the nine-chapter contents of the KPTBB Class IX Phy
       label: 'Khyber Pakhtunkhwa Textbook Board',
       url: 'https://tbb.kp.gov.pk/',
       verifiedOn: '2026-12-05'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics — Class 9 KPK Board',
+      url: 'https://www.ilmkidunya.com/9th-class/books/physics-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1i2kSU295wXYpLcUf-0z_OtWxUy8XsbZ6/view',
   faqs: [
     {
       question: 'How many chapters are in the KPK Class 9 Physics textbook?',

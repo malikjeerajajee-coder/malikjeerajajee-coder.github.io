@@ -103,7 +103,8 @@ Chapter summaries, learning objectives and study guidance on this TaleemMarkaz p
         'Identify oxidation and reduction in simple chemical processes.',
         'Describe common applications of electrochemical principles.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Chemistry%20Balochistan%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 7,
@@ -155,7 +156,8 @@ Chapter summaries, learning objectives and study guidance on this TaleemMarkaz p
         'Identify groups, periods and broad categories of elements.',
         'Explain selected trends in the properties of elements.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Chemistry%20Balochistan%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 11,
@@ -269,11 +271,16 @@ Chapter summaries, learning objectives and study guidance on this TaleemMarkaz p
       label: 'Chemistry — Grade 9, BTBB bibliographic and edition record',
       url: 'https://textbookevidence.com/books/btbb-chemistry-9-en/',
       verifiedOn: '2026-12-02'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry — Grade 9',
+      url: 'https://www.ilmkidunya.com/9th-class/books/chemistry-balochistan-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
   // ─── DOWNLOAD ───────────────────────────────────────────────────────────
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=451',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

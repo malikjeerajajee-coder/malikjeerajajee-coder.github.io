@@ -30,6 +30,7 @@ export const class10BiologySindh: TextbookBook = {
         'Explain the mechanism of breathing.',
         'Describe selected respiratory disorders and the effects of smoking.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Biology%20Sindh%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -42,6 +43,7 @@ export const class10BiologySindh: TextbookBook = {
         'Explain basic principles of osmoregulation.',
         'Describe how organisms maintain internal balance.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Biology%20Sindh%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -54,6 +56,7 @@ export const class10BiologySindh: TextbookBook = {
         'Explain the basic functions of hormones.',
         'Differentiate between nervous and hormonal coordination.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Biology%20Sindh%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ export const class10BiologySindh: TextbookBook = {
         'Describe the role of muscles in movement.',
         'Explain how the skeletal and muscular systems work together.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Biology%20Sindh%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -78,6 +82,7 @@ export const class10BiologySindh: TextbookBook = {
         'Explain major reproductive structures and their functions.',
         'Compare selected reproductive processes in organisms.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Biology%20Sindh%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -90,6 +95,7 @@ export const class10BiologySindh: TextbookBook = {
         'Describe the relationship between genes and characteristics.',
         'Interpret simple genetic inheritance examples.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Biology%20Sindh%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -102,6 +108,7 @@ export const class10BiologySindh: TextbookBook = {
         'Identify environmental problems and their causes.',
         'Explain the importance of environmental conservation.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Biology%20Sindh%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -114,6 +121,7 @@ export const class10BiologySindh: TextbookBook = {
         'Identify applications of biotechnology in medicine and agriculture.',
         'Discuss benefits and limitations of biotechnology.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Biology%20Sindh%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -126,6 +134,7 @@ export const class10BiologySindh: TextbookBook = {
         'Explain basic concepts of drug action and therapeutic use.',
         'Describe the importance of responsible medicine use.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Class%20Biology%20Sindh%20Board-pages-9.pdf'
     },
   ],
 
@@ -161,9 +170,14 @@ export const class10BiologySindh: TextbookBook = {
       url: 'https://rehmanahmad.com/textbooks/sindh/class-10/biology-english/',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Biology — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/biology-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=188',
 
   // ─── FAQ ────────────────────────────────────────────────────────────────
   faqs: [

@@ -214,7 +214,7 @@ export const punjabClass10Uchemistry: TextbookBook = {
     }
   ],
 
-  pdfUrl: '',
+  pdfUrl: 'https://drive.google.com/file/d/1aBRpmByZw4NwmbLGrVcRY8JT5rjPN-_1/view',
 
   faqs: [
     {

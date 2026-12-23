@@ -176,7 +176,8 @@ export const class11HomeEconomics: TextbookBook = {
         'Identify characteristics of a good, functional, and aesthetic design',
         'Explain how purpose and material suitability govern effective design choices'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th%20Class%20Home%20Economics%20Punjab%20Board%20Full%20Book%20PDf-pages-12.pdf'
     },
     {
       number: 13,
@@ -205,10 +206,15 @@ export const class11HomeEconomics: TextbookBook = {
       label: 'PECTAA Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Home Economics — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/home_economics-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/19Y6fX5qTKvJDxS4k4tPVq3c2cAtbPKTX/view',
 
   faqs: [
     {

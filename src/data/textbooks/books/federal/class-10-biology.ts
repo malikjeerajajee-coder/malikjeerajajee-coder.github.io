@@ -36,7 +36,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Identify the functions of digestive enzymes',
         'Explain how nutrients are absorbed and utilized'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-1.pdf'
     },
     {
       number: 2,
@@ -49,7 +50,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Differentiate between major types of blood vessels',
         'Describe the functions of blood in the human body'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-2.pdf'
     },
     {
       number: 3,
@@ -62,7 +64,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Describe how the lungs facilitate gas exchange',
         'Distinguish between breathing and cellular respiration'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-3.pdf'
     },
     {
       number: 4,
@@ -75,7 +78,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Explain the basic stages of urine formation',
         'Discuss the importance of maintaining internal balance'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-4.pdf'
     },
     {
       number: 5,
@@ -88,7 +92,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Explain how nervous signals help coordinate responses',
         'Differentiate between major divisions of the nervous system'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-5.pdf'
     },
     {
       number: 6,
@@ -101,7 +106,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Explain basic reproductive processes',
         'Distinguish between important reproductive concepts'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-6.pdf'
     },
     {
       number: 7,
@@ -114,7 +120,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Describe how hereditary characteristics are transmitted',
         'Apply basic genetic principles to simple inheritance problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-7.pdf'
     },
     {
       number: 8,
@@ -127,7 +134,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Explain common causes and contributing factors of diseases',
         'Describe general measures for disease prevention'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-8.pdf'
     },
     {
       number: 9,
@@ -153,7 +161,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Describe the role of biological techniques in biotechnology',
         'Discuss the importance of biotechnology in different fields'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-10.pdf'
     },
     {
       number: 11,
@@ -166,7 +175,8 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
         'Calculate and interpret basic statistical measures',
         'Interpret tables and graphical presentations of biological data'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Biology%2010th%20Federal%20Board.pdf-pages-11.pdf'
     }
   ],
 
@@ -189,6 +199,11 @@ The 2026–2027 edition details and exact chapter wording should be confirmed ag
       label: 'MaryamNotes — FBISE Class 10 Biology Textbook and Chapters',
       url: 'https://www.maryamnotes.pk/books/federal-board-10-biology',
       verifiedOn: '2026-12-01'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Biology — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/biology-federal-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

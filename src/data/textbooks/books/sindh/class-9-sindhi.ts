@@ -189,6 +189,9 @@ export const class9SindhiSindh: TextbookBook = {
   relatedBooks: [],
   relatedResources: [],
 
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=211',
+
+
   status: 'verified',
 
   verificationNotes:

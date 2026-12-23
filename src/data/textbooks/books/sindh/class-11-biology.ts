@@ -31,6 +31,7 @@ export const class11BiologySindh: TextbookBook = {
         'Explain the biological importance of water.',
         'Describe the basic structure and significance of carbohydrates, proteins, lipids and nucleic acids.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-2-Sindh-Board-Biology-Class%20-11th-Book.pdf'
     },
     {
       number: 2,
@@ -44,6 +45,7 @@ export const class11BiologySindh: TextbookBook = {
         'Explain factors affecting enzyme activity.',
         'Understand enzyme inhibition and classification.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-3-Sindh-Board-Biology-Class%20-11th-Book.pdf'
     },
     {
       number: 3,
@@ -68,6 +70,7 @@ export const class11BiologySindh: TextbookBook = {
         'Understand cellular respiration and energy production.',
         'Describe important concepts associated with energy transformation in cells.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-11-Sindh-Board-Biology-Class%20-11th-Book.pdf'
     },
     {
       number: 5,
@@ -152,6 +155,7 @@ export const class11BiologySindh: TextbookBook = {
         'Understand digestion and absorption of nutrients.',
         'Describe the importance of nutrition in animal life.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-12-Sindh-Board-Biology-Class%20-11th-Book.pdf'
     },
     {
       number: 12,
@@ -188,6 +192,7 @@ export const class11BiologySindh: TextbookBook = {
         'Explain the movement and exchange of respiratory gases.',
         'Understand the relationship between gaseous exchange and cellular functions.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-13-Sindh-Board-Biology-Class%20-11th-Book.pdf'
     },
   ],
 
@@ -224,9 +229,14 @@ export const class11BiologySindh: TextbookBook = {
       url: 'https://dcar.gos.pk/Sindh-Curriculum/Sindh%20Curriculum%20for%20Biology%20Grades%20XI-XII%20%20with%20Notification.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Biology — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/biology-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=219',
 
   faqs: [
     {

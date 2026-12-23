@@ -32,7 +32,8 @@ export const class12Punjabi: TextbookBook = {
         'Summarize key ideas and literary points presented in the prose selection',
         'Answer short and comprehension questions accurately in Punjabi'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -45,7 +46,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key vocabulary and expressions used by the author',
         'Formulate clear short answers based on the text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,7 +60,8 @@ export const class12Punjabi: TextbookBook = {
         'Identify central themes and stylistic features of the writing',
         'Respond concisely to short and summary questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -71,7 +74,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain important vocabulary and phrases from the text',
         'Answer short and comprehension questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -84,7 +88,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key literary observations and examples from the text',
         'Summarize main points clearly for short and long questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -97,7 +102,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain central themes and social observations in the selection',
         'Answer short questions accurately using textual details'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -110,7 +116,8 @@ export const class12Punjabi: TextbookBook = {
         'Identify central themes and stylistic elements of the piece',
         'Write concise short answers from the selection'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -123,7 +130,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain important vocabulary and expressions from the selection',
         'Answer short and comprehension questions clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -136,7 +144,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain the cultural significance of traditional practices discussed',
         'Answer short and long questions clearly based on the text'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -149,7 +158,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key verses and imagery in context',
         'Answer short questions and verse explanations accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -162,7 +172,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key verses and poetic expressions in context',
         'Write clear short answers and explanations for selected verses'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -175,7 +186,8 @@ export const class12Punjabi: TextbookBook = {
         'Interpret key Sufi imagery and verses in context',
         'Answer short questions and verse explanations accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -188,7 +200,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain selected lines and poetic imagery in context',
         'Formulate clear short answers and verse explanations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-13.pdf'
     },
     {
       number: 14,
@@ -201,7 +214,8 @@ export const class12Punjabi: TextbookBook = {
         'Interpret key verses and poetic expressions accurately',
         'Answer short questions and verse explanations clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-14.pdf'
     },
     {
       number: 15,
@@ -214,7 +228,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key verses and poetic devices in context',
         'Answer short questions accurately from the selection'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-15.pdf'
     },
     {
       number: 16,
@@ -227,7 +242,8 @@ export const class12Punjabi: TextbookBook = {
         'Interpret selected lines in context clearly',
         'Answer short questions and explanations accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-16.pdf'
     },
     {
       number: 17,
@@ -240,7 +256,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain selected verses and imagery in context',
         'Write concise short answers and verse explanations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-17.pdf'
     },
     {
       number: 18,
@@ -253,7 +270,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key lines and vocabulary in context',
         'Answer short questions clearly and accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-18.pdf'
     },
     {
       number: 19,
@@ -266,7 +284,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain selected verses in context',
         'Answer short questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-19.pdf'
     },
     {
       number: 20,
@@ -279,7 +298,8 @@ export const class12Punjabi: TextbookBook = {
         'Interpret key couplets in context clearly',
         'Answer short questions and explanations accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-20.pdf'
     },
     {
       number: 21,
@@ -292,7 +312,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key lines and expressions in context',
         'Answer short questions clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-21.pdf'
     },
     {
       number: 22,
@@ -305,7 +326,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key verses in context accurately',
         'Write concise short answers on the poem'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-22.pdf'
     },
     {
       number: 23,
@@ -318,7 +340,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain selected verses in context',
         'Answer short questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-23.pdf'
     },
     {
       number: 24,
@@ -331,7 +354,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key couplets in context clearly',
         'Answer short questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-24.pdf'
     },
     {
       number: 25,
@@ -344,7 +368,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain selected verses in context',
         'Answer short questions clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-25.pdf'
     },
     {
       number: 26,
@@ -357,7 +382,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain selected couplets in context',
         'Answer short questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-26.pdf'
     },
     {
       number: 27,
@@ -370,7 +396,8 @@ export const class12Punjabi: TextbookBook = {
         'Interpret key lines in context clearly',
         'Answer short questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-27.pdf'
     },
     {
       number: 28,
@@ -383,7 +410,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain selected verses in context',
         'Answer short questions clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-28.pdf'
     },
     {
       number: 29,
@@ -396,7 +424,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain selected couplets in context',
         'Answer short questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-29.pdf'
     },
     {
       number: 30,
@@ -409,7 +438,8 @@ export const class12Punjabi: TextbookBook = {
         'Interpret key lines in context clearly',
         'Answer short questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-30.pdf'
     },
     {
       number: 31,
@@ -422,7 +452,8 @@ export const class12Punjabi: TextbookBook = {
         'Explain key verses in context',
         'Answer short questions clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-31.pdf'
     },
     {
       number: 32,
@@ -435,7 +466,8 @@ export const class12Punjabi: TextbookBook = {
         'Interpret key translated couplets in context',
         'Answer short questions and explanations accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th%20Class%20Punjabi%20Full%20Book%20Punjab%20Board-pages-32.pdf'
     }
   ],
 
@@ -464,7 +496,7 @@ export const class12Punjabi: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1k_i-Su8oPQ2h1vQdoSfoqRux5SgYFxBR/view',
 
   faqs: [
     {

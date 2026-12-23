@@ -160,7 +160,7 @@ export const class10EnglishSindh: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=201',
 
   // ─── FAQ ────────────────────────────────────────────────────────────────
   faqs: [

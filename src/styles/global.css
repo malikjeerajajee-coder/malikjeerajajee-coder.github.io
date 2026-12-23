@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-urdu: "Gulzar", "Noto Nastaliq Urdu", serif;
+  /* Gulzar is the fallback so any Urdu or Arabic script text uses Gulzar automatically. */
+  --font-sans: "Plus Jakarta Sans", "Gulzar", ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: "Gulzar", serif;
 }
 
 /* ========================================
    URDU FONT - GULZAR
    ======================================== */
 .font-urdu {
-  font-family: 'Gulzar', 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif !important;
+  font-family: 'Gulzar', serif !important;
   line-height: 2.2 !important;
   font-size: 1.1rem;
 }
 
 .font-urdu * {
-  font-family: 'Gulzar', 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif !important;
+  font-family: 'Gulzar', serif !important;
 }
 
 .font-urdu p,
@@ -130,11 +131,18 @@
    ======================================== */
 .font-urdu,
 .font-urdu *,
-[dir="rtl"] :not(.text-slate-500),
+[dir="rtl"],
+[dir="rtl"] *,
 [lang="ur"],
 [lang="ur"] * {
-  font-family: 'Gulzar', 'Noto Nastaliq Urdu', serif !important;
+  font-family: 'Gulzar', serif !important;
 }
+
+/* Urdu text in mixed English lines gets Gulzar from the font stack fallback. */
 html {
-  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", "Gulzar", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Gulzar", ui-sans-serif, system-ui, sans-serif;
 }

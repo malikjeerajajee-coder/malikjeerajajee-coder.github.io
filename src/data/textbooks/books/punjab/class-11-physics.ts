@@ -33,7 +33,8 @@ export const class11Physics: TextbookBook = {
         'Calculate uncertainties, significant figures, precision, and accuracy in measurements',
         'Check homogeneity and derive physical relationships using dimensional analysis'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Physics: TextbookBook = {
         'Analyze linear and projectile motion using kinematic equations',
         'Apply impulse and conservation of momentum to collision and propulsion scenarios'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Physics: TextbookBook = {
         'Calculate centripetal force, orbital velocity, and rotational dynamics parameters',
         'Apply conservation of angular momentum to rotating systems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Physics: TextbookBook = {
         'Apply the work-energy theorem and conservation of mechanical energy to solve problems',
         'Determine power and escape velocity in gravitational contexts'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11Physics: TextbookBook = {
         'Apply Archimedes’ principle and the equation of continuity to fluid systems',
         'Use Bernoulli’s equation, Stokes’ law, and terminal velocity concepts to explain fluid flow'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11Physics: TextbookBook = {
         'Apply the first law of thermodynamics to isothermal and adiabatic processes',
         'Analyze heat engines, the Carnot cycle, refrigerators, and entropy changes'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11Physics: TextbookBook = {
         'Analyze stationary waves, beats, and resonance in strings and air columns',
         'Calculate frequency shifts and intensity relationships in wave and Doppler problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11Physics: TextbookBook = {
         'Describe optical activity and how polarized light interacts with media',
         'Explain the physical nature of gravitational waves and how interferometers detect them'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -137,7 +145,8 @@ export const class11Physics: TextbookBook = {
         'Apply Ohm’s law, resistivity relations, and Kirchhoff’s rules to DC circuits',
         'Explain measurement principles of Wheatstone bridges, potentiometers, and sensors'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -150,7 +159,8 @@ export const class11Physics: TextbookBook = {
         'Apply Faraday’s law and Lenz’s law to electromagnetic induction problems',
         'Explain operating principles of electromagnetic devices such as velocity selectors and seismometers'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -163,7 +173,8 @@ export const class11Physics: TextbookBook = {
         'Calculate time dilation, length contraction, and relativistic energy effects',
         'Interpret mass-energy equivalence and four-dimensional spacetime concepts'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -176,7 +187,8 @@ export const class11Physics: TextbookBook = {
         'Differentiate elementary particles including quarks, leptons, and hadrons within the Standard Model',
         'Apply conservation laws to nuclear and particle reactions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Physics%20Punjab%20Board%20Book%20Chapter%2012.pdf'
     }
   ],
 
@@ -202,10 +214,15 @@ export const class11Physics: TextbookBook = {
       label: 'Class 11 Physics Notes & Chapter Breakdown — Punjab Board',
       url: 'https://studyplusplus.com/punjab-board/11/physics',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/physics-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1l4lEddAJvJ_KjPOaU3hAeBmdZkG6RGiW/view',
 
   faqs: [
     {

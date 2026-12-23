@@ -1,208 +1,122 @@
 ---
 // src/components/Sidebar.astro
-
-const pathname = Astro.url.pathname;
+// Sidebar: one full resource tree for the whole site. The tree is built from
+// /nav-data.json by src/scripts/nav.ts and opens on the current page branch.
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const url = (p: string) => `${base}${p.replace(/^\/+/, '')}`.replace(/\/{2,}/g, '/');
-
-const cleanPath = pathname.replace(/\/+$/, '') || '/';
-const isActive = (href: string): boolean => {
-  const cleanHref = href.replace(/\/+$/, '') || '/';
-  if (cleanHref === '/') return cleanPath === '/';
-  return cleanPath === cleanHref || cleanPath.startsWith(cleanHref + '/');
-};
-
-type NavItem = {
-  name: string;
-  href: string;
-  icon: string;
-  badge?: string;
-};
-
-const studyResources: NavItem[] = [
-  { name: 'Past Papers', href: '/past-papers/', icon: 'document' },
-  { name: 'Textbooks', href: '/textbooks/', icon: 'book' },
-  { name: 'Chapter Notes', href: '/notes/', icon: 'pen' },
-  { name: 'Test Series', href: '/test-papers/', icon: 'clipboard', badge: 'NEW' },
-  { name: 'Mock Exams', href: '/test-papers/pectaa/', icon: 'document' },
-  { name: 'Pairing Schemes', href: '/pairing-schemes/', icon: 'chart' },
-  { name: 'Date Sheets', href: '/date-sheets/', icon: 'calendar' },
-  { name: 'Tools & Calculators', href: '/tools/', icon: 'calculator', badge: 'NEW' },
-];
-
-const moreResources: NavItem[] = [
-  { name: 'Guess Papers', href: '/guess-papers/', icon: 'sparkles' },
-  { name: 'Result Gazettes', href: '/result-gazettes/', icon: 'award' },
-];
-
-const infoLinks: NavItem[] = [
-  { name: 'Updates & News', href: '/updates/', icon: 'bell', badge: 'NEW' },
-  { name: 'About Us', href: '/about/', icon: 'info' },
-  { name: 'Our Authors', href: '/authors/', icon: 'users' },
-  { name: 'Editorial Policy', href: '/editorial-policy/', icon: 'shield' },
-  { name: 'Contact Us', href: '/contact/', icon: 'mail' },
-];
-
-const iconPaths: Record<string, string> = {
-  document: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
-  book: 'M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z',
-  pen: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
-  clipboard: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
-  chart: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2',
-  calendar: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
-  calculator: 'M9 7h6m-6 4h.01M9 15h.01M12 11h.01M12 15h.01M15 11h.01M15 15h.01M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z',
-  sparkles: 'M13 10V3L4 14h7v7l9-11h-7z',
-  award: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
-  bell: 'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9',
-  info: 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-  users: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
-  shield: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-  mail: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
-};
 ---
 
 <!-- Mobile Backdrop -->
 <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden xl:hidden"></div>
 
-<!-- Sidebar Container -->
-<aside id="sidebar" class="fixed inset-0 z-[60] w-full bg-white border-r border-slate-200 transform -translate-x-full transition-transform duration-300 ease-in-out xl:translate-x-0 xl:static xl:flex xl:flex-col xl:w-72 xl:shrink-0 xl:h-[calc(100vh-5rem)] xl:sticky xl:top-20 overflow-y-auto">
+<!-- Sidebar: full-screen drawer on mobile, sticky tree column on desktop -->
+<aside id="sidebar" class="fixed inset-0 z-[60] w-full bg-white transform -translate-x-full transition-transform duration-300 ease-in-out xl:inset-auto xl:top-20 xl:translate-x-0 xl:sticky xl:flex xl:flex-col xl:w-80 xl:shrink-0 xl:h-[calc(100vh-5rem)]">
+  <div id="sidebar-panel" class="flex h-full w-full flex-col overflow-hidden border-r border-slate-200 bg-white">
 
-  <!-- Mobile Close Button -->
-  <div class="flex items-center justify-between p-4 border-b border-slate-200 xl:hidden">
-    <a href={url('/')} class="text-xl font-extrabold text-slate-900 tracking-tight">Taleem<span class="text-blue-600">Markaz</span></a>
-    <button id="sidebar-close" type="button" class="text-slate-500 hover:text-slate-900 p-1 bg-slate-100 rounded-md" aria-label="Close navigation">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-    </button>
-  </div>
-
-  <!-- Search -->
-  <div class="p-3 border-b border-slate-200">
-    <label class="relative block">
-      <span class="sr-only">Search study resources</span>
-      <svg class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
-      </svg>
-      <input
-        id="nav-search"
-        type="search"
-        placeholder="Search subject, paper, book..."
-        class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-8 pr-3 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
-        autocomplete="off"
-        aria-controls="nav-search-results"
-      />
-    </label>
-    <div id="nav-search-results" class="hidden mt-2 max-h-[55vh] overflow-y-auto" role="region" aria-live="polite" aria-label="Search results"></div>
-  </div>
-
-  <div id="nav-browse" class="p-3 space-y-6">
-
-    <!-- Browse by Class: Class -> Subject -> Resource (filled by nav script) -->
-    <div>
-      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">Browse by Class</h3>
-      <nav aria-label="Browse by class and subject">
-        <div data-nav-tree class="space-y-1.5">
-          <p class="px-1 text-xs text-slate-400">Loading classes…</p>
-        </div>
-      </nav>
+    <!-- Mobile Close Button -->
+    <div class="flex items-center justify-between p-4 border-b border-slate-200 xl:hidden">
+      <a href={url('/')} class="text-xl font-extrabold text-slate-900 tracking-tight">Taleem<span class="text-blue-600">Markaz</span></a>
+      <button id="sidebar-close" type="button" class="text-slate-500 hover:text-slate-900 p-1 bg-slate-100 rounded-md" aria-label="Close navigation">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
     </div>
 
-    <!-- Study Resources -->
-    <div>
-      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">Study Resources</h3>
-      <ul class="space-y-0.5">
-        {studyResources.map((item) => {
-          const active = isActive(item.href);
-          return (
-            <li>
-              <a
-                href={url(item.href)}
-                aria-current={active ? 'page' : undefined}
-                class={`group flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors relative ${active ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700'}`}
-              >
-                {active && <span class="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-blue-600 rounded-r"></span>}
-                <svg class={`w-4 h-4 shrink-0 ${active ? 'text-blue-600' : 'text-slate-400 group-hover:text-blue-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={iconPaths[item.icon]} />
-                </svg>
-                <span class="flex-grow">{item.name}</span>
-                {item.badge && (
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-600 text-white">
-                    {item.badge}
-                  </span>
-                )}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+    <!-- Search -->
+    <div class="p-3 border-b border-slate-200">
+      <label class="relative block">
+        <span class="sr-only">Search study resources</span>
+        <svg class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+        </svg>
+        <input
+          id="nav-search"
+          type="search"
+          placeholder="Search subject, paper, book..."
+          class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-8 pr-3 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+          autocomplete="off"
+          aria-controls="nav-search-results"
+        />
+      </label>
+      <div id="nav-search-results" class="hidden mt-2 max-h-[55vh] overflow-y-auto" role="region" aria-live="polite" aria-label="Search results"></div>
     </div>
 
-    <!-- More -->
-    <div>
-      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">More</h3>
-      <ul class="space-y-0.5">
-        {moreResources.map((item) => {
-          const active = isActive(item.href);
-          return (
-            <li>
-              <a
-                href={url(item.href)}
-                aria-current={active ? 'page' : undefined}
-                class={`group flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors relative ${active ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700'}`}
-              >
-                {active && <span class="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-blue-600 rounded-r"></span>}
-                <svg class={`w-4 h-4 shrink-0 ${active ? 'text-blue-600' : 'text-slate-400 group-hover:text-blue-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={iconPaths[item.icon]} />
-                </svg>
-                <span class="flex-grow">{item.name}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-
-    <!-- Trust & Info -->
-    <div>
-      <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">Trust & Info</h3>
-      <ul class="space-y-0.5">
-        {infoLinks.map((item) => {
-          const active = isActive(item.href);
-          return (
-            <li>
-              <a
-                href={url(item.href)}
-                aria-current={active ? 'page' : undefined}
-                class={`group flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors relative ${active ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700'}`}
-              >
-                {active && <span class="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-blue-600 rounded-r"></span>}
-                <svg class={`w-4 h-4 shrink-0 ${active ? 'text-blue-600' : 'text-slate-400 group-hover:text-blue-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={iconPaths[item.icon]} />
-                </svg>
-                <span class="flex-grow">{item.name}</span>
-                {item.badge && (
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-600 text-white">
-                    {item.badge}
-                  </span>
-                )}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <!-- Full resource tree (filled by nav script from /nav-data.json) -->
+    <nav id="nav-browse" class="flex-1 overflow-y-auto px-2 pb-6 pt-1" aria-label="Browse all resources">
+      <p class="px-2 py-2 text-xs text-slate-400">Loading menu…</p>
+    </nav>
 
   </div>
-
 </aside>
 
 <style is:global>
-  .nav-summary::-webkit-details-marker {
-    display: none;
+  .tm-section + .tm-section {
+    margin-top: 0.75rem;
   }
-  .nav-chevron {
+  .tm-section-title {
+    padding: 0.5rem 0.5rem 0.25rem;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(148 163 184);
+  }
+  .tm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .tm-children {
+    margin-left: 0.65rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid rgb(226 232 240);
+    margin-top: 1px;
+  }
+  .tm-row {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    width: 100%;
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 13px;
+    line-height: 1.2rem;
+    font-weight: 500;
+    color: rgb(51 65 85);
+    text-align: left;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+  .tm-row:hover {
+    background-color: rgb(241 245 249);
+    color: rgb(29 78 216);
+  }
+  .tm-top {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgb(15 23 42);
+    padding-top: 0.425rem;
+    padding-bottom: 0.425rem;
+  }
+  .tm-chevron {
     transition: transform 0.15s ease;
   }
-  details[open] > summary .nav-chevron {
+  .tm-toggle[aria-expanded='true'] > .tm-chevron {
     transform: rotate(90deg);
+    color: rgb(37 99 235);
+  }
+  .tm-label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .tm-meta {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    color: rgb(148 163 184);
+  }
+  .tm-link.is-active {
+    background-color: rgb(239 246 255);
+    color: rgb(29 78 216);
+    font-weight: 600;
   }
 </style>

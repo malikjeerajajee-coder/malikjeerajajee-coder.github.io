@@ -171,7 +171,7 @@ This 2026–27 edition is intended for Class 10 students studying in Punjab scho
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1vG4VkczumcGw1Apc9xpxF63nPh1xec38/view',
 
   faqs: [
     {

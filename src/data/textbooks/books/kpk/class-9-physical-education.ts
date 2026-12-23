@@ -34,7 +34,8 @@ This record follows the eight chapter titles listed for KPK Class 9 Health and P
         'Explain the importance of healthy habits and preventive healthcare.',
         'Describe why people with health concerns should seek appropriate medical guidance.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Health%20and%20Physical%20Education%20KPK%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -48,7 +49,8 @@ This record follows the eight chapter titles listed for KPK Class 9 Health and P
         'Recognise common respiratory health problems discussed in the chapter.',
         'Describe general practices that support respiratory health.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Health%20and%20Physical%20Education%20KPK%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -62,7 +64,8 @@ This record follows the eight chapter titles listed for KPK Class 9 Health and P
         'Explain the importance of a balanced and varied diet.',
         'Identify healthy food habits that support general well-being.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Health%20and%20Physical%20Education%20KPK%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -76,7 +79,8 @@ This record follows the eight chapter titles listed for KPK Class 9 Health and P
         'Identify the role of family, schools, and health professionals in prevention and support.',
         'Explain why seeking reliable help is important when substance-related problems arise.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Health%20and%20Physical%20Education%20KPK%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -90,7 +94,8 @@ This record follows the eight chapter titles listed for KPK Class 9 Health and P
         'Explain why landslide awareness is important in mountainous regions.',
         'Recognise the importance of following official safety instructions during natural hazards.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Health%20and%20Physical%20Education%20KPK%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -104,7 +109,8 @@ This record follows the eight chapter titles listed for KPK Class 9 Health and P
         'Describe the responsibilities of students and schools in preventing bullying.',
         'Identify trusted adults and appropriate school channels for reporting concerns.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Health%20and%20Physical%20Education%20KPK%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -118,7 +124,8 @@ This record follows the eight chapter titles listed for KPK Class 9 Health and P
         'Recognise how biomechanical principles apply to sports skills.',
         'Discuss how correct movement techniques can support safer physical activity.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Health%20and%20Physical%20Education%20KPK%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -167,7 +174,7 @@ This record follows the eight chapter titles listed for KPK Class 9 Health and P
       verifiedOn: '2026-12-05'
     }
   ],
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/13A-VbRWyfkcaw96VYIv4Trw1O99mjTJv/view',
   faqs: [
     {
       question: 'How many chapters are in KPK Class 9 Physical Education?',

@@ -33,7 +33,8 @@ export const class12English: TextbookBook = {
         'Explain key vocabulary, phrases, and ideas from the text in clear English',
         'Answer comprehension and short questions accurately using textual evidence'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class12English: TextbookBook = {
         'Analyze character attitudes and central themes of language and responsibility',
         'Express concise short answers and vocabulary meanings from the unit'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-2.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class12English: TextbookBook = {
         'Explain poetic devices, imagery, and key lines in context',
         'Articulate clear interpretations of themes such as patience and submission'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-3.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class12English: TextbookBook = {
         'Differentiate benefits and practical considerations of digital educational tools',
         'Use textbook vocabulary and concepts accurately in short responses'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-4.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class12English: TextbookBook = {
         'Explain themes of generosity, selflessness, and human nature',
         'Answer short and comprehension questions clearly in your own words'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-5.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class12English: TextbookBook = {
         'Analyze character reactions and central themes of the story',
         'Explain key vocabulary and answer short questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-6.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class12English: TextbookBook = {
         'Explain poetic techniques and key lines for critical appreciation',
         'Articulate how the poem treats time and mortality'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-7.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class12English: TextbookBook = {
         'Explain themes of true friendship, manipulation, and social behavior',
         'Respond concisely to comprehension and short-answer questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-8.pdf'
     },
     {
       number: 9,
@@ -163,7 +171,8 @@ export const class12English: TextbookBook = {
         'Analyze themes of faith, hope, and human generosity',
         'Answer short questions and vocabulary items accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-11.pdf'
     },
     {
       number: 12,
@@ -176,7 +185,8 @@ export const class12English: TextbookBook = {
         'Explain key vocabulary and expressions used in the travelogue',
         'Formulate clear short answers based on textual details'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-12.pdf'
     },
     {
       number: 13,
@@ -189,7 +199,8 @@ export const class12English: TextbookBook = {
         'Analyze central themes such as ambition, greed, family, and misfortune',
         'Answer short questions and vocabulary/antonym items from the novel accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/06/12th%20English%20New%20Syllabus%20Book%20By%20Pecktaa-pages-13.pdf'
     }
   ],
 
@@ -215,10 +226,15 @@ export const class12English: TextbookBook = {
       label: 'PECTAA 12th Class Smart Syllabus 2027 Official PDF - Taleem360',
       url: 'https://www.taleem360.com/pectaa-12th-class-smart-syllabus-2027-official-pdf',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for English — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/english-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1DL90B9YPIK1WcHUavP1LgGrXPsXWgFiQ/view',
 
   faqs: [
     {

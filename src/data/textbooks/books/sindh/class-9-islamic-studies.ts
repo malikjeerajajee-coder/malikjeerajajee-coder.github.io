@@ -122,7 +122,7 @@ This English-medium textbook is published by the Sindh Textbook Board, Jamshoro,
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=267',
 
   faqs: [
     {

@@ -188,7 +188,7 @@ This TaleemMarkaz textbook record provides original chapter descriptions, learni
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=450',
 
   // ─── FAQs ────────────────────────────────────────────────────────────────
   faqs: [

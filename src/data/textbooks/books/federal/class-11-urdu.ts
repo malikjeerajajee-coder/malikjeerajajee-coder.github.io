@@ -34,6 +34,7 @@ export const class11UrduFederal: TextbookBook = {
         'سبق کے اہم نکات کا خلاصہ لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ export const class11UrduFederal: TextbookBook = {
         'افسانے کا خلاصہ اور مرکزی خیال بیان کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,6 +60,7 @@ export const class11UrduFederal: TextbookBook = {
         'متن کی ادبی خصوصیات پر گفتگو کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -70,6 +73,7 @@ export const class11UrduFederal: TextbookBook = {
         'ڈرامے کے مرکزی موضوع اور پیغام کو بیان کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -82,6 +86,7 @@ export const class11UrduFederal: TextbookBook = {
         'متن کا خلاصہ اور مرکزی خیال لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -94,6 +99,7 @@ export const class11UrduFederal: TextbookBook = {
         'متن کے مرکزی خیال اور پیغام کو بیان کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -106,6 +112,7 @@ export const class11UrduFederal: TextbookBook = {
         'خط نگاری کی ادبی اہمیت واضح کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -118,6 +125,7 @@ export const class11UrduFederal: TextbookBook = {
         'مضمون کا مختصر خلاصہ لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -130,6 +138,7 @@ export const class11UrduFederal: TextbookBook = {
         'مضمون کے مرکزی نکات کا خلاصہ لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -142,6 +151,7 @@ export const class11UrduFederal: TextbookBook = {
         'سبق کے اہم نکات کا خلاصہ لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -154,6 +164,7 @@ export const class11UrduFederal: TextbookBook = {
         'نظم کے ادبی اور معنوی پہلو بیان کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -166,6 +177,7 @@ export const class11UrduFederal: TextbookBook = {
         'نعت کے ادبی اور معنوی پہلو سمجھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -178,6 +190,7 @@ export const class11UrduFederal: TextbookBook = {
         'نظم میں پیش کیے گئے قومی موضوعات کی وضاحت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-13.pdf'
     },
     {
       number: 14,
@@ -190,6 +203,7 @@ export const class11UrduFederal: TextbookBook = {
         'اشعار کی تشریح کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-14.pdf'
     },
     {
       number: 15,
@@ -202,6 +216,7 @@ export const class11UrduFederal: TextbookBook = {
         'اہم نکات کا خلاصہ لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-15.pdf'
     },
     {
       number: 16,
@@ -214,6 +229,7 @@ export const class11UrduFederal: TextbookBook = {
         'نظم میں پیش کیے گئے آزادی کے موضوع کی وضاحت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-16.pdf'
     },
     {
       number: 17,
@@ -226,6 +242,7 @@ export const class11UrduFederal: TextbookBook = {
         'شاعر کے فکری اور ادبی پہلو سمجھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-17.pdf'
     },
     {
       number: 18,
@@ -238,6 +255,7 @@ export const class11UrduFederal: TextbookBook = {
         'غزل کی ادبی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-18.pdf'
     },
     {
       number: 19,
@@ -250,6 +268,7 @@ export const class11UrduFederal: TextbookBook = {
         'شعری زبان اور ادبی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-19.pdf'
     },
     {
       number: 20,
@@ -262,6 +281,7 @@ export const class11UrduFederal: TextbookBook = {
         'غزل میں استعمال ہونے والی ادبی زبان شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-20.pdf'
     },
     {
       number: 21,
@@ -274,6 +294,7 @@ export const class11UrduFederal: TextbookBook = {
         'شعری اظہار اور ادبی خصوصیات کی وضاحت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-21.pdf'
     },
     {
       number: 22,
@@ -286,6 +307,7 @@ export const class11UrduFederal: TextbookBook = {
         'غزل کی ادبی خصوصیات اور زبان شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/11th%20Urdu%20Federal%20Board-pages-22.pdf'
     },
   ],
 
@@ -314,6 +336,11 @@ export const class11UrduFederal: TextbookBook = {
       url: 'https://www.maryamnotes.pk/11/federal-board/urdu',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Urdu — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/urdu-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

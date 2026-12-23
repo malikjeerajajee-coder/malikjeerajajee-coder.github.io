@@ -42,7 +42,8 @@ export const class9ComputerSciencePunjab: TextbookBook = {
         'Understand the importance of structured troubleshooting.',
         'Recognise the relationship between system components and performance.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th-Computer-Science-New-Syllabus-Chapter-4.pdf'
     },
     {
       number: 3,
@@ -55,7 +56,8 @@ export const class9ComputerSciencePunjab: TextbookBook = {
         'Identify common networking components.',
         'Explain how networking supports digital communication.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th-Computer-Science-New-Syllabus-Chapter-6.pdf'
     },
     {
       number: 4,
@@ -68,7 +70,8 @@ export const class9ComputerSciencePunjab: TextbookBook = {
         'Recognise patterns and use abstraction appropriately.',
         'Develop structured approaches to solving problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th-Computer-Science-New-Syllabus-Chapter-7.pdf'
     },
     {
       number: 5,
@@ -81,7 +84,8 @@ export const class9ComputerSciencePunjab: TextbookBook = {
         'Understand the purpose of CSS and JavaScript.',
         'Recognise the relationship between different web technologies.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th-Computer-Science-New-Syllabus-Chapter-8.pdf'
     },
     {
       number: 6,
@@ -94,7 +98,8 @@ export const class9ComputerSciencePunjab: TextbookBook = {
         'Understand the importance of organising and interpreting data.',
         'Recognise how data supports analysis and decision-making.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th-Computer-Science-New-Syllabus-Chapter-9.pdf'
     },
     {
       number: 7,
@@ -107,7 +112,8 @@ export const class9ComputerSciencePunjab: TextbookBook = {
         'Recognise potential benefits and challenges of technological change.',
         'Discuss the role of emerging technologies in society.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th-Computer-Science-New-Syllabus-Chapter-10.pdf'
     },
     {
       number: 8,
@@ -120,7 +126,8 @@ export const class9ComputerSciencePunjab: TextbookBook = {
         'Recognise important legal considerations in computing.',
         'Describe responsible and appropriate digital behaviour.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th-Computer-Science-New-Syllabus-Chapter-11.pdf'
     },
     {
       number: 9,
@@ -133,7 +140,8 @@ export const class9ComputerSciencePunjab: TextbookBook = {
         'Describe the role of innovation in digital businesses.',
         'Recognise how computing technologies support entrepreneurship.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th-Computer-Science-New-Syllabus-Chapter-12.pdf'
     }
   ],
 
@@ -157,10 +165,15 @@ export const class9ComputerSciencePunjab: TextbookBook = {
       label: 'PECTAA — Official Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Computer Science — Class 9',
+      url: 'https://www.ilmkidunya.com/9th-class/books/computer_science-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1K9AWmNIjYFUNWE_F8JkELmlEkZO9Ms85/view',
 
   // ─── FAQs ───────────────────────────────────────────────────────────────
   faqs: [

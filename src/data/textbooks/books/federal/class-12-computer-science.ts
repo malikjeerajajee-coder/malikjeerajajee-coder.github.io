@@ -33,6 +33,7 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
         'Explain the interaction between hardware and software.',
         'Relate system architecture to computing functionality.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Computer-Science-Federal-Board-New-Syllabus-Book-Chapter-1.pdf'
     },
     {
       number: 2,
@@ -44,6 +45,7 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
         'Design and represent algorithms.',
         'Analyse the logical structure of computational solutions.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Computer-Science-Federal-Board-New-Syllabus-Book-Chapter-2.pdf'
     },
     {
       number: 3,
@@ -55,6 +57,7 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
         'Interpret and develop program logic.',
         'Use programming constructs in computational solutions.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Computer-Science-Federal-Board-New-Syllabus-Book-Chapter-3.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
         'Interpret and analyse data.',
         'Relate data processing to practical applications.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Computer-Science-Federal-Board-New-Syllabus-Book-Chapter-4.pdf'
     },
     {
       number: 5,
@@ -77,6 +81,7 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
         'Explain how computing technologies solve practical problems.',
         'Relate computer science concepts to real-world applications.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Computer-Science-Federal-Board-New-Syllabus-Book-Chapter-5.pdf'
     },
     {
       number: 6,
@@ -88,6 +93,7 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
         'Identify ethical and social considerations in computing.',
         'Evaluate computing technologies in different contexts.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Computer-Science-Federal-Board-New-Syllabus-Book-Chapter-6.pdf'
     },
     {
       number: 7,
@@ -99,6 +105,7 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
         'Evaluate and use digital information responsibly.',
         'Explain responsible practices in digital environments.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Computer-Science-Federal-Board-New-Syllabus-Book-Chapter-7.pdf'
     },
     {
       number: 8,
@@ -110,6 +117,7 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
         'Identify technology-based entrepreneurial opportunities.',
         'Relate computing innovation to entrepreneurial activities.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Computer-Science-Federal-Board-New-Syllabus-Book-Chapter-8.pdf'
     },
   ],
 
@@ -138,6 +146,11 @@ This textbook is intended for Federal Board Class 12 students, Computer Science 
       url: 'https://maryamnotes.pk/books/federal-board-12-computer-science',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Computer Science — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/computer_science-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

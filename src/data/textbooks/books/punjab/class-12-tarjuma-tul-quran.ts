@@ -32,7 +32,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Explain key themes, rulings, and moral lessons covered in the selected verses',
         'Answer short questions, translation items, and MCQs on Surah Al-Nisa clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%201.pdf'
     },
     {
       number: 2,
@@ -45,7 +46,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Summarize core injunctions on justice, trustworthiness, and social responsibility',
         'Respond accurately to short, translation, and conceptual questions on Surah Al-Maidah'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%202.pdf'
     },
     {
       number: 3,
@@ -58,7 +60,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Explain Quranic teachings on modesty, chastity, and social etiquette in the chapter',
         'Answer short questions, translation prompts, and MCQs on Surah Al-Noor clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%203.pdf'
     },
     {
       number: 4,
@@ -71,7 +74,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Identify central themes and guidance regarding faith, respect, and conduct',
         'Formulate clear short answers and verse translations from Surah Al-Ahzab'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%204.pdf'
     },
     {
       number: 5,
@@ -84,7 +88,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Explain key lessons on steadfastness, reflection, and moral accountability',
         'Answer short questions and translation items on Surah Muhammad accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%205.pdf'
     },
     {
       number: 6,
@@ -97,7 +102,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Summarize central themes and spiritual lessons in the selected verses',
         'Respond clearly to short, translation, and objective questions on Surah Al-Fath'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%206.pdf'
     },
     {
       number: 7,
@@ -110,7 +116,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Explain core social ethics including brotherhood, verification of reports, and mutual respect',
         'Answer short questions, translation items, and MCQs on Surah Al-Hujurat clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%207.pdf'
     },
     {
       number: 8,
@@ -123,7 +130,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Identify key themes of remembrance, spending, and spiritual awareness',
         'Answer short questions and verse translations from Surah Al-Hadid accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%208.pdf'
     },
     {
       number: 9,
@@ -136,7 +144,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Explain key lessons on gathering manners, cooperation, and social conduct',
         'Respond accurately to short and translation questions on Surah Al-Mujadilah'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%209.pdf'
     },
     {
       number: 10,
@@ -149,7 +158,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Summarize major themes of brotherhood, foresight, and reflection',
         'Answer short questions and translation items on Surah Al-Hashr clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -162,7 +172,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Explain central guidance on fairness, trust, and principled conduct',
         'Answer short questions and verse translations on Surah Al-Mumtahanah accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -175,7 +186,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Identify core messages regarding sincerity of action and unity',
         'Respond clearly to short and translation questions on Surah As-Saff'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -188,7 +200,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Explain key lessons on knowledge, purification, and Friday prayer/gathering',
         'Answer short questions, translation items, and MCQs on Surah Al-Jumah clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%2013.pdf'
     },
     {
       number: 14,
@@ -201,7 +214,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Summarize warnings and moral lessons on sincerity and mindfulness of Allah',
         'Answer short questions and verse translations on Surah Al-Munafiqun accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -214,7 +228,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Explain central themes of gratitude, obedience, and reflection',
         'Respond accurately to short and translation questions on Surah At-Taghabun'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%2015.pdf'
     },
     {
       number: 16,
@@ -227,7 +242,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Identify key principles of fairness, restraint, and family conduct',
         'Answer short questions and verse translations on Surah At-Talaq clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%2016.pdf'
     },
     {
       number: 17,
@@ -240,7 +256,8 @@ export const class12TarjumaTulQuran: TextbookBook = {
         'Summarize core themes of sincere repentance, piety, and household guidance',
         'Answer short questions and translation items on Surah At-Tahrim accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chapter%2017.pdf'
     }
   ],
 
@@ -266,10 +283,15 @@ export const class12TarjumaTulQuran: TextbookBook = {
       label: '12th Class Tarjama Tul Quran Book PDF Download Punjab Board - Study++',
       url: 'https://studyplusplus.com/punjab-board/books/12/tarjama-tul-quran',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Tarjuma tul Quran — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/tarjuma_ul_quran-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1BYO3WE1_zdfx3xdTEtz6h83eTsLfBPdY/view',
 
   faqs: [
     {

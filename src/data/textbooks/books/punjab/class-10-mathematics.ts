@@ -37,7 +37,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Simplify complex-number expressions using mathematical properties.',
         'Apply complex numbers to solve mathematical problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2001.pdf'
     },
     {
       number: 2,
@@ -49,7 +50,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Solve and represent quadratic inequalities.',
         'Apply quadratic equations to mathematical and real-world problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2002.pdf'
     },
     {
       number: 3,
@@ -61,7 +63,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Calculate and interpret determinants.',
         'Apply matrices and determinants to solve mathematical problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2003.pdf'
     },
     {
       number: 4,
@@ -73,7 +76,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Interpret and analyse graphs of functions.',
         'Apply functions to mathematical relationships and problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2004.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Perform operations involving algebraic fractions.',
         'Solve mathematical problems using algebraic fractions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2005.pdf'
     },
     {
       number: 6,
@@ -97,7 +102,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Interpret vector components and relationships.',
         'Apply vectors to solve mathematical problems in the plane.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2006.pdf'
     },
     {
       number: 7,
@@ -109,7 +115,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Solve problems involving angles and bearings.',
         'Interpret trigonometric results in mathematical contexts.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2007.pdf'
     },
     {
       number: 8,
@@ -121,7 +128,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Calculate areas in relevant circular geometrical problems.',
         'Explain geometrical reasoning using appropriate mathematical steps.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2008.pdf'
     },
     {
       number: 9,
@@ -133,7 +141,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Solve mathematical problems involving circles and tangents.',
         'Present geometrical reasoning in an organised manner.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2009.pdf'
     },
     {
       number: 10,
@@ -145,7 +154,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Interpret construction requirements and plan appropriate steps.',
         'Explain and verify geometrical constructions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -157,7 +167,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Apply relevant statistical calculations.',
         'Draw meaningful conclusions from data.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -169,7 +180,8 @@ This textbook is intended for students preparing for Secondary School Certificat
         'Calculate probabilities using appropriate methods.',
         'Apply probability concepts to solve mathematical problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Mathematics%20New%20Syllabus%20Chapter%2012.pdf'
     }
   ],
 
@@ -196,10 +208,15 @@ This textbook is intended for students preparing for Secondary School Certificat
       label: 'PECTAA Revised Smart Syllabus / ALP — Mathematics Grade 10, 2027',
       url: 'https://pectaa.edu.pk/wp-content/uploads/2026/11/Revised-ALP-Notification-Grade-10-1257.pdf',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Mathematics — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/math-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1JSBmYQFPfXBa1pOttpC3i8DWNIl1C2WS/view',
 
   faqs: [
     {

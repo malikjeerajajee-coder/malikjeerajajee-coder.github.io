@@ -570,7 +570,7 @@ Students can use the textbook to improve Sindhi reading comprehension, literary 
     'Consult your college teacher or current examination syllabus to confirm which portions are prescribed for Class XII.',
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=286',
 
   sources: [
     {

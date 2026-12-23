@@ -28,7 +28,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the meaning of the selected Quranic passages.',
         'Explain important lessons conveyed through the account.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 2,
@@ -40,7 +41,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the translation of the selected passages.',
         'Discuss the important teachings presented in the lesson.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 3,
@@ -52,7 +54,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Explain the meaning of important Quranic expressions in the lesson.',
         'Summarise the main teachings of the account.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 4,
@@ -64,7 +67,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the translation of the prescribed passages.',
         'Explain the important lessons drawn from the Surah.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 5,
@@ -76,7 +80,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the translation of selected verses.',
         'Describe the central lessons of Surah Taha.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 6,
@@ -100,7 +105,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand important Quranic vocabulary and translation.',
         'Explain the main guidance conveyed in the lesson.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 8,
@@ -112,7 +118,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the translation of selected verses.',
         'Explain the guidance and lessons presented in Surah Al-Furqan.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 9,
@@ -124,7 +131,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the translation of the relevant Quranic passages.',
         'Identify the lessons conveyed through the account.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 10,
@@ -136,7 +144,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Explain the meanings of prescribed Quranic verses.',
         'Summarise the central lessons of the Surah.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 11,
@@ -148,7 +157,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the translation of the selected passages.',
         'Explain the main lessons presented in the account.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 12,
@@ -160,7 +170,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the translation of the prescribed verses.',
         'Describe the lessons conveyed through the Quranic account.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 13,
@@ -172,7 +183,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Explain the meanings of important words and verses.',
         'Summarise the guidance conveyed in Surah Al-Qasas.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 14,
@@ -208,7 +220,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Explain the translation of selected verses.',
         'Describe the guidance presented in Surah Luqman.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 17,
@@ -232,7 +245,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the translation of important verses.',
         'Summarise the lessons conveyed in Surah Saba.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 19,
@@ -244,7 +258,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Explain the meanings of prescribed Quranic verses.',
         'Identify the guidance conveyed in Surah Fatir.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 20,
@@ -256,7 +271,8 @@ This TaleemMarkaz record is based on publicly available KPK Class 9 lesson listi
         'Understand the translation of the prescribed verses.',
         'Summarise the main guidance of Surah Ya-Sin.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Mutalea%20Quran%20for%20class%209th%20book.pdf%20(1).pdf'
     },
     {
       number: 21,

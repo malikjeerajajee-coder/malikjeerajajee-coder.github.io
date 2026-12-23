@@ -309,7 +309,7 @@ This record follows the available KPTBB Class 9 Urdu lesson inventory. The archi
       verifiedOn: '2026-12-05'
     }
   ],
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/12-8or2s-S1vUqPpixO5RCQAtoYM2KJFe/view',
   faqs: [
     {
       question: 'How many lessons and sections are listed in the KPK Class 9 Urdu book?',

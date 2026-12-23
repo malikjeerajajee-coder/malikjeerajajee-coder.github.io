@@ -32,6 +32,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Apply knowledge of representative elements to chemical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-1.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Explain the chemistry of selected transition elements.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-2.pdf'
     },
     {
       number: 3,
@@ -60,6 +62,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Explain selected applications of organic compounds.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-3.pdf'
     },
     {
       number: 4,
@@ -74,6 +77,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Interpret organic compound names and their structural representations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-4.pdf'
     },
     {
       number: 5,
@@ -88,6 +92,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Apply hydrocarbon concepts to relevant chemical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-5.pdf'
     },
     {
       number: 6,
@@ -102,6 +107,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Apply relevant organic chemistry concepts to chemical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-6.pdf'
     },
     {
       number: 7,
@@ -116,6 +122,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Distinguish between the structural and chemical characteristics of these compound classes.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-7.pdf'
     },
     {
       number: 8,
@@ -130,6 +137,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Explain relevant chemical reactions of carbonyl compounds.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-8.pdf'
     },
     {
       number: 9,
@@ -145,6 +153,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Explain important chemical reactions involving carboxylic acids and their derivatives.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-9.pdf'
     },
     {
       number: 10,
@@ -159,6 +168,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Relate chemical properties to the functions of biomolecules.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-book-12th-class-ch-no-10.pdf'
     },
     {
       number: 11,
@@ -173,6 +183,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Explain the significance of industrial chemistry.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-full-book-12th-class-pages-1.pdf'
     },
     {
       number: 12,
@@ -187,6 +198,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Explain the significance of chemistry in understanding environmental changes.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-full-book-12th-class-pages-2.pdf'
     },
     {
       number: 13,
@@ -201,6 +213,7 @@ export const class12ChemistrySindh: TextbookBook = {
         'Interpret relevant spectroscopic concepts and applications.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-board-chemistry-full-book-12th-class-pages-3.pdf'
     },
   ],
 
@@ -248,9 +261,14 @@ export const class12ChemistrySindh: TextbookBook = {
       url: 'https://dcar.gos.pk/Sindh-Curriculum/Chemistry%20Curriculum%20%20Grade%20IX-XII%2019%20August%202024%20with%20Notification.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry XII — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/chemistry-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=218',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

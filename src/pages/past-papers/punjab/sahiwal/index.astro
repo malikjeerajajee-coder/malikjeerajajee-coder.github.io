@@ -516,7 +516,7 @@ const relatedLinks = [
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
           <a
             href="#class-9"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             Explore Matric Past Papers →
           </a>
@@ -533,7 +533,7 @@ const relatedLinks = [
       <!-- STATS STRIP -->
       <dl class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
-          <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-950/[0.02]">
+          <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
             <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">{stat.label}</dt>
             <dd class="mt-1 text-base font-extrabold text-slate-950">{stat.value}</dd>
           </div>
@@ -541,7 +541,7 @@ const relatedLinks = [
       </dl>
 
       <!-- SUBJECT SEARCH -->
-      <div role="search" class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02] md:p-5">
+      <div role="search" class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 md:p-5">
         <div class="flex flex-col gap-3 sm:flex-row">
           <div class="relative flex-1">
             <label for="subject-search" class="sr-only">Search BISE Sahiwal subjects</label>
@@ -613,7 +613,7 @@ const relatedLinks = [
       {classes.map((item) => (
         <a
           href={`#class-${item.number}`}
-          class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-950/[0.02] transition-all hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          class="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-all hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
         >
           <span class="flex items-center gap-3">
             <span
@@ -670,7 +670,7 @@ const relatedLinks = [
 
     <div class="mt-8 grid gap-4 md:grid-cols-3">
       {archiveFeatures.map((feature) => (
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02]">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
           <h3 class="font-bold text-slate-950">{feature.title}</h3>
           <p class="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
         </div>
@@ -727,7 +727,7 @@ const relatedLinks = [
         </div>
 
         {item.compulsory.length > 0 && (
-        <div data-subject-group class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
+        <div data-subject-group class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
             <div>
               <h3 class="font-bold text-slate-950">{item.title} Compulsory Subjects</h3>
@@ -787,7 +787,7 @@ const relatedLinks = [
 
         )}
         <!-- Elective & Group subjects -->
-        <div data-subject-group class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-950/[0.02]">
+        <div data-subject-group class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
             <div>
               <h3 class="font-bold text-slate-950">{item.title} Elective &amp; Group Subjects</h3>

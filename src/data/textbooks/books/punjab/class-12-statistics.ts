@@ -32,7 +32,8 @@ export const class12Statistics: TextbookBook = {
         'Transform normal random variables to standard normal Z-values and find probabilities or percentiles',
         'Solve inverse normal problems for unknown parameters or cut-off values'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2016-G12-STAT-EM-pages-1.pdf'
     },
     {
       number: 2,
@@ -45,7 +46,8 @@ export const class12Statistics: TextbookBook = {
         'Explain sampling error, bias, and standard error of sample statistics',
         'Construct and interpret sampling distributions for small and large samples'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2016-G12-STAT-EM-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,7 +60,8 @@ export const class12Statistics: TextbookBook = {
         'Explain unbiasedness and efficiency of estimators',
         'Construct confidence intervals for population means, differences of means, and proportions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2016-G12-STAT-EM-pages-3.pdf'
     },
     {
       number: 4,
@@ -71,7 +74,8 @@ export const class12Statistics: TextbookBook = {
         'Select appropriate test statistics and determine rejection/acceptance regions',
         'Test hypotheses about population means, proportions, and related parameters and state conclusions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2016-G12-STAT-EM-pages-4.pdf'
     },
     {
       number: 5,
@@ -84,7 +88,8 @@ export const class12Statistics: TextbookBook = {
         'Compute and interpret correlation coefficients and regression parameters',
         'Distinguish statistical association/correlation from causation accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2016-G12-STAT-EM-pages-5.pdf'
     },
     {
       number: 6,
@@ -97,7 +102,8 @@ export const class12Statistics: TextbookBook = {
         'Calculate measures of association such as Yule’s coefficient and rank correlation where applicable',
         'Apply chi-square procedures to contingency tables and interpret degrees of freedom'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2016-G12-STAT-EM-pages-6.pdf'
     },
     {
       number: 7,
@@ -110,7 +116,8 @@ export const class12Statistics: TextbookBook = {
         'Estimate secular trend using moving averages and the least-squares method',
         'Interpret trend values and time series variations accurately in exam problems'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2016-G12-STAT-EM-pages-7.pdf'
     },
     {
       number: 8,
@@ -123,7 +130,8 @@ export const class12Statistics: TextbookBook = {
         'Explain number systems and basic computing terminology covered in the chapter',
         'Answer short and objective questions on computer orientation accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2016-G12-STAT-EM-pages-8.pdf'
     }
   ],
 
@@ -152,7 +160,7 @@ export const class12Statistics: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1OfKr3W7ysNLubV4pJT3Rcbzu566mRd_w/view',
 
   faqs: [
     {

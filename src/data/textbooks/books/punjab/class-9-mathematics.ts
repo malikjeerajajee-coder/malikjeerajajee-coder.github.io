@@ -194,7 +194,7 @@ export const class9MathematicsPunjab: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1IHxM96F221JY3uL4jEIRWQ8NxskXyilF/view',
 
   faqs: [
     {

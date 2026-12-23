@@ -191,7 +191,7 @@ export const class12Mathematics: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1eXZ_nDz7qMOKQZuRYBLxnx91O9Q0F9mW/view',
 
   faqs: [
     {

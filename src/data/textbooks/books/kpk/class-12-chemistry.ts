@@ -34,6 +34,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Compare the properties and chemical behaviour of selected elements and their compounds.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2nd%20Year%20FSc%20Chemistry%20Textbook%20KPk-chapter-1%20(1).pdf'
     },
     {
       number: 14,
@@ -47,6 +48,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Describe important applications and chemical behaviour of representative d- and f-block elements.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2nd%20Year%20FSc%20Chemistry%20Textbook%20KPk-chapter-2.pdf'
     },
     {
       number: 15,
@@ -60,6 +62,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Apply basic organic nomenclature and interpret structural formulae.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2nd%20Year%20FSc%20Chemistry%20Textbook%20KPk-chapter-3.pdf'
     },
     {
       number: 16,
@@ -73,6 +76,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Write and interpret representative chemical equations for hydrocarbon reactions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chemistry%2012%20KPK%20Chapter%204.pdf'
     },
     {
       number: 17,
@@ -86,6 +90,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Describe important reactions of alkyl halides using balanced equations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2nd%20Year%20FSc%20Chemistry%20Textbook%20KPk-chapter-5.pdf'
     },
     {
       number: 18,
@@ -99,6 +104,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Write representative reactions involving alcohols, phenols and ethers.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2nd%20Year%20FSc%20Chemistry%20Textbook%20KPk-chapter-6.pdf'
     },
     {
       number: 19,
@@ -112,6 +118,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Represent important reactions of aldehydes and ketones using chemical equations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/Chemistry%2012%20KPK%20Chapter%207.pdf'
     },
     {
       number: 20,
@@ -125,6 +132,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Compare the structures and chemical behaviour of important carboxylic acid derivatives.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2nd%20Year%20FSc%20Chemistry%20Textbook%20KPk-chapter-8.pdf'
     },
     {
       number: 21,
@@ -151,6 +159,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Discuss the importance of industrial chemicals and materials in everyday life.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2nd%20Year%20FSc%20Chemistry%20Textbook%20KPk-chapter-9.pdf'
     },
     {
       number: 23,
@@ -164,6 +173,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Discuss ways in which chemical knowledge can support environmental protection.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2nd%20Year%20FSc%20Chemistry%20Textbook%20KPk-chapter-10.pdf'
     },
     {
       number: 24,
@@ -177,6 +187,7 @@ This record describes the documented 2020–21 printing. It does not establish t
         'Describe selected analytical techniques and their practical applications.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2nd%20Year%20FSc%20Chemistry%20Textbook%20KPk-chapter-11.pdf'
     },
   ],
   studyGuidance: [
@@ -216,7 +227,7 @@ This record describes the documented 2020–21 printing. It does not establish t
       verifiedOn: '2026-12-05',
     },
   ],
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1Gp-DBeZNsRqvQ8b23AQG0c_V6jR8Kzqo/view',
   faqs: [
     {
       question: 'How many units are in the KPK Class 12 Chemistry textbook?',

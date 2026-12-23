@@ -7,49 +7,75 @@ interface Props {
 }
 
 const { chapters, pageCount } = Astro.props;
+const totalHours = chapters.reduce((sum, ch) => sum + (ch.estimatedHours || 0), 0);
 ---
+
 <section id="chapters" class="mb-12 scroll-mt-24">
-  <div class="mb-5 flex items-end justify-between border-b border-slate-200 pb-3">
+  <div class="mb-5 flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
     <div>
       <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Contents</p>
-      <h2 class="mt-1 text-2xl font-extrabold text-slate-950">
-        {chapters.length} Chapters{pageCount ? ` · ${pageCount} Pages` : ''}
+      <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950">
+        Chapter List
       </h2>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+      <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">{chapters.length} chapters</span>
+      {pageCount && <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600">{pageCount} pages</span>}
+      {totalHours > 0 && <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600">About {totalHours} study hours</span>}
     </div>
   </div>
 
-  <ol class="space-y-3">
+  <ol class="grid items-start gap-4 lg:grid-cols-2">
     {chapters.map((ch) => (
-      <li class="rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-300">
+      <li class="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-blue-300">
         <div class="flex items-start gap-4">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-sm font-extrabold text-blue-700">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 text-sm font-extrabold text-white">
             {ch.number}
           </span>
-          <div class="flex-1">
-            <h3 class="font-bold text-slate-950">
-              {ch.title || `Chapter ${ch.number}`}
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <h3 class="text-base font-bold leading-snug text-slate-950">
+                {ch.title || `Chapter ${ch.number}`}
+              </h3>
               {ch.titleUrdu && (
-                <span class="ml-2 font-urdu text-base text-slate-500" dir="rtl" lang="ur">{ch.titleUrdu}</span>
+                <span class="font-urdu text-base leading-loose text-slate-500" dir="rtl" lang="ur">{ch.titleUrdu}</span>
               )}
-            </h3>
+            </div>
             <p class="mt-2 text-sm leading-6 text-slate-600">{ch.description}</p>
+
             {ch.learningObjectives.length > 0 && (
-              <div class="mt-3">
+              <div class="mt-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  After this chapter you will be able to:
+                  After this chapter you will be able to
                 </p>
-                <ul class="mt-1.5 space-y-1 text-sm text-slate-700">
+                <ul class="mt-2 space-y-1.5 text-sm leading-6 text-slate-700">
                   {ch.learningObjectives.map((obj) => (
                     <li class="flex items-start gap-2">
-                      <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-600"></span>
-                      {obj}
+                      <svg class="mt-1.5 h-3 w-3 shrink-0 text-blue-600" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" /></svg>
+                      <span>{obj}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
+
             {ch.estimatedHours && (
-              <p class="mt-2 text-xs text-slate-500">Estimated study time: {ch.estimatedHours} hours</p>
+              <p class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Estimated study time: {ch.estimatedHours} hours
+              </p>
+            )}
+
+            {ch.chapterPdfUrl && (
+              <a
+                href={ch.chapterPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-800 transition-colors hover:border-blue-400 hover:bg-blue-100"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                Read Chapter PDF
+              </a>
             )}
           </div>
         </div>

@@ -39,7 +39,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Solve problems involving capacitance and combinations of capacitors.',
         'Explain the charging, discharging and energy storage of capacitors.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%201.pdf'
     },
     {
       number: 12,
@@ -54,7 +55,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Apply Kirchhoff’s current and voltage laws to electrical networks.',
         'Explain the working principles of a Wheatstone bridge and potentiometer.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%202.pdf'
     },
     {
       number: 13,
@@ -69,7 +71,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Explain the motion of charged particles in uniform magnetic fields.',
         'Describe the operation and conversion of a galvanometer into an ammeter or voltmeter.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%203.pdf'
     },
     {
       number: 14,
@@ -84,7 +87,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Describe the basic working principles of AC generators and electric motors.',
         'Explain transformer operation and identify sources of energy loss.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%204.pdf'
     },
     {
       number: 15,
@@ -99,7 +103,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Explain impedance, phase difference and resonance in RLC circuits.',
         'Describe electromagnetic waves and selected applications of AC principles.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%205.pdf'
     },
     {
       number: 16,
@@ -114,7 +119,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Describe energy band theory and distinguish conductors, insulators and semiconductors.',
         'Differentiate between diamagnetic, paramagnetic and ferromagnetic materials.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%206.pdf'
     },
     {
       number: 17,
@@ -129,7 +135,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Explain transistor configurations and their use as amplifiers and switches.',
         'Identify the functions of LEDs, photodiodes and solar cells.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%207.pdf'
     },
     {
       number: 18,
@@ -144,7 +151,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Apply the photon model to explain the photoelectric effect.',
         'Discuss wave-particle duality and the uncertainty principle.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%208.pdf'
     },
     {
       number: 19,
@@ -159,7 +167,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Differentiate between excitation and ionization.',
         'Explain the production and selected applications of X-rays and lasers.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%209.pdf'
     },
     {
       number: 20,
@@ -175,7 +184,8 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
         'Explain nuclear fission, nuclear fusion and the basic operation of nuclear reactors.',
         'Identify important applications and biological effects of radiation.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/PHYSICS%2012%20Kpk%20Chapter%2010.pdf'
     }
   ],
 
@@ -208,10 +218,15 @@ This record follows the ten-unit contents list of the accessible KPTBB Grade XII
       label: 'National Curriculum of Pakistan 2024 — Physics Grades IX–X and XI–XII, DCTE Khyber Pakhtunkhwa',
       url: 'https://dcte.kpese.gov.pk/wp-content/uploads/Physics-9-12.pdf',
       verifiedOn: '2026-12-05'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/physics-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1yiU6tZ0aSI0JwaOIMyY3ltntYXgyqfdF/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

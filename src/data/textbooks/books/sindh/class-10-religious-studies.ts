@@ -109,7 +109,7 @@ export const class10ReligiousStudiesSindh: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=247',
 
   faqs: [
     {

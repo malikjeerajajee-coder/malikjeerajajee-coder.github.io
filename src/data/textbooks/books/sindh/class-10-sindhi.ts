@@ -336,7 +336,7 @@ export const class10SindhiSindh: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=211',
 
   faqs: [
     {

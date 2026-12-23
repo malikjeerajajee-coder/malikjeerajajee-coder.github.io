@@ -53,7 +53,8 @@ export const class10TarjumaTulQuran: TextbookBook = {
         'Explain important Quranic words and expressions.',
         'Identify major teachings and guidance from the selected passages.'
       ],
-      estimatedHours: 6
+      estimatedHours: 6,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Tarjama%20Tul%20Quran%20Chapter%206.pdf'
     },
     {
       number: 4,
@@ -92,7 +93,8 @@ export const class10TarjumaTulQuran: TextbookBook = {
         'Identify important Quranic vocabulary.',
         'Explain the major messages and lessons of the selected verses.'
       ],
-      estimatedHours: 6
+      estimatedHours: 6,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Tarjama%20Tul%20Quran%20Chapter%209.pdf'
     },
     {
       number: 7,
@@ -131,7 +133,8 @@ export const class10TarjumaTulQuran: TextbookBook = {
         'Learn the meanings of important words and expressions.',
         'Explain the key teachings and guidance from the selected verses.'
       ],
-      estimatedHours: 6
+      estimatedHours: 6,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Tarjama%20Tul%20Quran%20Chapter%2012.pdf'
     },
     {
       number: 10,
@@ -170,7 +173,8 @@ export const class10TarjumaTulQuran: TextbookBook = {
         'Identify important Quranic vocabulary.',
         'Describe the main teachings and guidance of the selected passages.'
       ],
-      estimatedHours: 6
+      estimatedHours: 6,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Tarjama%20Tul%20Quran%20Chapter%2015.pdf'
     },
     {
       number: 13,
@@ -183,7 +187,8 @@ export const class10TarjumaTulQuran: TextbookBook = {
         'Learn important Quranic vocabulary and expressions.',
         'Explain the main teachings and lessons of the selected verses.'
       ],
-      estimatedHours: 6
+      estimatedHours: 6,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Tarjama%20Tul%20Quran%20Chapter%2016.pdf'
     },
     {
       number: 14,
@@ -237,10 +242,15 @@ export const class10TarjumaTulQuran: TextbookBook = {
       label: 'Class 10 Tarjuma-tul-Quran Textbook Contents – Cross-check',
       url: 'https://libraryonline.pk/resource/10th-class-tarjama-tul-quran-textbook-921b46e2/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Class 10 Tarjuma-tul-Quran Textbook',
+      url: 'https://www.ilmkidunya.com/10th-class/books/tarjuma_ul_quran-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: '',
+  pdfUrl: 'https://drive.google.com/file/d/1DMkY84-p4zsQbjKzyGcsTxIXsMGDxOeM/view',
 
   faqs: [
     {

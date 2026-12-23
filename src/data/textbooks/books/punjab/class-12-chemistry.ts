@@ -33,7 +33,8 @@ export const class12Chemistry: TextbookBook = {
         'Differentiate behavior of beryllium and magnesium compounds from heavier Group 2 elements',
         'Write balanced chemical equations for reactions of Group 2 metals and their salts'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class12Chemistry: TextbookBook = {
         'Explain ligand bonding, coordination geometry, and color in transition metal complexes',
         'Describe catalytic properties and industrial roles of transition metals and their compounds'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-2.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class12Chemistry: TextbookBook = {
         'Differentiate structural isomers, enantiomers, diastereomers, and meso structures',
         'Identify nucleophiles, electrophiles, homolytic/heterolytic cleavage, and fundamental reaction mechanisms'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-3.pdf'
     },
     {
       number: 4,
@@ -85,7 +88,8 @@ export const class12Chemistry: TextbookBook = {
         'Compare reactivity across primary, secondary, and tertiary halogenoalkanes and leaving groups',
         'Predict products of nucleophilic substitution and elimination reactions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-5.pdf'
     },
     {
       number: 6,
@@ -98,7 +102,8 @@ export const class12Chemistry: TextbookBook = {
         'Differentiate primary, secondary, and tertiary alcohols through oxidation and test reactions',
         'Explain substitution and synthetic routes involving alcohols and phenols'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-6.pdf'
     },
     {
       number: 7,
@@ -111,7 +116,8 @@ export const class12Chemistry: TextbookBook = {
         'Explain acidity trends in carboxylic acids and substituted derivatives',
         'Predict products and reaction pathways for carbonyl and carboxylic acid transformations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-7.pdf'
     },
     {
       number: 8,
@@ -124,7 +130,8 @@ export const class12Chemistry: TextbookBook = {
         'Distinguish primary, secondary, and tertiary amines using standard chemical reactions',
         'Explain key reactions and zwitterionic behavior of organic nitrogen compounds'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-8.pdf'
     },
     {
       number: 9,
@@ -137,7 +144,8 @@ export const class12Chemistry: TextbookBook = {
         'Select appropriate reagents and functional group interconversions for multi-step pathways',
         'Apply synthetic equivalents and reaction logic to construct specified organic compounds'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-9.pdf'
     },
     {
       number: 10,
@@ -150,7 +158,8 @@ export const class12Chemistry: TextbookBook = {
         'Distinguish thermoplastic and thermosetting polymers based on structure and thermal behavior',
         'Relate polymer properties to practical applications and disposal challenges'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-10.pdf'
     },
     {
       number: 11,
@@ -163,7 +172,8 @@ export const class12Chemistry: TextbookBook = {
         'Explain enzyme specificity, active sites, and competitive versus non-competitive inhibition',
         'Relate nucleotide base pairing and nucleic acid structure to genetic information flow'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-11.pdf'
     },
     {
       number: 12,
@@ -176,7 +186,8 @@ export const class12Chemistry: TextbookBook = {
         'Calculate and interpret retention factor (Rf) values from chromatograms',
         'Identify suitable chromatographic methods for separating chemical mixtures'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-12.pdf'
     },
     {
       number: 13,
@@ -189,7 +200,8 @@ export const class12Chemistry: TextbookBook = {
         'Interpret characteristic IR absorption peaks to identify functional groups',
         'Recognize key features and isotopic peak patterns in mass spectra'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-13.pdf'
     },
     {
       number: 14,
@@ -202,7 +214,8 @@ export const class12Chemistry: TextbookBook = {
         'Apply the n+1 multiplicity rule to predict and interpret splitting patterns',
         'Combine chemical shift, splitting, and integration data to deduce molecular structure'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-14.pdf'
     },
     {
       number: 15,
@@ -215,7 +228,8 @@ export const class12Chemistry: TextbookBook = {
         'Differentiate energy density and specific energy across fuels and energy systems',
         'Describe how X-ray diffraction and material properties inform engineering applications'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-15.pdf'
     },
     {
       number: 16,
@@ -228,7 +242,8 @@ export const class12Chemistry: TextbookBook = {
         'Describe chemical principles behind agricultural inputs and industrial manufacturing processes',
         'Evaluate environmental and safety impacts of industrial and agricultural chemistry'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-16.pdf'
     },
     {
       number: 17,
@@ -241,7 +256,8 @@ export const class12Chemistry: TextbookBook = {
         'Distinguish Biochemical Oxygen Demand (BOD) and Chemical Oxygen Demand (COD) as pollution metrics',
         'Explain chemical and physical steps involved in water purification and wastewater treatment'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2nd%20Year%20Chemistry%20New%20Syllabus%20Book-pages-17.pdf'
     }
   ],
 
@@ -270,7 +286,7 @@ export const class12Chemistry: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1yj99ZSjoK_L9dwlsCm6vXyIwd4-1xsA8/view',
 
   faqs: [
     {

@@ -36,7 +36,8 @@ export const class10Urdu: TextbookBook = {
         'Describe the devotional tone and literary features.',
         'Write a meaningful summary of the poem.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -49,7 +50,8 @@ export const class10Urdu: TextbookBook = {
         'Identify relevant poetic characteristics.',
         'Explain selected verses in clear and meaningful language.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2002.pdf'
     },
     {
       number: 3,
@@ -62,7 +64,8 @@ export const class10Urdu: TextbookBook = {
         'Identify vocabulary and expressions in context.',
         'Describe lessons of ethical conduct discussed in the text.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2003.pdf'
     },
     {
       number: 4,
@@ -75,7 +78,8 @@ export const class10Urdu: TextbookBook = {
         'Explain vocabulary and expressions used in the text.',
         'Identify the main ideas and lessons of the reading.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2004.pdf'
     },
     {
       number: 5,
@@ -88,7 +92,8 @@ export const class10Urdu: TextbookBook = {
         'Explain the social message of the text.',
         'Interpret important words and expressions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2005.pdf'
     },
     {
       number: 6,
@@ -101,7 +106,8 @@ export const class10Urdu: TextbookBook = {
         'Explain the central message and moral themes.',
         'Interpret vocabulary and expressions in context.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2006.pdf'
     },
     {
       number: 7,
@@ -114,7 +120,8 @@ export const class10Urdu: TextbookBook = {
         'Explain selected vocabulary and expressions.',
         'Describe features of the writer’s language and style.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -127,7 +134,8 @@ export const class10Urdu: TextbookBook = {
         'Explain the lesson’s message about friendship.',
         'Interpret vocabulary and expressions from the text.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2008.pdf'
     },
     {
       number: 9,
@@ -140,7 +148,8 @@ export const class10Urdu: TextbookBook = {
         'Explain vocabulary and expressions in context.',
         'Recognise features of descriptive prose.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2009.pdf'
     },
     {
       number: 10,
@@ -153,7 +162,8 @@ export const class10Urdu: TextbookBook = {
         'Interpret vocabulary and expressions.',
         'Identify the writer’s style and message.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -166,7 +176,8 @@ export const class10Urdu: TextbookBook = {
         'Interpret vocabulary and expressions in context.',
         'Discuss the importance of respect and responsibility towards older people.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -179,7 +190,8 @@ export const class10Urdu: TextbookBook = {
         'Explain vocabulary and expressions.',
         'Recognise how the writer presents and develops an argument.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -192,7 +204,8 @@ export const class10Urdu: TextbookBook = {
         'Identify relevant imagery and literary features.',
         'Summarise the poem’s central message.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2013.pdf'
     },
     {
       number: 14,
@@ -205,7 +218,8 @@ export const class10Urdu: TextbookBook = {
         'Recognise poetic expressions and imagery.',
         'Present an interpretation of the poem.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -218,7 +232,8 @@ export const class10Urdu: TextbookBook = {
         'Identify literary features and poetic vocabulary.',
         'Describe the ideas and values presented in the poem.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2015.pdf'
     },
     {
       number: 16,
@@ -231,7 +246,8 @@ export const class10Urdu: TextbookBook = {
         'Explain important vocabulary and poetic expressions.',
         'Recognise literary features of the poem.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2016.pdf'
     },
     {
       number: 17,
@@ -244,7 +260,8 @@ export const class10Urdu: TextbookBook = {
         'Interpret imagery and literary devices.',
         'Describe relevant characteristics of ghazal poetry.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2017.pdf'
     },
     {
       number: 18,
@@ -257,7 +274,8 @@ export const class10Urdu: TextbookBook = {
         'Identify imagery and literary devices.',
         'Describe the central ideas and poetic characteristics.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2018.pdf'
     },
     {
       number: 19,
@@ -270,7 +288,8 @@ export const class10Urdu: TextbookBook = {
         'Interpret vocabulary and literary expressions.',
         'Recognise features of ghazal poetry.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2019.pdf'
     },
     {
       number: 20,
@@ -283,7 +302,8 @@ export const class10Urdu: TextbookBook = {
         'Identify vocabulary and literary expressions.',
         'Recognise stylistic characteristics of the ghazal.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Urdu%20New%20Syllabus%20Chapter%2020.pdf'
     }
   ],
 
@@ -313,10 +333,15 @@ export const class10Urdu: TextbookBook = {
       label: 'Urdu 10 Punjab Board — book and chapter list reference',
       url: 'https://libraryonline.pk/resource/10th-class-urdu-book-54c65eb1/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Urdu — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/urdu-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1cdkomfY2Z3eIjfRxwX9V0NalTCP3hZAf/view',
 
   faqs: [
     {

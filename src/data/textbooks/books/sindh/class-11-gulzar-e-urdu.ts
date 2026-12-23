@@ -31,6 +31,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'متن سے اہم معلومات اخذ کرکے سوالات کے جواب دیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -44,6 +45,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'متن کی بنیاد پر فہم و تشریح کے سوالات حل کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -57,6 +59,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'مصنف کے اسلوبِ بیان کا تجزیہ کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -70,6 +73,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'کہانی کے مرکزی خیال کا خلاصہ لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -83,6 +87,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'متن کی بنیاد پر ایک مربوط تحریری جواب تیار کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -96,6 +101,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'متن سے اہم معلومات اور ادبی نکات اخذ کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -109,6 +115,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'پریم چند کے افسانوی اسلوب کی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -122,6 +129,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'کہانی کے ادبی اور معاشرتی پہلوؤں کا تجزیہ کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -135,6 +143,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'ترجمے کے ذریعے پیش کیے گئے موضوعات کا خلاصہ لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -148,6 +157,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'ڈرامے کے موضوع اور اسلوب کا تجزیہ کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -161,6 +171,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'مکالموں اور کرداروں کے ذریعے موضوع کی وضاحت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -174,6 +185,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'متن کے اہم نکات کا خلاصہ لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -187,6 +199,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'متن کی بنیاد پر فہم و تشریح کے سوالات حل کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-13.pdf'
     },
     {
       number: 14,
@@ -200,6 +213,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'مصنف کے اسلوب اور مرکزی خیال کی وضاحت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-14.pdf'
     },
     {
       number: 15,
@@ -213,6 +227,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'مصنف کے اندازِ بیان کی وضاحت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-15.pdf'
     },
     {
       number: 16,
@@ -226,6 +241,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'مصنف کے ادبی انداز کا تجزیہ کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-16.pdf'
     },
     {
       number: 17,
@@ -239,6 +255,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'خط کے متن سے اہم معلومات اخذ کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-17.pdf'
     },
     {
       number: 18,
@@ -252,6 +269,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'خط کے اہم نکات کا خلاصہ لکھیں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-18.pdf'
     },
     {
       number: 19,
@@ -265,6 +283,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'متن کی بنیاد پر خلاصہ اور فہم کے سوالات حل کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-19.pdf'
     },
     {
       number: 20,
@@ -278,6 +297,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'حمد کے اشعار کی تشریح کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-20.pdf'
     },
     {
       number: 21,
@@ -291,6 +311,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'شاعرانہ اظہار کی نمایاں خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-21.pdf'
     },
     {
       number: 22,
@@ -304,6 +325,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'نظم میں استعمال ہونے والے ادبی عناصر شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-22.pdf'
     },
     {
       number: 23,
@@ -317,6 +339,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'مثنوی کے شعری اسلوب کی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-23.pdf'
     },
     {
       number: 24,
@@ -330,6 +353,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'میر انیس کے شعری اسلوب کے نمایاں پہلو شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-24.pdf'
     },
     {
       number: 25,
@@ -343,6 +367,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'شاعری میں استعمال ہونے والی اہم خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-25.pdf'
     },
     {
       number: 26,
@@ -356,6 +381,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'اقبال کے شاعرانہ اسلوب کے اہم پہلو شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-26.pdf'
     },
     {
       number: 27,
@@ -369,6 +395,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'شاعری کے ادبی عناصر شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-27.pdf'
     },
     {
       number: 28,
@@ -382,6 +409,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'رباعیات کے مفہوم اور شعری اظہار کا تجزیہ کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-28.pdf'
     },
     {
       number: 29,
@@ -395,6 +423,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'قطعے میں پیش کردہ فکر اور اظہار شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-29.pdf'
     },
     {
       number: 30,
@@ -408,6 +437,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'قطعے کے شعری اسلوب کی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-30.pdf'
     },
     {
       number: 31,
@@ -421,6 +451,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'اشعار کے مفہوم اور ادبی انداز کی وضاحت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-31.pdf'
     },
     {
       number: 32,
@@ -434,6 +465,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'نغمے کے شاعرانہ اظہار کی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-32.pdf'
     },
     {
       number: 33,
@@ -447,6 +479,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'شاعری میں استعمال ہونے والے ادبی عناصر شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-33.pdf'
     },
     {
       number: 34,
@@ -460,6 +493,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'پروین شاکر کے شعری اسلوب کی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-34.pdf'
     },
     {
       number: 35,
@@ -473,6 +507,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'منتخب اشعار کی تشریح کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-35.pdf'
     },
     {
       number: 36,
@@ -486,6 +521,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'غزل کے ادبی عناصر کا تجزیہ کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-36.pdf'
     },
     {
       number: 37,
@@ -499,6 +535,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'آتش کے شعری اسلوب کی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-37.pdf'
     },
     {
       number: 38,
@@ -512,6 +549,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'غزل کے ادبی عناصر اور موضوعات کا تجزیہ کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-38.pdf'
     },
     {
       number: 39,
@@ -525,6 +563,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'داغ دہلوی کے شعری اسلوب کی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-39.pdf'
     },
     {
       number: 40,
@@ -538,6 +577,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'شاعری کے اہم عناصر شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-40.pdf'
     },
     {
       number: 41,
@@ -551,6 +591,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'منیر نیازی کے شعری اسلوب کے اہم پہلو شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-41.pdf'
     },
     {
       number: 42,
@@ -564,6 +605,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'غزل کے ادبی عناصر اور شاعر کے اسلوب شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-42.pdf'
     },
     {
       number: 43,
@@ -577,6 +619,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'قتیل شفائی کے شعری اسلوب کی خصوصیات شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-43.pdf'
     },
     {
       number: 44,
@@ -590,6 +633,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'شاعرانہ اظہار اور ادبی عناصر شناخت کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-44.pdf'
     },
     {
       number: 45,
@@ -603,6 +647,7 @@ export const class11GulzarUrduSindh: TextbookBook = {
         'نئے الفاظ کو درست تحریری اور زبانی اظہار میں استعمال کریں۔',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-45.pdf'
     },
   ],
 
@@ -640,9 +685,14 @@ export const class11GulzarUrduSindh: TextbookBook = {
       url: 'https://www.sindheducation.gov.pk/Contents/Notifications/Notification%20for%20No%20Objection%20Certificate%20class-VI%20and%20Gulzar-e-Urdu%20for%20Class-XI.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Gulzar-e-Urdu — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/urdu-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=214',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

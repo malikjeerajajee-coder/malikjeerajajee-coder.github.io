@@ -129,7 +129,7 @@ This KPK Board 1st Year Islamiat book is intended for students studying compulso
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1BVQwGpXqPOZ94HeiC5bH3ndWmHayKL31/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
 

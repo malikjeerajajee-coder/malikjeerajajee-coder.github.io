@@ -32,7 +32,8 @@ export const class12Education: TextbookBook = {
         'Explain major reform movements and educational contributions covered in the chapter',
         'Analyze how historical educational traditions shaped Muslim intellectual and social life'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2018-G12-ILM%20UL%20TALEEM-UM-pages-1.pdf'
     },
     {
       number: 2,
@@ -45,7 +46,8 @@ export const class12Education: TextbookBook = {
         'Explain how colonial policies influenced curricula, institutions, and access to schooling',
         'Evaluate strengths and limitations of the British educational framework'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2018-G12-ILM%20UL%20TALEEM-UM-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,7 +60,8 @@ export const class12Education: TextbookBook = {
         'Explain core objectives and proposed reforms across primary, secondary, and higher education',
         'Analyze implementation challenges and progress in educational planning'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2018-G12-ILM%20UL%20TALEEM-UM-pages-3.pdf'
     },
     {
       number: 4,
@@ -71,7 +74,8 @@ export const class12Education: TextbookBook = {
         'Analyze causes and impacts of key challenges on learners and institutions',
         'Propose practical measures to improve educational quality, access, and outcomes'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2018-G12-ILM%20UL%20TALEEM-UM-pages-4.pdf'
     },
     {
       number: 5,
@@ -84,7 +88,8 @@ export const class12Education: TextbookBook = {
         'Differentiate roles of public bodies, welfare/community initiatives, and supporting organizations',
         'Evaluate how coordinated institutional support strengthens educational outreach'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/2018-G12-ILM%20UL%20TALEEM-UM-pages-5.pdf'
     }
   ],
 
@@ -113,7 +118,7 @@ export const class12Education: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/18jeujdyMCpyiyVSwI_8F63TUeXXcuQ7t/view',
 
   faqs: [
     {

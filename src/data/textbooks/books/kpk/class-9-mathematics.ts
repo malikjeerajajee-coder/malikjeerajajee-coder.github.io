@@ -268,7 +268,7 @@ This record describes the identifiable KPTBB textbook edition and its printed co
       verifiedOn: '2026-12-05'
     }
   ],
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1gP_om_9db2FApfjoLC3O0xRDFh9Ihvbt/view',
   faqs: [
     {
       question: 'How many units are in the KPK Class 9 Mathematics textbook?',

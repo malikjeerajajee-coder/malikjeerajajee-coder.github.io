@@ -88,6 +88,7 @@ export const class11PhysicsSindh: TextbookBook = {
         'Apply energy and power relationships to numerical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-7-Sindh-Board-Physics-Class-11th.pdf'
     },
     {
       number: 6,
@@ -253,9 +254,14 @@ export const class11PhysicsSindh: TextbookBook = {
       url: 'https://www.dcar.gos.pk/other_notifications/HSC%20Science%20Group.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics XI — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/physics-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=221',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

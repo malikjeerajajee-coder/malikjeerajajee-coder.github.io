@@ -161,7 +161,7 @@ This record represents the Urdu-medium Class 10 HPE book listed by an educationa
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1frHqNle1JvfJYnhX1M9YKcKhIb6yrIlx/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

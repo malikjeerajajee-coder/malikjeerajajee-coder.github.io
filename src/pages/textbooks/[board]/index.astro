@@ -41,9 +41,14 @@ const byGrade = TEXTBOOK_GRADES
   }))
   .filter((x) => x.books.length > 0);
 
+const gradesWithBooks = byGrade.map((x) => x.grade);
+const totalChapters = safeBooks.reduce((sum, b) => sum + b.chapters.length, 0);
+const onlineCount = safeBooks.filter((b) => !!b.pdfUrl).length;
+const subjectCount = new Set(safeBooks.map((b) => b.subjectSlug)).size;
+
 const pageUrl = `${siteUrl}/textbooks/${board.slug}/`;
 const title = `${board.shortName} Textbooks (2026–27) — Class 9, 10, 11 & 12 | TaleemMarkaz`;
-const description = `Browse all verified ${board.authorityAcronym} textbooks for Class 9–12, published by ${board.authorityName}. Free chapter lists, study guidance, and official e-book sources.`;
+const description = `Browse all ${board.authorityAcronym} textbooks for Class 9–12, published by ${board.authorityName}. Free chapter lists, study guidance, and online reading.`;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -77,34 +82,61 @@ const schema = {
     { name: board.shortName, url: `/textbooks/${board.slug}/` }
   ]} />
 
-  <section class="border-b border-slate-200 bg-white px-4 py-12 md:py-16">
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50/70 via-white to-white px-4 py-10 md:py-14">
     <div class="mx-auto max-w-6xl">
-      <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-700">
-        <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
-        {board.authorityName} · Session 2026–27
-      </p>
-      <h1 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-bold text-blue-800">
+          <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+          {board.authorityName}
+        </span>
+        <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700">
+          Session 2026–27
+        </span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
         {board.shortName} Textbooks
         <span class="mt-2 block text-blue-700">Class 9, 10, 1st Year &amp; 2nd Year</span>
       </h1>
-      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
-        {board.description} Browse verified {board.authorityAcronym} books below — each page
-        includes the official chapter list, study guidance, and links to the authority's e-library.
+
+      <p class="mt-4 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+        {board.description} Pick your class and subject below. Each book page has the chapter list,
+        study guidance, and an online reader where a copy is available.
       </p>
+
       <div class="mt-6 flex flex-wrap gap-2">
         <a href={board.ebooksPortalUrl} target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 transition-colors hover:border-blue-400 hover:bg-blue-100">
+           class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
           Official E-Library
-          <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
         </a>
-        <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700">
-          {safeBooks.length} verified book{safeBooks.length === 1 ? '' : 's'}
-        </span>
+        <a href={localUrl('textbooks/')} class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
+          All Boards
+        </a>
       </div>
+
+      <dl class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Textbooks</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-slate-950">{safeBooks.length}</dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Classes</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-slate-950">{gradesWithBooks.map((g) => g.number).join(', ')}</dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Subjects</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-slate-950">{subjectCount}</dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Chapters</dt>
+          <dd class="mt-1 text-2xl font-extrabold text-slate-950">{totalChapters}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <div class="mx-auto max-w-6xl px-4 py-12">
+  <div class="mx-auto max-w-6xl px-4 py-10 md:py-12">
     <section class="mb-10">
       <AuthorBox
         name="Malik Muhammad Ahsan Jahangir"
@@ -118,46 +150,105 @@ const schema = {
       />
     </section>
 
+    <div class="mb-8 rounded-2xl border border-slate-200 bg-white p-4 md:p-5">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter textbooks by class">
+          <button type="button" data-grade-tab="all" class="rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-bold text-white transition-colors">
+            All Classes
+          </button>
+          {byGrade.map(({ grade, books: gradeBooks }) => (
+            <button type="button" data-grade-tab={String(grade.number)} class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-800">
+              {grade.title} <span class="ml-1 text-slate-400">({gradeBooks.length})</span>
+            </button>
+          ))}
+        </div>
+        <div class="relative w-full lg:w-72">
+          <label for="book-search" class="sr-only">Search textbooks by subject or title</label>
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
+          <input id="book-search" type="search" autocomplete="off" placeholder="Search subject, e.g. Physics"
+            class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none" />
+        </div>
+      </div>
+      <p id="book-filter-status" aria-live="polite" class="mt-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+        Showing all {safeBooks.length} textbooks
+      </p>
+    </div>
+
     {byGrade.map(({ grade, books: gradeBooks }) => (
-      <section id={`class-${grade.number}`} class="mb-12 scroll-mt-24">
-        <div class="mb-5 border-b border-slate-200 pb-3">
-          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">{grade.level}</p>
-          <h2 class="mt-1 text-2xl font-extrabold text-slate-950">{grade.title} Textbooks</h2>
+      <section id={`class-${grade.number}`} data-grade-section={String(grade.number)} class="mb-12 scroll-mt-24">
+        <div class="mb-5 flex flex-col gap-2 border-b border-slate-200 pb-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-700">{grade.level}</p>
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950">{grade.title} Textbooks</h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">{gradeBooks.length} books</span>
         </div>
 
         <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {gradeBooks.map((book) => (
             <a
               href={localUrl(`textbooks/${board.slug}/${book.slug}/`)}
-              class="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-300"
+              data-book-card
+              data-grade={String(book.gradeNumber)}
+              data-search={`${book.title} ${book.subjectSlug.replace(/-/g, ' ')} ${book.publisher} ${book.edition} ${book.medium}`.toLowerCase()}
+              class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:border-blue-300"
             >
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-700">
-                  {book.subjectSlug.replace(/-/g, ' ')}
+              <div class="flex items-start justify-between gap-3 p-5 pb-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-700 ring-1 ring-blue-100">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
                 </span>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{book.medium} medium</span>
+                {book.pdfUrl ? (
+                  <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    Read online
+                  </span>
+                ) : (
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    Study guide
+                  </span>
+                )}
               </div>
-              <h3 class="mt-3 text-lg font-bold leading-tight text-slate-950 group-hover:text-blue-700">
-                {book.title}
-              </h3>
-              <p class="mt-1 text-xs font-semibold text-slate-500">
-                {book.edition} · {book.publisher}
-              </p>
-              <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">
-                {book.overview ? book.overview.slice(0, 160) + '…' : ''}
-              </p>
-              <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                <span class="text-xs text-slate-500">{book.chapters.length} chapters</span>
-                <span class="inline-flex items-center gap-1 text-sm font-bold text-blue-700 group-hover:underline">
-                  View Book
-                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
-                </span>
+
+              <div class="flex flex-1 flex-col px-5 pb-5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">
+                  {book.subjectSlug.replace(/-/g, ' ')}
+                </p>
+                <h3 class="mt-1 text-lg font-bold leading-snug text-slate-950 group-hover:text-blue-700">
+                  {book.title}
+                </h3>
+                <p class="mt-1 text-xs font-semibold text-slate-500">
+                  {book.edition} · {book.publisher}
+                </p>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">
+                  {book.overview ? book.overview.slice(0, 155) + '…' : ''}
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600">{book.chapters.length} chapters</span>
+                  {book.pageCount && <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600">{book.pageCount} pages</span>}
+                  <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold capitalize text-slate-600">{book.medium} medium</span>
+                </div>
+
+                <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
+                  <span class="text-xs font-semibold text-slate-500">{grade.title}</span>
+                  <span class="inline-flex items-center gap-1 text-sm font-bold text-blue-700 group-hover:underline">
+                    {book.pdfUrl ? 'Read Book' : 'View Book'}
+                    <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                  </span>
+                </div>
               </div>
             </a>
           ))}
         </div>
       </section>
     ))}
+
+    <div id="book-no-results" hidden class="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center">
+      <h3 class="text-lg font-bold text-slate-900">No textbook matched your search</h3>
+      <p class="mt-1 text-sm text-slate-600">Try a subject name like Physics, Chemistry, English, or Urdu.</p>
+      <button type="button" id="book-search-reset" class="mt-4 rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold text-white hover:bg-blue-800">Show all books</button>
+    </div>
 
     <RelatedLinks
       title={`${board.shortName} Exam Resources`}
@@ -171,7 +262,8 @@ const schema = {
 
     <p class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
       <strong>Independent Platform Notice:</strong> TaleemMarkaz is not affiliated with {board.authorityName}.
-      Always verify editions and syllabus updates on {board.ebooksPortalUrl}.
+      Always check the latest edition and syllabus updates with your board.
+      {onlineCount > 0 && ` ${onlineCount} book${onlineCount === 1 ? '' : 's'} on this page can be read online.`}
     </p>
 
     <TuitionAd subject={`${board.shortName} Matric & Intermediate`} classLevel="Class 9–12" />
@@ -185,4 +277,74 @@ const schema = {
     secondaryText="Explore Past Papers"
     secondaryUrl={localUrl('past-papers/')}
   />
+
+  <script>
+    function initBoardTextbookFilter() {
+      const input = document.getElementById('book-search');
+      const status = document.getElementById('book-filter-status');
+      const empty = document.getElementById('book-no-results');
+      const reset = document.getElementById('book-search-reset');
+      const tabs = Array.from(document.querySelectorAll('[data-grade-tab]'));
+      const cards = Array.from(document.querySelectorAll('[data-book-card]'));
+      const sections = Array.from(document.querySelectorAll('[data-grade-section]'));
+
+      if (!input || input.dataset.bound === 'true') return;
+      input.dataset.bound = 'true';
+
+      let activeGrade = 'all';
+
+      const paintTabs = () => {
+        tabs.forEach((tab) => {
+          const on = tab.dataset.gradeTab === activeGrade;
+          tab.className = on
+            ? 'rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-bold text-white transition-colors'
+            : 'rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-800';
+        });
+      };
+
+      const apply = () => {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const gradeOk = activeGrade === 'all' || card.dataset.grade === activeGrade;
+          const textOk = !q || (card.dataset.search || '').includes(q);
+          const show = gradeOk && textOk;
+          card.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+        sections.forEach((section) => {
+          const any = section.querySelector('[data-book-card]:not(.hidden)');
+          section.classList.toggle('hidden', !any);
+        });
+        if (empty) empty.hidden = visible > 0;
+        if (status) {
+          const label = q || activeGrade !== 'all'
+            ? `Showing ${visible} of ${cards.length} textbooks`
+            : `Showing all ${cards.length} textbooks`;
+          status.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${visible ? 'bg-emerald-500' : 'bg-amber-500'}"></span>${label}`;
+        }
+      };
+
+      input.addEventListener('input', apply);
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeGrade = tab.dataset.gradeTab || 'all';
+          paintTabs();
+          apply();
+        });
+      });
+      reset?.addEventListener('click', () => {
+        input.value = '';
+        activeGrade = 'all';
+        paintTabs();
+        apply();
+        input.focus();
+      });
+
+      paintTabs();
+      apply();
+    }
+    initBoardTextbookFilter();
+    document.addEventListener('astro:page-load', initBoardTextbookFilter);
+  </script>
 </Layout>

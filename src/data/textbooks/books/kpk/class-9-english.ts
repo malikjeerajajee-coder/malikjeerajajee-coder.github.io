@@ -267,7 +267,7 @@ export const class9EnglishKPK: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1-ZC8XE5n9WE_AA4j4JFYfiurqnMrVitq/view',
 
   faqs: [
     {

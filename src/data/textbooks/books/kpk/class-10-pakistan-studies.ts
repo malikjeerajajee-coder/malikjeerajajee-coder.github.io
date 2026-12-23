@@ -37,7 +37,8 @@ This TaleemMarkaz record is intended to help KPK matric students identify the te
         'Explain important constitutional and historical developments during this period.',
         'Organise key events in their correct historical sequence.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/pak%20study%20book%2010th%20EM%20KPK.pdf-pages-1.pdf'
     },
     {
       number: 2,
@@ -50,7 +51,8 @@ This TaleemMarkaz record is intended to help KPK matric students identify the te
         'Identify the role of international and regional organisations in Pakistan’s external relations.',
         'Discuss important international issues relevant to Pakistan.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/pak%20study%20book%2010th%20EM%20KPK.pdf-pages-2.pdf'
     },
     {
       number: 3,
@@ -63,7 +65,8 @@ This TaleemMarkaz record is intended to help KPK matric students identify the te
         'Describe important economic challenges and development needs.',
         'Discuss the role of resources and planning in national economic progress.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/pak%20study%20book%2010th%20EM%20KPK.pdf-pages-3.pdf'
     },
     {
       number: 4,
@@ -76,7 +79,8 @@ This TaleemMarkaz record is intended to help KPK matric students identify the te
         'Describe the importance of languages, traditions and cultural diversity.',
         'Discuss how population and social conditions influence national development.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/pak%20study%20book%2010th%20EM%20KPK.pdf-pages-4.pdf'
     }
   ],
 
@@ -116,7 +120,7 @@ This TaleemMarkaz record is intended to help KPK matric students identify the te
   ],
 
   // ─── DOWNLOAD ────────────────────────────────────────────────────────────
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1LAW8JZynV6qGHrVyJc0QFQ8B8RdKR_oa/view',
 
   // ─── FAQs ─────────────────────────────────────────────────────────────────
   faqs: [

@@ -38,7 +38,8 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
         'Describe the relationship between Biology and other sciences',
         'Explain the relevance of biological sciences to everyday life'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Biology%20Sindh%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -52,7 +53,8 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
         'Distinguish observations from interpretations',
         'Interpret experimental results and draw conclusions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Biology%20Sindh%20Board%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -67,7 +69,8 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
         'Apply the principles of binomial nomenclature',
         'Explain the importance of biodiversity conservation'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Biology%20Sindh%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -82,7 +85,8 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
         'Differentiate between plant and animal tissues',
         'Describe the organisation and functions of major tissue types'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Biology%20Sindh%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -97,7 +101,8 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
         'Explain the biological importance of cell division',
         'Distinguish between necrosis and apoptosis'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Biology%20Sindh%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -111,7 +116,8 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
         'Identify factors affecting enzyme activity',
         'Explain the biological significance of enzymes'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Biology%20Sindh%20Board%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -125,7 +131,8 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
         'Explain the importance of cellular respiration',
         'Compare major energy-transforming processes in living organisms'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Biology%20Sindh%20Board%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -140,7 +147,8 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
         'Describe the major stages of digestion',
         'Explain the importance of nutrients in living organisms'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Biology%20Sindh%20Board%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -155,7 +163,8 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
         'Describe the structure and function of the human heart',
         'Differentiate between major types of blood vessels'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Biology%20Sindh%20Board%20Chapter%209.pdf'
     }
   ],
 
@@ -190,7 +199,7 @@ This textbook is intended for Class 9 students studying Biology under the Sindh 
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=117',
 
   faqs: [
     {

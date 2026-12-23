@@ -140,7 +140,7 @@ export const class9ComputerScienceKPK: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1h7PwvtaITfneniD36uProaXB4JrgsPNv/view',
 
   faqs: [
     {

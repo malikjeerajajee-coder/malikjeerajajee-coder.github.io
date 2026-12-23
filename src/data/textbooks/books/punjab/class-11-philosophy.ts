@@ -33,7 +33,8 @@ export const class11Philosophy: TextbookBook = {
         'Explain why philosophical questions arise in human reflection and inquiry',
         'Differentiate speculative and analytical approaches introduced in the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Philosophy%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Philosophy: TextbookBook = {
         'Differentiate rational inquiry in philosophy from faith and revelation in religion',
         'Identify areas where philosophical reflection supports religious understanding'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Philosophy%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Philosophy: TextbookBook = {
         'Explain how scientific discoveries raise broader philosophical questions',
         'Identify strengths and limits of empirical observation versus conceptual analysis'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Philosophy%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Philosophy: TextbookBook = {
         'Differentiate major sources and criteria of knowledge such as reason and sense experience',
         'Evaluate how different theories account for certainty and truth'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Philosophy%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11Philosophy: TextbookBook = {
         'Differentiate metaphysical questions from physical and empirical descriptions',
         'Explain key metaphysical concepts and positions presented in the textbook'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Philosophy%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11Philosophy: TextbookBook = {
         'Differentiate moral judgment from legal, customary, or purely pragmatic choices',
         'Apply ethical principles to evaluate everyday moral situations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Philosophy%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11Philosophy: TextbookBook = {
         'Explain how Islamic values connect individual conscience with social justice',
         'Compare value-grounded ethics with purely relativistic viewpoints'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Philosophy%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11Philosophy: TextbookBook = {
         'Differentiate mere information or technical skill from practical and philosophical wisdom',
         'Explain how wisdom integrates knowledge, values, and balanced decision-making'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Philosophy%20Punjab%20Board%20Book%20Chapter%208.pdf'
     }
   ],
 
@@ -145,10 +153,15 @@ export const class11Philosophy: TextbookBook = {
       label: '1st Year Philosophy (Mubadiyat-e-Falsafa) Punjab Board Overview',
       url: 'https://freebooks.pk/college-books/fa/mubadiyat-e-falsafa-introduction-to-philosophy-class-11-fa-book-pdf-download-punjab-board-pctb/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Philosophy — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/philosophy-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/12G6aUkM5TOozIylymiOGVhag5ST_lrgP/view',
 
   faqs: [
     {

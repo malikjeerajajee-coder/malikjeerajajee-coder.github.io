@@ -183,7 +183,7 @@ This TaleemMarkaz record provides original unit summaries and study guidance to 
   ],
 
   // ─── DOWNLOAD ───────────────────────────────────────────────────────────
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=452',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

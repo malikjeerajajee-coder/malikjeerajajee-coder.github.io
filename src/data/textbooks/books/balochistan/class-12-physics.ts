@@ -36,7 +36,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Describe electric fields, electric potential and the application of Gauss’s law.',
         'Calculate capacitance and explain the energy stored in capacitors.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-1.pdf'
     },
     {
       number: 12,
@@ -48,7 +49,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Apply Ohm’s law and Kirchhoff’s laws to suitable circuit problems.',
         'Describe the working principles of Wheatstone bridge and potentiometer.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-2.pdf'
     },
     {
       number: 13,
@@ -60,7 +62,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Explain the magnetic force acting on moving charged particles and conductors.',
         'Apply relevant electromagnetic principles to basic numerical problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-3.pdf'
     },
     {
       number: 14,
@@ -72,7 +75,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Apply Faraday’s law and Lenz’s law to induced electromotive force problems.',
         'Describe the basic operation of AC generators, motors and transformers.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-4.pdf'
     },
     {
       number: 15,
@@ -84,7 +88,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Explain the relationship between current, voltage and phase in AC circuits.',
         'Solve suitable problems involving reactance, impedance and AC power.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-5.pdf'
     },
     {
       number: 16,
@@ -96,7 +101,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Apply Hooke’s law to appropriate situations.',
         'Explain selected properties of solids, including superconductivity and hysteresis.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-6.pdf'
     },
     {
       number: 17,
@@ -108,7 +114,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Explain the structure and operation of a p-n junction diode.',
         'Describe the use of diodes and transistors in rectification, amplification and switching.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-7.pdf'
     },
     {
       number: 18,
@@ -120,7 +127,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Describe the basic ideas of special relativity and quantum physics.',
         'Explain the photoelectric effect, Compton effect and uncertainty principle.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-8.pdf'
     },
     {
       number: 19,
@@ -132,7 +140,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Describe Bohr’s model and the relationship between atomic energy levels.',
         'Explain the basic principles and applications of X-rays and lasers.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-9.pdf'
     },
     {
       number: 20,
@@ -145,7 +154,8 @@ This book is intended for intermediate second-year students studying Physics und
         'Differentiate between nuclear fission and nuclear fusion.',
         'Describe selected applications of radiation detectors.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Physics%2012-BTBB-pages-10.pdf'
     }
   ],
 
@@ -188,10 +198,15 @@ This book is intended for intermediate second-year students studying Physics und
       label: 'Physics 12 — Balochistan Textbook Board, 2021 Edition Information',
       url: 'https://ebooks.pk/book/physics-12-balochistan-textbook-board-2021',
       verifiedOn: '2026-12-02'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/physics-balochistan-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=280',
 
   // ─── FAQs ────────────────────────────────────────────────────────────────
   faqs: [

@@ -1,5 +1,5 @@
 /**
- * Client-side navigation: header mega menus, sidebar class tree and search.
+ * Client-side navigation: Save My Exams style header menus, sidebar trees and search.
  * All links come from /nav-data.json (built once from the real site content).
  */
 
@@ -8,6 +8,7 @@ interface NavLink {
   short: string;
   href: string;
   meta?: string;
+  subject?: string;
 }
 
 interface NavSubject {
@@ -34,14 +35,62 @@ interface NavColumn {
   links: NavLink[];
 }
 
+interface NavTextbookGrade {
+  number: number;
+  label: string;
+  books: NavLink[];
+}
+
+interface NavTextbookBoard {
+  name: string;
+  shortName: string;
+  slug: string;
+  href: string;
+  count: number;
+  grades: NavTextbookGrade[];
+}
+
+interface NavPastPaperLeaf {
+  label: string;
+  href: string;
+}
+
+interface NavPastPaperClass {
+  number: number;
+  label: string;
+  papers: NavPastPaperLeaf[];
+}
+
+interface NavPastPaperBoard {
+  name: string;
+  short: string;
+  href: string;
+  classes: NavPastPaperClass[];
+}
+
+interface NavPastPaperRegion {
+  name: string;
+  slug: string;
+  href: string;
+  boards: NavPastPaperBoard[];
+}
+
+interface NavToolGroup {
+  name: string;
+  tools: NavLink[];
+}
+
 interface NavData {
   classes: NavClass[];
   pairing: NavColumn[];
   testSeries: NavColumn[];
   regions: { name: string; boards: { name: string; href: string }[] }[];
   textbookBoards: { name: string; href: string; count: number }[];
+  textbooks: NavTextbookBoard[];
   tools: { name: string; href: string }[];
   quickLinks: NavLink[];
+  pastPaperTree: NavPastPaperRegion[];
+  toolGroups: NavToolGroup[];
 }
 
 const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
@@ -49,6 +98,17 @@ const link = (href: string) => `${BASE}${href.replace(/^\/+/, '')}`;
 
 const esc = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const chevron = `<svg class="nav-chevron h-3 w-3 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+
+const cleanPath = (pathname: string) =>
+  pathname.replace(BASE.replace(/\/+$/, ''), '').replace(/\/+$/, '') || '/';
+
+const matchesClean = (href: string, clean: string) => {
+  const h = href.replace(/\/+$/, '') || '/';
+  if (h === '/') return clean === '/';
+  return clean === h || clean.startsWith(h + '/');
+};
 
 let dataPromise: Promise<NavData> | null = null;
 
@@ -62,239 +122,548 @@ function loadNavData(): Promise<NavData> {
         testSeries: [],
         regions: [],
         textbookBoards: [],
+        textbooks: [],
         tools: [],
-        quickLinks: []
+        quickLinks: [],
+        pastPaperTree: [],
+        toolGroups: []
       }));
   }
   return dataPromise;
 }
 
-/* ───────────────────────── Header mega menus ───────────────────────── */
+/* ───────────────────────── Header menus ───────────────────────── */
 
 function panelShell(inner: string) {
-  return `<div class="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">${inner}</div>`;
+  return `<div class="px-5 py-5 sm:px-6">${inner}</div>`;
+}
+
+function matchesSubject(s: NavSubject, clean: string) {
+  return [...s.resources, ...s.pastPapers].some((r) => matchesClean(r.href, clean));
+}
+
+function subjectDetailHtml(cls: NavClass, s: NavSubject, data: NavData) {
+  // Extra board textbooks (Punjab is already in s.resources).
+  const bookLinks: NavLink[] = [];
+  for (const board of data.textbooks ?? []) {
+    if (board.slug === 'punjab') continue;
+    const grade = board.grades.find((g) => g.number === cls.number);
+    if (!grade) continue;
+    const books = grade.books.filter((b) => b.subject === s.slug);
+    const boardLabel = board.shortName.replace(/\s*Board.*$/, '') || board.shortName;
+    for (const b of books) {
+      bookLinks.push({ label: `Textbook — ${boardLabel}`, short: b.short, href: b.href, meta: b.meta });
+    }
+  }
+  const resources = [...s.resources, ...bookLinks];
+
+  const resourceItems = resources.length
+    ? resources
+        .map(
+          (r) => `<li>
+            <a href="${link(r.href)}" class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700">
+              <span>${esc(r.label)}</span>
+              ${r.meta ? `<span class="shrink-0 text-[10px] font-semibold text-slate-400">${esc(r.meta)}</span>` : ''}
+            </a>
+          </li>`
+        )
+        .join('')
+    : `<li class="text-xs text-slate-500">No resources listed yet.</li>`;
+
+  const paperItems = s.pastPapers.length
+    ? `<div class="flex flex-wrap gap-1.5">
+        ${s.pastPapers
+          .map(
+            (p) => `<a href="${link(p.href)}" class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">${esc(p.label)}</a>`
+          )
+          .join('')}
+      </div>`
+    : `<p class="text-xs text-slate-500">No past papers listed yet.</p>`;
+
+  return `<div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-base font-extrabold text-slate-900">${esc(s.name)} <span class="font-semibold text-slate-500">· ${esc(cls.label)}</span></h3>
+      <a href="${link(s.href)}" class="text-xs font-bold text-blue-700 hover:underline">Open ${esc(s.name)} →</a>
+    </div>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      <div>
+        <p class="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Study resources</p>
+        <ul class="space-y-1">${resourceItems}</ul>
+      </div>
+      <div>
+        <p class="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Past papers by board</p>
+        ${paperItems}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderClassPanel(host: HTMLElement, cls: NavClass, data: NavData, clean: string) {
+  const activeIndex = Math.max(0, cls.subjects.findIndex((s) => matchesSubject(s, clean)));
+  const list = cls.subjects
+    .map(
+      (s, i) => `<li>
+        <a href="${link(s.href)}" data-subject-index="${i}" class="subject-link flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700">
+          <span>${esc(s.name)}</span>
+          ${chevron}
+        </a>
+      </li>`
+    )
+    .join('');
+
+  host.innerHTML = panelShell(
+    `<div class="grid gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
+      <div class="lg:border-r lg:border-slate-200 lg:pr-4">
+        <div class="mb-1.5 flex items-baseline justify-between gap-2 px-3">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${esc(cls.label)} subjects</p>
+          <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">${esc(cls.ordinal)}</span>
+        </div>
+        <ul class="space-y-0.5">${list}</ul>
+        <div class="mt-3 space-y-0.5 border-t border-slate-100 px-3 pt-2.5 text-xs font-bold text-blue-700">
+          ${cls.hubHref !== '/' ? `<a class="block py-1 hover:underline" href="${link(cls.hubHref)}">${esc(cls.label)} test papers →</a>` : ''}
+          <a class="block py-1 hover:underline" href="${link('/past-papers/')}">All past papers →</a>
+        </div>
+      </div>
+      <div data-class-detail class="min-w-0"></div>
+    </div>`
+  );
+
+  const detail = host.querySelector<HTMLElement>('[data-class-detail]');
+  const links = Array.from(host.querySelectorAll<HTMLAnchorElement>('[data-subject-index]'));
+  if (!detail) return;
+
+  let current = -1;
+  const show = (idx: number) => {
+    if (idx === current || !cls.subjects[idx]) return;
+    current = idx;
+    links.forEach((a, i) => a.classList.toggle('is-active', i === idx));
+    detail.innerHTML = subjectDetailHtml(cls, cls.subjects[idx], data);
+  };
+
+  links.forEach((a) => {
+    const idx = Number(a.dataset.subjectIndex);
+    a.addEventListener('mouseenter', () => show(idx));
+    a.addEventListener('focus', () => show(idx));
+  });
+  show(activeIndex);
+}
+
+function boardDetailHtml(board: NavTextbookBoard) {
+  const grades = board.grades
+    .map(
+      (g) => `<div>
+        <p class="mb-1.5 border-b border-slate-200 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">${esc(g.label)}</p>
+        <ul class="space-y-1">
+          ${g.books
+            .map(
+              (b) => `<li><a href="${link(b.href)}" class="block rounded-md px-2 py-1 text-[13px] font-semibold leading-snug text-slate-700 hover:bg-blue-50 hover:text-blue-700">${esc(b.label)}</a></li>`
+            )
+            .join('')}
+        </ul>
+      </div>`
+    )
+    .join('');
+  return `<div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-base font-extrabold text-slate-900">${esc(board.name)} <span class="font-semibold text-slate-500">· ${board.count} books</span></h3>
+      <a href="${link(board.href)}" class="text-xs font-bold text-blue-700 hover:underline">All ${esc(board.shortName)} textbooks →</a>
+    </div>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">${grades}</div>
+  </div>`;
+}
+
+function renderTextbooksPanel(host: HTMLElement, data: NavData, clean: string) {
+  const boards = data.textbooks ?? [];
+  if (boards.length === 0) {
+    host.innerHTML = panelShell(`<p class="text-sm text-slate-500">No textbooks found.</p>`);
+    return;
+  }
+
+  const activeIndex = Math.max(
+    0,
+    boards.findIndex((b) => clean === `/textbooks/${b.slug}` || clean.startsWith(`/textbooks/${b.slug}/`))
+  );
+  const list = boards
+    .map(
+      (b, i) => `<li>
+        <button type="button" data-board-index="${i}" class="board-link flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700">
+          <span>${esc(b.shortName)}</span>
+          <span class="text-[10px] font-semibold text-slate-400">${b.count}</span>
+        </button>
+      </li>`
+    )
+    .join('');
+
+  host.innerHTML = panelShell(
+    `<div class="grid gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
+      <div class="lg:border-r lg:border-slate-200 lg:pr-4">
+        <p class="mb-1.5 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">Textbook boards</p>
+        <ul class="space-y-0.5">${list}</ul>
+        <a href="${link('/textbooks/')}" class="mt-3 block border-t border-slate-100 px-3 pt-2.5 text-xs font-bold text-blue-700 hover:underline">All textbooks →</a>
+      </div>
+      <div data-board-detail class="min-w-0"></div>
+    </div>`
+  );
+
+  const detail = host.querySelector<HTMLElement>('[data-board-detail]');
+  const buttons = Array.from(host.querySelectorAll<HTMLButtonElement>('[data-board-index]'));
+  if (!detail) return;
+
+  let current = -1;
+  const show = (idx: number) => {
+    if (idx === current || !boards[idx]) return;
+    current = idx;
+    buttons.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+    detail.innerHTML = boardDetailHtml(boards[idx]);
+  };
+
+  buttons.forEach((b) => {
+    const idx = Number(b.dataset.boardIndex);
+    b.addEventListener('mouseenter', () => show(idx));
+    b.addEventListener('click', () => show(idx));
+    b.addEventListener('focus', () => show(idx));
+  });
+  show(activeIndex);
 }
 
 function renderHeaderPanels(data: NavData) {
+  const clean = cleanPath(window.location.pathname);
   const panel = (name: string) => document.querySelector<HTMLElement>(`[data-nav-panel="${name}"]`);
 
-  const classes = panel('classes');
-  if (classes) {
-    const columns = data.classes
-      .map((cls) => {
-        const heading =
-          cls.hubHref !== '/'
-            ? `<a href="${link(cls.hubHref)}" class="text-sm font-extrabold text-slate-900 hover:text-blue-700">${esc(cls.label)}</a>`
-            : `<span class="text-sm font-extrabold text-slate-900">${esc(cls.label)}</span>`;
-        const subjects = cls.subjects
-          .map(
-            (s) => `<li>
-              <a href="${link(s.href)}" class="text-[13px] font-semibold leading-tight text-slate-800 hover:text-blue-700">${esc(s.name)}</a>
-              <div class="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-medium leading-tight text-slate-500">
-                ${s.resources.map((r) => `<a href="${link(r.href)}" class="hover:text-blue-700 hover:underline">${esc(r.short)}</a>`).join('')}
-                ${s.pastPapers.map((p) => `<a href="${link(p.href)}" class="hover:text-blue-700 hover:underline">${esc(p.short)}</a>`).join('')}
-              </div>
-            </li>`
-          )
-          .join('');
-        return `<div>
-          <div class="mb-2 flex items-baseline justify-between gap-2 border-b border-slate-200 pb-1.5">
-            ${heading}
-            <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">${esc(cls.ordinal)}</span>
-          </div>
-          <ul class="space-y-2.5">${subjects}</ul>
-        </div>`;
-      })
-      .join('');
-    classes.innerHTML = panelShell(
-      `<h2 class="mb-5 pr-12 text-lg font-extrabold text-slate-900">Choose your class and subject</h2>
-       <div class="grid gap-x-8 gap-y-8 [grid-template-columns:repeat(auto-fill,minmax(200px,1fr))]">${columns}</div>
-       <p class="mt-6 border-t border-slate-100 pt-3 text-xs text-slate-500">
-         Pick a subject, then open its tests, mock exams, pairing scheme, textbook or past papers.
-         <span class="font-semibold text-slate-600">Class 11 and 12 test papers are coming soon.</span>
-       </p>`
-    );
-  }
-
-  const pastPapers = panel('pastPapers');
-  if (pastPapers) {
-    const regions = data.regions
-      .map(
-        (region) => `<div>
-          <p class="mb-1.5 border-b border-slate-200 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">${esc(region.name)}</p>
-          <ul class="space-y-1">
-            ${region.boards.map((b) => `<li><a href="${link(b.href)}" class="text-sm font-semibold text-slate-700 hover:text-blue-700">${esc(b.name)}</a></li>`).join('')}
-          </ul>
-        </div>`
-      )
-      .join('');
-    pastPapers.innerHTML = panelShell(
-      `<h2 class="mb-5 pr-12 text-lg font-extrabold text-slate-900">Past papers by board</h2>
-       <div class="grid gap-x-8 gap-y-6 [grid-template-columns:repeat(auto-fill,minmax(190px,1fr))]">${regions}</div>
-       <a href="${link('/past-papers/')}" class="mt-6 inline-flex items-center gap-1 border-t border-slate-100 pt-3 text-xs font-bold text-blue-700 hover:text-blue-800">All past papers by board →</a>`
-    );
+  for (const cls of data.classes) {
+    const host = panel(cls.slug);
+    if (host) renderClassPanel(host, cls, data, clean);
   }
 
   const textbooks = panel('textbooks');
-  if (textbooks) {
-    const boards = data.textbookBoards
-      .map(
-        (b) => `<a href="${link(b.href)}" class="block rounded-lg border border-slate-200 px-4 py-3 hover:border-blue-300 hover:bg-blue-50/40">
-          <span class="block text-sm font-bold text-slate-800">${esc(b.name)}</span>
-          <span class="block text-xs text-slate-500">${b.count} verified books · Classes 9–12</span>
-        </a>`
-      )
-      .join('');
-    textbooks.innerHTML = panelShell(
-      `<h2 class="mb-5 pr-12 text-lg font-extrabold text-slate-900">Textbooks by board</h2>
-       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">${boards}</div>
-       <a href="${link('/textbooks/')}" class="mt-6 inline-flex items-center gap-1 border-t border-slate-100 pt-3 text-xs font-bold text-blue-700 hover:text-blue-800">All textbooks →</a>`
-    );
-  }
+  if (textbooks) renderTextbooksPanel(textbooks, data, clean);
 
-  const pairing = panel('pairing');
-  if (pairing) {
-    const columns = data.pairing
+  const pastPapers = panel('pastPapers');
+  if (pastPapers) {
+    const regions = (data.regions ?? [])
       .map(
-        (col) => `<div>
-          <p class="mb-1.5 border-b border-slate-200 pb-1 text-base font-extrabold text-slate-900">${esc(col.label)}</p>
+        (region) => `<div>
+          <p class="mb-1.5 border-b border-slate-200 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">${esc(region.name)}</p>
           <ul class="space-y-1">
-            ${col.links.map((l) => `<li><a href="${link(l.href)}" class="text-sm font-semibold text-slate-700 hover:text-blue-700">${esc(l.label)}</a></li>`).join('')}
-          </ul>
-        </div>`
-      )
-      .join('');
-    pairing.innerHTML = panelShell(
-      `<h2 class="mb-5 pr-12 text-lg font-extrabold text-slate-900">Pairing schemes</h2>
-       <div class="grid gap-x-8 gap-y-6 [grid-template-columns:repeat(auto-fill,minmax(160px,1fr))]">${columns}</div>
-       <p class="mt-6 border-t border-slate-100 pt-3 text-xs text-slate-500">Punjab Board (PECTAA) only.</p>`
-    );
-  }
-
-  const testSeries = panel('testSeries');
-  if (testSeries) {
-    const columns = data.testSeries
-      .map(
-        (col) => `<div>
-          <a href="${link(col.href)}" class="mb-1.5 block border-b border-slate-200 pb-1 text-base font-extrabold text-slate-900 hover:text-blue-700">${esc(col.label)} Test Papers</a>
-          <ul class="space-y-1">
-            ${col.links
+            ${region.boards
               .map(
-                (l) => `<li class="flex items-center justify-between gap-2">
-                  <a href="${link(l.href)}" class="text-sm font-semibold text-slate-700 hover:text-blue-700">${esc(l.label)}</a>
-                  <span class="text-[10px] font-semibold text-slate-400">${esc(l.meta ?? '')}</span>
-                </li>`
+                (b) => `<li><a href="${link(b.href)}" class="text-[13px] font-semibold leading-snug text-slate-700 hover:text-blue-700">${esc(b.name)}</a></li>`
               )
               .join('')}
           </ul>
         </div>`
       )
       .join('');
-    testSeries.innerHTML = panelShell(
-      `<h2 class="mb-5 pr-12 text-lg font-extrabold text-slate-900">Test papers</h2>
-       <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">${columns}</div>
-       <div class="mt-6 flex flex-wrap gap-x-4 gap-y-1 border-t border-slate-100 pt-3 text-xs font-bold text-blue-700">
-         <a href="${link('/test-papers/')}" class="hover:text-blue-800">Test Series hub →</a>
-         <a href="${link('/test-papers/pectaa/')}" class="hover:text-blue-800">Mock Exams hub →</a>
-       </div>`
+    pastPapers.innerHTML = panelShell(
+      `<div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+         <div>
+           <h2 class="text-base font-extrabold text-slate-900">Past papers by exam board</h2>
+           <p class="mt-0.5 text-xs text-slate-500">Pick your board. Open the board page for Class 9, 10, 1st Year and 2nd Year papers.</p>
+         </div>
+         <a href="${link('/past-papers/')}" class="text-xs font-bold text-blue-700 hover:underline">All past papers →</a>
+       </div>
+       <div class="grid gap-x-8 gap-y-6 [grid-template-columns:repeat(auto-fill,minmax(190px,1fr))]">${regions}</div>`
     );
   }
 
   const tools = panel('tools');
   if (tools) {
-    const items = data.tools
-      .map((t) => `<a href="${link(t.href)}" class="text-[13px] font-semibold text-slate-700 hover:text-blue-700">${esc(t.name)}</a>`)
+    const items = (data.tools ?? [])
+      .map(
+        (t) => `<a href="${link(t.href)}" class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700">${esc(t.name)}${chevron}</a>`
+      )
       .join('');
     tools.innerHTML = panelShell(
-      `<h2 class="mb-5 pr-12 text-lg font-extrabold text-slate-900">Tools and calculators</h2>
-       <div class="grid gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">${items}</div>
-       <a href="${link('/tools/')}" class="mt-6 inline-flex items-center gap-1 border-t border-slate-100 pt-3 text-xs font-bold text-blue-700 hover:text-blue-800">All tools &amp; calculators →</a>`
+      `<div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+         <h2 class="text-base font-extrabold text-slate-900">Tools and calculators</h2>
+         <a href="${link('/tools/')}" class="text-xs font-bold text-blue-700 hover:underline">All tools &amp; calculators →</a>
+       </div>
+       <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">${items}</div>`
     );
   }
 }
 
 /* ───────────────────────── Sidebar tree ───────────────────────── */
 
-const chevron = `<svg class="nav-chevron h-3 w-3 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+interface TreeNode {
+  label: string;
+  href?: string;
+  meta?: string;
+  children?: TreeNode[];
+  open?: boolean;
+  active?: boolean;
+}
 
-function renderSidebarTree(data: NavData, pathname: string) {
-  const tree = document.querySelector<HTMLElement>('[data-nav-tree]');
-  if (!tree) return;
+interface TreeSection {
+  title: string;
+  nodes: TreeNode[];
+}
 
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  const isActive = (href: string) => {
-    const h = (href.replace(/\/+$/, '') || '/').replace(BASE.replace(/\/+$/, ''), '') || '/';
-    if (h === '/') return clean === '/';
-    return clean === h || clean.startsWith(h + '/');
-  };
+const treeChevron = `<svg class="tm-chevron h-3.5 w-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
 
-  let activeClass = '';
-  let activeSubject = '';
-  for (const cls of data.classes) {
-    for (const s of cls.subjects) {
-      const hrefs = [...s.resources, ...s.pastPapers].map((r) => r.href.replace(/\/+$/, ''));
-      if (hrefs.includes(clean)) {
-        activeClass = cls.slug;
-        activeSubject = `${cls.slug}:${s.slug}`;
+const bareHref = (href: string) => href.replace(/\/+$/, '') || '/';
+
+const textbookBoardLabel = (shortName: string) => shortName.replace(/\s*\(.*\)\s*$/, '').trim() || shortName;
+
+/** Textbooks for this subject from boards other than Punjab. */
+function subjectTextbookNodes(data: NavData, cls: NavClass, s: NavSubject): TreeNode[] {
+  const nodes: TreeNode[] = [];
+  for (const board of data.textbooks ?? []) {
+    if (board.slug === 'punjab') continue; // The Punjab book is already a subject resource.
+    const grade = board.grades.find((g) => g.number === cls.number);
+    if (!grade) continue;
+    const books = grade.books.filter((b) => b.subject === s.slug);
+    if (books.length === 0) continue;
+    const boardName = textbookBoardLabel(board.shortName);
+    for (const b of books) {
+      let label = `Textbook — ${boardName}`;
+      if (books.length > 1) {
+        let extra = b.label;
+        if (extra.toLowerCase().startsWith(s.name.toLowerCase())) extra = extra.slice(s.name.length);
+        extra = extra.replace(/^[—–-]\s*/, '').replace(/^[()\s]+|[()\s]+$/g, '').trim();
+        if (extra) label = `Textbook — ${boardName} (${extra})`;
       }
+      nodes.push({ label, href: b.href });
     }
-    if (clean === `/test-papers/${cls.slug}`) activeClass = cls.slug;
+  }
+  return nodes;
+}
+
+function buildSidebarSections(data: NavData): TreeSection[] {
+  // Classes -> subject -> every resource, textbook and past paper page.
+  const classNodes: TreeNode[] = data.classes.map((cls) => {
+    const children: TreeNode[] = [];
+    if (cls.hubHref !== '/') children.push({ label: `All ${cls.label} test papers`, href: cls.hubHref });
+    for (const s of cls.subjects) {
+      const subjectChildren: TreeNode[] = s.resources.map((r) => ({ label: r.label, href: r.href, meta: r.meta }));
+      subjectChildren.push(...subjectTextbookNodes(data, cls, s));
+      if (s.pastPapers.length > 0) {
+        subjectChildren.push({
+          label: 'Past Papers',
+          meta: String(s.pastPapers.length),
+          children: s.pastPapers.map((p) => ({
+            label: p.label.replace(/\s+Past Papers$/i, ''),
+            href: p.href
+          }))
+        });
+      }
+      children.push({ label: s.name, children: subjectChildren });
+    }
+    return { label: cls.label, meta: String(cls.subjects.length), children };
+  });
+
+  // Textbooks -> board -> class -> book.
+  const textbookNodes: TreeNode[] = [{ label: 'All textbooks', href: '/textbooks/' }];
+  for (const board of data.textbooks ?? []) {
+    textbookNodes.push({
+      label: board.shortName,
+      meta: String(board.count),
+      children: [
+        { label: `All ${board.shortName} textbooks`, href: board.href },
+        ...board.grades.map((grade) => ({
+          label: grade.label,
+          meta: String(grade.books.length),
+          children: grade.books.map((b) => ({ label: b.label, href: b.href }))
+        }))
+      ]
+    });
   }
 
-  tree.innerHTML = data.classes
-    .map((cls) => {
-      const clsOpen = activeClass === cls.slug;
-      const subjects = cls.subjects
-        .map((s) => {
-          const subOpen = activeSubject === `${cls.slug}:${s.slug}`;
-          const resources = s.resources
-            .map((r) => {
-              const active = isActive(r.href);
-              return `<li>
-                <a href="${link(r.href)}"${active ? ' aria-current="page"' : ''} class="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-xs font-medium transition-colors ${active ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-blue-700'}">
-                  <span>${esc(r.label)}</span>
-                  ${r.meta ? `<span class="shrink-0 text-[10px] font-semibold text-slate-400">${esc(r.meta)}</span>` : ''}
-                </a>
-              </li>`;
-            })
-            .join('');
+  // Past papers -> region -> board -> class -> subject page.
+  const pastPaperNodes: TreeNode[] = [{ label: 'All past papers', href: '/past-papers/' }];
+  for (const region of data.pastPaperTree ?? []) {
+    const boards: TreeNode[] = [];
+    for (const b of region.boards) {
+      if (b.classes.length === 0) {
+        boards.push({ label: b.short, href: b.href });
+        continue;
+      }
+      boards.push({
+        label: b.short,
+        children: [
+          { label: `All ${b.short} past papers`, href: b.href },
+          ...b.classes.map((c) => ({
+            label: c.label,
+            meta: String(c.papers.length),
+            children: c.papers.map((p) => ({ label: p.label, href: p.href }))
+          }))
+        ]
+      });
+    }
+    pastPaperNodes.push({
+      label: region.name,
+      children: [{ label: `All ${region.name} past papers`, href: region.href }, ...boards]
+    });
+  }
 
-          const past =
-            s.pastPapers.length > 0
-              ? `<li class="pt-1">
-                  <p class="px-2 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Past Papers</p>
-                  <ul class="space-y-0.5">
-                    ${s.pastPapers
-                      .map((p) => {
-                        const active = isActive(p.href);
-                        return `<li><a href="${link(p.href)}"${active ? ' aria-current="page"' : ''} class="block rounded-md px-2 py-1.5 text-xs font-medium transition-colors ${active ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-blue-700'}">${esc(p.label)}</a></li>`;
-                      })
-                      .join('')}
-                  </ul>
-                </li>`
-              : '';
+  // Test series -> class -> subject page.
+  const testNodes: TreeNode[] = [{ label: 'All test papers', href: '/test-papers/' }];
+  for (const col of data.testSeries ?? []) {
+    testNodes.push({
+      label: col.label,
+      children: [
+        { label: `All ${col.label} test papers`, href: col.href },
+        ...col.links.map((l) => ({ label: l.label, href: l.href, meta: l.meta }))
+      ]
+    });
+  }
 
-          return `<details class="nav-group"${subOpen ? ' open' : ''}>
-            <summary class="nav-summary flex cursor-pointer list-none items-center gap-1.5 rounded-md px-2 py-2 text-[13px] font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700">
-              ${chevron}
-              <span class="flex-grow">${esc(s.name)}</span>
-            </summary>
-            <ul class="ml-[7px] mb-1 space-y-0.5 border-l border-slate-200 pl-2.5">${resources}${past}</ul>
-          </details>`;
-        })
-        .join('');
+  // Mock exams -> class -> subject page.
+  const mockNodes: TreeNode[] = [{ label: 'All mock exams', href: '/test-papers/pectaa/' }];
+  for (const cls of data.classes) {
+    const subjects: TreeNode[] = [];
+    for (const s of cls.subjects) {
+      const mock = s.resources.find((r) => r.label === 'Mock Exams');
+      if (mock) subjects.push({ label: s.name, href: mock.href });
+    }
+    if (subjects.length === 0) continue;
+    mockNodes.push({
+      label: cls.label,
+      meta: String(subjects.length),
+      children: [{ label: `All ${cls.label} mock exams`, href: `/test-papers/pectaa/class-${cls.number}/` }, ...subjects]
+    });
+  }
 
-      return `<details class="nav-group overflow-hidden rounded-lg border border-slate-200 bg-white"${clsOpen ? ' open' : ''}>
-        <summary class="nav-summary flex cursor-pointer list-none items-center gap-2 px-2.5 py-2 hover:bg-slate-50">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-[11px] font-extrabold text-blue-700">${cls.number}</span>
-          <span class="flex-grow text-sm font-bold text-slate-900">${esc(cls.label)}</span>
-          <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">${esc(cls.ordinal)}</span>
-          <svg class="nav-chevron h-3.5 w-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        </summary>
-        <div class="space-y-0.5 border-t border-slate-100 px-1.5 pb-2 pt-1.5">${subjects}</div>
-      </details>`;
+  // Pairing schemes -> class -> subject page.
+  const pairingNodes: TreeNode[] = [{ label: 'All pairing schemes', href: '/pairing-schemes/' }];
+  for (const cls of data.classes) {
+    const subjects: TreeNode[] = [];
+    for (const s of cls.subjects) {
+      const scheme = s.resources.find((r) => r.href.startsWith('/pairing-schemes/'));
+      if (scheme) subjects.push({ label: s.name, href: scheme.href });
+    }
+    if (subjects.length === 0) continue;
+    pairingNodes.push({ label: cls.label, meta: String(subjects.length), children: subjects });
+  }
+
+  // Tools -> category -> tool page.
+  const toolNodes: TreeNode[] = [{ label: 'All tools & calculators', href: '/tools/' }];
+  for (const group of data.toolGroups ?? []) {
+    toolNodes.push({
+      label: group.name,
+      meta: String(group.tools.length),
+      children: group.tools.map((t) => ({ label: t.label, href: t.href }))
+    });
+  }
+
+  return [
+    { title: 'Classes', nodes: classNodes },
+    {
+      title: 'Boards',
+      nodes: [
+        { label: 'Textbooks', children: textbookNodes },
+        { label: 'Past Papers', children: pastPaperNodes }
+      ]
+    },
+    {
+      title: 'Exam Prep',
+      nodes: [
+        { label: 'Test Series', children: testNodes },
+        { label: 'Mock Exams', children: mockNodes },
+        { label: 'Pairing Schemes', children: pairingNodes }
+      ]
+    },
+    {
+      title: 'More',
+      nodes: [
+        { label: 'Tools & Calculators', children: toolNodes },
+        { label: 'Chapter Notes', href: '/notes/' },
+        {
+          label: 'Date Sheets',
+          children: [
+            { label: 'All date sheets', href: '/date-sheets/' },
+            { label: 'Punjab Board date sheets', href: '/date-sheets/punjab/' }
+          ]
+        },
+        { label: 'Guess Papers', href: '/guess-papers/' },
+        { label: 'Result Gazettes', href: '/result-gazettes/' },
+        { label: 'Updates & News', href: '/updates/' },
+        { label: 'About Us', href: '/about/' },
+        { label: 'Our Authors', href: '/authors/' },
+        { label: 'Editorial Policy', href: '/editorial-policy/' },
+        { label: 'Contact Us', href: '/contact/' }
+      ]
+    }
+  ];
+}
+
+/** Mark the current page link and open every branch that holds it. */
+function decorateTree(nodes: TreeNode[], clean: string): boolean {
+  let hasActive = false;
+  for (const node of nodes) {
+    if (node.children && node.children.length > 0) {
+      const childActive = decorateTree(node.children, clean);
+      node.open = childActive;
+      if (childActive) hasActive = true;
+    } else if (node.href) {
+      node.active = bareHref(node.href) === clean;
+      if (node.active) hasActive = true;
+    }
+  }
+  return hasActive;
+}
+
+function renderTreeNodes(nodes: TreeNode[], depth: number): string {
+  const items = nodes.map((node) => {
+    if (node.children && node.children.length > 0) {
+      const open = node.open === true;
+      return `<li class="tm-node">
+        <button type="button" class="tm-row tm-toggle${depth === 0 ? ' tm-top' : ''}" data-tree-toggle aria-expanded="${open}">
+          ${treeChevron}
+          <span class="tm-label">${esc(node.label)}</span>
+          ${node.meta ? `<span class="tm-meta">${esc(node.meta)}</span>` : ''}
+        </button>
+        <div class="tm-children${open ? '' : ' hidden'}">${renderTreeNodes(node.children, depth + 1)}</div>
+      </li>`;
+    }
+    const active = node.active === true;
+    return `<li class="tm-node">
+      <a href="${link(node.href ?? '#')}"${active ? ' aria-current="page"' : ''} class="tm-row tm-link${depth === 0 ? ' tm-top' : ''}${active ? ' is-active' : ''}">
+        <span class="tm-label">${esc(node.label)}</span>
+        ${node.meta ? `<span class="tm-meta">${esc(node.meta)}</span>` : ''}
+      </a>
+    </li>`;
+  });
+  return `<ul class="tm-list">${items.join('')}</ul>`;
+}
+
+function renderSidebarTree(data: NavData, clean: string) {
+  const host = document.getElementById('nav-browse');
+  if (!host) return;
+
+  if (host.dataset.treeBound !== 'true') {
+    host.dataset.treeBound = 'true';
+    host.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      const button = target?.closest<HTMLButtonElement>('[data-tree-toggle]');
+      if (!button || !host.contains(button)) return;
+      const wrap = button.nextElementSibling as HTMLElement | null;
+      if (!wrap) return;
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+      wrap.classList.toggle('hidden', isOpen);
+    });
+  }
+
+  host.innerHTML = buildSidebarSections(data)
+    .map((section) => {
+      decorateTree(section.nodes, clean);
+      return `<div class="tm-section">
+        <p class="tm-section-title">${esc(section.title)}</p>
+        ${renderTreeNodes(section.nodes, 0)}
+      </div>`;
     })
     .join('');
+
+  // Put the current page link near the middle of the sidebar view.
+  const active = host.querySelector<HTMLElement>('.is-active');
+  if (active) {
+    const hostRect = host.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    if (hostRect.height > 0) {
+      host.scrollTop += activeRect.top - hostRect.top - hostRect.height / 2 + activeRect.height / 2;
+    }
+  }
 }
 
 /* ───────────────────────── Sidebar search ───────────────────────── */
@@ -317,6 +686,54 @@ function initSearch(data: NavData) {
       for (const p of s.pastPapers) {
         entries.push({ label: `${s.name} – ${p.label}`, context, href: p.href, keywords: `${keywords} past papers ${p.label} ${p.short}` });
       }
+    }
+  }
+  for (const board of data.textbooks ?? []) {
+    for (const grade of board.grades) {
+      for (const book of grade.books) {
+        entries.push({
+          label: `${book.short} — ${board.shortName} ${grade.label}`,
+          context: `Textbook · ${board.shortName} · ${grade.label}`,
+          href: book.href,
+          keywords: `${board.name} ${board.shortName} ${grade.label} class ${grade.number} ${book.short} textbook book ${book.label}`
+        });
+      }
+    }
+  }
+  for (const region of data.pastPaperTree ?? []) {
+    entries.push({
+      label: `${region.name} past papers`,
+      context: 'Past papers · Region',
+      href: region.href,
+      keywords: `${region.name} past papers region`
+    });
+    for (const b of region.boards) {
+      entries.push({
+        label: `${b.short} past papers`,
+        context: `Past papers · ${region.name}`,
+        href: b.href,
+        keywords: `${b.name} ${b.short} ${region.name} past papers board`
+      });
+      for (const c of b.classes) {
+        for (const p of c.papers) {
+          entries.push({
+            label: `${p.label} – ${c.label}`,
+            context: `Past papers · ${b.short} · ${c.label}`,
+            href: p.href,
+            keywords: `${p.label} ${b.short} ${b.name} ${c.label} class ${c.number} past paper ${region.name}`
+          });
+        }
+      }
+    }
+  }
+  for (const group of data.toolGroups ?? []) {
+    for (const t of group.tools) {
+      entries.push({
+        label: t.label,
+        context: `Tool · ${group.name}`,
+        href: t.href,
+        keywords: `${t.label} ${t.short} ${group.name} tool calculator`
+      });
     }
   }
   for (const q of data.quickLinks) {
@@ -389,7 +806,7 @@ async function initNavigation() {
 
   const data = await loadNavData();
   renderHeaderPanels(data);
-  renderSidebarTree(data, window.location.pathname);
+  renderSidebarTree(data, cleanPath(window.location.pathname));
   initSearch(data);
 }
 

@@ -153,7 +153,7 @@ export const punjabClass9Physics: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/14TEL4poDp5vvAP7JZ3dYXJ4U_9fPexm3/view',
 
   faqs: [
     {

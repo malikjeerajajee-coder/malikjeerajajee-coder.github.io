@@ -132,7 +132,7 @@ export const class9IslamicStudiesPunjab: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1kiaCqhXsXuuZ7HAAuXYfjl4_WaBf-ARS/view',
 
   faqs: [
     {

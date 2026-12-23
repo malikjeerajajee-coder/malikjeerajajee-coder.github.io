@@ -33,7 +33,8 @@ export const class12Biology: TextbookBook = {
         'Differentiate thermoregulatory and osmoregulatory adaptations across environments',
         'Analyze how organisms maintain internal stability despite external changes'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class12Biology: TextbookBook = {
         'Explain glomerular filtration, tubular reabsorption, and tubular secretion in urine formation',
         'Identify factors influencing urine composition and urinary tract health'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-2.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class12Biology: TextbookBook = {
         'Differentiate central, peripheral, somatic, and autonomic nervous system functions',
         'Relate major brain structures and sensory receptors to coordinated responses'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-3.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class12Biology: TextbookBook = {
         'Explain feedback mechanisms regulating hormone secretion and balance',
         'Differentiate nervous and endocrine control in speed, duration, and signaling mode'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-4.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class12Biology: TextbookBook = {
         'Explain hormonal regulation of reproductive cycles, fertilization, and gestation',
         'Identify key stages of human embryonic development and reproductive health principles'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-5.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class12Biology: TextbookBook = {
         'Differentiate incomplete dominance, codominance, multiple alleles, and sex linkage',
         'Analyze pedigree and genetic cross problems accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-6.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class12Biology: TextbookBook = {
         'Explain transcription and translation in protein synthesis and gene regulation',
         'Differentiate types of mutations and their effects on genetic information'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-7.pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class12Biology: TextbookBook = {
         'Describe applications of biotechnology in medicine, agriculture, and industry',
         'Evaluate ethical and biosafety considerations in modern biotechnology'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-8.pdf'
     },
     {
       number: 9,
@@ -137,7 +145,8 @@ export const class12Biology: TextbookBook = {
         'Explain roles of lymphocytes, antibodies, and antigens in defending against pathogens',
         'Distinguish active and passive immunity and explain how vaccines protect health'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-9.pdf'
     },
     {
       number: 10,
@@ -150,7 +159,8 @@ export const class12Biology: TextbookBook = {
         'Interpret measures of central tendency and variation in biological datasets',
         'Apply basic quantitative reasoning to biological observations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-10.pdf'
     },
     {
       number: 11,
@@ -163,7 +173,8 @@ export const class12Biology: TextbookBook = {
         'Differentiate therapeutic effects, side effects, resistance, and safe usage principles',
         'Identify major classes of medicinal agents covered in the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-11.pdf'
     },
     {
       number: 12,
@@ -176,7 +187,8 @@ export const class12Biology: TextbookBook = {
         'Differentiate evolutionary evidence and processes leading to speciation',
         'Analyze how environmental pressures shape populations over time'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-12.pdf'
     },
     {
       number: 13,
@@ -189,7 +201,8 @@ export const class12Biology: TextbookBook = {
         'Analyze interactions among organisms and factors regulating populations',
         'Evaluate ecological threats and conservation strategies for sustaining biodiversity'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20New%20Book%20By%20Pecktaa-pages-13.pdf'
     }
   ],
 
@@ -218,7 +231,7 @@ export const class12Biology: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1sXI9kyUnt0fOlU5TFfpAXNn7hCOVTv8G/view',
 
   faqs: [
     {

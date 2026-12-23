@@ -33,7 +33,8 @@ export const class11Biology: TextbookBook = {
         'Differentiate the three domains of life and taxonomic hierarchy ranks',
         'Apply random sampling concepts to understand biodiversity measurement'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Biology%20Punjab%20Board%20New%20Syllabus%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11Biology: TextbookBook = {
         'Explain how bacteria and viruses interact with hosts and environments',
         'Define key microbiological terms and classifications covered in the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Biology%20Punjab%20Board%20New%20Syllabus%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Biology: TextbookBook = {
         'Explain how organelles coordinate cellular metabolism, transport, and maintenance',
         'Differentiate cellular compartments and their specialized roles'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Biology%20Punjab%20Board%20New%20Syllabus%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11Biology: TextbookBook = {
         'Explain how computational tools support modern biological investigation',
         'Differentiate experimental observation from computational modeling in biology'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Biology%20Punjab%20Board%20New%20Syllabus%20Book%20Chapter%207.pdf'
     },
     {
       number: 5, // TODO: Confirm exact chapter number in the full official PDF TOC
@@ -85,7 +89,8 @@ export const class11Biology: TextbookBook = {
         'Differentiate mechanisms of transport and resource movement in plants',
         'Apply physiological principles to explain plant responses to environmental factors'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Biology%20Punjab%20Board%20New%20Syllabus%20Book%20Chapter%208.pdf'
     },
     {
       number: 6, // TODO: Confirm exact chapter number in the full official PDF TOC
@@ -98,7 +103,8 @@ export const class11Biology: TextbookBook = {
         'Explain mechanical breakdown, enzymatic digestion, and nutrient absorption',
         'Differentiate digestive functions across regions of the alimentary canal'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Biology%20Punjab%20Board%20New%20Syllabus%20Book%20Chapter%209.pdf'
     },
     {
       number: 7, // TODO: Confirm exact chapter number in the full official PDF TOC
@@ -111,7 +117,8 @@ export const class11Biology: TextbookBook = {
         'Differentiate inhalation, exhalation, and gas exchange processes',
         'Apply respiratory physiology concepts to changes in breathing demand'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Biology%20Punjab%20Board%20New%20Syllabus%20Book%20Chapter%2010.pdf'
     },
     {
       number: 8, // TODO: Confirm exact chapter number in the full official PDF TOC
@@ -124,7 +131,8 @@ export const class11Biology: TextbookBook = {
         'Differentiate systemic and pulmonary circulation pathways',
         'Apply circulatory concepts to explain transport and pressure dynamics'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Biology%20Punjab%20Board%20New%20Syllabus%20Book%20Chapter%2011.pdf'
     },
     {
       number: 9, // TODO: Confirm exact chapter number in the full official PDF TOC
@@ -137,7 +145,8 @@ export const class11Biology: TextbookBook = {
         'Differentiate types of joints, bones, and muscle tissue organization',
         'Explain how skeletal levers and muscle action produce body movement'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Biology%20Punjab%20Board%20New%20Syllabus%20Book%20Chapter%2012.pdf'
     }
   ],
 
@@ -153,10 +162,15 @@ export const class11Biology: TextbookBook = {
       label: 'PECTAA Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Biology — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/biology-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1qEKiX0Gdpr_w2WgA7Ma4URd91UDTBVRk/view',
 
   faqs: [
     {

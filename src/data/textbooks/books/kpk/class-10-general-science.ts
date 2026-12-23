@@ -36,7 +36,8 @@ This resource record is intended to help students and teachers identify the rele
         'Identify basic electrical quantities and describe their roles in simple circuits.',
         'Relate electrical energy to household appliances and practical situations.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/General%20Science%2010th%20book%20EM.pdf-pages-1.pdf'
     },
     {
       number: 7,
@@ -48,7 +49,8 @@ This resource record is intended to help students and teachers identify the rele
         'Describe common types of chemical reactions and their products.',
         'Explain practical applications of chemical reactions in daily life and industry.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/General%20Science%2010th%20book%20EM.pdf-pages-2.pdf'
     },
     {
       number: 8,
@@ -60,7 +62,8 @@ This resource record is intended to help students and teachers identify the rele
         'Describe how biological knowledge can support agriculture and healthcare.',
         'Discuss examples of biotechnology in everyday life and modern development.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/General%20Science%2010th%20book%20EM.pdf-pages-3.pdf'
     },
     {
       number: 9,
@@ -72,7 +75,8 @@ This resource record is intended to help students and teachers identify the rele
         'Describe the role of water resources in agriculture, households and industry.',
         'Explain why water conservation and responsible management are necessary.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/General%20Science%2010th%20book%20EM.pdf-pages-4.pdf'
     },
     {
       number: 10,
@@ -84,7 +88,8 @@ This resource record is intended to help students and teachers identify the rele
         'Describe how pollution and unsustainable activities affect the environment.',
         'Suggest responsible approaches to environmental protection and management.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/General%20Science%2010th%20book%20EM.pdf-pages-5.pdf'
     },
     {
       number: 11,
@@ -96,7 +101,8 @@ This resource record is intended to help students and teachers identify the rele
         'Identify examples of technological progress in important sectors of society.',
         'Discuss how scientific knowledge can contribute to national development.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/General%20Science%2010th%20book%20EM.pdf-pages-6.pdf'
     }
   ],
 
@@ -135,7 +141,7 @@ This resource record is intended to help students and teachers identify the rele
   ],
 
   // ─── DOWNLOAD ────────────────────────────────────────────────────────────
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1H7aWasSJ_JlcMiKSTMW1_6HhJjTfV6xk/view',
 
   // ─── FAQs ─────────────────────────────────────────────────────────────────
   faqs: [

@@ -212,7 +212,7 @@ export const class10PakistanStudiesSindh: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=235',
 
   // ─── FAQ ────────────────────────────────────────────────────────────────
   faqs: [

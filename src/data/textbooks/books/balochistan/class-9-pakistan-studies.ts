@@ -185,7 +185,7 @@ This TaleemMarkaz record provides original chapter summaries, learning objective
   ],
 
   // ─── DOWNLOAD ───────────────────────────────────────────────────────────
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=454',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

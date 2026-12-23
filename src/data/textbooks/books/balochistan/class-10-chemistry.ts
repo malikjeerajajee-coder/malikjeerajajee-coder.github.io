@@ -38,7 +38,8 @@ This TaleemMarkaz textbook record identifies the documented English-medium editi
         'Explain the dynamic nature of chemical equilibrium.',
         'State and apply the law of mass action.',
         'Explain equilibrium-related factors using appropriate chemical concepts.'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Balochistan%20Board%20Chemistry%20Class%2010th%20PDF%20Book-pages-1.pdf'
     },
     {
       number: 10,
@@ -51,7 +52,8 @@ This TaleemMarkaz textbook record identifies the documented English-medium editi
         'Explain neutralisation reactions.',
         'Describe the pH scale and its significance.',
         'Identify the role of indicators in acid-base testing.'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Balochistan%20Board%20Chemistry%20Class%2010th%20PDF%20Book-pages-2.pdf'
     },
     {
       number: 11,
@@ -64,7 +66,8 @@ This TaleemMarkaz textbook record identifies the documented English-medium editi
         'Identify common functional groups.',
         'Differentiate between major classes of organic compounds.',
         'Explain the relationship between molecular structure and chemical properties.'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Balochistan%20Board%20Chemistry%20Class%2010th%20PDF%20Book-pages-3.pdf'
     },
     {
       number: 12,
@@ -77,7 +80,8 @@ This TaleemMarkaz textbook record identifies the documented English-medium editi
         'Recognise saturated and unsaturated hydrocarbons.',
         'Identify basic structural features of hydrocarbons.',
         'Explain common properties and reactions of hydrocarbon families.'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Balochistan%20Board%20Chemistry%20Class%2010th%20PDF%20Book-pages-4.pdf'
     },
     {
       number: 13,
@@ -90,7 +94,8 @@ This TaleemMarkaz textbook record identifies the documented English-medium editi
         'Describe the basic functions of carbohydrates and proteins.',
         'Explain the biological importance of lipids.',
         'Describe the roles of nucleic acids and vitamins.'
-      ]
+      ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Balochistan%20Board%20Chemistry%20Class%2010th%20PDF%20Book-pages-5.pdf'
     }
   ],
 
@@ -124,12 +129,17 @@ This TaleemMarkaz textbook record identifies the documented English-medium editi
       label: 'Class 10 Chemistry — Chapter Titles and Contents Cross-Reference',
       url: 'https://rehmanahmad.com/textbooks/balochistan/class-10/chemistry/',
       verifiedOn: '2026-12-02'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/chemistry-balochistan-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
   // Official viewer is verified. A separate stable direct PDF URL
   // has not been independently validated for this data entry.
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=177',
 
   faqs: [
     {

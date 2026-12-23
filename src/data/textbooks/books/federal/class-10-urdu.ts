@@ -33,6 +33,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Develop Urdu reading comprehension',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-1.pdf.pdf'
     },
     {
       number: 2,
@@ -44,6 +45,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify the central message',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-2.pdf.pdf'
     },
     {
       number: 3,
@@ -55,6 +57,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Interpret the actions of characters',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-3.pdf.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Improve vocabulary through contextual reading',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-4.pdf.pdf'
     },
     {
       number: 5,
@@ -77,6 +81,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Summarize the central theme',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-5.pdf.pdf'
     },
     {
       number: 6,
@@ -88,6 +93,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify significant details',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-6.pdf.pdf'
     },
     {
       number: 7,
@@ -99,6 +105,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Explain the author’s perspective',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-7.pdf.pdf'
     },
     {
       number: 8,
@@ -110,6 +117,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Recognize characteristics of biographical prose',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-8.pdf.pdf'
     },
     {
       number: 9,
@@ -121,6 +129,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Interpret the author’s observations',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-9.pdf.pdf'
     },
     {
       number: 10,
@@ -132,6 +141,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify important literary expressions',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-10.pdf.pdf'
     },
     {
       number: 11,
@@ -143,6 +153,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Express an opinion using evidence from the text',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-11.pdf.pdf'
     },
     {
       number: 12,
@@ -154,6 +165,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify relevant literary features',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-12.pdf.pdf'
     },
     {
       number: 13,
@@ -165,6 +177,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify poetic features',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-13.pdf.pdf'
     },
     {
       number: 14,
@@ -176,6 +189,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify key themes and expressions',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-14.pdf.pdf'
     },
     {
       number: 15,
@@ -187,6 +201,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Explain important poetic expressions',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-15.pdf.pdf'
     },
     {
       number: 16,
@@ -198,6 +213,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify literary features',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-16.pdf.pdf'
     },
     {
       number: 17,
@@ -209,6 +225,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify literary expressions',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-17.pdf.pdf'
     },
     {
       number: 18,
@@ -220,6 +237,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify important poetic features',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-18.pdf.pdf'
     },
     {
       number: 19,
@@ -231,6 +249,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify central ideas and imagery',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-19.pdf.pdf'
     },
     {
       number: 20,
@@ -242,6 +261,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Interpret the central ideas',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-20.pdf.pdf'
     },
     {
       number: 21,
@@ -253,6 +273,7 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
         'Identify literary features',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/10th%20Urdu%20Federal%20Board-pages-21.pdf.pdf'
     },
   ],
 
@@ -274,6 +295,11 @@ This textbook is associated with the Federal Board SSC Part II curriculum and th
       url: 'https://www.taleem360.com/10th-class-urdu-federal-board-text-book-pdf',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Urdu — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/urdu-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

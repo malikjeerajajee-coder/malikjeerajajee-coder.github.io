@@ -104,7 +104,7 @@ export const class10IslamicStudiesSindh: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=267',
 
   // ─── FAQ ────────────────────────────────────────────────────────────────
   faqs: [

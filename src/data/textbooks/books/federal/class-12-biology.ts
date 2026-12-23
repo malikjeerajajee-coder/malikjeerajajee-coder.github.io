@@ -34,6 +34,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Relate the functions of digestive organs to nutrient processing.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Relate circulatory structures to their physiological functions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -58,6 +60,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Describe the mechanisms involved in respiration.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -70,6 +73,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Understand the role of the urinary system in homeostasis.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -82,6 +86,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Relate nervous system structures to their functions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -94,6 +99,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Describe how the endocrine system regulates physiological processes.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -106,6 +112,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Relate skeletal structures to support and movement.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -118,6 +125,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Describe the importance of homeostasis in living organisms.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -130,6 +138,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Differentiate between important immune response mechanisms.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -142,6 +151,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Discuss the scientific and practical significance of biotechnology.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -154,6 +164,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Apply basic data-analysis concepts to biological information.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -166,6 +177,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Identify applications of computational approaches in biology.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -178,6 +190,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Discuss relationships between climate and living organisms.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%2013.pdf'
     },
     {
       number: 14,
@@ -190,6 +203,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Summarise and analyse the selected topics.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -202,6 +216,7 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
         'Describe the scientific context of the topics covered.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Biology%20Federal%20Board%20Chapter%2015.pdf'
     },
   ],
 
@@ -235,6 +250,11 @@ This textbook is intended for Class 12 and HSSC-II students following the Federa
       url: 'https://www.taleem360.com/federal-board-2nd-year-biology-new-text-book-2025-pdf',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Biology — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/biology-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

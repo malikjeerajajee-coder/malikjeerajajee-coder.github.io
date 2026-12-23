@@ -37,7 +37,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Apply relevant mathematical relationships to thermal calculations.',
         'Explain thermal phenomena using scientific concepts.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20Chapter%201.pdf'
     },
     {
       number: 11,
@@ -49,7 +50,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Explain thermal energy transfer in familiar situations.',
         'Describe applications and implications of heat transfer.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%202.pdf'
     },
     {
       number: 12,
@@ -61,7 +63,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Apply wave relationships to mathematical problems.',
         'Explain wave phenomena using diagrams and scientific reasoning.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%203.pdf'
     },
     {
       number: 13,
@@ -73,7 +76,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Apply relevant relationships to sound-related calculations.',
         'Explain selected applications and phenomena involving sound.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%204.pdf'
     },
     {
       number: 14,
@@ -85,7 +89,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Apply relevant mathematical relationships in optics.',
         'Interpret optical diagrams and solve related problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%205.pdf'
     },
     {
       number: 15,
@@ -97,7 +102,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Apply relevant relationships to electrostatic calculations.',
         'Interpret diagrams and explain electrostatic phenomena.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%206.pdf'
     },
     {
       number: 16,
@@ -109,7 +115,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Interpret electrical diagrams and circuit relationships.',
         'Solve numerical problems involving electrical quantities.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%207.pdf'
     },
     {
       number: 17,
@@ -121,7 +128,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Identify applications of electromagnetic principles.',
         'Explain relevant concepts using diagrams and scientific reasoning.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%208.pdf'
     },
     {
       number: 18,
@@ -133,7 +141,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Identify applications of electromagnetic phenomena.',
         'Interpret relevant diagrams and scientific explanations.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20syllabus%20Chapter%209.pdf'
     },
     {
       number: 19,
@@ -145,7 +154,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Describe basic semiconductor concepts.',
         'Recognise applications of electronics in modern technology.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%2010.pdf'
     },
     {
       number: 20,
@@ -157,7 +167,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Interpret relevant scientific models and explanations.',
         'Explain selected applications and implications of atomic and nuclear physics.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%2011.pdf'
     },
     {
       number: 21,
@@ -169,7 +180,8 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
         'Interpret relevant scientific information and observations.',
         'Connect scientific concepts with environmental understanding.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th%20Physics%20New%20Syllabus%20Chapter%2012.pdf'
     }
   ],
 
@@ -201,10 +213,15 @@ This textbook is intended for Class 10 students studying under Punjab Boards dur
       label: 'Physics 10 Punjab Board — current textbook and chapter reference',
       url: 'https://smartsyllabus.study/10th-class-physics-book/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/physics-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1ZUhUAkGyAxbVAWIWNF6G3m1q4HTWk604/view',
 
   faqs: [
     {

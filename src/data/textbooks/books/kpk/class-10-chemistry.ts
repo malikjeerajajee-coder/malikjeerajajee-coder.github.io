@@ -39,7 +39,8 @@ This TaleemMarkaz textbook guide organises the eight identified chapters and pro
         'Write equilibrium constant expressions for suitable reactions.',
         'Describe how changes in conditions affect chemical equilibrium.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th-class-Chemistry-Book-Ch1-kpk-Board-Eng-Med.pdf'
     },
     {
       number: 10,
@@ -52,7 +53,8 @@ This TaleemMarkaz textbook guide organises the eight identified chapters and pro
         'Explain the pH scale and the strength of acids and bases.',
         'Describe neutralisation reactions and the formation of salts.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th-class-Chemistry-Book-Ch2-kpk-Board-Eng-Med.pdf'
     },
     {
       number: 11,
@@ -65,7 +67,8 @@ This TaleemMarkaz textbook guide organises the eight identified chapters and pro
         'Explain the concept of homologous series.',
         'Recognise basic structural representations and naming patterns of organic compounds.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th-class-Chemistry-Book-Ch3-kpk-Board-Eng-Med.pdf'
     },
     {
       number: 12,
@@ -78,7 +81,8 @@ This TaleemMarkaz textbook guide organises the eight identified chapters and pro
         'Recognise structural formulae and basic naming patterns of hydrocarbons.',
         'Explain important chemical reactions and uses of hydrocarbons.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th-class-Chemistry-Book-Ch4-kpk-Board-Eng-Med.pdf'
     },
     {
       number: 13,
@@ -91,7 +95,8 @@ This TaleemMarkaz textbook guide organises the eight identified chapters and pro
         'Describe the importance of nucleic acids and vitamins.',
         'Explain the role of enzymes in biological reactions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th-class-Chemistry-Book-Ch5-kpk-Board-Eng-Med.pdf'
     },
     {
       number: 14,
@@ -130,7 +135,8 @@ This TaleemMarkaz textbook guide organises the eight identified chapters and pro
         'Identify important industrial chemical products and their uses.',
         'Relate chemical industry processes to everyday materials and economic activity.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/10th-class-Chemistry-Book-Ch8-kpk-Board-Eng-Med.pdf'
     }
   ],
 
@@ -169,6 +175,11 @@ This TaleemMarkaz textbook guide organises the eight identified chapters and pro
       label: 'Directorate of Curriculum and Teacher Education, Khyber Pakhtunkhwa',
       url: 'https://dcte.kp.gov.pk/',
       verifiedOn: '2026-12-02'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/chemistry-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

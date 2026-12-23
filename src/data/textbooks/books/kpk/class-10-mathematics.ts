@@ -37,7 +37,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Apply the quadratic formula to find the roots of quadratic equations.',
         'Solve selected equations that can be reduced to quadratic form.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-1.pdf'
     },
     {
       number: 2,
@@ -50,7 +51,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Form quadratic equations using given information about their roots.',
         'Apply relationships between roots and coefficients in mathematical problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-2.pdf'
     },
     {
       number: 3,
@@ -63,7 +65,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Form equations representing relationships between variables.',
         'Solve practical problems involving variations.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-3.pdf'
     },
     {
       number: 4,
@@ -76,7 +79,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Resolve rational expressions into partial fractions.',
         'Verify decompositions through algebraic simplification.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-4.pdf'
     },
     {
       number: 5,
@@ -89,7 +93,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Explain functions and their basic properties.',
         'Represent and interpret relationships involving functions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-5.pdf'
     },
     {
       number: 6,
@@ -102,7 +107,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Understand statistical information presented in tables and graphs.',
         'Apply basic statistical methods to numerical data.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-6.pdf'
     },
     {
       number: 7,
@@ -115,7 +121,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Apply trigonometric ratios to calculate unknown sides and angles.',
         'Solve introductory problems involving trigonometric relationships.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-7.pdf'
     },
     {
       number: 8,
@@ -127,7 +134,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Identify the relevant sides and angles in projection problems.',
         'Apply the projection relationship to solve geometric questions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-8.pdf'
     },
     {
       number: 9,
@@ -139,7 +147,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Understand important properties of chords.',
         'Apply chord theorems to solve geometric problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-9.pdf'
     },
     {
       number: 10,
@@ -152,7 +161,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Explain the relationship between a tangent and the radius at the point of contact.',
         'Apply tangent properties to solve geometric questions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-10.pdf'
     },
     {
       number: 11,
@@ -164,7 +174,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Explain relationships between chords and their corresponding arcs.',
         'Apply relevant circle properties to solve problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-11.pdf'
     },
     {
       number: 12,
@@ -176,7 +187,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Understand the relationship between angles and their corresponding arcs.',
         'Apply circle theorems to calculate unknown angles.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-12.pdf'
     },
     {
       number: 13,
@@ -189,7 +201,8 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
         'Construct the prescribed geometric figures and verify their properties.',
         'Present geometric constructions with clear labels and diagrams.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/Maths-10th-class-kpk-textbook-pages-13.pdf'
     }
   ],
 
@@ -230,7 +243,7 @@ TaleemMarkaz provides this textbook record to help KPK matric students explore t
   ],
 
   // ─── DOWNLOAD ────────────────────────────────────────────────────────────
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1Pb5lOXKKILzZnusLzIARB1dJrnuXkbtE/view',
 
   // ─── FAQs ─────────────────────────────────────────────────────────────────
   faqs: [

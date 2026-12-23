@@ -40,7 +40,8 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
         'Derive and apply the relationship between wave speed, frequency and wavelength.',
         'Explain reflection, refraction and diffraction of waves.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%201.pdf'
     },
     {
       number: 11,
@@ -56,7 +57,8 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
         'Explain reflection of sound and its applications.',
         'Describe relevant sound phenomena and solve numerical problems involving sound waves.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%202.pdf'
     },
     {
       number: 12,
@@ -72,7 +74,8 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
         'Explain the working principles of optical instruments.',
         'Relate optical phenomena to everyday applications.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%203.pdf'
     },
     {
       number: 13,
@@ -88,7 +91,8 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
         'Apply relevant electrostatic relationships to numerical problems.',
         'Describe the concept and significance of electric potential.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%204.pdf'
     },
     {
       number: 14,
@@ -104,7 +108,8 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
         'Differentiate between series and parallel circuit arrangements.',
         'Solve numerical problems involving electrical quantities.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%205.pdf'
     },
     {
       number: 15,
@@ -120,7 +125,8 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
         'Identify applications of electromagnetism in electrical devices.',
         'Interpret relevant diagrams and solve associated problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%206.pdf'
     },
     {
       number: 16,
@@ -136,7 +142,8 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
         'Interpret basic electronic circuit diagrams.',
         'Relate introductory electronics to familiar technological devices.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%207.pdf'
     },
     {
       number: 17,
@@ -152,7 +159,8 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
         'Explain the importance of ICT in education, science and everyday life.',
         'Recognise important applications of modern communication systems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%208.pdf'
     },
     {
       number: 18,
@@ -168,7 +176,8 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
         'Describe useful applications of radioactivity.',
         'Recognise the importance of safety and responsible handling of radioactive materials.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%209.pdf'
     }
   ],
 
@@ -202,10 +211,15 @@ This English-medium KPK Physics textbook is organised into nine units numbered 1
       label: 'KPK Physics Grade X — 2026 Textbook Cover and Chapter 1',
       url: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/KPK%20Physics%20Chapter%201.pdf',
       verifiedOn: '2026-12-04'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/physics-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1ZYaQum03dIWukKGPB1ipCL-qu_UANLYI/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

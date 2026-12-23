@@ -33,7 +33,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Differentiate physical education from general physical exertion or casual play',
         'Explain how regular physical activity supports lifelong health and discipline'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-1.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Explain how physical education fosters motor skills, character, and teamwork',
         'Identify key outcomes expected from structured school and college sports programs'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-2.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Differentiate instructional physical activities from recreational and fitness activities',
         'Select appropriate physical activities suited to age and fitness levels'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-3.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Differentiate offensive and defensive fundamentals in organized team sports',
         'Apply sportsmanship and fair-play rules during organized game practice'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-4.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Differentiate legal execution from fouls or disqualifications in athletic competitions',
         'Apply standard safety and officiating rules during track and field events'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-5.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Explain physical, mental, and social dimensions of personal health',
         'Identify everyday hygiene and lifestyle habits that promote sustained health'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-1%20Part%202.pdf'
     },
     {
       number: 7,
@@ -111,7 +117,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Differentiate resting and active physiological responses during exercise',
         'Apply basic principles of conditioning to improve bodily efficiency'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-2%20Part%202..pdf'
     },
     {
       number: 8,
@@ -124,7 +131,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Differentiate common postural defects and their effects on alignment and movement',
         'Explain preventive habits and corrective exercises for postural improvement'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-3%20Part%202..pdf'
     },
     {
       number: 9,
@@ -137,7 +145,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Differentiate initial care for soft-tissue strains, sprains, and bleeding wounds',
         'Apply safe first-aid precautions before professional medical assistance arrives'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-4%20Part%202..pdf'
     },
     {
       number: 10,
@@ -150,7 +159,8 @@ export const class11PhysicalEducation: TextbookBook = {
         'Differentiate preventive hygiene, immunization, and sanitation measures',
         'Apply disease-prevention practices to reduce community and school transmission'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://www.ilmkidunya.com/files/customfiles/2025/08/11th-class-Physical%20Education%20-chapter-5%20Part%202..pdf'
     }
   ],
 
@@ -174,7 +184,7 @@ export const class11PhysicalEducation: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1cHCiX_Pq-4EEB9698otx_OEIjwr65hYC/view',
 
   faqs: [
     {

@@ -33,6 +33,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Interpret descriptive language and contextual vocabulary.',
         'Develop comprehension and written-response skills.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -44,6 +45,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Explain key ideas related to population growth.',
         'Develop structured responses to informational texts.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -55,6 +57,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Interpret humour and the meaning of the text.',
         'Develop text-based comprehension responses.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Identify imagery and poetic expression.',
         'Explain poetic meaning in their own words.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -77,6 +81,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Identify the central theme of the story.',
         'Support interpretations with textual evidence.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -88,6 +93,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Analyse the structure and purpose of a speech.',
         'Develop reflective and analytical responses.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -99,6 +105,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Understand the organisation of informational writing.',
         'Develop evidence-based written responses.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -110,6 +117,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Identify imagery and poetic techniques.',
         'Explain the effect of descriptive language.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -121,6 +129,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Identify important narrative details.',
         'Develop comprehension and analytical responses.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -143,6 +152,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Identify poetic imagery and expression.',
         'Explain the relationship between language and meaning.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -154,6 +164,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Understand vocabulary in context.',
         'Develop comprehension and summary-writing skills.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -165,6 +176,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Interpret the central theme and meaning.',
         'Support comprehension responses with textual details.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%2013.pdf'
     },
     {
       number: 14,
@@ -176,6 +188,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Identify imagery and poetic devices.',
         'Explain how poetic language conveys ideas and emotions.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -187,6 +200,7 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
         'Identify major themes and literary elements.',
         'Interpret symbolism and the meaning of events.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20English%20Federal%20Board%20Chapter%2015.pdf'
     },
   ],
 
@@ -215,6 +229,11 @@ This textbook is intended for Federal Board Class 12 students, English teachers 
       url: 'https://www.taleem360.com/federal-board-12th-class-english-snc-new-text-book-pdf',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for English — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/english-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

@@ -38,7 +38,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Develop reading comprehension and critical-thinking skills.',
         'Participate in group discussions and express opinions with supporting arguments.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -50,7 +51,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Explain how encouragement and experience contribute to independence.',
         'Use contextual clues to understand vocabulary and meaning.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -62,7 +64,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Explain how the poet connects difficulties with personal development.',
         'Discuss the poem using relevant textual evidence.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -74,7 +77,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Analyse the causes and consequences of interpersonal conflict.',
         'Develop coherent written responses based on the reading.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -86,7 +90,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Compare different cultural perspectives respectfully.',
         'Express personal viewpoints through organised writing and discussion.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Analyse the relationship between the speaker and the listener.',
         'Discuss perseverance and determination using examples from the poem.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -110,7 +116,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Evaluate different educational and occupational opportunities.',
         'Communicate career-related ideas through speaking and writing.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -122,7 +129,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Analyse causes and consequences of environmental degradation.',
         'Suggest practical approaches to environmental responsibility.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -134,7 +142,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Explain the challenges of balancing family and work commitments.',
         'Develop interpretative and comprehension skills through textual analysis.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -146,7 +155,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Interpret imagery and figurative language.',
         'Discuss the importance of environmental appreciation and preservation.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -158,7 +168,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Analyse the importance of communication and mutual responsibility.',
         'Present reasoned opinions about family relationships.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -170,7 +181,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Explain the importance of empathy towards older people.',
         'Develop critical responses to social and family issues presented in the text.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -182,7 +194,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Analyse the imagery and contrast between the monument and its surroundings.',
         'Interpret the poet’s message using evidence from the poem.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-13.pdf'
     },
     {
       number: 14,
@@ -194,7 +207,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Explain the importance of personal values and character building.',
         'Develop critical-thinking skills through interpretation of the text.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-14.pdf'
     },
     {
       number: 15,
@@ -206,7 +220,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Explain the importance of education and personal development.',
         'Develop comprehension and interpretative writing skills.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-15.pdf'
     },
     {
       number: 16,
@@ -218,7 +233,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Discuss the importance of responsible public behaviour.',
         'Express an informed opinion through structured writing.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-14.pdf'
     },
     {
       number: 17,
@@ -230,7 +246,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Discuss the relationship between work, responsibility and identity.',
         'Support opinions with relevant examples and logical reasoning.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-17.pdf'
     },
     {
       number: 18,
@@ -242,7 +259,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Explain the poet’s treatment of dreams and reality.',
         'Develop an analytical response supported by textual evidence.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-12.pdf'
     },
     {
       number: 19,
@@ -254,7 +272,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Analyse the importance of awareness, prevention and support.',
         'Develop informative and responsible written responses to social issues.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-16.pdf'
     },
     {
       number: 20,
@@ -266,7 +285,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Prepare relevant and organised responses to interview questions.',
         'Demonstrate professional communication through role-play and discussion.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-17.pdf'
     },
     {
       number: 21,
@@ -278,7 +298,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Analyse the poem’s imagery, tone and figurative language.',
         'Interpret the relationship between decisions and their consequences.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-18.pdf'
     },
     {
       number: 22,
@@ -290,7 +311,8 @@ This KPK Board 1st Year English book is intended for students of FA, FSc, ICS an
         'Analyse the writer’s perspective and supporting arguments.',
         'Develop reasoned opinions through discussion and structured writing.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/1st%20Year%20English%20KPK%20Board-pages-19.pdf'
     }
   ],
 

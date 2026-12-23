@@ -410,7 +410,7 @@ This record identifies the KPK Class 10 book as Mutala-e-Quran-e-Hakeem (Part Fi
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1pWtdI7czPZOzb_p--sGJud_r_KlICgr7/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

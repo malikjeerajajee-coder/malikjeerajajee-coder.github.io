@@ -37,7 +37,8 @@ export const class11BiologyBalochistan: TextbookBook = {
         'Identify major cell organelles and describe their functions.',
         'Explain how cellular structures contribute to essential life processes.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th-class-Biology-Book-ch1-balochistan-Board.pdf'
     },
     {
       number: 2,
@@ -61,7 +62,8 @@ export const class11BiologyBalochistan: TextbookBook = {
         'Differentiate between DNA and RNA.',
         'Relate the chemical properties of biomolecules to their biological functions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th-class-Biology-Book-ch2-balochistan-Board.pdf'
     },
     {
       number: 4,
@@ -73,7 +75,8 @@ export const class11BiologyBalochistan: TextbookBook = {
         'Explain the effects of temperature and pH on enzyme activity.',
         'Analyse the importance of enzymes in metabolic reactions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th-class-Biology-Book-ch3-balochistan-Board.pdf'
     },
     {
       number: 5,
@@ -85,7 +88,8 @@ export const class11BiologyBalochistan: TextbookBook = {
         'Explain the basic stages and significance of photosynthesis.',
         'Relate energy transformations to cellular metabolic activities.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th-class-Biology-Book-ch4-balochistan-Board.pdf'
     },
     {
       number: 6,
@@ -97,7 +101,8 @@ export const class11BiologyBalochistan: TextbookBook = {
         'Explain how viruses interact with host cells.',
         'Differentiate between cellular organisms and acellular agents.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th-class-Biology-Book-ch5-balochistan-Board.pdf'
     },
     {
       number: 7,
@@ -109,7 +114,8 @@ export const class11BiologyBalochistan: TextbookBook = {
         'Explain common methods of bacterial reproduction.',
         'Evaluate the ecological and economic importance of prokaryotes.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th-class-Biology-Book-ch6-balochistan-Board.pdf'
     },
     {
       number: 8,
@@ -121,7 +127,8 @@ export const class11BiologyBalochistan: TextbookBook = {
         'Differentiate between major groups of protists and fungi.',
         'Discuss the ecological and economic importance of these organisms.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th-class-Biology-Book-ch7-balochistan-Board.pdf'
     },
     {
       number: 9,
@@ -133,7 +140,8 @@ export const class11BiologyBalochistan: TextbookBook = {
         'Differentiate between important characteristics of plant groups.',
         'Relate plant diversity to evolutionary adaptations and habitats.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th-class-Biology-Book-ch8-balochistan-Board.pdf'
     },
     {
       number: 10,
@@ -145,7 +153,8 @@ export const class11BiologyBalochistan: TextbookBook = {
         'Describe the role of plant tissues in transport and support.',
         'Relate plant structures to their physiological functions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th-class-Biology-Book-ch10-balochistan-Board.pdf'
     },
     {
       number: 11,
@@ -223,10 +232,15 @@ export const class11BiologyBalochistan: TextbookBook = {
       label: 'Class 11 Biology Balochistan — Chapter Listing Cross-Reference',
       url: 'https://rehmanahmad.com/textbooks/balochistan/class-11/biology/',
       verifiedOn: '2026-12-02'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Biology — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/biology-balochistan-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=457',
 
   faqs: [
     {

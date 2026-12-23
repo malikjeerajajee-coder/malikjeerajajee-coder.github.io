@@ -37,7 +37,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Describe the major ideas associated with the establishment of Pakistan.',
         'Identify important developments leading to independence in 1947.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -50,7 +51,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Explain the difficulties involved in establishing national institutions.',
         'Discuss the early challenges of administration and national development.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -63,7 +65,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Identify important physical and geographical features of the country.',
         'Explain how geographical conditions influence human activities and development.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -76,7 +79,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Explain the measures discussed for establishing the Islamic Republic.',
         'Identify the relationship between constitutional development and national identity.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -89,7 +93,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Explain the concept and importance of good governance.',
         'Identify the responsibilities associated with effective public administration.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -102,7 +107,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Identify important features of Pakistan’s cultural diversity.',
         'Discuss the contribution of shared traditions to national identity.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -115,7 +121,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Explain the importance of linguistic diversity.',
         'Describe the role of languages in preserving cultural identity.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -128,7 +135,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Identify factors that can strengthen national unity.',
         'Discuss the relationship between cooperation and national prosperity.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -141,7 +149,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Describe the importance of economic development for Pakistan.',
         'Identify major considerations involved in national economic planning.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -154,7 +163,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Describe important considerations in Pakistan’s foreign relations.',
         'Explain the role of diplomacy and international cooperation.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -167,7 +177,8 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
         'Explain how national challenges can affect development and society.',
         'Discuss the importance of responsible approaches to addressing national problems.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Pak%20Studies%20KPK%20Board-pages-11.pdf'
     }
   ],
 
@@ -198,6 +209,11 @@ The scanned copy identifies the academic year as 2021–22. The exact printing y
       label: 'Chughtai Public Library — Class 12 Pakistan Studies catalogue record',
       url: 'https://www.chughtailibrary.com/digital_library/repository_detail.php?id=81188',
       verifiedOn: '2026-12-05'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Pakistan Studies — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/pak_studies-kpk-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

@@ -27,6 +27,7 @@ export const class9PhysicsSindh: TextbookBook = {
         'Use measuring instruments and understand measurement uncertainty.',
         'Apply significant figures and scientific notation.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Physics%20Sindh%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -51,6 +52,7 @@ export const class9PhysicsSindh: TextbookBook = {
         'Explain momentum and its conservation.',
         'Solve problems involving forces and motion.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Physics%20Sindh%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -63,6 +65,7 @@ export const class9PhysicsSindh: TextbookBook = {
         'Describe the conditions of equilibrium.',
         'Apply principles of moments to practical situations.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Physics%20Sindh%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -75,6 +78,7 @@ export const class9PhysicsSindh: TextbookBook = {
         'Explain pressure and its relationship with force and area.',
         'Apply concepts of forces and matter to everyday examples.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Physics%20Sindh%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -87,6 +91,7 @@ export const class9PhysicsSindh: TextbookBook = {
         'Explain gravitational acceleration.',
         'Solve numerical problems involving gravitational force and weight.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Physics%20Sindh%20Board%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -99,6 +104,7 @@ export const class9PhysicsSindh: TextbookBook = {
         'Explain buoyancy and fluid behaviour.',
         'Apply properties of matter to everyday phenomena.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Physics%20Sindh%20Board%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -111,6 +117,7 @@ export const class9PhysicsSindh: TextbookBook = {
         'Apply the principle of conservation of energy.',
         'Distinguish between renewable and non-renewable energy sources.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Class%20Physics%20Sindh%20Board%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -156,6 +163,11 @@ export const class9PhysicsSindh: TextbookBook = {
       url: 'https://rehmanahmad.com/textbooks/sindh/class-9/physics-ix-english/',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics — Class 9',
+      url: 'https://www.ilmkidunya.com/9th-class/books/physics-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   faqs: [
@@ -188,6 +200,9 @@ export const class9PhysicsSindh: TextbookBook = {
 
   relatedBooks: [],
   relatedResources: [],
+
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=174',
+
 
   status: 'verified',
 

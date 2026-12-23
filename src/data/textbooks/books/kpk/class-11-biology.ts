@@ -26,6 +26,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Identify major cell structures and explain their functions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-1-Bio%20Book-11%20Class-KPK-Board.pdf'
     },
     {
       number: 2,
@@ -37,6 +38,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Explain the biological importance and basic functions of carbohydrates, proteins, lipids and nucleic acids.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-2-Bio%20Book-11%20Class-KPK-Board.pdf'
     },
     {
       number: 3,
@@ -48,6 +50,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Describe factors that influence enzyme activity.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-3-Bio%20Book-11%20Class-KPK-Board.pdf'
     },
     {
       number: 4,
@@ -59,6 +62,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Describe the basic principles of photosynthesis and cellular respiration.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-4-Bio%20Book-11%20Class-KPK-Board.pdf'
     },
     {
       number: 5,
@@ -70,6 +74,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Explain why viruses are considered different from cellular organisms.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-5-Bio%20Book-11%20Class-KPK-Board.pdf'
     },
     {
       number: 6,
@@ -81,6 +86,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Explain the biological and ecological importance of prokaryotes.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-6-Bio-Class-11-KPK-Board.pdf'
     },
     {
       number: 7,
@@ -92,6 +98,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Compare important features and roles of protists and fungi.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-7-Bio-Class-11-KPK-Board.pdf'
     },
     {
       number: 8,
@@ -103,6 +110,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Explain the importance of plant diversity in ecosystems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-8-Bio-Class-11-KPK-Board.pdf'
     },
     {
       number: 9,
@@ -114,6 +122,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Identify distinguishing characteristics of important animal groups.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-9-Bio-Class-11-KPK-Board.pdf'
     },
     {
       number: 10,
@@ -125,6 +134,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Explain important physiological processes involved in plant survival and growth.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-10-Bio-Class-11-KPK-Board.pdf'
     },
     {
       number: 11,
@@ -136,6 +146,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Describe the basic processes involved in digestion and nutrient absorption.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-10-Bio-Class-11-KPK-Board.pdf'
     },
     {
       number: 12,
@@ -147,6 +158,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Explain the role of the heart, blood and blood vessels in circulation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-12-Bio-Class-11-KPK-Board.pdf'
     },
     {
       number: 13,
@@ -158,6 +170,7 @@ export const kpkClass11Biology: TextbookBook = {
         'Differentiate between major forms of immune responses.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-13-Bio-Class-11-KPK-Board.pdf'
     },
   ],
 
@@ -193,7 +206,7 @@ export const kpkClass11Biology: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1IIupwqHIUBygKK_Gn8X_WCPmIKxkYwET/view',
 
   faqs: [
     {

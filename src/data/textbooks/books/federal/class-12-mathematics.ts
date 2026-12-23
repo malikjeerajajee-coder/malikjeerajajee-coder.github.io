@@ -33,6 +33,7 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
         'Interpret functions using graphs and mathematical representations.',
         'Apply function concepts to mathematical problems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Math%20Federal%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -44,6 +45,7 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
         'Explain continuity of functions.',
         'Apply differentiation techniques to mathematical problems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Math%20Federal%20Board%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -55,6 +57,7 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
         'Evaluate definite and indefinite integrals where applicable.',
         'Relate integration to mathematical applications.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Math%20Federal%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
         'Apply methods for solving differential equations.',
         'Interpret solutions of differential equations.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Math%20Federal%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -77,6 +81,7 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
         'Apply differentiation and integration to kinematics.',
         'Solve mathematical problems involving straight-line motion.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Math%20Federal%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -88,6 +93,7 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
         'Interpret geometric relationships algebraically.',
         'Solve analytical geometry problems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Math%20Federal%20Board%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -99,6 +105,7 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
         'Interpret conic equations and their properties.',
         'Solve mathematical problems involving conic sections.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Math%20Federal%20Board%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -110,6 +117,7 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
         'Determine domains and ranges.',
         'Analyse and interpret inverse trigonometric graphs.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Math%20Federal%20Board%20Chapter%208.pdf'
     },
     {
       number: 9,
@@ -161,6 +169,11 @@ This textbook is intended for Federal Board Class 12 students, Mathematics teach
       url: 'https://maryamnotes.pk/books/federal-board-12-mathematics',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Mathematics — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/math-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

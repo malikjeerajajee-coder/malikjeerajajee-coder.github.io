@@ -32,6 +32,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Explain measurement errors, uncertainty, precision and accuracy.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20Class%20Physics%20KPK%20Board%20Full%20Book%20PDF-pages-1.pdf'
     },
     {
       number: 2,
@@ -45,6 +46,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Apply the conditions of equilibrium to appropriate physical situations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-2-PHYSICS-Class-11-Kpk%20Board.pdf'
     },
     {
       number: 3,
@@ -58,6 +60,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Solve numerical problems involving forces and the motion of objects.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-3-PHYSICS-Class-11-Kpk%20Board.pdf'
     },
     {
       number: 4,
@@ -71,6 +74,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Apply the work-energy relationship and conservation of energy to numerical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-4-PHYSICS-Class-11-Kpk%20Board.pdf'
     },
     {
       number: 5,
@@ -84,6 +88,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Apply the principles of circular motion to solve relevant numerical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-5-PHYSICS-Class-11-Kpk%20Board.pdf'
     },
     {
       number: 6,
@@ -97,6 +102,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Apply relevant fluid-dynamics relationships to conceptual and numerical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-6-PHYSICS-Class-11-Kpk%20Board.pdf'
     },
     {
       number: 7,
@@ -110,6 +116,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Use appropriate relationships to solve problems involving oscillations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-7-PHYSICS-Class-11-Kpk%20Board.pdf'
     },
     {
       number: 8,
@@ -123,6 +130,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Apply wave principles to solve conceptual and numerical questions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-8-PHYSICS-Class-11-Kpk%20Board.pdf'
     },
     {
       number: 9,
@@ -136,6 +144,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Use relevant physical principles to interpret optical situations and solve problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-9-PHYSICS-Class-11-Kpk%20Board.pdf'
     },
     {
       number: 10,
@@ -149,6 +158,7 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
         'Apply thermodynamic relationships to appropriate conceptual and numerical problems.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-10-PHYSICS-Class-11-Kpk%20Board.pdf'
     },
   ],
   studyGuidance: [
@@ -177,8 +187,13 @@ This textbook is intended for Class 11 students studying under the Khyber Pakhtu
       url: 'https://ebooks.pk/book/physics-11-kpk-textbook-board-test-edition',
       verifiedOn: '2026-12-05',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Physics — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/physics-kpk-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1qNKI6X4242DlGMe_WHbJrcYo0mi5IOrz/view',
   faqs: [
     {
       question: 'How many units are there in the KPK Class 11 Physics textbook?',

@@ -257,7 +257,7 @@ export const class11EnglishBalochistan: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=458',
 
   faqs: [
     {

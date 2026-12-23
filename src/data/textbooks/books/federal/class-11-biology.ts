@@ -55,6 +55,7 @@ The textbook supports conceptual understanding, scientific reasoning, biological
         'Interpret the effects of environmental factors on enzyme activity',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-3-Biology-11-Class-Federal-Board.pdf'
     },
     {
       number: 4,
@@ -66,6 +67,7 @@ The textbook supports conceptual understanding, scientific reasoning, biological
         'Relate energy production to cellular functions',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-4-Biology-11-Class-Federal-Board.pdf'
     },
     {
       number: 5,
@@ -77,6 +79,7 @@ The textbook supports conceptual understanding, scientific reasoning, biological
         'Compare acellular and cellular organization',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-5-Biology-11-Class-Federal-Board.pdf'
     },
     {
       number: 6,
@@ -88,6 +91,7 @@ The textbook supports conceptual understanding, scientific reasoning, biological
         'Explain their ecological and biological importance',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-6-Biology-11-Class-Federal-Board.pdf'
     },
     {
       number: 7,
@@ -99,6 +103,7 @@ The textbook supports conceptual understanding, scientific reasoning, biological
         'Explain their biological and ecological significance',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-7-Biology-11-Class-Federal-Board.pdf'
     },
     {
       number: 8,
@@ -208,6 +213,11 @@ The textbook supports conceptual understanding, scientific reasoning, biological
       url: 'https://www.studyplusplus.com/fbise/books/11/biology',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Biology — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/biology-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: 'https://www.nbf.org.pk/sites/default/files/Biology%2011%20complete%20book.pdf',

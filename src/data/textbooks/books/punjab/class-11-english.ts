@@ -34,7 +34,8 @@ export const class11English: TextbookBook = {
         'Deduce contextual meanings of unfamiliar words and idiomatic expressions',
         'Answer inferential and factual comprehension questions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20English%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -47,7 +48,8 @@ export const class11English: TextbookBook = {
         'Analyze the author\'s tone, main argument, and supporting evidence',
         'Apply formal paragraph-writing techniques to express reasoned viewpoints'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20English%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -60,7 +62,8 @@ export const class11English: TextbookBook = {
         'Paraphrase poetic stanzas into clear, accurate prose',
         'Write structured reference-to-context explanations for exam passages'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20English%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -73,7 +76,8 @@ export const class11English: TextbookBook = {
         'Differentiate main ideas from supporting technical details in informational prose',
         'Use subject-specific vocabulary and active/passive constructions accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20English%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -86,7 +90,8 @@ export const class11English: TextbookBook = {
         'Identify cause-and-effect relationships in expository writing',
         'Draft formal letters or essays proposing practical climate-resilience measures'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20English%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -99,7 +104,8 @@ export const class11English: TextbookBook = {
         'Explain poetic devices including alliteration, imagery, and contrast',
         'Summarize the central theme in concise academic English'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20English%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%206.pdf'
     },
     {
       number: 7,
@@ -112,7 +118,8 @@ export const class11English: TextbookBook = {
         'Evaluate arguments and examples used in reflective prose',
         'Apply correct tense usage and conditional sentences in grammar exercises'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20English%20New%20Syllabus%20Punjab%20Board%20Book%20Chapter%207.pdf'
     },
     {
       number: 8,
@@ -193,10 +200,15 @@ export const class11English: TextbookBook = {
       label: 'PECTAA Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for English — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/english-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1pGGeTfA_icnSQcNCyw_74UaVLhSXveS8/view',
 
   faqs: [
     {

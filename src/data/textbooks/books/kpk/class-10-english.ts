@@ -39,7 +39,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Answer comprehension questions using information from the text.',
         'Summarise the lesson in clear and grammatically correct English.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-1.pdf'
     },
     {
       number: 2,
@@ -52,7 +53,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Identify the themes of friendship and sportsmanship.',
         'Use contextual clues to understand unfamiliar vocabulary.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-2.pdf'
     },
     {
       number: 3,
@@ -65,7 +67,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Identify the poet and discuss the poem’s theme.',
         'Paraphrase the poem using simple and meaningful English.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-3.pdf'
     },
     {
       number: 4,
@@ -78,7 +81,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Describe how population pressure can affect health and living conditions.',
         'Develop a short written response about responsible resource use.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-4.pdf'
     },
     {
       number: 5,
@@ -91,7 +95,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Understand key vocabulary and historical references.',
         'Write a concise summary of the lesson.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-5.pdf'
     },
     {
       number: 6,
@@ -104,7 +109,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Identify the tone and emotional effect of the poem.',
         'Paraphrase selected stanzas in their own words.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-6.pdf'
     },
     {
       number: 7,
@@ -117,7 +123,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Identify the central theme and moral lesson.',
         'Answer textual comprehension questions accurately.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-7.pdf'
     },
     {
       number: 8,
@@ -143,7 +150,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Interpret selected lines in their context.',
         'Write a summary or paraphrase of the poem.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-9.pdf'
     },
     {
       number: 10,
@@ -156,7 +164,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Describe practical approaches to water conservation.',
         'Write a paragraph or essay about responsible water use.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-10.pdf'
     },
     {
       number: 11,
@@ -169,7 +178,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Discuss possible applications and concerns associated with GMOs.',
         'Develop a reasoned written response on a science-related topic.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-11.pdf'
     },
     {
       number: 12,
@@ -182,7 +192,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Describe the mood and tone created by the poet.',
         'Paraphrase and summarise the poem in their own words.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-12.pdf'
     },
     {
       number: 13,
@@ -195,7 +206,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Identify key events and supporting details from the text.',
         'Summarise the lesson using appropriate vocabulary and sentence structures.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-13.pdf'
     },
     {
       number: 14,
@@ -208,7 +220,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Identify how the story develops its central idea.',
         'Write a summary and answer comprehension questions.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-14.pdf'
     },
     {
       number: 15,
@@ -221,7 +234,8 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
         'Identify the poem’s theme and motivational tone.',
         'Paraphrase selected stanzas in clear English.'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/English-10th-class-kpk-textbook.pdf-pages-15.pdf'
     }
   ],
 
@@ -263,7 +277,7 @@ This TaleemMarkaz guide organises all 15 identified units with original descript
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1dAh4yzdFjXlTNiGNF3dNRLtw96c2n4su/view',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

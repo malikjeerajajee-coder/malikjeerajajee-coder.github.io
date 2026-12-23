@@ -146,7 +146,7 @@ export const class11ComputerScienceSindh: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=324',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

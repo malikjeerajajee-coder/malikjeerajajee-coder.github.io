@@ -45,6 +45,7 @@ export const class11ChemistrySindh: TextbookBook = {
         'Explain electronic configuration using relevant principles.',
         'Relate atomic structure to chemical properties.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-3-Class-11th-Chemistry-Sindh-Board.pdf'
     },
     {
       number: 3,
@@ -105,6 +106,7 @@ export const class11ChemistrySindh: TextbookBook = {
         'Understand factors affecting chemical equilibrium.',
         'Apply equilibrium principles to chemical systems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-6-Class-11th-Chemistry-Sindh-Board.pdf'
     },
     {
       number: 8,
@@ -129,6 +131,7 @@ export const class11ChemistrySindh: TextbookBook = {
         'Understand basic kinetic concepts.',
         'Explain the role of catalysts in chemical reactions.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-8-Class-11th-Chemistry-Sindh-Board.pdf'
     },
     {
       number: 10,
@@ -201,9 +204,14 @@ export const class11ChemistrySindh: TextbookBook = {
       url: 'https://dcar.gos.pk/Sindh-Curriculum/Chemistry%20Curriculum%20Grade%20XI-XII%20with%20Notified.pdf',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/chemistry-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=206',
 
   faqs: [
     {

@@ -32,6 +32,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Develop written responses about the lesson.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Interpret the lesson’s literary and moral significance.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -60,6 +62,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Summarize the central message.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -74,6 +77,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a concise summary of the lesson.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -88,6 +92,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Summarize the lesson’s central ideas.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -102,6 +107,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a structured summary.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -116,6 +122,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Interpret selected passages.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -130,6 +137,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a summary of the essay.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -144,6 +152,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Develop literary comprehension.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -158,6 +167,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a structured summary.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -172,6 +182,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Interpret important passages.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -186,6 +197,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Interpret selected passages.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -200,6 +212,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Describe the significance of his literary personality.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-13.pdf'
     },
     {
       number: 14,
@@ -214,6 +227,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Interpret selected passages.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-14.pdf'
     },
     {
       number: 15,
@@ -228,6 +242,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Summarize the selection.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-15.pdf'
     },
     {
       number: 16,
@@ -242,6 +257,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Interpret selected passages.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-16.pdf'
     },
     {
       number: 17,
@@ -256,6 +272,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Summarize the essay.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-17.pdf'
     },
     {
       number: 18,
@@ -270,6 +287,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Develop a written explanation of the poem.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-18.pdf'
     },
     {
       number: 19,
@@ -284,6 +302,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a concise explanation of the poem.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-19.pdf'
     },
     {
       number: 20,
@@ -298,6 +317,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-20.pdf'
     },
     {
       number: 21,
@@ -312,6 +332,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write an explanation of the poem.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-21.pdf'
     },
     {
       number: 22,
@@ -326,6 +347,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a concise poetic explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-22.pdf'
     },
     {
       number: 23,
@@ -340,6 +362,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-23.pdf'
     },
     {
       number: 24,
@@ -354,6 +377,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a concise explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-24.pdf'
     },
     {
       number: 25,
@@ -368,6 +392,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-25.pdf'
     },
     {
       number: 26,
@@ -382,6 +407,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Interpret selected passages.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-26.pdf'
     },
     {
       number: 27,
@@ -396,6 +422,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a concise explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-27.pdf'
     },
     {
       number: 28,
@@ -410,6 +437,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a concise explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-28.pdf'
     },
     {
       number: 29,
@@ -424,6 +452,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a concise explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-29.pdf'
     },
     {
       number: 30,
@@ -438,6 +467,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a concise explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-30.pdf'
     },
     {
       number: 31,
@@ -452,6 +482,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a structured ghazal explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-31.pdf'
     },
     {
       number: 32,
@@ -466,6 +497,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-32.pdf'
     },
     {
       number: 33,
@@ -480,6 +512,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a structured ghazal explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-33.pdf'
     },
     {
       number: 34,
@@ -494,6 +527,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-34.pdf'
     },
     {
       number: 35,
@@ -508,6 +542,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-35.pdf'
     },
     {
       number: 36,
@@ -522,6 +557,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-36.pdf'
     },
     {
       number: 37,
@@ -536,6 +572,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-37.pdf'
     },
     {
       number: 38,
@@ -550,6 +587,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Prepare a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-38.pdf'
     },
     {
       number: 39,
@@ -564,6 +602,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Write a structured explanation.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-39.pdf'
     },
     {
       number: 40,
@@ -578,6 +617,7 @@ export const class12GulzarUrduSindh: TextbookBook = {
         'Describe the literary and cultural importance of the subject.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2011%20Sindh%20Board-pages-40.pdf'
     },
   ],
 
@@ -618,9 +658,14 @@ export const class12GulzarUrduSindh: TextbookBook = {
       url: 'https://www.sindheducation.gov.pk/Contents/Notifications/75536%20Notification%20for%20accord%20NOC%20for%20Publishing%20of%20newly%20developed%20Textbook%20of%20Gulzar-e-Urdu%20for%20Grade-XII.PDF',
       verifiedOn: '2026-11-30',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Gulzar-e-Urdu XII — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/urdu-sindh-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=216',
 
   // ─── FAQS ────────────────────────────────────────────────────────────────
   faqs: [

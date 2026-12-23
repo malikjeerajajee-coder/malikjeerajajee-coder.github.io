@@ -35,7 +35,8 @@ export const class11Arabic: TextbookBook = {
         'Explain the core themes and vocabulary presented in Chapter 1',
         'Translate key Arabic sentences from Chapter 1 accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Arabic%20Punjab%20Board%20Chapter%201.pdf'
     },
     {
       number: 2,
@@ -47,7 +48,8 @@ export const class11Arabic: TextbookBook = {
         'Explain the main ideas and key terms in Chapter 2',
         'Apply relevant grammar rules to sentences in Chapter 2'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Arabic%20Punjab%20Board%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class11Arabic: TextbookBook = {
         'Identify key vocabulary and root patterns in Chapter 3',
         'Calculate or analyze grammatical forms covered in the chapter exercises'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Arabic%20Punjab%20Board%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -71,7 +74,8 @@ export const class11Arabic: TextbookBook = {
         'Differentiate grammatical structures introduced in Chapter 4',
         'Translate passages from Chapter 4 into clear target language'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Arabic%20Punjab%20Board%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -83,7 +87,8 @@ export const class11Arabic: TextbookBook = {
         'Explain contextual meanings of vocabulary in Chapter 5',
         'Apply sentence-analysis rules to exercise passages in Chapter 5'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Arabic%20Punjab%20Board%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -95,7 +100,8 @@ export const class11Arabic: TextbookBook = {
         'Define key concepts and literary terms in Chapter 6',
         'Translate and answer comprehension questions for Chapter 6'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Arabic%20Punjab%20Board%20Chapter%206.pdf'
     }
   ],
 
@@ -111,10 +117,15 @@ export const class11Arabic: TextbookBook = {
       label: 'PECTAA Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Arabic — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/arabic-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/19JImHJJNJgLU3jpDJmkZjMu4_M_LNcBP/view',
 
   faqs: [
     {

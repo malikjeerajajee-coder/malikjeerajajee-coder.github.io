@@ -36,7 +36,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Interpret ideas related to animal welfare and compassion',
         'Express opinions using clear and appropriate language'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/001-021.pdf.pdf'
     },
     {
       number: 2,
@@ -49,7 +50,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Interpret descriptive and informative passages',
         'Communicate ideas about cultural traditions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/022-036.pdf.pdf'
     },
     {
       number: 3,
@@ -62,7 +64,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Evaluate information using basic critical-thinking principles',
         'Express ideas about media and its influence'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/037-048.pdf.pdf'
     },
     {
       number: 4,
@@ -88,7 +91,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Explain the use of figurative language',
         'Express a personal interpretation using clear language'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/065-076.pdf.pdf'
     },
     {
       number: 6,
@@ -101,7 +105,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Explain the importance of informed decisions',
         'Communicate ideas about educational and career choices'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/077-090.pdf.pdf'
     },
     {
       number: 7,
@@ -114,7 +119,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Develop analytical reading skills',
         'Express interpretations clearly and coherently'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/091-099.pdf.pdf'
     },
     {
       number: 8,
@@ -127,7 +133,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Explain the central idea of a poem',
         'Communicate an interpretation using appropriate vocabulary'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/100-111.pdf.pdf'
     },
     {
       number: 9,
@@ -140,7 +147,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Develop vocabulary through contextual reading',
         'Express ideas about wellbeing and social responsibility'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/112-124.pdf.pdf'
     },
     {
       number: 10,
@@ -153,7 +161,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Explain the importance of environmental awareness',
         'Communicate ideas about environmental responsibility'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/125-133.pdf.pdf'
     },
     {
       number: 11,
@@ -166,7 +175,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Summarize important ideas',
         'Communicate descriptions and opinions clearly'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/134-145.pdf.pdf'
     },
     {
       number: 12,
@@ -179,7 +189,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Interpret ideas related to personal development',
         'Express ideas about practical life situations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/146-153.pdf.pdf'
     },
     {
       number: 13,
@@ -192,7 +203,8 @@ This textbook is intended for Federal Board SSC-II students and supports classro
         'Explain themes and ideas in a play',
         'Analyse selected features of dramatic writing'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/154-172.pdf.pdf'
     }
   ],
 
@@ -222,6 +234,11 @@ This textbook is intended for Federal Board SSC-II students and supports classro
       label: 'MaryamNotes — FBISE Class 10 English',
       url: 'https://maryamnotes.pk/10/federal-board/english',
       verifiedOn: '2026-12-01'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for English — Class 10',
+      url: 'https://www.ilmkidunya.com/10th-class/books/english-federal-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

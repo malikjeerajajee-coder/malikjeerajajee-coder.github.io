@@ -159,7 +159,7 @@ export const class10PhysicsSindh: TextbookBook = {
     },
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=202',
 
   faqs: [
     {

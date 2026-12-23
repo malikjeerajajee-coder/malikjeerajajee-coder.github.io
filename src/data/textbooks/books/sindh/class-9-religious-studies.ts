@@ -125,6 +125,9 @@ export const class9ReligiousStudiesSindh: TextbookBook = {
   relatedBooks: [],
   relatedResources: [],
 
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=247',
+
+
   status: 'verified',
 
   verificationNotes:

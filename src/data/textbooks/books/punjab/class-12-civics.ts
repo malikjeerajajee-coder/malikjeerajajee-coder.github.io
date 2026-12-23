@@ -33,7 +33,8 @@ export const class12Civics: TextbookBook = {
         'Trace major political milestones from the Aligarh Movement to the 3 June 1947 Plan',
         'Analyze how leadership, constitutional demands, and historical events shaped the demand for Pakistan'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/civics12%20r-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,7 +47,8 @@ export const class12Civics: TextbookBook = {
         'Explain the structure and roles of the parliament, executive, and judiciary under the 1973 Constitution',
         'Analyze provincial autonomy and federal arrangements covered in the chapter'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/civics12%20r-pages-2.pdf'
     },
     {
       number: 3,
@@ -59,7 +61,8 @@ export const class12Civics: TextbookBook = {
         'Differentiate state and non-governmental or community welfare initiatives',
         'Identify key social welfare challenges and constructive civic responses'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/civics12%20r-pages-3.pdf'
     },
     {
       number: 4,
@@ -72,7 +75,8 @@ export const class12Civics: TextbookBook = {
         'Relate Islamic principles of freedom, justice, and equality to civic order',
         'Explain requirements for social discipline and the role of law enforcement institutions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/civics12%20r-pages-4.pdf'
     },
     {
       number: 5,
@@ -85,7 +89,8 @@ export const class12Civics: TextbookBook = {
         'Identify key factors and challenges affecting national cohesion in Pakistan',
         'Evaluate measures that promote social harmony and national integration'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/civics12%20r-pages-5.pdf'
     },
     {
       number: 6,
@@ -98,7 +103,8 @@ export const class12Civics: TextbookBook = {
         'Summarize Pakistan’s relations with neighboring countries and regional or international bodies',
         'Evaluate the role of international organizations such as the UN, OIC, and ECO in global affairs'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/civics12%20r-pages-6.pdf'
     }
   ],
 
@@ -127,7 +133,7 @@ export const class12Civics: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1alJkhKZwl1xcxl067mwF64qUCWUZ1qIM/view',
 
   faqs: [
     {

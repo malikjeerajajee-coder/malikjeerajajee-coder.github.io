@@ -59,6 +59,8 @@ export interface BookChapter {
   /** 3–6 outcomes; must be actionable verbs. */
   learningObjectives: string[];
   estimatedHours?: number;
+  /** Optional chapter-wise PDF link. */
+  chapterPdfUrl?: string;
 }
 
 export interface BookSource {

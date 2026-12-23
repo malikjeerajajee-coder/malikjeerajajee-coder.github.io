@@ -34,6 +34,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Describe the major stages and products of cellular respiration.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-1.pdf'
     },
     {
       number: 15,
@@ -47,6 +48,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Explain the basic principles of osmoregulation and excretion.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-2.pdf'
     },
     {
       number: 16,
@@ -60,6 +62,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Explain how muscles and skeletal structures work together to produce movement.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-3.pdf'
     },
     {
       number: 17,
@@ -73,6 +76,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Identify the major components and functions of the nervous system.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-4.pdf'
     },
     {
       number: 18,
@@ -86,6 +90,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Explain how hormones regulate selected body functions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-5.pdf'
     },
     {
       number: 19,
@@ -99,6 +104,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Explain the significance of behavioural adaptations.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-6.pdf'
     },
     {
       number: 20,
@@ -112,6 +118,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Describe major reproductive processes in plants and animals.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-7.pdf'
     },
     {
       number: 21,
@@ -125,6 +132,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Discuss biological changes associated with aging.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-8.pdf'
     },
     {
       number: 22,
@@ -138,6 +146,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Solve simple genetic problems using appropriate symbols and crosses.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-9.pdf'
     },
     {
       number: 23,
@@ -151,6 +160,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Discuss the relationship between genes, DNA and chromosomes.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-10.pdf'
     },
     {
       number: 24,
@@ -164,6 +174,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Identify major forms of evidence supporting evolution.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-11.pdf'
     },
     {
       number: 25,
@@ -177,6 +188,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Discuss conservation and responsible use of natural resources.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-12.pdf'
     },
     {
       number: 26,
@@ -190,6 +202,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Discuss the benefits and limitations of biotechnology in society.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-13.pdf'
     },
     {
       number: 27,
@@ -203,6 +216,7 @@ This record describes the documented 2020–21 printing. It should not be treate
         'Discuss the importance of biological research in addressing human needs.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Bio%2012%20KPK-pages-14.pdf'
     },
   ],
   studyGuidance: [
@@ -241,7 +255,7 @@ This record describes the documented 2020–21 printing. It should not be treate
       verifiedOn: '2026-12-05',
     },
   ],
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/18xvnDlLRHr7W20lXhuvZ8PVZBQoFkXA9/view',
   faqs: [
     {
       question: 'How many units are in the KPK Class 12 Biology textbook?',

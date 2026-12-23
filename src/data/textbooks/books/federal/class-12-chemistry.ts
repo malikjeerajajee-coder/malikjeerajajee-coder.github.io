@@ -33,6 +33,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Identify responsible practices in scientific investigations.',
         'Discuss the societal implications of chemical developments.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Chemistry-Federal-Board-New-Syllabus-Book-2025-Chapter-1.pdf'
     },
     {
       number: 2,
@@ -44,6 +45,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Interpret electrochemical concepts and representations.',
         'Relate electrochemistry to practical applications.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Chemistry-Federal-Board-New-Syllabus-Book-2025-Chapter-2.pdf'
     },
     {
       number: 3,
@@ -55,6 +57,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Interpret equilibrium expressions.',
         'Explain the effects of changing conditions on equilibrium.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Chemistry-Federal-Board-New-Syllabus-Book-2025-Chapter-3.pdf'
     },
     {
       number: 4,
@@ -66,6 +69,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Interpret acid-base chemical reactions.',
         'Apply acid-base principles to chemical problems.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Chemistry-Federal-Board-New-Syllabus-Book-2025-Chapter-4.pdf'
     },
     {
       number: 5,
@@ -77,6 +81,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Explain periodic trends in Group 2.',
         'Compare the chemical behaviour of alkaline earth metals.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Chemistry-Federal-Board-New-Syllabus-Book-2025-Chapter-5.pdf'
     },
     {
       number: 6,
@@ -88,6 +93,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Explain important trends in transition metal chemistry.',
         'Relate transition metals to industrial and scientific applications.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Chemistry-Federal-Board-New-Syllabus-Book-2025-Chapter-6.pdf'
     },
     {
       number: 7,
@@ -99,6 +105,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Classify organic compounds.',
         'Represent and interpret organic structures.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Chemistry-Federal-Board-New-Syllabus-Book-2025-Chapter-7.pdf'
     },
     {
       number: 8,
@@ -110,6 +117,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Relate hydrocarbon structures to their properties.',
         'Describe important hydrocarbon reactions.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th-Class-Chemistry-Federal-Board-New-Syllabus-Book-2025-Chapter-8.pdf'
     },
     {
       number: 9,
@@ -121,6 +129,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Explain characteristic reactions of halogenoalkanes.',
         'Relate structures to chemical properties.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%209.pdf'
     },
     {
       number: 10,
@@ -132,6 +141,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Explain their characteristic chemical properties.',
         'Compare important reactions of hydroxy compounds.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2010.pdf'
     },
     {
       number: 11,
@@ -143,6 +153,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Describe characteristic carbonyl reactions.',
         'Compare the properties of carbonyl compound classes.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2011.pdf'
     },
     {
       number: 12,
@@ -154,6 +165,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Explain characteristic reactions of nitrogen compounds.',
         'Relate nitrogen-containing compounds to applications.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2012.pdf'
     },
     {
       number: 13,
@@ -165,6 +177,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Distinguish between important polymer types.',
         'Relate polymer structures to material properties.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2013.pdf'
     },
     {
       number: 14,
@@ -176,6 +189,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Identify relationships between organic compound classes.',
         'Represent organic transformations.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2014.pdf'
     },
     {
       number: 15,
@@ -187,6 +201,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Explain chemical principles underlying biological molecules.',
         'Relate biochemical structures to their functions.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2015.pdf'
     },
     {
       number: 16,
@@ -198,6 +213,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Interpret experimental observations and results.',
         'Evaluate data and communicate scientific findings.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2016.pdf'
     },
     {
       number: 17,
@@ -209,6 +225,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Interpret qualitative analytical observations.',
         'Use analytical evidence to identify substances.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2017.pdf'
     },
     {
       number: 18,
@@ -220,6 +237,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Interpret relevant spectroscopic information.',
         'Relate spectroscopy to chemical analysis.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2018.pdf'
     },
     {
       number: 19,
@@ -231,6 +249,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Interpret chromatographic results.',
         'Describe the role of chromatography in chemical analysis.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2019.pdf'
     },
     {
       number: 20,
@@ -242,6 +261,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Relate material properties to chemical composition.',
         'Discuss applications of chemical materials.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2020.pdf'
     },
     {
       number: 21,
@@ -253,6 +273,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Relate chemical principles to pharmaceutical applications.',
         'Discuss chemical contributions to medical developments.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2021.pdf'
     },
     {
       number: 22,
@@ -264,6 +285,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Relate chemical concepts to agricultural applications.',
         'Discuss chemical considerations in agricultural sustainability.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2022.pdf'
     },
     {
       number: 23,
@@ -275,6 +297,7 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
         'Relate chemical principles to industrial applications.',
         'Discuss the importance of chemistry in industrial development.',
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/12th%20Chemistry%20Book%20Chapter%2023.pdf'
     },
   ],
 
@@ -303,6 +326,11 @@ This textbook is intended for Federal Board Class 12 students, Chemistry teacher
       url: 'https://superstudy.pk/assets/images/federal-board-chemistry-class-12th.pdf',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/chemistry-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: undefined,

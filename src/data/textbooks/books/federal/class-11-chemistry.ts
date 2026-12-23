@@ -44,6 +44,7 @@ The final section covers environmental chemistry, organic chemistry, hydrocarbon
         'Relate atomic structure to chemical behaviour',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-2-Chemistry-Class-11-Federal-Board.pdf'
     },
     {
       number: 3,
@@ -66,6 +67,7 @@ The final section covers environmental chemistry, organic chemistry, hydrocarbon
         'Interpret chemical calculations',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-1-Chemistry-Class-11-Federal-Board.pdf'
     },
     {
       number: 5,
@@ -110,6 +112,7 @@ The final section covers environmental chemistry, organic chemistry, hydrocarbon
         'Interpret equilibrium relationships',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-7-Chemistry-11-Federal-Board.pdf'
     },
     {
       number: 9,
@@ -121,6 +124,7 @@ The final section covers environmental chemistry, organic chemistry, hydrocarbon
         'Interpret acid-base chemical relationships',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/Chapter-8-Chemistry-11-Federal-Board.pdf'
     },
     {
       number: 10,
@@ -285,6 +289,11 @@ The final section covers environmental chemistry, organic chemistry, hydrocarbon
       url: 'https://www.studyplusplus.com/fbise/books/11/chemistry',
       verifiedOn: '2026-12-01',
     },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Chemistry — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/chemistry-federal-board',
+      verifiedOn: '2026-12-22'
+    }
   ],
 
   pdfUrl: 'https://www.nbf.org.pk/sites/default/files/Chemistry%20Grade%2011.pdf',

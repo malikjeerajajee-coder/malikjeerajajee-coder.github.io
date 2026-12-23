@@ -43,6 +43,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Explain the roles of computer software and hardware.',
         'Describe the basic concepts of data communication.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Computer%20Science-pages-1.pdf.pdf'
     },
     {
       number: 2,
@@ -57,6 +58,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Compare methods used to design solutions.',
         'Develop logical steps for solving simple problems.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Computer%20Science-pages-2.pdf.pdf'
     },
     {
       number: 3,
@@ -71,6 +73,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Identify and correct errors in simple code.',
         'Combine basic web technologies to create a dynamic website.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Computer%20Science-pages-3.pdf.pdf'
     },
     {
       number: 4,
@@ -84,6 +87,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Explain the concept of big data.',
         'Discuss the role of data in modern computing applications.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Computer%20Science-pages-4.pdf.pdf'
     },
     {
       number: 5,
@@ -97,6 +101,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Explain the basic concept of cloud computing.',
         'Discuss how computing technologies are used in different fields.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Computer%20Science-pages-5.pdf.pdf'
     },
     {
       number: 6,
@@ -111,6 +116,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Recognise risks associated with malicious software and disinformation.',
         'Discuss the social effects of computing and networking.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Computer%20Science-pages-6.pdf.pdf'
     },
     {
       number: 7,
@@ -124,6 +130,7 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
         'Explain the purpose of a business plan.',
         'Identify important elements involved in planning a business.'
       ],
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/9th%20Computer%20Science-pages-7.pdf.pdf'
     }
   ],
 
@@ -152,6 +159,11 @@ This textbook is intended for Federal Board SSC Part I students, teachers and in
       label: 'FBISE — Curriculum and Model Papers',
       url: 'https://www.fbise.edu.pk/curriculum_model_paper.php',
       verifiedOn: '2026-12-01'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Computer Science — Class 9',
+      url: 'https://www.ilmkidunya.com/9th-class/books/computer_science-federal-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 

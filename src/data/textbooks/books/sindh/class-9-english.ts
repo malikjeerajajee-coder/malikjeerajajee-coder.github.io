@@ -37,7 +37,8 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
         'Write descriptive essays and formal letters',
         'Edit written passages and prepare a travel brochure'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-english-textbook-chapter-1.pdf'
     },
     {
       number: 2,
@@ -51,7 +52,8 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
         'Recognise and apply suffixes',
         'Write narrative essays and summaries'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-english-textbook-chapter-2.pdf'
     },
     {
       number: 3,
@@ -66,7 +68,8 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
         'Write informal emails and compare-and-contrast essays',
         'Analyse information displayed in graphs'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-english-textbook-chapter-3.pdf'
     },
     {
       number: 4,
@@ -81,7 +84,8 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
         'Paraphrase poems and write applications',
         'Listen for specific information'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-english-textbook-chapter-4.pdf'
     },
     {
       number: 5,
@@ -96,7 +100,8 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
         'Write descriptive essays and complete simple forms',
         'Conduct informal interviews'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-english-textbook-chapter-5.pdf'
     },
     {
       number: 6,
@@ -111,7 +116,8 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
         'Develop narrative essays and summary writing',
         'Write an article using given points'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-english-textbook-chapter-6.pdf'
     },
     {
       number: 7,
@@ -126,7 +132,8 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
         'Write compare-and-contrast essays and informal emails',
         'Develop creative writing skills'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-english-textbook-chapter-7.pdf'
     },
     {
       number: 8,
@@ -141,7 +148,8 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
         'Summarise poems and write applications',
         'Prepare, deliver and evaluate presentations'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/sindh-english-textbook-chapter-8.pdf'
     }
   ],
 
@@ -174,7 +182,7 @@ This Class 9 English textbook is intended for students studying the Sindh Board 
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://ebooks.stbb.edu.pk/book.php?id=147',
 
   faqs: [
     {

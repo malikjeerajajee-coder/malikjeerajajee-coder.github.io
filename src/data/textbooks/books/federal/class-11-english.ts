@@ -34,6 +34,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Develop comprehension and communication skills through the lesson.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-1.pdf'
     },
     {
       number: 2,
@@ -46,6 +47,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Develop reading comprehension and analytical skills.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,6 +60,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Explain the poem using clear and meaningful language.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-3.pdf'
     },
     {
       number: 4,
@@ -70,6 +73,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Interpret the message and meaning of the story.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-4.pdf'
     },
     {
       number: 5,
@@ -82,6 +86,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Discuss water-related challenges using appropriate English.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-5.pdf'
     },
     {
       number: 6,
@@ -94,6 +99,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Explain the poem’s mood and message.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-6.pdf'
     },
     {
       number: 7,
@@ -106,6 +112,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Extract and summarise information from informational text.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-7.pdf'
     },
     {
       number: 8,
@@ -118,6 +125,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Express balanced opinions using appropriate language.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-8.pdf'
     },
     {
       number: 9,
@@ -130,6 +138,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Develop comprehension and interpretation skills.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-9.pdf'
     },
     {
       number: 10,
@@ -142,6 +151,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Develop comprehension and analytical reading skills.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-10.pdf'
     },
     {
       number: 11,
@@ -154,6 +164,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Explain important events and character actions.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-11.pdf'
     },
     {
       number: 12,
@@ -166,6 +177,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Explain the meaning of selected parts of the poem.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-12.pdf'
     },
     {
       number: 13,
@@ -178,6 +190,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Interpret the poem using textual understanding.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-13.pdf'
     },
     {
       number: 14,
@@ -190,6 +203,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Express opinions about professional choices clearly.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-14.pdf'
     },
     {
       number: 15,
@@ -202,6 +216,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Interpret the literary message of the lesson.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-15.pdf'
     },
     {
       number: 16,
@@ -214,6 +229,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Summarise and interpret the play’s central ideas.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-16.pdf'
     },
     {
       number: 17,
@@ -226,6 +242,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Interpret the ending and literary message.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-17.pdf'
     },
     {
       number: 18,
@@ -238,6 +255,7 @@ The textbook contains 18 units and provides a broad foundation for English langu
         'Interpret the story’s theme and literary message.',
       ],
       estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/10/11th%20English%20Federal%20Board-pages-18.pdf'
     },
   ],
 

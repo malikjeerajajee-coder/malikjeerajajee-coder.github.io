@@ -39,7 +39,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'سبق کے اہم الفاظ اور تراکیب کے معانی واضح کریں۔',
         'متن سے متعلق فہمِ عبارت کے سوالات حل کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-1.pdf'
     },
     {
       number: 2,
@@ -52,7 +53,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'اہم الفاظ اور محاورات کے درست معانی بتائیں۔',
         'عبارت سے متعلق سوالات کے جامع جوابات لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-2.pdf'
     },
     {
       number: 3,
@@ -65,7 +67,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مضمون کے مرکزی نکات مرتب کریں۔',
         'مشکل الفاظ اور تراکیب کی وضاحت کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-3.pdf'
     },
     {
       number: 4,
@@ -78,7 +81,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مصنف کے دلائل اور اندازِ تحریر کا تجزیہ کریں۔',
         'سبق کا خلاصہ اپنے الفاظ میں لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-4.pdf'
     },
     {
       number: 5,
@@ -91,7 +95,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مصنف کے استدلال اور اسلوب کا جائزہ لیں۔',
         'ادبی موضوعات پر مربوط تحریری جواب دیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-5.pdf'
     },
     {
       number: 6,
@@ -104,7 +109,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'اہم الفاظ اور تراکیب کے معانی سمجھیں۔',
         'متن کے اہم نکات کا خلاصہ لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-6.pdf'
     },
     {
       number: 7,
@@ -117,7 +123,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'افسانے کے آغاز، ارتقا اور اختتام کا جائزہ لیں۔',
         'کرداروں کے رویوں پر تنقیدی رائے دیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-7.pdf'
     },
     {
       number: 8,
@@ -130,7 +137,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'منٹو کے افسانوی اسلوب کی خصوصیات پہچانیں۔',
         'متن سے متعلق تشریحی سوالات حل کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-8.pdf'
     },
     {
       number: 9,
@@ -143,7 +151,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'افسانے کے عنوان اور مرکزی خیال میں تعلق واضح کریں۔',
         'کہانی کے پیغام پر تنقیدی تبصرہ کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-9.pdf'
     },
     {
       number: 10,
@@ -156,7 +165,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'افسانے کے اخلاقی اور معاشرتی پہلوؤں پر غور کریں۔',
         'مرکزی خیال اپنے الفاظ میں تحریر کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-10.pdf'
     },
     {
       number: 11,
@@ -169,7 +179,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مصنف کے افسانوی انداز کا جائزہ لیں۔',
         'کہانی کے اہم واقعات کا خلاصہ لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-11.pdf'
     },
     {
       number: 12,
@@ -182,7 +193,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مصنف کے اسلوب کی نمایاں خصوصیات پہچانیں۔',
         'افسانے کے بارے میں مربوط تنقیدی جواب لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-12.pdf'
     },
     {
       number: 13,
@@ -195,7 +207,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مزاح پیدا کرنے والے واقعات اور اندازِ بیان کی شناخت کریں۔',
         'مضمون کا خلاصہ اور مرکزی خیال لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-13.pdf'
     },
     {
       number: 14,
@@ -208,7 +221,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مصنف کے زبان و بیان کی خصوصیات پہچانیں۔',
         'اہم نکات اور ادبی لطائف کی تشریح کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-14.pdf'
     },
     {
       number: 15,
@@ -221,7 +235,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مصنف کے مشاہدے اور اندازِ بیان کا جائزہ لیں۔',
         'تحریر کے اہم نکات مرتب کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-15.pdf'
     },
     {
       number: 16,
@@ -234,7 +249,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مصنف کے اسلوب اور زبان کی خصوصیات بیان کریں۔',
         'تحریر کا خلاصہ اپنے الفاظ میں لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-16.pdf'
     },
     {
       number: 17,
@@ -247,7 +263,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مصنف کے مشاہدات اور اسلوب کا جائزہ لیں۔',
         'تحریر کے اہم نکات کا خلاصہ لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-17.pdf'
     },
     {
       number: 18,
@@ -260,7 +277,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'شاعر کے اسلوب اور شعری خصوصیات پہچانیں۔',
         'مشکل الفاظ اور تراکیب کے معانی بیان کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-18.pdf'
     },
     {
       number: 19,
@@ -273,7 +291,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مرکزی خیال اور شعری کیفیت کی وضاحت کریں۔',
         'اشعار کی تشریح مربوط انداز میں لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-19.pdf'
     },
     {
       number: 20,
@@ -286,7 +305,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'شاعر کے اسلوب اور زبان کی خصوصیات سمجھیں۔',
         'منتخب اشعار کی تشریح لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-20.pdf'
     },
     {
       number: 21,
@@ -299,7 +319,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'شاعر کے اندازِ بیان کی خصوصیات بیان کریں۔',
         'تشریحی سوالات کے جامع جوابات لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-21.pdf'
     },
     {
       number: 22,
@@ -312,7 +333,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'مشکل الفاظ اور شعری تراکیب کی وضاحت کریں۔',
         'منتخب اشعار کی تشریح تحریر کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-22.pdf'
     },
     {
       number: 23,
@@ -325,7 +347,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'شاعر کی زبان اور اسلوب کا جائزہ لیں۔',
         'اشعار کی تشریح اور مفہوم لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-23.pdf'
     },
     {
       number: 24,
@@ -338,7 +361,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'شاعر کے اسلوب اور لفظی انتخاب کا جائزہ لیں۔',
         'مشکل الفاظ اور تراکیب کی وضاحت کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-24.pdf'
     },
     {
       number: 25,
@@ -351,7 +375,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'شاعر کے اسلوب اور شعری اظہار کی خصوصیات بیان کریں۔',
         'منتخب اشعار کی تشریح لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-25.pdf'
     },
     {
       number: 26,
@@ -364,7 +389,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'منتخب اشعار کی تشریح کریں۔',
         'شاعر کے اندازِ بیان کی خصوصیات پہچانیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-26.pdf'
     },
     {
       number: 27,
@@ -377,7 +403,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'نظم کے الفاظ اور تراکیب کے معانی سمجھیں۔',
         'منتخب حصوں کی تشریح لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-27.pdf'
     },
     {
       number: 28,
@@ -390,7 +417,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'شاعر کے جذباتی اور خطیبانہ انداز کو سمجھیں۔',
         'اشعار کی تشریح مربوط انداز میں لکھیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-28.pdf'
     },
     {
       number: 29,
@@ -403,7 +431,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'نظم کے منتخب حصوں کا مفہوم بیان کریں۔',
         'شاعر کے منفرد اسلوب کا جائزہ لیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-29.pdf'
     },
     {
       number: 30,
@@ -416,7 +445,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'منتخب اشعار کی تشریح کریں۔',
         'شاعر کے اسلوب اور لفظی انتخاب کا جائزہ لیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-30.pdf'
     },
     {
       number: 31,
@@ -429,7 +459,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'نظم کے اہم الفاظ اور تراکیب کے معانی بتائیں۔',
         'شاعر کے جدید اسلوب کا تجزیہ کریں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-31.pdf'
     },
     {
       number: 32,
@@ -442,7 +473,8 @@ export const class12UrduBalochistan: TextbookBook = {
         'منتخب اشعار کا مفہوم اور تشریح لکھیں۔',
         'نظم کے اسلوب اور زبان کی خصوصیات پہچانیں۔'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/10/Urdu%2012-BTBB-pages-32.pdf'
     },
     {
       number: 33,
@@ -499,10 +531,15 @@ export const class12UrduBalochistan: TextbookBook = {
       label: '12th Class Urdu Textbook — Taleem360',
       url: 'https://www.taleem360.com/12th-class-urdu-text-book-pdf-balochistan-board-sx5',
       verifiedOn: '2026-12-02'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Urdu Lazmi — Class 12',
+      url: 'https://www.ilmkidunya.com/12th-class/books/urdu-balochistan-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://btbb.com.pk/read-book.php?id=282',
 
   // ─── FAQs ────────────────────────────────────────────────────────────────
   faqs: [

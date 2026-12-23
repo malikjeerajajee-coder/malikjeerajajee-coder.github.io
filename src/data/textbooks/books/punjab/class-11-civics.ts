@@ -46,7 +46,8 @@ export const class11Civics: TextbookBook = {
         'Explain the social and moral functions of the family and community in citizen development',
         'Differentiate between nationality and citizenship in civic theory'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Civics%20Punjab%20Board%20Book%20Chapter%202.pdf'
     },
     {
       number: 3,
@@ -59,7 +60,8 @@ export const class11Civics: TextbookBook = {
         'Differentiate between state and government as well as state and society',
         'Explain the welfare and protective functions of a state'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Civics%20Punjab%20Board%20Book%20Chapter%203.pdf'
     },
     {
       number: 4,
@@ -72,7 +74,8 @@ export const class11Civics: TextbookBook = {
         'Differentiate between legal, political, internal, and external sovereignty',
         'Explain the Islamic perspective on ultimate sovereignty and human vicegerency'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Civics%20Punjab%20Board%20Book%20Chapter%204.pdf'
     },
     {
       number: 5,
@@ -85,7 +88,8 @@ export const class11Civics: TextbookBook = {
         'Explain the roles of the legislature, executive, and judiciary',
         'Define law and identify its primary sources and relationship with liberty'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Civics%20Punjab%20Board%20Book%20Chapter%205.pdf'
     },
     {
       number: 6,
@@ -98,7 +102,8 @@ export const class11Civics: TextbookBook = {
         'Differentiate civil, political, and social rights alongside corresponding civic duties',
         'Classify written, unwritten, rigid, and flexible constitutions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2026/09/11th%20Class%20Civics%20Punjab%20Board%20Book%20Chapter%208.pdf'
     }
   ],
 
@@ -114,10 +119,15 @@ export const class11Civics: TextbookBook = {
       label: 'PECTAA Books and Publications',
       url: 'https://pectaa.edu.pk/books-and-publications/',
       verifiedOn: '2026-11-29'
+    },
+    {
+      label: 'Ilmkidunya — chapter-wise PDFs for Civics — Class 11',
+      url: 'https://www.ilmkidunya.com/11th-class/books/civics-punjab-board',
+      verifiedOn: '2026-12-22'
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/14uhOVjM1vc7uPc7qv-k6lUNDwUo1v5-K/view',
 
   faqs: [
     {

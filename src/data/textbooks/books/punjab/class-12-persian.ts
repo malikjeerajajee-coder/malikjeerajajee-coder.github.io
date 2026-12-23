@@ -32,7 +32,8 @@ export const class12PhysicalEducation: TextbookBook = {
         'Relate regular physical activity to health, discipline, and overall development',
         'Summarize key points on the value of sports for individuals and society'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/12th-class-Physical%20Education%20-chapter-1.pdf'
     },
     {
       number: 2,
@@ -45,7 +46,8 @@ export const class12PhysicalEducation: TextbookBook = {
         'Differentiate requirements and roles across organized sports covered in the chapter',
         'Explain teamwork and tactical basics in organized matches'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2018-G23-Sehat-o-jismani%20taleem-UM-pages-2.pdf'
     },
     {
       number: 3,
@@ -58,7 +60,8 @@ export const class12PhysicalEducation: TextbookBook = {
         'Identify basic rules and event standards for athletic competitions',
         'Apply rule knowledge accurately to short and objective exam questions'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2018-G23-Sehat-o-jismani%20taleem-UM-pages-3.pdf'
     },
     {
       number: 4,
@@ -71,7 +74,8 @@ export const class12PhysicalEducation: TextbookBook = {
         'Explain how body systems respond to and support physical activity',
         'Differentiate roles of organs and systems accurately'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2018-G23-Sehat-o-jismani%20taleem-UM-pages-4.pdf'
     },
     {
       number: 5,
@@ -84,7 +88,8 @@ export const class12PhysicalEducation: TextbookBook = {
         'Explain characteristics of a balanced diet and nutritional considerations for athletes',
         'Distinguish nutritious food choices from harmful substances or poor dietary habits'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2018-G23-Sehat-o-jismani%20taleem-UM-pages-5.pdf'
     },
     {
       number: 6,
@@ -97,7 +102,8 @@ export const class12PhysicalEducation: TextbookBook = {
         'Explain harmful physical, psychological, and social effects of substance abuse',
         'Summarize preventive measures and health risks associated with narcotics'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2018-G23-Sehat-o-jismani%20taleem-UM-pages-6.pdf'
     },
     {
       number: 7,
@@ -110,7 +116,8 @@ export const class12PhysicalEducation: TextbookBook = {
         'Relate hygiene habits to disease prevention and personal well-being',
         'Identify key health guidelines accurately for exam review'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2018-G23-Sehat-o-jismani%20taleem-UM-pages-7.pdf'
     },
     {
       number: 8,
@@ -123,7 +130,8 @@ export const class12PhysicalEducation: TextbookBook = {
         'Outline immediate first-aid steps for common injuries and emergencies covered in the chapter',
         'Prioritize safety and prompt care before professional medical help arrives'
       ],
-      estimatedHours: undefined
+      estimatedHours: undefined,
+      chapterPdfUrl: 'https://cdn.ilmkidunya.com/files/customfiles/2025/09/2018-G23-Sehat-o-jismani%20taleem-UM-pages-8.pdf'
     }
   ],
 
@@ -152,7 +160,7 @@ export const class12PhysicalEducation: TextbookBook = {
     }
   ],
 
-  pdfUrl: undefined,
+  pdfUrl: 'https://drive.google.com/file/d/1cHCiX_Pq-4EEB9698otx_OEIjwr65hYC/view',
 
   faqs: [
     {
