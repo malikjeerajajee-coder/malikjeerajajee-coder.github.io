@@ -1,4 +1,4 @@
-export type UpdateCategory = 'site' | 'content' | 'news' | 'correction';
+export type UpdateCategory = 'site' | 'content' | 'news' | 'correction' | 'blog';
 
 export interface Update {
   slug: string;

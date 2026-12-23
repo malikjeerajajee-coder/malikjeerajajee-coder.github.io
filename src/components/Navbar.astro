@@ -113,16 +113,21 @@ const resourceIcon = (title: string) => {
       </a>
       <button
         type="button"
-        class="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:from-blue-700 hover:to-indigo-700 sm:px-5"
+        class="group inline-flex items-center gap-2 rounded-full border border-blue-700/25 bg-gradient-to-r from-blue-600 via-blue-600 to-indigo-600 py-1.5 pl-2 pr-4 text-sm font-bold text-white transition-colors duration-200 hover:from-blue-700 hover:via-blue-700 hover:to-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 sm:gap-2.5 sm:pr-5"
         data-menu-open
         aria-haspopup="dialog"
         aria-controls="tm-menu-overlay"
         aria-expanded="false"
       >
-        <svg class="h-5 w-5 transition-transform duration-200 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors duration-200 group-hover:bg-white/25">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h7" />
+          </svg>
+        </span>
+        <span class="tracking-tight">Browse</span>
+        <svg class="h-3.5 w-3.5 text-blue-100 transition-transform duration-200 group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 9l6 6 6-6" />
         </svg>
-        <span>Browse</span>
       </button>
     </div>
   </div>

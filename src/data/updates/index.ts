@@ -2,6 +2,26 @@ import type { Update, UpdateCategory } from './types';
 
 export const UPDATES: Update[] = [
   {
+    slug: 'matric-exam-preparation-pakistan-2027',
+    date: '2026-12-23',
+    category: 'blog',
+    title: 'New article: Matric Exam Preparation in Pakistan 2027',
+    description: 'A complete study plan for Class 9 and 10: subject strategy, past papers, online resources, pairing schemes, timetable and exam tips.',
+    link: '/blog/matric-exam-preparation-pakistan-2027/',
+    tags: ['Matric', 'Class 9', 'Class 10', 'Study Guide'],
+    important: true,
+  },
+  {
+    slug: 'blog-launched',
+    date: '2026-12-23',
+    category: 'blog',
+    title: 'TaleemMarkaz Blog is live — study guides and exam tips',
+    description: 'A new blog with practical, board-aware articles for Pakistani Matric and Intermediate students. Start with our full Matric 2027 preparation guide.',
+    link: '/blog/',
+    tags: ['Blog', 'Study Guide'],
+    important: true,
+  },
+  {
     slug: 'bahawalpur-past-papers',
     date: '2026-12-17',
     category: 'content',
@@ -143,6 +163,7 @@ export const CATEGORY_LABELS: Record<UpdateCategory, string> = {
   content: 'New Content',
   news: 'Exam News',
   correction: 'Correction',
+  blog: 'Blog',
 };
 
 export const CATEGORY_COLORS: Record<UpdateCategory, { bg: string; text: string; border: string }> = {
@@ -150,6 +171,7 @@ export const CATEGORY_COLORS: Record<UpdateCategory, { bg: string; text: string;
   content:    { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
   news:       { bg: 'bg-amber-50',   text: 'text-amber-700',   border: 'border-amber-200' },
   correction: { bg: 'bg-red-50',     text: 'text-red-700',     border: 'border-red-200' },
+  blog:       { bg: 'bg-purple-50',  text: 'text-purple-700',  border: 'border-purple-200' },
 };
 
 export const SORTED_UPDATES: Update[] = [...UPDATES].sort((a, b) =>

@@ -16,7 +16,7 @@ const breadcrumbs = [
   { name: 'Updates', url: '/updates/' },
 ];
 
-const categories = ['content', 'news', 'correction'] as const;
+const categories = ['blog', 'content', 'news', 'correction'] as const;
 const groups = groupUpdatesByMonth(SORTED_UPDATES);
 
 const latestDate = SORTED_UPDATES[0]?.date ?? '2026-12-18';
@@ -78,7 +78,7 @@ const formatMonthShort = (iso: string) =>
         Updates & Exam News
       </h1>
       <p class="text-lg text-slate-600 max-w-2xl mx-auto">
-        Every new past paper, textbook, and notes page — plus Pakistani board exam notifications. Sorted by date.
+        New articles, past papers, textbooks, and notes — plus Pakistani board exam notifications. Sorted by date.
       </p>
       <p class="text-xs text-slate-500 mt-4">
         <time datetime={latestDate}>Last updated: {formatDate(latestDate)}</time>
