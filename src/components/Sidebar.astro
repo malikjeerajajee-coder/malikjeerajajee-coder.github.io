@@ -40,9 +40,22 @@ const url = (p: string) => `${base}${p.replace(/^\/+/, '')}`.replace(/\/{2,}/g, 
       <div id="nav-search-results" class="hidden mt-2 max-h-[55vh] overflow-y-auto" role="region" aria-live="polite" aria-label="Search results"></div>
     </div>
 
-    <!-- Full resource tree (filled by nav script from /nav-data.json) -->
+    <!-- Full resource tree (filled by nav script from /nav-data.json). The links
+         below are a plain HTML fallback for no-JS users and crawlers. -->
     <nav id="nav-browse" class="flex-1 overflow-y-auto px-2 pb-6 pt-1" aria-label="Browse all resources">
-      <p class="px-2 py-2 text-xs text-slate-400">Loading menu…</p>
+      <div class="tm-section">
+        <p class="tm-section-title">Quick links</p>
+        <ul class="tm-list">
+          <li><a class="tm-row tm-link" href={url('/past-papers/')}><span class="tm-label">Past Papers</span></a></li>
+          <li><a class="tm-row tm-link" href={url('/textbooks/')}><span class="tm-label">Textbooks</span></a></li>
+          <li><a class="tm-row tm-link" href={url('/test-papers/')}><span class="tm-label">Test Papers</span></a></li>
+          <li><a class="tm-row tm-link" href={url('/pairing-schemes/')}><span class="tm-label">Pairing Schemes</span></a></li>
+          <li><a class="tm-row tm-link" href={url('/tuitions/')}><span class="tm-label">Online Tuition</span></a></li>
+          <li><a class="tm-row tm-link" href={url('/tools/')}><span class="tm-label">Tools &amp; Calculators</span></a></li>
+          <li><a class="tm-row tm-link" href={url('/updates/')}><span class="tm-label">Updates &amp; News</span></a></li>
+          <li><a class="tm-row tm-link" href={url('/about/')}><span class="tm-label">About Us</span></a></li>
+        </ul>
+      </div>
     </nav>
 
   </div>

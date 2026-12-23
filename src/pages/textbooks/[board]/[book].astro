@@ -209,7 +209,7 @@ const schema = {
 
   <div class="mx-auto max-w-6xl px-4 py-10 md:py-12">
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start">
-      <main class="min-w-0">
+      <div class="min-w-0">
         <section class="mb-10">
           <AuthorBox
             name={book.author.name}
@@ -288,7 +288,7 @@ const schema = {
         />
 
         <TuitionAd subject={book.title} classLevel={grade.title} />
-      </main>
+      </div>
 
       <aside class="hidden lg:block">
         <div class="sticky top-24 space-y-4">

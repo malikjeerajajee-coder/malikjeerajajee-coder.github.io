@@ -11,11 +11,11 @@
  * Only one step is visible at a time. A breadcrumb trail at the top lets the
  * user jump back to any earlier step.
  *
- * Every step, subject and resource link is rendered in the static HTML at
- * build time. The script only toggles hidden states and the breadcrumb, so
- * search engines can crawl every link and the links still work without JS.
+ * Step 1 (classes and quick links) is plain HTML, so it works without JS and
+ * stays small on every page. Steps 2 to 4 come from /menu-data.json. The menu
+ * fetches that file only when it opens, so each page stays very light.
  */
-import { MEGA_MENU, type MegaMenuSubject } from '@/data/navigation';
+import { MEGA_MENU } from '@/data/navigation';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const href = (path: string) => `${base}${path.replace(/^\/+/, '')}`;
@@ -26,55 +26,23 @@ const isCurrent = (path: string) => {
   return clean === target;
 };
 
-interface FlowBoard {
-  title: string;
-  shortTitle: string;
-  slug: string;
-  href: string;
-  region: string;
-  regionName: string;
-  subjects: MegaMenuSubject[];
-}
-
-interface FlowClass {
-  title: string;
-  slug: string;
-  boards: FlowBoard[];
-}
-
 const CLASS_NUMBERS = [9, 10, 11, 12] as const;
 
-/** Class -> Board -> Subject -> Resources, derived from MEGA_MENU. */
-const CLASS_FLOW: FlowClass[] = CLASS_NUMBERS.map((number) => {
+/** Step 1 class cards with a real link that works without JS. */
+const CLASS_LIST = CLASS_NUMBERS.map((number) => {
   const slug = `class-${number}`;
-  const boards: FlowBoard[] = MEGA_MENU.map((board) => {
-    const cls = board.classes.find((item) => item.slug === slug);
-    return {
-      title: board.title,
-      shortTitle: board.shortTitle,
-      slug: board.slug,
-      href: board.href,
-      region: board.region,
-      regionName: board.regionName,
-      subjects: cls?.subjects ?? []
-    };
-  });
-  return { title: `Class ${number}`, slug, boards };
-}).filter((cls) => cls.boards.length > 0);
+  const boards = MEGA_MENU.map((board) => board.classes.find((item) => item.slug === slug));
+  const firstSubject = boards.flatMap((cls) => cls?.subjects ?? [])[0];
+  const firstHref = firstSubject?.resources[0]?.href ?? '/past-papers/';
+  return {
+    title: `Class ${number}`,
+    slug,
+    boardCount: boards.length,
+    href: firstHref
+  };
+});
 
-/** Group boards by region so the long board list stays easy to scan. */
-const groupBoardsByRegion = (boards: FlowBoard[]) => {
-  const groups = new Map<string, FlowBoard[]>();
-  for (const board of boards) {
-    const list = groups.get(board.regionName) ?? [];
-    list.push(board);
-    groups.set(board.regionName, list);
-  }
-  return Array.from(groups, ([name, list]) => ({ name, boards: list }));
-};
-
-const firstResource = (subjects: MegaMenuSubject[]) =>
-  subjects[0]?.resources[0]?.href ?? '/past-papers/';
+const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
 
 const QUICK_LINKS = [
   { label: 'All past papers', href: '/past-papers/' },
@@ -84,8 +52,6 @@ const QUICK_LINKS = [
   { label: 'Blog', href: '/blog/' },
   { label: 'Tools', href: '/tools/' }
 ];
-
-const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
 ---
 
 <header class="tm-nav sticky top-0 z-[60] border-b border-slate-200 bg-white" data-navbar>
@@ -179,17 +145,17 @@ const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
   <div class="tm-overlay-body" data-menu-body>
     <div class="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
 
-      <!-- Step 1: Class -->
+      <!-- Step 1: Class (static HTML, works without JS) -->
       <section class="tm-screen" data-screen="class">
         <p class="text-xs font-bold uppercase tracking-[0.12em] text-blue-600">Step 1 of 4</p>
         <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" tabindex="-1">Choose your class</h2>
         <p class="mt-1.5 text-sm text-slate-500 sm:text-base">Pick a class to see its boards, subjects and resources.</p>
 
         <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {CLASS_FLOW.map((cls) => (
+          {CLASS_LIST.map((cls) => (
             <li>
               <a
-                href={href(firstResource(cls.boards[0].subjects))}
+                href={href(cls.href)}
                 class="tm-card group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-500 hover:bg-blue-50/40 sm:p-5"
                 data-pick-class
                 data-class={cls.slug}
@@ -199,7 +165,7 @@ const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
                   {cls.title.replace('Class ', '')}
                 </span>
                 <span class="mt-4 block text-lg font-bold text-slate-900 group-hover:text-blue-700 sm:text-xl">{cls.title}</span>
-                <span class="mt-0.5 block text-sm text-slate-500">{cls.boards.length} boards</span>
+                <span class="mt-0.5 block text-sm text-slate-500">{cls.boardCount} boards</span>
                 <span class="mt-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-600 group-hover:text-white">
                   <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
@@ -220,125 +186,8 @@ const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
         </div>
       </section>
 
-      <!-- Step 2: Board -->
-      {CLASS_FLOW.map((cls) => (
-        <section class="tm-screen" data-screen="board" data-class={cls.slug} hidden>
-          <p class="text-xs font-bold uppercase tracking-[0.12em] text-blue-600">Step 2 of 4</p>
-          <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" tabindex="-1">Choose your board</h2>
-          <p class="mt-1.5 text-sm text-slate-500 sm:text-base">{cls.title} · Pick your board to see its subjects.</p>
-
-          <div class="mt-6 space-y-6">
-            {groupBoardsByRegion(cls.boards).map((group) => (
-              <div>
-                <h3 class="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{group.name}</h3>
-                <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.boards.map((board) => (
-                    <li>
-                      {board.subjects.length > 0 ? (
-                        <a
-                          href={href(board.href)}
-                          class="tm-card group flex h-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-blue-500 hover:bg-blue-50/40 sm:p-5"
-                          data-pick-board
-                          data-board={board.slug}
-                          data-title={board.title}
-                        >
-                          <span class="min-w-0">
-                            <span class="block text-base font-bold text-slate-900 group-hover:text-blue-700">{board.title}</span>
-                            <span class="mt-0.5 block text-sm text-slate-500">{board.subjects.length} subjects</span>
-                          </span>
-                          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
-                            </svg>
-                          </span>
-                        </a>
-                      ) : (
-                        <a
-                          href={href(board.href)}
-                          class="tm-card group flex h-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-blue-500 hover:bg-blue-50/40 sm:p-5"
-                        >
-                          <span class="min-w-0">
-                            <span class="block text-base font-bold text-slate-900 group-hover:text-blue-700">{board.title}</span>
-                            <span class="mt-0.5 block text-sm text-slate-500">Open board page</span>
-                          </span>
-                          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
-                            </svg>
-                          </span>
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
-
-      <!-- Step 3: Subject -->
-      {CLASS_FLOW.map((cls) =>
-        cls.boards.map((board) => (
-          <section class="tm-screen" data-screen="subject" data-class={cls.slug} data-board={board.slug} hidden>
-            <p class="tm-step-kicker">Step 3 of 4</p>
-            <h2 class="tm-step-title" tabindex="-1">Choose your subject</h2>
-            <p class="tm-step-sub">{board.title} · {cls.title} · Pick a subject to see its resources.</p>
-
-            <ul class="tm-list-subjects">
-              {board.subjects.map((subject) => (
-                <li>
-                  <a
-                    href={href(subject.resources[0]?.href ?? '/past-papers/')}
-                    class="tm-subject-link"
-                    data-pick-subject
-                    data-subject={subject.slug}
-                    data-title={subject.title}
-                  >
-                    <span>{subject.title}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
-
-      <!-- Step 4: Resources -->
-      {CLASS_FLOW.map((cls) =>
-        cls.boards.map((board) =>
-          board.subjects.map((subject) => (
-            <section
-              class="tm-screen"
-              data-screen="resource"
-              data-class={cls.slug}
-              data-board={board.slug}
-              data-subject={subject.slug}
-              hidden
-            >
-              <p class="tm-step-kicker">Step 4 of 4</p>
-              <h2 class="tm-step-title" tabindex="-1">Choose a resource</h2>
-              <p class="tm-step-sub">{subject.title} · {board.title} · {cls.title}</p>
-
-              <ul class="tm-list-resources">
-                {subject.resources.map((resource) => (
-                  <li>
-                    <a
-                      href={href(resource.href)}
-                      class="tm-resource-link"
-                      aria-current={isCurrent(resource.href) ? 'page' : undefined}
-                    >
-                      <span>{resource.title}</span>
-                      <span class="tm-resource-arrow" aria-hidden="true">→</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))
-        )
-      )}
+      <!-- Steps 2 to 4 are added here from /menu-data.json when the menu opens -->
+      <div data-menu-dynamic></div>
     </div>
   </div>
 </div>
@@ -538,18 +387,50 @@ const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
 </style>
 
 <script>
+  interface MenuResource {
+    title: string;
+    href: string;
+  }
+  interface MenuSubject {
+    title: string;
+    slug: string;
+    resources: MenuResource[];
+  }
+  interface MenuBoard {
+    title: string;
+    slug: string;
+    href: string;
+    regionName: string;
+    subjects: MenuSubject[];
+  }
+  interface MenuClass {
+    title: string;
+    slug: string;
+    boards: MenuBoard[];
+  }
+
   function initNavbar() {
     const root = document.querySelector<HTMLElement>('[data-navbar]');
     const overlay = document.querySelector<HTMLElement>('[data-tm-overlay]');
     if (!root || !overlay || overlay.dataset.bound === 'true') return;
     overlay.dataset.bound = 'true';
 
+    const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+    const link = (path: string) => `${BASE}${path.replace(/^\/+/, '')}`;
+    const esc = (value: string) =>
+      value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const arrow = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
+
     const openBtn = root.querySelector<HTMLButtonElement>('[data-menu-open]');
     const closeBtn = overlay.querySelector<HTMLButtonElement>('[data-menu-close]');
     const backBtn = overlay.querySelector<HTMLButtonElement>('[data-menu-back]');
     const crumbsEl = overlay.querySelector<HTMLOListElement>('[data-crumbs]');
     const body = overlay.querySelector<HTMLElement>('[data-menu-body]');
-    const screens = Array.from(overlay.querySelectorAll<HTMLElement>('[data-screen]'));
+    const dynamicHost = overlay.querySelector<HTMLElement>('[data-menu-dynamic]');
+
+    let screens = Array.from(overlay.querySelectorAll<HTMLElement>('[data-screen]'));
+    let menuPromise: Promise<MenuClass[]> | null = null;
+    let menuBuilt = false;
 
     const state = {
       classSlug: '',
@@ -561,6 +442,138 @@ const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
     };
 
     const isOpen = () => overlay.getAttribute('data-open') === 'true';
+
+    const loadMenu = () => {
+      if (!menuPromise) {
+        menuPromise = fetch(`${BASE}menu-data.json`)
+          .then((res) => (res.ok ? (res.json() as Promise<MenuClass[]>) : []))
+          .catch(() => [] as MenuClass[]);
+      }
+      return menuPromise;
+    };
+
+    const groupBoardsByRegion = (boards: MenuBoard[]) => {
+      const groups = new Map<string, MenuBoard[]>();
+      for (const board of boards) {
+        const list = groups.get(board.regionName) ?? [];
+        list.push(board);
+        groups.set(board.regionName, list);
+      }
+      return Array.from(groups, ([name, list]) => ({ name, boards: list }));
+    };
+
+    const buildScreens = (classes: MenuClass[]) => {
+      if (menuBuilt || !dynamicHost) return;
+      menuBuilt = true;
+      const html: string[] = [];
+
+      // Step 2: Board
+      for (const cls of classes) {
+        const groups = groupBoardsByRegion(cls.boards)
+          .map(
+            (group) => `<div>
+              <h3 class="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">${esc(group.name)}</h3>
+              <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                ${group.boards
+                  .map((board) => {
+                    const meta = board.subjects.length > 0 ? `${board.subjects.length} subjects` : 'Open board page';
+                    const pick = board.subjects.length > 0 ? ` data-pick-board data-board="${esc(board.slug)}" data-title="${esc(board.title)}"` : '';
+                    return `<li>
+                      <a href="${link(board.href)}" class="tm-card group flex h-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-blue-500 hover:bg-blue-50/40 sm:p-5"${pick}>
+                        <span class="min-w-0">
+                          <span class="block text-base font-bold text-slate-900 group-hover:text-blue-700">${esc(board.title)}</span>
+                          <span class="mt-0.5 block text-sm text-slate-500">${esc(meta)}</span>
+                        </span>
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${arrow}" /></svg>
+                        </span>
+                      </a>
+                    </li>`;
+                  })
+                  .join('')}
+              </ul>
+            </div>`
+          )
+          .join('');
+
+        html.push(`<section class="tm-screen" data-screen="board" data-class="${esc(cls.slug)}" hidden>
+          <p class="tm-step-kicker">Step 2 of 4</p>
+          <h2 class="tm-step-title" tabindex="-1">Choose your board</h2>
+          <p class="tm-step-sub">${esc(cls.title)} · Pick your board to see its subjects.</p>
+          <div class="mt-6 space-y-6">${groups}</div>
+        </section>`);
+      }
+
+      // Step 3: Subject
+      for (const cls of classes) {
+        for (const board of cls.boards) {
+          if (board.subjects.length === 0) continue;
+          html.push(`<section class="tm-screen" data-screen="subject" data-class="${esc(cls.slug)}" data-board="${esc(board.slug)}" hidden>
+            <p class="tm-step-kicker">Step 3 of 4</p>
+            <h2 class="tm-step-title" tabindex="-1">Choose your subject</h2>
+            <p class="tm-step-sub">${esc(board.title)} · ${esc(cls.title)} · Pick a subject to see its resources.</p>
+            <ul class="tm-list-subjects">
+              ${board.subjects
+                .map(
+                  (subject) => `<li>
+                    <a href="${link(subject.resources[0]?.href ?? '/past-papers/')}" class="tm-subject-link" data-pick-subject data-subject="${esc(subject.slug)}" data-title="${esc(subject.title)}">
+                      <span>${esc(subject.title)}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>`
+                )
+                .join('')}
+            </ul>
+          </section>`);
+        }
+      }
+
+      // Step 4: Resource
+      for (const cls of classes) {
+        for (const board of cls.boards) {
+          for (const subject of board.subjects) {
+            html.push(`<section class="tm-screen" data-screen="resource" data-class="${esc(cls.slug)}" data-board="${esc(board.slug)}" data-subject="${esc(subject.slug)}" hidden>
+              <p class="tm-step-kicker">Step 4 of 4</p>
+              <h2 class="tm-step-title" tabindex="-1">Choose a resource</h2>
+              <p class="tm-step-sub">${esc(subject.title)} · ${esc(board.title)} · ${esc(cls.title)}</p>
+              <ul class="tm-list-resources">
+                ${subject.resources
+                  .map(
+                    (resource) => `<li>
+                      <a href="${link(resource.href)}" class="tm-resource-link">
+                        <span>${esc(resource.title)}</span>
+                        <span class="tm-resource-arrow" aria-hidden="true">→</span>
+                      </a>
+                    </li>`
+                  )
+                  .join('')}
+              </ul>
+            </section>`);
+          }
+        }
+      }
+
+      dynamicHost.innerHTML = html.join('');
+      screens = Array.from(overlay.querySelectorAll<HTMLElement>('[data-screen]'));
+    };
+
+    const ensureMenu = async () => {
+      if (menuBuilt) return;
+      const classes = await loadMenu();
+      if (!classes || classes.length === 0) {
+        if (dynamicHost && !menuBuilt) {
+          menuBuilt = true;
+          dynamicHost.innerHTML =
+            '<p class="mt-8 text-sm text-slate-600">The full menu could not load. Open the <a class="font-semibold text-blue-700 underline" href="' +
+            link('/past-papers/') +
+            '">past papers directory</a> or the <a class="font-semibold text-blue-700 underline" href="' +
+            link('/textbooks/') +
+            '">textbooks page</a>.</p>';
+        }
+        return;
+      }
+      buildScreens(classes);
+    };
 
     const activeScreen = () => {
       if (state.classSlug && state.boardSlug && state.subjectSlug) {
@@ -663,6 +676,9 @@ const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
         clearBelowClass();
         render(false);
         closeBtn?.focus();
+        void ensureMenu().then(() => {
+          if (isOpen()) render(false);
+        });
       } else {
         openBtn?.focus();
       }
@@ -671,7 +687,7 @@ const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
     openBtn?.addEventListener('click', () => setOpen(true));
     closeBtn?.addEventListener('click', () => setOpen(false));
 
-    overlay.addEventListener('click', (event) => {
+    overlay.addEventListener('click', async (event) => {
       const target = event.target as HTMLElement | null;
       if (!target) return;
 
@@ -681,6 +697,7 @@ const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
         state.classSlug = pickClass.dataset.class ?? '';
         state.classTitle = pickClass.dataset.title ?? '';
         clearBelowClass();
+        await ensureMenu();
         render();
         return;
       }

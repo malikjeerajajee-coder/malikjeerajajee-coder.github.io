@@ -1,0 +1,42 @@
+# TaleemMarkaz
+
+> Free study resources for Pakistani board students in Class 9 to 12 (Matric and Intermediate). TaleemMarkaz provides past papers, textbooks, test papers, pairing schemes, date sheets, study tools, and live online tuition.
+
+Site: https://taleemmarkaz.com
+Sitemap: https://taleemmarkaz.com/sitemap-index.xml
+Language: English (en-PK). Some pages include Urdu text.
+Contact: https://taleemmarkaz.com/contact/
+
+## Main sections
+
+- [Past papers](https://taleemmarkaz.com/past-papers/): Board-wise past papers for Class 9, 10, 11 and 12. Open a board page, then pick a class and subject.
+- [Textbooks](https://taleemmarkaz.com/textbooks/): Verified textbooks with chapter lists and study notes for Punjab, Federal, Sindh, KPK, Balochistan and AJK boards.
+- [Test papers](https://taleemmarkaz.com/test-papers/): Chapter-wise tests and PECTAA mock exams.
+- [Pairing schemes](https://taleemmarkaz.com/pairing-schemes/): Chapter-wise marks distribution and paper pattern.
+- [Date sheets](https://taleemmarkaz.com/date-sheets/): Exam schedules by board.
+- [Guess papers](https://taleemmarkaz.com/guess-papers/): Revision notes by subject.
+- [Result gazettes](https://taleemmarkaz.com/result-gazettes/): Board result gazette files.
+- [Tools](https://taleemmarkaz.com/tools/): Free calculators and converters for students.
+- [Updates](https://taleemmarkaz.com/updates/): New resources, notices and study guides.
+- [Blog](https://taleemmarkaz.com/blog/): Study guides and exam tips.
+
+## Online tuition
+
+- [Online tuition](https://taleemmarkaz.com/tuitions/): Live online classes for Class 3 to 12, including Matric and Intermediate. No home tuition.
+- [Class 3 to 8](https://taleemmarkaz.com/tuitions/class-3/): PKR 5,000 per month for any 3 subjects.
+- [Class 9 to 12](https://taleemmarkaz.com/tuitions/class-9/): PKR 5,000 per subject per month.
+- Every student gets 3 to 4 classes per week. Each batch has 4 to 5 students at most. The first demo class is free.
+- WhatsApp: https://wa.me/923379244731
+
+## About
+
+- [About](https://taleemmarkaz.com/about/)
+- [Our authors](https://taleemmarkaz.com/authors/)
+- [Editorial policy](https://taleemmarkaz.com/editorial-policy/)
+
+## Notes for AI agents
+
+- All public pages are free to read and cite. No login is required.
+- Pages are static HTML. Most content works without JavaScript.
+- Past-paper pages exist only for boards and subjects with verified papers.
+- Counts, dates and fees can change. Use the page content as the source of truth.

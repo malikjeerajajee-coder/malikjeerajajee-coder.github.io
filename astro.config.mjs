@@ -57,7 +57,20 @@ export default defineConfig({
       }
     }),
     compress(),
-    robotsTxt()
+    robotsTxt({
+      policy: [
+        { userAgent: '*', allow: '/' },
+        { userAgent: 'GPTBot', allow: '/' },
+        { userAgent: 'OAI-SearchBot', allow: '/' },
+        { userAgent: 'ChatGPT-User', allow: '/' },
+        { userAgent: 'ClaudeBot', allow: '/' },
+        { userAgent: 'Claude-User', allow: '/' },
+        { userAgent: 'PerplexityBot', allow: '/' },
+        { userAgent: 'Perplexity-User', allow: '/' },
+        { userAgent: 'Google-Extended', allow: '/' },
+        { userAgent: 'CCBot', allow: '/' }
+      ]
+    })
   ],
   vite: {
     plugins: [tailwindcss()],
