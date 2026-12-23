@@ -2,6 +2,16 @@ import type { Update, UpdateCategory } from './types';
 
 export const UPDATES: Update[] = [
   {
+    slug: 'tuitions-launched',
+    date: '2026-12-23',
+    category: 'site',
+    title: 'Online Tuition launched — Class 3 to 12, Matric & Inter',
+    description: 'Small-batch live online tuition for Class 3 to 12. Class 3–8: PKR 5,000 per month for any 3 subjects. Class 9–12: PKR 5,000 per subject per month. 3 to 4 classes a week.',
+    link: '/tuitions/',
+    tags: ['Tuitions', 'Matric', 'Inter'],
+    important: true,
+  },
+  {
     slug: 'matric-exam-preparation-pakistan-2027',
     date: '2026-12-23',
     category: 'blog',

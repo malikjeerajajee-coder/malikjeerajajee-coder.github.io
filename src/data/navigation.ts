@@ -381,126 +381,160 @@ export interface MegaMenuClass {
   subjects: MegaMenuSubject[];
 }
 
-/** A board or category and its classes (Level 1). */
+/** A board and its classes (Level 1). */
 export interface MegaMenuBoard {
   title: string;
   /** Short label shown in the top bar on medium screens. */
   shortTitle: string;
+  /** Safe slug for DOM attributes, e.g. 'punjab-lahore'. */
   slug: string;
+  /** Region slug, e.g. 'punjab'. */
+  region: string;
+  /** Region name used to group boards, e.g. 'Punjab'. */
+  regionName: string;
   /** Hub page for all resources of this board. */
   href: string;
   classes: MegaMenuClass[];
 }
 
-interface MegaBoardSeed {
-  slug: string;
-  title: string;
-  shortTitle: string;
-  region: string;
-  textbookBoard: string;
-}
-
-/** Boards that have verified textbooks or past papers on the site. */
-const MEGA_BOARD_SEEDS: MegaBoardSeed[] = [
-  { slug: 'punjab', title: 'Punjab Boards', shortTitle: 'Punjab', region: 'punjab', textbookBoard: 'punjab' },
-  { slug: 'federal', title: 'Federal Board', shortTitle: 'Federal', region: 'federal', textbookBoard: 'federal' },
-  { slug: 'sindh', title: 'Sindh Boards', shortTitle: 'Sindh', region: 'sindh', textbookBoard: 'sindh' },
-  { slug: 'kpk', title: 'KPK Boards', shortTitle: 'KPK', region: 'kpk', textbookBoard: 'kpk' },
-  { slug: 'balochistan', title: 'Balochistan Board', shortTitle: 'Balochistan', region: 'balochistan', textbookBoard: 'balochistan' }
-];
-
 const MEGA_CLASS_NUMBERS = [9, 10, 11, 12] as const;
+
+/** Region slug -> textbook board slug. Boards without books get an empty string. */
+const REGION_TEXTBOOK_BOARD: Record<string, string> = {
+  punjab: 'punjab',
+  federal: 'federal',
+  sindh: 'sindh',
+  kpk: 'kpk',
+  balochistan: 'balochistan',
+  ajk: 'ajk'
+};
 
 /**
  * Full board -> class -> subject -> resources menu, built from the same data
  * as the rest of the site so every link points to a real page.
+ *
+ * Each BISE board (Lahore, Rawalpindi, Gujranwala, ...) is its own entry.
+ * A board gets its own past-paper pages, the textbooks of its region, and
+ * (for Punjab boards) the shared PECTAA test papers, mock exams and pairing
+ * schemes. Subject past-paper links point to the subject page when it exists.
+ * Otherwise they point to the board hub on the right class section.
  */
-export const MEGA_MENU: MegaMenuBoard[] = MEGA_BOARD_SEEDS.map((seed) => {
-  const regionEntry = REGIONS.find((r) => r.slug === seed.region);
-  const firstBoard = regionEntry?.boards[0];
-  const hasBooks = VERIFIED_BOOKS.some((b) => b.boardSlug === seed.textbookBoard);
-  const boardHref = hasBooks
-    ? `/textbooks/${seed.textbookBoard}/`
-    : `/past-papers/${firstBoard?.slug ?? seed.region}/`;
+export const MEGA_MENU: MegaMenuBoard[] = REGIONS.flatMap((region) => {
+  const textbookBoard = REGION_TEXTBOOK_BOARD[region.slug] ?? '';
+  return region.boards.map((board) => {
+    const boardSlug = board.slug.split('/')[1] ?? board.slug;
+    const boardHref = `/past-papers/${board.slug}/`;
 
-  const classes: MegaMenuClass[] = MEGA_CLASS_NUMBERS.map((number) => {
-    const navClass = NAV_CLASSES.find((c) => c.number === number);
-    const navSubjects = navClass?.subjects ?? [];
-    const boardBooks = VERIFIED_BOOKS.filter(
-      (b) => b.boardSlug === seed.textbookBoard && b.gradeNumber === number
-    );
-    const papers = VERIFIED_PAST_PAPERS.filter(
-      (p) => p.region === seed.region && p.classNumber === number
-    );
+    const classes: MegaMenuClass[] = MEGA_CLASS_NUMBERS.map((number) => {
+      const navClass = NAV_CLASSES.find((c) => c.number === number);
+      const navSubjects = region.slug === 'punjab' ? navClass?.subjects ?? [] : [];
+      const boardBooks = textbookBoard
+        ? VERIFIED_BOOKS.filter((b) => b.boardSlug === textbookBoard && b.gradeNumber === number)
+        : [];
+      const papers = VERIFIED_PAST_PAPERS.filter(
+        (p) => p.region === region.slug && p.boardSlug === boardSlug && p.classNumber === number
+      );
 
-    // Collect every subject that has a real page. Punjab also gets the PECTAA
-    // resources (test papers, mock exams, pairing schemes).
-    const slugs = new Set<string>();
-    if (seed.region === 'punjab') navSubjects.forEach((s) => slugs.add(s.slug));
-    boardBooks.forEach((b) => slugs.add(b.subjectSlug));
-    papers.forEach((p) => slugs.add(p.subjectSlug));
+      // Collect every subject that has a real page. Punjab boards also get the
+      // shared PECTAA resources (test papers, mock exams, pairing schemes).
+      const slugs = new Set<string>();
+      if (region.slug === 'punjab') navSubjects.forEach((s) => slugs.add(s.slug));
+      boardBooks.forEach((b) => slugs.add(b.subjectSlug));
+      papers.forEach((p) => slugs.add(p.subjectSlug));
 
-    const orderedSlugs = Array.from(slugs).sort((a, b) => {
-      if (seed.region === 'punjab') {
-        const ia = navSubjects.findIndex((s) => s.slug === a);
-        const ib = navSubjects.findIndex((s) => s.slug === b);
-        if (ia !== -1 || ib !== -1) {
-          if (ia === -1) return 1;
-          if (ib === -1) return -1;
-          return ia - ib;
+      const orderedSlugs = Array.from(slugs).sort((a, b) => {
+        if (region.slug === 'punjab') {
+          const ia = navSubjects.findIndex((s) => s.slug === a);
+          const ib = navSubjects.findIndex((s) => s.slug === b);
+          if (ia !== -1 || ib !== -1) {
+            if (ia === -1) return 1;
+            if (ib === -1) return -1;
+            return ia - ib;
+          }
         }
-      }
-      return subjectDisplayName(a).localeCompare(subjectDisplayName(b));
-    });
+        return subjectDisplayName(a).localeCompare(subjectDisplayName(b));
+      });
 
-    const subjects: MegaMenuSubject[] = orderedSlugs
-      .map((slug) => {
+      // Some data files use an alias slug (for example 'islamic-studies' next to
+      // 'islamiat'). Keep one subject when two slugs mean the same subject.
+      const usedAliases = new Set<string>();
+      const subjects: MegaMenuSubject[] = [];
+      for (const slug of orderedSlugs) {
         const aliases = aliasesFor(slug);
+        if (aliases.some((a) => usedAliases.has(a))) continue;
+        aliases.forEach((a) => usedAliases.add(a));
+
         const navSubject = navSubjects.find((s) => s.slug === slug);
-        const book = boardBooks.find((b) => aliases.includes(b.subjectSlug));
-        const paper = papers.find((p) => aliases.includes(p.subjectSlug));
+        const subjectBooks = boardBooks.filter((b) => aliases.includes(b.subjectSlug));
+        const subjectPapers = papers.filter((p) => aliases.includes(p.subjectSlug));
+        const paper = subjectPapers[0];
+        const book = subjectBooks[0];
         const title =
           navSubject?.name ?? (book ? subjectDisplayName(book.subjectSlug) : paper?.subjectName ?? subjectDisplayName(slug));
 
         const resources: MegaMenuResource[] = [];
 
-        // Past papers: the subject page when one exists, otherwise the board hub.
+        // Past papers: the subject page when one exists, otherwise the class
+        // section of this board's past-paper hub.
         resources.push({
           title: 'Past Papers',
-          href: paper?.pagePath ?? `/past-papers/${seed.region}/`
+          href: paper?.pagePath ?? `${boardHref}#class-${number}`
         });
 
         // Punjab PECTAA resources (test papers, mock exams, pairing scheme).
-        if (seed.region === 'punjab' && navSubject) {
+        if (region.slug === 'punjab' && navSubject) {
           for (const r of navSubject.resources) {
             if (r.label === 'Textbook (Punjab)') continue;
             resources.push({ title: r.label, href: r.href });
           }
         }
 
-        // Verified textbook page for this board, class and subject.
-        if (book) {
-          resources.push({ title: 'Textbook', href: `/textbooks/${seed.textbookBoard}/${book.slug}/` });
+        // Verified textbook pages for this board, class and subject.
+        const usedBookTitles = new Map<string, number>();
+        for (const subjectBook of subjectBooks) {
+          const medium = subjectBook.medium.charAt(0).toUpperCase() + subjectBook.medium.slice(1);
+          let bookTitle = 'Textbook';
+          if (subjectBooks.length > 1) {
+            bookTitle = `Textbook (${medium})`;
+          }
+          const seen = usedBookTitles.get(bookTitle) ?? 0;
+          usedBookTitles.set(bookTitle, seen + 1);
+          if (seen > 0) {
+            const extra = subjectBook.title
+              .split(/\s+[—–-]\s+/)
+              .slice(1)
+              .join(' ')
+              .replace(/\s*\((?:English|Urdu|Sindhi)\s+Medium\)\s*/i, '')
+              .trim();
+            bookTitle = `${bookTitle} — ${extra || `Part ${seen + 1}`}`;
+          }
+          resources.push({
+            title: bookTitle,
+            href: `/textbooks/${textbookBoard}/${subjectBook.slug}/`
+          });
         }
 
-        return { title, slug, resources };
-      })
-      .filter((s) => s.resources.length > 0);
+        if (resources.length > 0) subjects.push({ title, slug, resources });
+      }
 
-    return { title: `Class ${number}`, slug: `class-${number}`, subjects };
-  }).filter((c) => c.subjects.length > 0);
+      return { title: `Class ${number}`, slug: `class-${number}`, subjects };
+    }).filter((c) => c.subjects.length > 0);
 
-  return {
-    title: seed.title,
-    shortTitle: seed.shortTitle,
-    slug: seed.slug,
-    href: boardHref,
-    classes
-  };
-}).filter((b) => b.classes.length > 0);
+    return {
+      title: board.name,
+      shortTitle: board.short,
+      slug: board.slug.replace(/\//g, '-'),
+      region: region.slug,
+      regionName: region.name,
+      href: boardHref,
+      classes
+    };
+  });
+});
 
 /** Flat hub links for the sidebar search. */
 export const NAV_QUICK_LINKS: NavLink[] = [
+  { label: 'Tuitions', short: 'Tuitions', href: '/tuitions/' },
   { label: 'Blog', short: 'Blog', href: '/blog/' },
   { label: 'Chapter Notes', short: 'Notes', href: '/notes/' },
   { label: 'Past Papers', short: 'Past Papers', href: '/past-papers/' },

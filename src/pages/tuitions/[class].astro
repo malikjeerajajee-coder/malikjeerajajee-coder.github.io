@@ -1,0 +1,452 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import {
+  TUITION_CLASSES,
+  TUITION_CLASSES_PER_WEEK,
+  TUITION_BATCH_SIZE,
+  TUITION_PHONE,
+  TUITION_PHONE_DISPLAY,
+  TUITION_STEPS,
+  TUITION_BOARDS_NOTE,
+  classesForStage,
+  classFaqs,
+  tuitionUrl,
+  tuitionClassWhatsAppUrl,
+  tuitionFeeForClass,
+  type TuitionClass
+} from '@/data/tuitions';
+
+export async function getStaticPaths() {
+  return TUITION_CLASSES.map((cls) => ({
+    params: { class: cls.slug },
+    props: { cls }
+  }));
+}
+
+const { cls } = Astro.props as { cls: TuitionClass };
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/tuitions/${cls.slug}/`;
+const updatedLabel = 'Dec 23, 2026';
+const whatsappUrl = tuitionClassWhatsAppUrl(cls);
+const fee = tuitionFeeForClass(cls.number);
+const isJunior = cls.number <= 8;
+const subjectNote = isJunior
+  ? `The ${fee.priceLabel} monthly fee is a package of any 3 subjects of your choice for ${cls.label}. Pick the 3 subjects that need the most support.`
+  : `Book any subject for ${cls.label}. The fee is ${fee.priceLabel} per subject per month.`;
+const feeNote = isJunior
+  ? `The monthly fee for ${cls.label} is ${fee.priceLabel} and includes a package of any 3 subjects of choice. Each student gets ${TUITION_CLASSES_PER_WEEK} in a small online batch of ${TUITION_BATCH_SIZE}. The first demo class is free, so you can meet the teacher before you pay.`
+  : `The fee is ${fee.priceLabel} per subject per month for ${cls.label}. Each student gets ${TUITION_CLASSES_PER_WEEK} in a small online batch of ${TUITION_BATCH_SIZE}. The first demo class is free, so you can meet the teacher before you pay.`;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Tuitions', url: '/tuitions/' },
+  { name: `${cls.label} Tuition`, url: `/tuitions/${cls.slug}/` }
+];
+
+const quickLinks = [
+  { label: 'Subjects', href: '#subjects' },
+  { label: 'Fee Plan', href: '#fee' },
+  { label: 'Free Resources', href: '#resources' },
+  { label: 'FAQ', href: '#faq' }
+];
+
+const faqs = classFaqs(cls);
+const relatedClasses = classesForStage(cls.stage).filter((item) => item.number !== cls.number);
+
+const isMatric = cls.stage === 'matric';
+const isInter = cls.stage === 'intermediate';
+
+const resourceLinks = isMatric
+  ? [
+      { title: 'Past Papers', href: '/past-papers/', desc: 'Board past papers with paper pattern and marking guidance.' },
+      { title: 'Pairing Schemes', href: '/pairing-schemes/', desc: 'Chapter-wise marks distribution for Matric subjects.' },
+      { title: `Class ${cls.number} Test Series`, href: `/test-papers/class-${cls.number}/`, desc: 'Chapter tests, half-book and full-book practice papers.' },
+      { title: 'Textbooks', href: '/textbooks/', desc: 'Prescribed textbooks with chapter lists and study notes.' }
+    ]
+  : isInter
+    ? [
+        { title: 'Past Papers', href: '/past-papers/', desc: 'Intermediate past papers for Classes 11 and 12.' },
+        { title: 'Pairing Schemes', href: '/pairing-schemes/', desc: 'Chapter-wise marks distribution for Inter subjects.' },
+        { title: 'Textbooks', href: '/textbooks/', desc: 'Prescribed textbooks for FSc, ICS, ICom and FA subjects.' },
+        { title: 'Chapter Notes', href: '/notes/', desc: 'Solved exercises and key points for revision.' }
+      ]
+    : [
+        { title: 'Textbooks', href: '/textbooks/', desc: 'Prescribed books for each subject and class.' },
+        { title: 'Chapter Notes', href: '/notes/', desc: 'Short notes and solved exercises.' },
+        { title: 'Study Tools', href: '/tools/', desc: 'Free calculators and study helpers for students.' },
+        { title: 'Blog', href: '/blog/', desc: 'Study plans and exam tips for Pakistani students.' }
+      ];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Course',
+      '@id': `${pageUrl}#course`,
+      name: `${cls.label} Online Tuition (${cls.alternate})`,
+      description: cls.seoDescription,
+      url: pageUrl,
+      inLanguage: 'en-PK',
+      educationalLevel: cls.level,
+      teaches: cls.subjects,
+      audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+      provider: { '@id': `${siteUrl}/#organization` },
+      offers: {
+        '@type': 'Offer',
+        price: String(fee.price),
+        priceCurrency: 'PKR',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: fee.price,
+          priceCurrency: 'PKR',
+          unitText: fee.unit
+        },
+        availability: 'https://schema.org/InStock',
+        url: pageUrl
+      },
+      hasCourseInstance: [
+        {
+          '@type': 'CourseInstance',
+          name: `${cls.label} live online classes`,
+          courseMode: 'online',
+          courseSchedule: '3 to 4 classes per week'
+        }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumbs`,
+      itemListElement: breadcrumbs.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: `${siteUrl}${item.url}`
+      }))
+    }
+  ]
+};
+---
+
+<Layout
+  title={cls.seoTitle}
+  description={cls.seoDescription}
+  canonical={pageUrl}
+  schema={schema}
+>
+  <Breadcrumbs emitSchema={false} items={breadcrumbs} />
+
+  <!-- ═════════════ HERO ═════════════ -->
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        {cls.stageName} · {cls.alternate} · Live Online Classes
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        {cls.label} Online Tuition
+        <span class="mt-2 block text-blue-700">{cls.alternate}</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">{cls.intro}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-800"
+        >
+          Book a Free Demo Class
+        </a>
+        <a
+          href={`tel:${TUITION_PHONE}`}
+          class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800"
+        >
+          Call {TUITION_PHONE_DISPLAY}
+        </a>
+      </div>
+      <div class="mt-7 flex flex-wrap gap-2">
+        {quickLinks.map((link) => (
+          <a
+            href={link.href}
+            class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800"
+          >
+            {link.label}
+          </a>
+        ))}
+        <a
+          href="/tuitions/"
+          class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800"
+        >
+          All Classes
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-10">
+    <AuthorBox publishedDate={updatedLabel} updatedDate={updatedLabel} authorUrl="/authors/" />
+
+    <!-- ═════════════ KEY FACTS ═════════════ -->
+    <section class="mb-12 mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xs font-extrabold text-blue-700 ring-1 ring-blue-100">PKR</span>
+        <span>
+          <span class="block text-base font-extrabold text-slate-950">{fee.priceLabel}</span>
+          <span class="mt-1 block text-sm leading-6 text-slate-600">{fee.unit}</span>
+        </span>
+      </div>
+      <div class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-extrabold text-blue-700 ring-1 ring-blue-100">3–4</span>
+        <span>
+          <span class="block text-base font-extrabold text-slate-950">Classes every week</span>
+          <span class="mt-1 block text-sm leading-6 text-slate-600">Fixed weekly timetable.</span>
+        </span>
+      </div>
+      <div class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-extrabold text-blue-700 ring-1 ring-blue-100">4–5</span>
+        <span>
+          <span class="block text-base font-extrabold text-slate-950">Students per batch</span>
+          <span class="mt-1 block text-sm leading-6 text-slate-600">Small online batch, more attention.</span>
+        </span>
+      </div>
+      <div class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 ring-1 ring-blue-100">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+        <span>
+          <span class="block text-base font-extrabold text-slate-950">Free demo class</span>
+          <span class="mt-1 block text-sm leading-6 text-slate-600">Meet the teacher before you start.</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- ═════════════ SUBJECTS + COVERAGE ═════════════ -->
+    <section id="subjects" class="mb-14 scroll-mt-24">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Subjects &amp; Coverage</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">{cls.label} subjects and what we cover</h2>
+      </div>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-slate-950">Subjects we teach</h3>
+            <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
+              {cls.subjects.length} subjects
+            </span>
+          </div>
+          <p class="mt-2 text-sm leading-6 text-slate-600">{subjectNote}</p>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {cls.subjects.map((subject) => (
+              <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                {subject}
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4 text-xs leading-5 text-slate-500">
+            Need a subject that is not in this list? Ask us on WhatsApp. We add teachers for new subjects on request.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h3 class="text-base font-extrabold text-slate-950">How our {cls.label} tuition helps</h3>
+          <ul class="mt-3 space-y-2.5">
+            {cls.helpPoints.map((point) => (
+              <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm font-semibold leading-6 text-slate-800">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
+                  <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ FEE + STEPS ═════════════ -->
+    <section id="fee" class="mb-14 scroll-mt-24">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Fee &amp; How It Works</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">{cls.label} fee plan and admission steps</h2>
+      </div>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 md:p-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">{cls.label} fee plan</p>
+          <p class="mt-3 text-4xl font-extrabold tracking-tight text-slate-950">{fee.priceLabel}</p>
+          <p class="mt-1 text-base font-bold text-slate-700">{fee.unit}</p>
+          <p class="mt-3 text-sm leading-7 text-slate-700">{feeNote}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-800"
+            >
+              WhatsApp for {cls.label}
+            </a>
+            <a
+              href={`tel:${TUITION_PHONE}`}
+              class="inline-flex items-center justify-center rounded-xl border border-blue-300 bg-white px-5 py-2.5 text-sm font-bold text-blue-800 transition-colors hover:border-blue-500"
+            >
+              Call {TUITION_PHONE_DISPLAY}
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6">
+          <h3 class="text-base font-extrabold text-slate-950">Start {cls.label} classes in 4 steps</h3>
+          <ol class="mt-4 space-y-3">
+            {TUITION_STEPS.map((step, index) => (
+              <li class="flex gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-extrabold text-white">
+                  {index + 1}
+                </span>
+                <span>
+                  <span class="block text-sm font-bold text-slate-950">{step.title}</span>
+                  <span class="mt-0.5 block text-sm leading-6 text-slate-600">{step.description}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ FREE RESOURCES ═════════════ -->
+    <section id="resources" class="mb-14 scroll-mt-24">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Free study help</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">{cls.label} past papers, notes and books</h2>
+        <p class="mt-2 text-sm text-slate-600 md:text-base">
+          Use these free TaleemMarkaz resources along with your {cls.label} online tuition classes.
+        </p>
+      </div>
+      <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {resourceLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30"
+            >
+              <h3 class="text-base font-extrabold text-slate-950 group-hover:text-blue-700">{link.title}</h3>
+              <p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{link.desc}</p>
+              <span class="mt-4 text-xs font-bold uppercase tracking-wider text-blue-700">
+                Open <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- ═════════════ BOARDS NOTE ═════════════ -->
+    <section class="mb-14 rounded-2xl border border-blue-200 bg-blue-50/70 p-5 md:p-6">
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Boards we cover</p>
+      <h2 class="mt-1 text-xl font-extrabold text-slate-950">{cls.label} online tuition for all Pakistani boards</h2>
+      <p class="mt-2 text-sm leading-7 text-slate-700">{TUITION_BOARDS_NOTE}</p>
+      <p class="mt-3 text-sm leading-7 text-slate-700">
+        Find board-wise <a href="/past-papers/" class="font-bold text-blue-700 hover:underline">past papers</a>,
+        <a href="/textbooks/" class="font-bold text-blue-700 hover:underline">textbooks</a> and
+        <a href="/pairing-schemes/" class="font-bold text-blue-700 hover:underline">pairing schemes</a> on TaleemMarkaz.
+      </p>
+    </section>
+
+    <!-- ═════════════ RELATED CLASSES ═════════════ -->
+    {relatedClasses.length > 0 && (
+      <section class="mb-14">
+        <div class="border-b border-slate-200 pb-4">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Related classes</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-950">Other {cls.stageName} classes</h2>
+        </div>
+        <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedClasses.map((item) => (
+            <li>
+              <a
+                href={tuitionUrl(item.slug)}
+                class="group flex h-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-400 hover:bg-blue-50/30"
+              >
+                <span class="flex items-center gap-3">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-base font-extrabold text-blue-700 ring-1 ring-blue-100">
+                    {item.number}
+                  </span>
+                  <span>
+                    <span class="block text-sm font-extrabold text-slate-950 group-hover:text-blue-700">{item.label} Online Tuition</span>
+                    <span class="mt-0.5 block text-xs font-semibold text-slate-500">{item.alternate}</span>
+                  </span>
+                </span>
+                <span class="shrink-0 text-right text-[11px] font-bold text-blue-700">
+                  {tuitionFeeForClass(item.number).short}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- ═════════════ FAQ ═════════════ -->
+    <section id="faq" class="mb-14 scroll-mt-24">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">{cls.label} tuition FAQ</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">
+          Common questions about {cls.label} online tuition
+        </h2>
+      </div>
+      <div class="mt-6 space-y-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-200 bg-white">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-bold text-slate-900 hover:bg-slate-50">
+              <span>{faq.q}</span>
+              <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="border-t border-slate-100 px-5 pb-5 pt-4 text-sm leading-6 text-slate-600">{faq.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- ═════════════ FINAL CTA ═════════════ -->
+    <section class="overflow-hidden rounded-2xl bg-slate-900 p-8 text-center text-white md:p-12">
+      <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">Book a free {cls.label} demo class</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
+        Tell us the subject and start {cls.label} online classes at {fee.priceLabel} {fee.unit}. You can meet the
+        teacher in a free demo class first.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-500"
+        >
+          WhatsApp Us
+        </a>
+        <a
+          href={`tel:${TUITION_PHONE}`}
+          class="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white/40 hover:bg-white/10"
+        >
+          Call {TUITION_PHONE_DISPLAY}
+        </a>
+      </div>
+    </section>
+  </div>
+</Layout>

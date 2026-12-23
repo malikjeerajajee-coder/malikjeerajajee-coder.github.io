@@ -8,6 +8,14 @@ const {
 } = Astro.props;
 
 const whatsappUrl = `https://wa.me/${phone.replace("+", "")}?text=${encodeURIComponent(whatsappText)}`;
+
+const classNumberMatch = classLevel.match(/Class\s*(\d+)/i);
+const classNumber = classNumberMatch ? Number(classNumberMatch[1]) : null;
+const isJunior = classNumber !== null && classNumber <= 8;
+const feeLabel = isJunior ? 'PKR 5,000 / month · any 3 subjects' : 'PKR 5,000 / subject / month';
+const feeSentence = isJunior
+  ? 'Class 3–8: PKR 5,000 per month for any 3 subjects.'
+  : 'Class 9–12: PKR 5,000 per subject per month.';
 ---
 
 <div class={compact
@@ -20,9 +28,9 @@ const whatsappUrl = `https://wa.me/${phone.replace("+", "")}?text=${encodeURICom
       <svg class={compact ? "w-5 h-5" : "w-8 h-8"} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
     </div>
     <div>
-      <span class="text-xs font-bold !text-blue-400 uppercase tracking-wider mb-1 block">Home & Online Tuition</span>
+      <span class="text-xs font-bold !text-blue-400 uppercase tracking-wider mb-1 block">Live Online Tuition · {feeLabel}</span>
       <h3 class={compact ? "text-base font-extrabold !text-white" : "text-xl md:text-2xl font-extrabold !text-white mb-2"}>Need a Tutor for {classLevel} {subject}?</h3>
-      {!compact && <p class="!text-slate-300 text-sm max-w-md">Join our expert-led classes. We offer chapter-wise guidance, past paper practice, and guaranteed improvement. First class is free!</p>}
+      {!compact && <p class="!text-slate-300 text-sm max-w-md">Join our small-batch classes. We offer chapter-wise guidance, past paper practice and regular tests. {feeSentence} 3 to 4 classes per week. Batch of 4 to 5 students max. First class is free! <a href="/tuitions/" class="font-bold !text-blue-300 underline">See all tuition plans</a>.</p>}
     </div>
   </div>
 

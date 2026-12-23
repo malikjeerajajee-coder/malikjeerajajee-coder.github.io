@@ -1,0 +1,161 @@
+---
+/**
+ * Homepage tuition section: live online classes for Class 3 to 12, Matric and Inter.
+ * Matches the homepage card style: white/slate sections, blue accents, no shadows.
+ */
+import {
+  TUITION_PRICE_LABEL,
+  TUITION_CLASSES_PER_WEEK,
+  TUITION_BATCH_SIZE,
+  TUITION_PHONE,
+  TUITION_PHONE_DISPLAY,
+  TUITION_STAGES,
+  TUITION_CLASSES,
+  tuitionUrl,
+  tuitionWhatsAppUrl
+} from '@/data/tuitions';
+
+const whatsappUrl = tuitionWhatsAppUrl(
+  'Assalam-o-Alaikum, I am interested in online tuition. Please share the details.'
+);
+---
+
+<section class="no-print border-y border-slate-200 bg-slate-50 px-4 py-14">
+  <div class="mx-auto max-w-6xl">
+    <!-- Header -->
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Online Tuition</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-900 md:text-3xl">
+          Online Tuition for Class 3 to 12, Matric &amp; Inter
+        </h2>
+        <p class="mt-2 text-sm text-slate-500 md:text-base">
+          Live small-batch online classes. {TUITION_CLASSES_PER_WEEK}, {TUITION_BATCH_SIZE} in a batch, and a free
+          demo class. Pay {TUITION_PRICE_LABEL} in both plans.
+        </p>
+      </div>
+      <a
+        href="/tuitions/"
+        class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+      >
+        View all tuition plans
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Plans + demo card -->
+    <div class="grid gap-4 lg:grid-cols-3">
+      <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">Class 3–8</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Primary &amp; Middle</span>
+        </div>
+        <p class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+          {TUITION_PRICE_LABEL}<span class="text-sm font-bold text-slate-500"> / month</span>
+        </p>
+        <p class="mt-1 text-sm font-semibold text-blue-700">Package of any 3 subjects of choice</p>
+        <ul class="mt-4 flex-1 space-y-2 text-sm text-slate-600">
+          <li class="flex gap-2"><span class="font-bold text-blue-600">✓</span> Choose any 3 subjects in one package</li>
+          <li class="flex gap-2"><span class="font-bold text-blue-600">✓</span> {TUITION_CLASSES_PER_WEEK}</li>
+          <li class="flex gap-2"><span class="font-bold text-blue-600">✓</span> Regular practice, tests and feedback</li>
+        </ul>
+        <a href="/tuitions/#classes" class="mt-5 text-sm font-bold text-blue-700 hover:underline">
+          View primary &amp; middle classes →
+        </a>
+      </div>
+
+      <div class="flex flex-col rounded-xl border border-blue-200 bg-blue-50/70 p-5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center rounded-lg border border-blue-200 bg-white px-2.5 py-1 text-xs font-bold text-blue-800">Class 9–12</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Matric &amp; Inter</span>
+        </div>
+        <p class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+          {TUITION_PRICE_LABEL}<span class="text-sm font-bold text-slate-500"> / subject / month</span>
+        </p>
+        <p class="mt-1 text-sm font-semibold text-blue-700">One subject or more. Pick what you need.</p>
+        <ul class="mt-4 flex-1 space-y-2 text-sm text-slate-700">
+          <li class="flex gap-2"><span class="font-bold text-blue-600">✓</span> Pay per subject per month</li>
+          <li class="flex gap-2"><span class="font-bold text-blue-600">✓</span> Matric &amp; Inter board exam practice</li>
+          <li class="flex gap-2"><span class="font-bold text-blue-600">✓</span> Small batch of {TUITION_BATCH_SIZE}</li>
+        </ul>
+        <a href="/tuitions/#classes" class="mt-5 text-sm font-bold text-blue-700 hover:underline">
+          View Matric &amp; Inter classes →
+        </a>
+      </div>
+
+      <div class="flex flex-col rounded-xl bg-slate-900 p-5 text-white">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Free demo class</span>
+        <h3 class="mt-2 text-xl font-extrabold tracking-tight">Not sure? Try one class first.</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Book a free demo class on WhatsApp. Meet the teacher and see how the live online class works before you pay.
+        </p>
+        <ul class="mt-4 flex-1 space-y-1.5 text-sm text-slate-200">
+          <li class="flex gap-2"><span class="text-green-400">✓</span> Live online classes</li>
+          <li class="flex gap-2"><span class="text-green-400">✓</span> Fixed weekly timetable</li>
+          <li class="flex gap-2"><span class="text-green-400">✓</span> Class 3 to Class 12</li>
+        </ul>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-slate-900 transition-colors hover:bg-blue-50"
+        >
+          Book a Free Demo Class
+        </a>
+        <p class="mt-2 text-center text-xs text-slate-400">
+          or call <a href={`tel:${TUITION_PHONE}`} class="font-bold text-blue-300 hover:underline">{TUITION_PHONE_DISPLAY}</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Class links + stages -->
+    <div class="mt-4 grid gap-4 lg:grid-cols-2">
+      <div class="rounded-xl border border-slate-200 bg-white p-5">
+        <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">Choose your class</p>
+        <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {TUITION_CLASSES.map((cls) => (
+            <li>
+              <a
+                href={tuitionUrl(cls.slug)}
+                class="group flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+              >
+                <span>{cls.label}</span>
+                <span class="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-5">
+        <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">Tuition by level</p>
+        <ul class="space-y-2">
+          {TUITION_STAGES.map((stage) => (
+            <li>
+              <a
+                href="/tuitions/#classes"
+                class="group flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 transition-colors hover:border-blue-400 hover:bg-blue-50"
+              >
+                <span>
+                  <span class="block text-sm font-bold text-slate-900 group-hover:text-blue-700">{stage.name}</span>
+                  <span class="block text-xs text-slate-500">{stage.classesLabel} · {stage.tagline}</span>
+                </span>
+                <span class="text-blue-600" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Quick links -->
+    <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+      <a href="/tuitions/" class="font-bold text-blue-700 hover:underline">All online tuition classes and fee →</a>
+      <a href="/past-papers/" class="font-semibold text-slate-600 hover:text-blue-700 hover:underline">Past papers</a>
+      <a href="/textbooks/" class="font-semibold text-slate-600 hover:text-blue-700 hover:underline">Textbooks</a>
+      <a href="/pairing-schemes/" class="font-semibold text-slate-600 hover:text-blue-700 hover:underline">Pairing schemes</a>
+    </div>
+  </div>
+</section>

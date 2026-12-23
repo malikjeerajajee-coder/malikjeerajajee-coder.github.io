@@ -30,6 +30,9 @@ interface FlowBoard {
   title: string;
   shortTitle: string;
   slug: string;
+  href: string;
+  region: string;
+  regionName: string;
   subjects: MegaMenuSubject[];
 }
 
@@ -44,20 +47,31 @@ const CLASS_NUMBERS = [9, 10, 11, 12] as const;
 /** Class -> Board -> Subject -> Resources, derived from MEGA_MENU. */
 const CLASS_FLOW: FlowClass[] = CLASS_NUMBERS.map((number) => {
   const slug = `class-${number}`;
-  const boards: FlowBoard[] = MEGA_MENU.flatMap((board) => {
+  const boards: FlowBoard[] = MEGA_MENU.map((board) => {
     const cls = board.classes.find((item) => item.slug === slug);
-    if (!cls || cls.subjects.length === 0) return [];
-    return [
-      {
-        title: board.title,
-        shortTitle: board.shortTitle,
-        slug: board.slug,
-        subjects: cls.subjects
-      }
-    ];
+    return {
+      title: board.title,
+      shortTitle: board.shortTitle,
+      slug: board.slug,
+      href: board.href,
+      region: board.region,
+      regionName: board.regionName,
+      subjects: cls?.subjects ?? []
+    };
   });
   return { title: `Class ${number}`, slug, boards };
 }).filter((cls) => cls.boards.length > 0);
+
+/** Group boards by region so the long board list stays easy to scan. */
+const groupBoardsByRegion = (boards: FlowBoard[]) => {
+  const groups = new Map<string, FlowBoard[]>();
+  for (const board of boards) {
+    const list = groups.get(board.regionName) ?? [];
+    list.push(board);
+    groups.set(board.regionName, list);
+  }
+  return Array.from(groups, ([name, list]) => ({ name, boards: list }));
+};
 
 const firstResource = (subjects: MegaMenuSubject[]) =>
   subjects[0]?.resources[0]?.href ?? '/past-papers/';
@@ -66,32 +80,12 @@ const QUICK_LINKS = [
   { label: 'All past papers', href: '/past-papers/' },
   { label: 'Textbooks', href: '/textbooks/' },
   { label: 'Test series', href: '/test-papers/' },
+  { label: 'Tuitions', href: '/tuitions/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Tools', href: '/tools/' }
 ];
 
-const chevronRight = 'M9 5l7 7-7 7';
 const arrowRight = 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3';
-
-const resourceIcon = (title: string) => {
-  const t = title.toLowerCase();
-  if (t.includes('past')) {
-    return 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z';
-  }
-  if (t.includes('test')) {
-    return 'M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10';
-  }
-  if (t.includes('mock')) {
-    return 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z';
-  }
-  if (t.includes('pairing')) {
-    return 'M8.25 6.75h7.5m-7.5 4.5h7.5m-7.5 4.5h4.5M6 3.75h12A2.25 2.25 0 0120.25 6v12A2.25 2.25 0 0118 20.25H6A2.25 2.25 0 013.75 18V6A2.25 2.25 0 016 3.75z';
-  }
-  if (t.includes('book')) {
-    return 'M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25';
-  }
-  return arrowRight;
-};
 ---
 
 <header class="tm-nav sticky top-0 z-[60] border-b border-slate-200 bg-white" data-navbar>
@@ -233,29 +227,53 @@ const resourceIcon = (title: string) => {
           <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" tabindex="-1">Choose your board</h2>
           <p class="mt-1.5 text-sm text-slate-500 sm:text-base">{cls.title} · Pick your board to see its subjects.</p>
 
-          <ul class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {cls.boards.map((board) => (
-              <li>
-                <a
-                  href={href(firstResource(board.subjects))}
-                  class="tm-card group flex h-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-blue-500 hover:bg-blue-50/40 sm:p-5"
-                  data-pick-board
-                  data-board={board.slug}
-                  data-title={board.title}
-                >
-                  <span class="min-w-0">
-                    <span class="block text-base font-bold text-slate-900 group-hover:text-blue-700">{board.title}</span>
-                    <span class="mt-0.5 block text-sm text-slate-500">{board.subjects.length} subjects</span>
-                  </span>
-                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
-                    </svg>
-                  </span>
-                </a>
-              </li>
+          <div class="mt-6 space-y-6">
+            {groupBoardsByRegion(cls.boards).map((group) => (
+              <div>
+                <h3 class="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{group.name}</h3>
+                <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {group.boards.map((board) => (
+                    <li>
+                      {board.subjects.length > 0 ? (
+                        <a
+                          href={href(board.href)}
+                          class="tm-card group flex h-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-blue-500 hover:bg-blue-50/40 sm:p-5"
+                          data-pick-board
+                          data-board={board.slug}
+                          data-title={board.title}
+                        >
+                          <span class="min-w-0">
+                            <span class="block text-base font-bold text-slate-900 group-hover:text-blue-700">{board.title}</span>
+                            <span class="mt-0.5 block text-sm text-slate-500">{board.subjects.length} subjects</span>
+                          </span>
+                          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
+                            </svg>
+                          </span>
+                        </a>
+                      ) : (
+                        <a
+                          href={href(board.href)}
+                          class="tm-card group flex h-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors hover:border-blue-500 hover:bg-blue-50/40 sm:p-5"
+                        >
+                          <span class="min-w-0">
+                            <span class="block text-base font-bold text-slate-900 group-hover:text-blue-700">{board.title}</span>
+                            <span class="mt-0.5 block text-sm text-slate-500">Open board page</span>
+                          </span>
+                          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
+                            </svg>
+                          </span>
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
       ))}
 
@@ -263,24 +281,22 @@ const resourceIcon = (title: string) => {
       {CLASS_FLOW.map((cls) =>
         cls.boards.map((board) => (
           <section class="tm-screen" data-screen="subject" data-class={cls.slug} data-board={board.slug} hidden>
-            <p class="text-xs font-bold uppercase tracking-[0.12em] text-blue-600">Step 3 of 4</p>
-            <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" tabindex="-1">Choose your subject</h2>
-            <p class="mt-1.5 text-sm text-slate-500 sm:text-base">{board.title} · {cls.title} · Pick a subject to see its resources.</p>
+            <p class="tm-step-kicker">Step 3 of 4</p>
+            <h2 class="tm-step-title" tabindex="-1">Choose your subject</h2>
+            <p class="tm-step-sub">{board.title} · {cls.title} · Pick a subject to see its resources.</p>
 
-            <ul class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+            <ul class="tm-list-subjects">
               {board.subjects.map((subject) => (
                 <li>
                   <a
                     href={href(subject.resources[0]?.href ?? '/past-papers/')}
-                    class="tm-card group flex h-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition-colors hover:border-blue-500 hover:bg-blue-50/40"
+                    class="tm-subject-link"
                     data-pick-subject
                     data-subject={subject.slug}
                     data-title={subject.title}
                   >
-                    <span class="text-sm font-semibold text-slate-800 group-hover:text-blue-700">{subject.title}</span>
-                    <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={chevronRight} />
-                    </svg>
+                    <span>{subject.title}</span>
+                    <span aria-hidden="true">→</span>
                   </a>
                 </li>
               ))}
@@ -301,27 +317,20 @@ const resourceIcon = (title: string) => {
               data-subject={subject.slug}
               hidden
             >
-              <p class="text-xs font-bold uppercase tracking-[0.12em] text-blue-600">Step 4 of 4</p>
-              <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" tabindex="-1">Choose a resource</h2>
-              <p class="mt-1.5 text-sm text-slate-500 sm:text-base">{subject.title} · {board.title} · {cls.title}</p>
+              <p class="tm-step-kicker">Step 4 of 4</p>
+              <h2 class="tm-step-title" tabindex="-1">Choose a resource</h2>
+              <p class="tm-step-sub">{subject.title} · {board.title} · {cls.title}</p>
 
-              <ul class="mt-6 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-2">
+              <ul class="tm-list-resources">
                 {subject.resources.map((resource) => (
                   <li>
                     <a
                       href={href(resource.href)}
-                      class="tm-card group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-500 hover:bg-blue-50/40"
+                      class="tm-resource-link"
                       aria-current={isCurrent(resource.href) ? 'page' : undefined}
                     >
-                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={resourceIcon(resource.title)} />
-                        </svg>
-                      </span>
-                      <span class="min-w-0 flex-1 text-base font-bold text-slate-900 group-hover:text-blue-700">{resource.title}</span>
-                      <svg class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={arrowRight} />
-                      </svg>
+                      <span>{resource.title}</span>
+                      <span class="tm-resource-arrow" aria-hidden="true">→</span>
                     </a>
                   </li>
                 ))}
@@ -369,6 +378,111 @@ const resourceIcon = (title: string) => {
   }
   .tm-screen h2:focus {
     outline: none;
+  }
+
+  .tm-step-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #2563eb;
+  }
+  .tm-step-title {
+    margin-top: 0.375rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+  }
+  .tm-step-sub {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: #64748b;
+  }
+  @media (min-width: 640px) {
+    .tm-step-title {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+    }
+    .tm-step-sub {
+      font-size: 1rem;
+    }
+  }
+
+  .tm-list-subjects {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  @media (min-width: 640px) {
+    .tm-list-subjects {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .tm-list-subjects {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .tm-subject-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e293b;
+    transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+  }
+  .tm-subject-link:hover {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .tm-list-resources {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    max-width: 56rem;
+  }
+  @media (min-width: 640px) {
+    .tm-list-resources {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .tm-resource-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+  }
+  .tm-resource-link:hover {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+  }
+  .tm-resource-arrow {
+    margin-left: auto;
+    color: #94a3b8;
+    font-weight: 700;
+  }
+  .tm-resource-link:hover .tm-resource-arrow {
+    color: #2563eb;
   }
   .tm-overlay :focus-visible {
     outline: 2px solid #2563eb;

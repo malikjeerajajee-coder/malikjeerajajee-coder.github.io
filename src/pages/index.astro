@@ -1,12 +1,40 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import UpdatesHighlights from '../components/UpdatesHighlights.astro';
-import TuitionAd from '../components/TuitionAd.astro';
+import Testimonials from '../components/Testimonials.astro';
+import TuitionSection from '../components/TuitionSection.astro';
 import { SORTED_UPDATES } from '@/data/updates';
 import ToolIcon from '../components/tools/ToolIcon.astro';
 import { TOOLS, TOOL_CATEGORIES, toolUrl } from '@/data/tools';
+import { VERIFIED_PAST_PAPERS } from '@/data/past-papers/registry';
+import { REGIONS } from '@/data/past-papers/boards';
+import { VERIFIED_BOOKS } from '@/data/textbooks/registry';
+import { TEST_PAPER_CLASSES } from '@/data/test-papers';
 
 const latestUpdate = SORTED_UPDATES[0]?.date ?? '2026-12-18';
+
+// Live resource counts, taken from the site data at build time.
+const pairingSchemeCount = Object.keys(import.meta.glob('./pairing-schemes/class-*.astro')).length;
+const pastPaperPageCount = VERIFIED_PAST_PAPERS.length;
+const archivedPaperCount = VERIFIED_PAST_PAPERS.reduce((sum, p) => sum + (p.papers?.length ?? 0), 0);
+const textbookCount = VERIFIED_BOOKS.length;
+const testPaperCount = TEST_PAPER_CLASSES.reduce(
+  (sum, cls) => sum + cls.subjects.reduce((total, subject) => total + (subject.totalTests ?? 0), 0),
+  0
+);
+const boardCount = REGIONS.reduce((sum, region) => sum + region.boards.length, 0);
+const toolCount = TOOLS.length;
+
+const formatNumber = (value: number) => value.toLocaleString('en-US');
+
+const resourceCounts = [
+  { value: pastPaperPageCount, label: 'Past paper pages', desc: 'Subject-wise board past paper pages' },
+  { value: archivedPaperCount, label: 'Archived papers', desc: 'Year-wise papers across boards' },
+  { value: textbookCount, label: 'Textbooks', desc: 'Verified books with chapter lists' },
+  { value: testPaperCount, label: 'Test papers', desc: 'Practice tests and chapter assessments' },
+  { value: pairingSchemeCount, label: 'Pairing schemes', desc: 'Chapter-wise marks distribution' },
+  { value: toolCount, label: 'Free study tools', desc: 'Calculators, converters and helpers' }
+];
 
 // Top 6 student tools shown on the homepage
 const TOP_TOOL_SLUGS = [
@@ -68,6 +96,16 @@ const schema = {
           "@type": "Question",
           "name": "Is TaleemMarkaz an official education board website?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. TaleemMarkaz is an independent educational resource platform. Official examination policies, curriculum notifications, date sheets and results should be confirmed through the relevant education board." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TaleemMarkaz offer online tuition?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. TaleemMarkaz offers live online tuition for Class 3 to Class 12, including Matric and Intermediate. Every student gets 3 to 4 classes per week in a small batch of 4 to 5 students at most. Class 3 to 8: PKR 5,000 per month for any 3 subjects. Class 9 to 12: PKR 5,000 per subject per month. The first demo class is free." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many past papers and textbooks are on TaleemMarkaz?",
+          "acceptedAnswer": { "@type": "Answer", "text": `TaleemMarkaz has ${pastPaperPageCount} past-paper pages with ${archivedPaperCount} archived papers, ${textbookCount} textbooks, ${testPaperCount} test papers and ${pairingSchemeCount} pairing schemes. Counts update as new content is added.` }
         }
       ]
     }
@@ -117,6 +155,14 @@ const faqs = [
   {
     q: 'Is TaleemMarkaz an official education board website?',
     a: 'No. TaleemMarkaz is an independent educational resource platform. Official examination policies, curriculum notifications, date sheets and results should be confirmed through the relevant education board.'
+  },
+  {
+    q: 'Does TaleemMarkaz offer online tuition?',
+    a: 'Yes. TaleemMarkaz offers live online tuition for Class 3 to Class 12, including Matric and Intermediate. Every student gets 3 to 4 classes per week in a small batch of 4 to 5 students at most. Class 3 to 8: PKR 5,000 per month for any 3 subjects. Class 9 to 12: PKR 5,000 per subject per month. The first demo class is free.'
+  },
+  {
+    q: 'How many past papers and textbooks are on TaleemMarkaz?',
+    a: `TaleemMarkaz has ${pastPaperPageCount} past-paper pages with ${archivedPaperCount} archived papers, ${textbookCount} textbooks, ${testPaperCount} test papers and ${pairingSchemeCount} pairing schemes. Counts update as new content is added.`
   }
 ];
 
@@ -190,20 +236,20 @@ const accentStyles: Record<string, { bg: string; text: string; hover: string }> 
       <!-- Trust stats -->
       <div class="flex flex-wrap gap-x-8 gap-y-3 justify-center mt-10 text-sm">
         <div class="flex items-center gap-1.5">
-          <span class="font-extrabold text-slate-900">6</span>
+          <span class="font-extrabold text-slate-900">{boardCount}</span>
           <span class="text-slate-500">boards</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="font-extrabold text-slate-900">4</span>
-          <span class="text-slate-500">classes</span>
+          <span class="font-extrabold text-slate-900">{formatNumber(pastPaperPageCount)}</span>
+          <span class="text-slate-500">past paper pages</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="font-extrabold text-slate-900">400+</span>
-          <span class="text-slate-500">pages</span>
+          <span class="font-extrabold text-slate-900">{formatNumber(textbookCount)}</span>
+          <span class="text-slate-500">textbooks</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="font-extrabold text-slate-900">100%</span>
-          <span class="text-slate-500">free</span>
+          <span class="font-extrabold text-slate-900">{formatNumber(toolCount)}</span>
+          <span class="text-slate-500">free tools</span>
         </div>
       </div>
 
@@ -259,9 +305,28 @@ const accentStyles: Record<string, { bg: string; text: string; hover: string }> 
     </div>
   </section>
 
-  <div class="max-w-7xl mx-auto px-4 pb-10">
-    <TuitionAd subject="Matric & Intermediate" classLevel="Class 9–12" />
-  </div>
+  <!-- ═════════════ RESOURCE COUNTS ═════════════ -->
+  <section class="border-y border-slate-200 bg-white py-14 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Our Library in Numbers</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Free Resources, Ready to Use</h2>
+        <p class="text-slate-500 mt-2 text-sm md:text-base">Live counts from the study resources on TaleemMarkaz today.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {resourceCounts.map((item) => (
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+            <p class="text-2xl md:text-3xl font-extrabold text-slate-900">{formatNumber(item.value)}</p>
+            <p class="mt-1 text-sm font-bold text-slate-800">{item.label}</p>
+            <p class="mt-0.5 text-xs text-slate-500 leading-snug">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ TUITION ═════════════ -->
+  <TuitionSection />
 
   <!-- ═════════════ FREE STUDENT TOOLS ═════════════ -->
   <section class="bg-white border-b border-slate-200 py-14 px-4">
@@ -331,6 +396,13 @@ const accentStyles: Record<string, { bg: string; text: string; hover: string }> 
 
   <!-- ═════════════ UPDATES & EXAM NEWS ═════════════ -->
   <UpdatesHighlights />
+
+  <!-- ═════════════ TESTIMONIALS ═════════════ -->
+  <Testimonials
+    eyebrow="Testimonials"
+    title="What students and parents say about TaleemMarkaz"
+    subtitle="Short feedback from students across Pakistan."
+  />
 
   <!-- ═════════════ E-E-A-T AUTHOR ═════════════ -->
   <section class="bg-white py-14 px-4">
