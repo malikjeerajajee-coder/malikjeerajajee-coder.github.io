@@ -33,8 +33,33 @@ const globalSchema = {
       '@type': 'EducationalOrganization',
       '@id': `${siteUrl}/#organization`,
       name: 'TaleemMarkaz',
+      alternateName: 'Taleem Markaz',
       url: `${siteUrl}/`,
-      description: 'Independent educational resource platform for Pakistani Matric (SSC) and Intermediate (HSSC) students.'
+      logo: { '@type': 'ImageObject', url: `${siteUrl}/favicon.svg` },
+      image: `${siteUrl}/og-default.jpg`,
+      description:
+        'Independent education platform for Pakistani students. TaleemMarkaz provides free notes, past papers, textbooks and exam guides for Matric and Intermediate, and live online tuition for Class 3 to 12.',
+      telephone: '+923379244731',
+      email: 'taleemmarkazofficial@gmail.com',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        telephone: '+923379244731',
+        email: 'taleemmarkazofficial@gmail.com',
+        availableLanguage: ['English', 'Urdu'],
+        url: 'https://wa.me/923379244731'
+      },
+      areaServed: { '@type': 'Country', name: 'Pakistan' },
+      availableLanguage: ['English', 'Urdu'],
+      founder: { '@id': `${siteUrl}/#person-malik` }
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person-malik`,
+      name: 'Malik Muhammad Ahsan Jahangir',
+      jobTitle: 'Lead Academic Author',
+      url: `${siteUrl}/authors/`,
+      alumniOf: ['BS (Hons) Microbiology', 'MPhil Biotechnology']
     },
     {
       '@type': 'WebSite',
@@ -43,6 +68,32 @@ const globalSchema = {
       name: 'TaleemMarkaz',
       inLanguage: 'en-PK',
       publisher: { '@id': `${siteUrl}/#organization` }
+    },
+    {
+      '@type': 'Service',
+      '@id': `${siteUrl}/#tuition-service`,
+      name: 'TaleemMarkaz Online Tuition',
+      serviceType: 'Live online tuition for Class 3 to Class 12 (Matric and Intermediate)',
+      description:
+        'Live small-batch online tuition for Class 3 to Class 12 in Pakistan. Class 3 to 8: PKR 5,000 per month for any 3 subjects. Class 9 to 12: PKR 5,000 per subject per month. 3 to 4 classes per week. Batch of 4 to 5 students at most. First demo class is free. Online only. No home tuition.',
+      url: `${siteUrl}/tuitions/`,
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Pakistan' },
+      availableLanguage: ['English', 'Urdu'],
+      audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+      offers: {
+        '@type': 'Offer',
+        price: '5000',
+        priceCurrency: 'PKR',
+        availability: 'https://schema.org/InStock',
+        url: `${siteUrl}/tuitions/`,
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: 5000,
+          priceCurrency: 'PKR',
+          unitText: 'Class 3–8: per month for any 3 subjects; Class 9–12: per subject per month'
+        }
+      }
     }
   ]
 };
@@ -56,6 +107,19 @@ const pageNodes = !schema
     : schema['@graph']
       ? schema['@graph']
       : [schema];
+// Fill missing fields on page nodes from the matching global node, so every
+// page that describes the same entity (for example the organization) carries
+// the same contact, location and founder details.
+for (const node of pageNodes) {
+  const id = node && node['@id'];
+  if (!id) continue;
+  const base = globalSchema['@graph'].find((globalNode) => globalNode['@id'] === id);
+  if (!base) continue;
+  for (const key of Object.keys(base)) {
+    if (!(key in node)) node[key] = base[key];
+  }
+}
+
 const pageIds = new Set(pageNodes.map((node) => node && node['@id']).filter(Boolean));
 const globalGraph = globalSchema['@graph'].filter((node) => !pageIds.has(node['@id']));
 const globalOutput = { ...globalSchema, '@graph': globalGraph };

@@ -9,12 +9,18 @@ import {
   TUITION_PHONE,
   TUITION_PHONE_DISPLAY,
   TUITION_STEPS,
+  TUITION_BOARDS,
   TUITION_BOARDS_NOTE,
+  TUITION_INCLUDED,
+  TUITION_INTER_STREAMS,
+  TUITION_STAGE_URLS,
+  TUITION_FEES_URL,
   classesForStage,
   classFaqs,
   tuitionUrl,
   tuitionClassWhatsAppUrl,
   tuitionFeeForClass,
+  tuitionPairingSchemeUrl,
   type TuitionClass
 } from '@/data/tuitions';
 
@@ -29,35 +35,49 @@ const { cls } = Astro.props as { cls: TuitionClass };
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/tuitions/${cls.slug}/`;
-const updatedLabel = 'Dec 23, 2026';
+const updatedLabel = 'Dec 24, 2026';
 const whatsappUrl = tuitionClassWhatsAppUrl(cls);
 const fee = tuitionFeeForClass(cls.number);
 const isJunior = cls.number <= 8;
+const isMatric = cls.stage === 'matric';
+const isInter = cls.stage === 'intermediate';
 const subjectNote = isJunior
   ? `The ${fee.priceLabel} monthly fee is a package of any 3 subjects of your choice for ${cls.label}. Pick the 3 subjects that need the most support.`
   : `Book any subject for ${cls.label}. The fee is ${fee.priceLabel} per subject per month.`;
 const feeNote = isJunior
   ? `The monthly fee for ${cls.label} is ${fee.priceLabel} and includes a package of any 3 subjects of choice. Each student gets ${TUITION_CLASSES_PER_WEEK} in a small online batch of ${TUITION_BATCH_SIZE}. The first demo class is free, so you can meet the teacher before you pay.`
   : `The fee is ${fee.priceLabel} per subject per month for ${cls.label}. Each student gets ${TUITION_CLASSES_PER_WEEK} in a small online batch of ${TUITION_BATCH_SIZE}. The first demo class is free, so you can meet the teacher before you pay.`;
+const quickAnswer = isJunior
+  ? `${cls.label} online tuition at TaleemMarkaz costs ${fee.priceLabel} per month for a package of any 3 subjects of your choice. Classes are live online classes for ${cls.subjects.join(', ')}. Every student gets ${TUITION_CLASSES_PER_WEEK} in a batch of ${TUITION_BATCH_SIZE}. The first demo class is free. Book on WhatsApp at ${TUITION_PHONE_DISPLAY}. We do not offer home tuition.`
+  : `${cls.label} online tuition at TaleemMarkaz costs ${fee.priceLabel} per subject per month. You can take one subject or more from ${cls.subjects.join(', ')}. Every student gets ${TUITION_CLASSES_PER_WEEK} in a batch of ${TUITION_BATCH_SIZE}. The first demo class is free. Book on WhatsApp at ${TUITION_PHONE_DISPLAY}. We do not offer home tuition.`;
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Tuitions', url: '/tuitions/' },
-  { name: `${cls.label} Tuition`, url: `/tuitions/${cls.slug}/` }
+  { name: `Class ${cls.number} Tuition`, url: `/tuitions/${cls.slug}/` }
 ];
+
+const stageLink =
+  cls.stage === 'matric'
+    ? { label: 'Matric Tuition (Class 9 & 10)', href: TUITION_STAGE_URLS.matric }
+    : isInter
+      ? { label: 'Inter Tuition (Class 11 & 12)', href: TUITION_STAGE_URLS.intermediate }
+      : null;
 
 const quickLinks = [
   { label: 'Subjects', href: '#subjects' },
   { label: 'Fee Plan', href: '#fee' },
+  { label: 'Boards', href: '#boards' },
   { label: 'Free Resources', href: '#resources' },
   { label: 'FAQ', href: '#faq' }
 ];
 
 const faqs = classFaqs(cls);
 const relatedClasses = classesForStage(cls.stage).filter((item) => item.number !== cls.number);
-
-const isMatric = cls.stage === 'matric';
-const isInter = cls.stage === 'intermediate';
+const subjectRows = cls.subjects.map((subject) => ({
+  subject,
+  pairingScheme: tuitionPairingSchemeUrl(cls, subject)
+}));
 
 const resourceLinks = isMatric
   ? [
@@ -83,6 +103,20 @@ const resourceLinks = isMatric
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: cls.seoTitle,
+      description: cls.seoDescription,
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` },
+      about: { '@id': `${pageUrl}#course` },
+      mainEntity: { '@id': `${pageUrl}#course` },
+      dateModified: '2026-12-24',
+      breadcrumb: { '@id': `${pageUrl}#breadcrumbs` }
+    },
     {
       '@type': 'Course',
       '@id': `${pageUrl}#course`,
@@ -155,7 +189,7 @@ const schema = {
         {cls.stageName} · {cls.alternate} · Live Online Classes
       </p>
       <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
-        {cls.label} Online Tuition
+        {cls.label} Online Tuition in Pakistan
         <span class="mt-2 block text-blue-700">{cls.alternate}</span>
       </h1>
       <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">{cls.intro}</p>
@@ -184,6 +218,14 @@ const schema = {
             {link.label}
           </a>
         ))}
+        {stageLink && (
+          <a
+            href={stageLink.href}
+            class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800"
+          >
+            {stageLink.label}
+          </a>
+        )}
         <a
           href="/tuitions/"
           class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800"
@@ -197,8 +239,14 @@ const schema = {
   <div class="mx-auto max-w-5xl px-4 py-10">
     <AuthorBox publishedDate={updatedLabel} updatedDate={updatedLabel} authorUrl="/authors/" />
 
+    <!-- ═════════════ QUICK ANSWER ═════════════ -->
+    <section class="mb-12 mt-10 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 md:p-6" aria-labelledby="quick-answer">
+      <h2 id="quick-answer" class="text-base font-extrabold text-slate-950">Quick answer: {cls.label} online tuition</h2>
+      <p class="mt-2 text-sm leading-7 text-slate-700 md:text-base">{quickAnswer}</p>
+    </section>
+
     <!-- ═════════════ KEY FACTS ═════════════ -->
-    <section class="mb-12 mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section class="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={`Key facts about ${cls.label} online tuition`}>
       <div class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5">
         <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xs font-extrabold text-blue-700 ring-1 ring-blue-100">PKR</span>
         <span>
@@ -256,6 +304,11 @@ const schema = {
               </li>
             ))}
           </ul>
+          {isInter && (
+            <p class="mt-4 text-sm leading-6 text-slate-600">
+              We teach students from all Inter streams: {TUITION_INTER_STREAMS.join(', ')}.
+            </p>
+          )}
           <p class="mt-4 text-xs leading-5 text-slate-500">
             Need a subject that is not in this list? Ask us on WhatsApp. We add teachers for new subjects on request.
           </p>
@@ -277,6 +330,42 @@ const schema = {
           </ul>
         </div>
       </div>
+
+      {(isMatric || isInter) && (
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table class="w-full min-w-[560px] text-left text-sm">
+            <caption class="sr-only">{cls.label} subjects and free study resources on TaleemMarkaz</caption>
+            <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
+              <tr>
+                <th scope="col" class="px-4 py-3">Subject</th>
+                <th scope="col" class="px-4 py-3">Pairing scheme</th>
+                <th scope="col" class="px-4 py-3">Past papers</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              {subjectRows.map((row) => (
+                <tr class="hover:bg-blue-50/40">
+                  <th scope="row" class="px-4 py-3 font-bold text-slate-950">{row.subject}</th>
+                  <td class="px-4 py-3">
+                    {row.pairingScheme ? (
+                      <a href={row.pairingScheme} class="font-bold text-blue-700 hover:underline">
+                        {cls.label} {row.subject} pairing scheme
+                      </a>
+                    ) : (
+                      <a href="/pairing-schemes/" class="font-semibold text-blue-700 hover:underline">Pairing schemes hub</a>
+                    )}
+                  </td>
+                  <td class="px-4 py-3">
+                    <a href="/past-papers/" class="font-semibold text-blue-700 hover:underline">
+                      {cls.label} {row.subject} past papers
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </section>
 
     <!-- ═════════════ FEE + STEPS ═════════════ -->
@@ -292,6 +381,11 @@ const schema = {
           <p class="mt-3 text-4xl font-extrabold tracking-tight text-slate-950">{fee.priceLabel}</p>
           <p class="mt-1 text-base font-bold text-slate-700">{fee.unit}</p>
           <p class="mt-3 text-sm leading-7 text-slate-700">{feeNote}</p>
+          <ul class="mt-4 space-y-2 text-sm leading-6 text-slate-700">
+            {TUITION_INCLUDED.slice(0, 4).map((item) => (
+              <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> {item}</li>
+            ))}
+          </ul>
           <div class="mt-5 flex flex-wrap gap-2">
             <a
               href={whatsappUrl}
@@ -308,6 +402,9 @@ const schema = {
               Call {TUITION_PHONE_DISPLAY}
             </a>
           </div>
+          <p class="mt-3 text-xs text-slate-600">
+            <a href={TUITION_FEES_URL} class="font-bold text-blue-700 hover:underline">Compare fees for all classes →</a>
+          </p>
         </div>
 
         <div class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6">
@@ -356,16 +453,31 @@ const schema = {
       </ul>
     </section>
 
-    <!-- ═════════════ BOARDS NOTE ═════════════ -->
-    <section class="mb-14 rounded-2xl border border-blue-200 bg-blue-50/70 p-5 md:p-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Boards we cover</p>
-      <h2 class="mt-1 text-xl font-extrabold text-slate-950">{cls.label} online tuition for all Pakistani boards</h2>
-      <p class="mt-2 text-sm leading-7 text-slate-700">{TUITION_BOARDS_NOTE}</p>
-      <p class="mt-3 text-sm leading-7 text-slate-700">
-        Find board-wise <a href="/past-papers/" class="font-bold text-blue-700 hover:underline">past papers</a>,
-        <a href="/textbooks/" class="font-bold text-blue-700 hover:underline">textbooks</a> and
-        <a href="/pairing-schemes/" class="font-bold text-blue-700 hover:underline">pairing schemes</a> on TaleemMarkaz.
-      </p>
+    <!-- ═════════════ BOARDS ═════════════ -->
+    <section id="boards" class="mb-14 scroll-mt-24">
+      <div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 md:p-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Boards we cover</p>
+        <h2 class="mt-1 text-xl font-extrabold text-slate-950">{cls.label} online tuition for all Pakistani boards</h2>
+        <p class="mt-2 text-sm leading-7 text-slate-700">{TUITION_BOARDS_NOTE}</p>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {TUITION_BOARDS.map((board) => (
+            <li>
+              <a
+                href={board.href}
+                class="flex h-full flex-col rounded-xl border border-blue-200 bg-white p-3 transition-colors hover:border-blue-400"
+              >
+                <span class="text-sm font-bold text-slate-900">{board.name}</span>
+                <span class="mt-0.5 text-xs leading-5 text-slate-600">{board.boards}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm leading-7 text-slate-700">
+          Find board-wise <a href="/past-papers/" class="font-bold text-blue-700 hover:underline">past papers</a>,
+          <a href="/textbooks/" class="font-bold text-blue-700 hover:underline">textbooks</a> and
+          <a href="/pairing-schemes/" class="font-bold text-blue-700 hover:underline">pairing schemes</a> on TaleemMarkaz.
+        </p>
+      </div>
     </section>
 
     <!-- ═════════════ RELATED CLASSES ═════════════ -->
@@ -428,7 +540,7 @@ const schema = {
     <section class="overflow-hidden rounded-2xl bg-slate-900 p-8 text-center text-white md:p-12">
       <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">Book a free {cls.label} demo class</h2>
       <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
-        Tell us the subject and start {cls.label} online classes at {fee.priceLabel} {fee.unit}. You can meet the
+        Tell us the board and subjects and start {cls.label} online classes at {fee.priceLabel} {fee.unit}. You can meet the
         teacher in a free demo class first.
       </p>
       <div class="mt-6 flex flex-wrap items-center justify-center gap-3">

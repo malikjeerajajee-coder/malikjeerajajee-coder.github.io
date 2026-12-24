@@ -11,6 +11,8 @@ import {
   TUITION_PHONE_DISPLAY,
   TUITION_STAGES,
   TUITION_CLASSES,
+  TUITION_STAGE_URLS,
+  TUITION_FEES_URL,
   tuitionUrl,
   tuitionWhatsAppUrl
 } from '@/data/tuitions';
@@ -135,7 +137,7 @@ const whatsappUrl = tuitionWhatsAppUrl(
           {TUITION_STAGES.map((stage) => (
             <li>
               <a
-                href="/tuitions/#classes"
+                href={TUITION_STAGE_URLS[stage.slug]}
                 class="group flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 transition-colors hover:border-blue-400 hover:bg-blue-50"
               >
                 <span>
@@ -152,7 +154,10 @@ const whatsappUrl = tuitionWhatsAppUrl(
 
     <!-- Quick links -->
     <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-      <a href="/tuitions/" class="font-bold text-blue-700 hover:underline">All online tuition classes and fee →</a>
+      <a href="/tuitions/" class="font-bold text-blue-700 hover:underline">All online tuition classes →</a>
+      <a href={TUITION_FEES_URL} class="font-semibold text-slate-600 hover:text-blue-700 hover:underline">Tuition fees</a>
+      <a href="/tuitions/matric/" class="font-semibold text-slate-600 hover:text-blue-700 hover:underline">Matric tuition</a>
+      <a href="/tuitions/inter/" class="font-semibold text-slate-600 hover:text-blue-700 hover:underline">Inter tuition</a>
       <a href="/past-papers/" class="font-semibold text-slate-600 hover:text-blue-700 hover:underline">Past papers</a>
       <a href="/textbooks/" class="font-semibold text-slate-600 hover:text-blue-700 hover:underline">Textbooks</a>
       <a href="/pairing-schemes/" class="font-semibold text-slate-600 hover:text-blue-700 hover:underline">Pairing schemes</a>

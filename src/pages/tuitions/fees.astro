@@ -1,0 +1,397 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import {
+  TUITION_PRICE,
+  TUITION_PRICE_LABEL,
+  TUITION_CLASSES_PER_WEEK,
+  TUITION_BATCH_SIZE,
+  TUITION_PHONE,
+  TUITION_PHONE_DISPLAY,
+  TUITION_CLASSES,
+  TUITION_INCLUDED,
+  TUITION_STEPS,
+  TUITION_FEES_URL,
+  tuitionUrl,
+  tuitionWhatsAppUrl,
+  tuitionFeeForClass
+} from '@/data/tuitions';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}${TUITION_FEES_URL}`;
+const updatedLabel = 'Dec 24, 2026';
+const whatsappUrl = tuitionWhatsAppUrl(
+  'Assalam-o-Alaikum, I am interested in online tuition. Please share the fee for my class and subjects.'
+);
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Tuitions', url: '/tuitions/' },
+  { name: 'Tuition Fees', url: TUITION_FEES_URL }
+];
+
+const title = 'Online Tuition Fees in Pakistan – PKR 5,000/Month or Subject';
+const description =
+  'TaleemMarkaz online tuition fees in Pakistan: Class 3–8 PKR 5,000 per month for any 3 subjects. Class 9–12 PKR 5,000 per subject per month. 3–4 classes a week. Free demo class.';
+
+const faqs = [
+  {
+    q: 'What is the monthly fee for online tuition at TaleemMarkaz?',
+    a: 'The monthly fee is PKR 5,000 for every class. For Class 3 to 8, PKR 5,000 per month covers a package of any 3 subjects. For Class 9 to 12 (Matric and Inter), PKR 5,000 is the fee per subject per month.'
+  },
+  {
+    q: 'How much is online tuition for Class 3 to 8?',
+    a: 'Class 3 to Class 8 online tuition costs PKR 5,000 per month for a package of any 3 subjects of your choice. Each student gets 3 to 4 classes per week in a batch of 4 to 5 students at most.'
+  },
+  {
+    q: 'How much is online tuition for Class 9 to 12?',
+    a: 'Class 9 to Class 12 (Matric and Inter) online tuition costs PKR 5,000 per subject per month. You can take one subject or more. Each student gets 3 to 4 classes per week in a batch of 4 to 5 students at most.'
+  },
+  {
+    q: 'How much do two or three subjects cost in Matric or Inter?',
+    a: 'The fee is PKR 5,000 per subject per month. Two subjects cost PKR 10,000 per month. Three subjects cost PKR 15,000 per month.'
+  },
+  {
+    q: 'Is the demo class free?',
+    a: `Yes. The first demo class is free. Book it on WhatsApp at ${TUITION_PHONE_DISPLAY} or call the same number. Meet the teacher and see how a live online class works before you pay.`
+  },
+  {
+    q: 'Do you charge for home tuition?',
+    a: 'No. We do not offer home tuition. All TaleemMarkaz classes are live online classes only, so students join from any city in Pakistan with a phone or computer and an internet connection.'
+  },
+  {
+    q: 'How do I confirm the fee for my class and subjects?',
+    a: `Send a WhatsApp message to ${TUITION_PHONE_DISPLAY} with your class, board and subject list. We will reply with the fee for your subject list and a free demo class slot.`
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` },
+      about: { '@id': `${pageUrl}#service` },
+      mainEntity: { '@id': `${pageUrl}#service` },
+      dateModified: '2026-12-24',
+      breadcrumb: { '@id': `${pageUrl}#breadcrumbs` }
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'TaleemMarkaz Online Tuition Fees',
+      serviceType: 'Live online tuition for Class 3 to Class 12 in Pakistan',
+      description,
+      url: pageUrl,
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Pakistan' },
+      availableLanguage: ['English', 'Urdu'],
+      audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+      offers: {
+        '@type': 'Offer',
+        price: String(TUITION_PRICE),
+        priceCurrency: 'PKR',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: TUITION_PRICE,
+          priceCurrency: 'PKR',
+          unitText: 'Class 3–8: per month for any 3 subjects; Class 9–12: per subject per month'
+        },
+        availability: 'https://schema.org/InStock',
+        url: pageUrl
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Online tuition fees by class',
+        itemListElement: TUITION_CLASSES.map((cls) => {
+          const fee = tuitionFeeForClass(cls.number);
+          return {
+            '@type': 'Offer',
+            name: `${cls.label} Online Tuition (${cls.alternate})`,
+            description: `${fee.summary}. 3 to 4 classes per week. Batch of 4 to 5 students at most. First demo class is free.`,
+            price: String(fee.price),
+            priceCurrency: 'PKR',
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: fee.price,
+              priceCurrency: 'PKR',
+              unitText: fee.unit
+            },
+            url: `${siteUrl}${tuitionUrl(cls.slug)}`
+          };
+        })
+      }
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumbs`,
+      itemListElement: breadcrumbs.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: `${siteUrl}${item.url}`
+      }))
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonical={pageUrl} schema={schema}>
+  <Breadcrumbs emitSchema={false} items={breadcrumbs} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        Clear fees · Class 3 to 12 · Free Demo Class
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        Online Tuition Fees in Pakistan
+        <span class="mt-2 block text-blue-700">One simple price: {TUITION_PRICE_LABEL} per month or per subject</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+        TaleemMarkaz online tuition costs {TUITION_PRICE_LABEL} for every class. Class 3 to 8 pay {TUITION_PRICE_LABEL}{' '}
+        per month for any 3 subjects. Class 9 to 12 (Matric and Inter) pay {TUITION_PRICE_LABEL} per subject per month.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-800"
+        >
+          Ask About Fees on WhatsApp
+        </a>
+        <a
+          href={`tel:${TUITION_PHONE}`}
+          class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800"
+        >
+          Call {TUITION_PHONE_DISPLAY}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-10">
+    <AuthorBox publishedDate={updatedLabel} updatedDate={updatedLabel} authorUrl="/authors/" />
+
+    <section class="mb-12 mt-10 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 md:p-6" aria-labelledby="quick-answer">
+      <h2 id="quick-answer" class="text-base font-extrabold text-slate-950">Quick answer: online tuition fees</h2>
+      <p class="mt-2 text-sm leading-7 text-slate-700 md:text-base">
+        Class 3 to Class 8 online tuition is {TUITION_PRICE_LABEL} per month for a package of any 3 subjects. Class 9
+        to Class 12 (Matric and Inter) online tuition is {TUITION_PRICE_LABEL} per subject per month. Every plan
+        includes {TUITION_CLASSES_PER_WEEK} in a batch of {TUITION_BATCH_SIZE}, short tests and feedback. The first
+        demo class is free. Classes are online only. We do not offer home tuition.
+      </p>
+    </section>
+
+    <!-- Two plans -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Two plans</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Pick the plan that fits your class</h2>
+      </div>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 md:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700">Class 3 to 8</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Primary &amp; Middle</span>
+          </div>
+          <p class="mt-4 text-4xl font-extrabold tracking-tight text-slate-950">
+            {TUITION_PRICE_LABEL}<span class="text-base font-bold text-slate-500"> / month</span>
+          </p>
+          <p class="mt-1 text-sm font-bold text-blue-700">Package of any 3 subjects of choice</p>
+          <ul class="mt-4 flex-1 space-y-2 text-sm leading-6 text-slate-600">
+            <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> Choose any 3 subjects in one monthly package</li>
+            <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> {TUITION_CLASSES_PER_WEEK}</li>
+            <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> Small batch of {TUITION_BATCH_SIZE}</li>
+            <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> Free first demo class</li>
+          </ul>
+          <a
+            href={tuitionUrl('class-3')}
+            class="mt-5 inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800"
+          >
+            View Class 3 details
+          </a>
+        </div>
+
+        <div class="flex flex-col rounded-2xl border border-blue-200 bg-blue-50/70 p-5 md:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-bold text-blue-800">Class 9 to 12</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Matric &amp; Inter</span>
+          </div>
+          <p class="mt-4 text-4xl font-extrabold tracking-tight text-slate-950">
+            {TUITION_PRICE_LABEL}<span class="text-base font-bold text-slate-500"> / subject / month</span>
+          </p>
+          <p class="mt-1 text-sm font-bold text-blue-700">One subject or more. Pick what you need.</p>
+          <ul class="mt-4 flex-1 space-y-2 text-sm leading-6 text-slate-700">
+            <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> Pay per subject per month</li>
+            <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> {TUITION_CLASSES_PER_WEEK}</li>
+            <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> Small batch of {TUITION_BATCH_SIZE}</li>
+            <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> Board exam practice and free demo class</li>
+          </ul>
+          <a
+            href="/tuitions/matric/"
+            class="mt-5 inline-flex items-center justify-center rounded-xl border border-blue-300 bg-white px-5 py-2.5 text-sm font-bold text-blue-800 transition-colors hover:border-blue-500"
+          >
+            View Matric tuition details
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full table -->
+    <section id="fee-table" class="mb-14 scroll-mt-24">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Fee table</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Online tuition fee for every class</h2>
+      </div>
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table class="w-full min-w-[640px] text-left text-sm">
+          <caption class="sr-only">Monthly online tuition fee for Class 3 to Class 12 at TaleemMarkaz</caption>
+          <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
+            <tr>
+              <th scope="col" class="px-4 py-3">Class</th>
+              <th scope="col" class="px-4 py-3">Level</th>
+              <th scope="col" class="px-4 py-3">Monthly fee</th>
+              <th scope="col" class="px-4 py-3">Subjects in the fee</th>
+              <th scope="col" class="px-4 py-3">Classes per week</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            {TUITION_CLASSES.map((cls) => {
+              const fee = tuitionFeeForClass(cls.number);
+              return (
+                <tr class="hover:bg-blue-50/40">
+                  <th scope="row" class="px-4 py-3 font-bold text-slate-950">
+                    <a href={tuitionUrl(cls.slug)} class="text-blue-700 hover:underline">{cls.label}</a>
+                  </th>
+                  <td class="px-4 py-3">{cls.stageName}</td>
+                  <td class="px-4 py-3 font-bold text-slate-900">{fee.priceLabel} {fee.unit}</td>
+                  <td class="px-4 py-3">{cls.number <= 8 ? 'Any 3 subjects of choice' : 'Per subject · take one or more'}</td>
+                  <td class="px-4 py-3">3 to 4</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Examples -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Fee examples</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Example monthly fees</h2>
+      </div>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {[
+          { label: 'Class 6 · any 3 subjects', price: 'PKR 5,000 per month' },
+          { label: 'Class 10 · 1 subject', price: 'PKR 5,000 per month' },
+          { label: 'Class 10 · 2 subjects', price: 'PKR 10,000 per month' },
+          { label: 'Class 10 · 3 subjects', price: 'PKR 15,000 per month' },
+          { label: 'Class 12 · 1 subject', price: 'PKR 5,000 per month' },
+          { label: 'Class 12 · 2 subjects', price: 'PKR 10,000 per month' }
+        ].map((item) => (
+          <li class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm">
+            <span class="font-bold text-slate-900">{item.label}</span>
+            <span class="text-right font-extrabold text-blue-700">{item.price}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Included -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">What is included</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Every fee plan includes</h2>
+      </div>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {TUITION_INCLUDED.map((item) => (
+          <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold leading-6 text-slate-800">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
+              <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">How it works</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Book a free demo class in four steps</h2>
+      </div>
+      <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {TUITION_STEPS.map((step, index) => (
+          <li class="rounded-2xl border border-slate-200 bg-white p-5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-extrabold text-white">{index + 1}</span>
+            <h3 class="mt-3 text-base font-extrabold text-slate-950">{step.title}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-slate-600">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mb-14 scroll-mt-24">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Fee FAQ</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Common questions about online tuition fees</h2>
+      </div>
+      <div class="mt-6 space-y-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-200 bg-white">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-bold text-slate-900 hover:bg-slate-50">
+              <span>{faq.q}</span>
+              <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="border-t border-slate-100 px-5 pb-5 pt-4 text-sm leading-6 text-slate-600">{faq.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="overflow-hidden rounded-2xl bg-slate-900 p-8 text-center text-white md:p-12">
+      <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">Ask about the fee for your class</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
+        Send your class, board and subjects on WhatsApp or call {TUITION_PHONE_DISPLAY}. We will reply with the fee for
+        your subject list and a free demo class slot.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-500">
+          WhatsApp Us
+        </a>
+        <a href={`tel:${TUITION_PHONE}`} class="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white/40 hover:bg-white/10">
+          Call {TUITION_PHONE_DISPLAY}
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-slate-400">
+        <a href="/tuitions/" class="font-bold text-blue-300 hover:underline">See all online tuition classes</a>
+      </p>
+    </section>
+  </div>
+</Layout>

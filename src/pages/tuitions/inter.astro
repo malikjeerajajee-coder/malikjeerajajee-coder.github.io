@@ -1,0 +1,481 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import {
+  TUITION_PRICE_LABEL,
+  TUITION_CLASSES_PER_WEEK,
+  TUITION_BATCH_SIZE,
+  TUITION_PHONE,
+  TUITION_PHONE_DISPLAY,
+  TUITION_BOARDS,
+  TUITION_BOARDS_NOTE,
+  TUITION_INCLUDED,
+  TUITION_STEPS,
+  TUITION_STAGES,
+  TUITION_CLASSES,
+  TUITION_INTER_STREAMS,
+  TUITION_FEES_URL,
+  classesForStage,
+  tuitionUrl,
+  tuitionWhatsAppUrl,
+  tuitionFeeForClass,
+  tuitionPairingSchemeUrl
+} from '@/data/tuitions';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/tuitions/inter/`;
+const updatedLabel = 'Dec 24, 2026';
+const whatsappUrl = tuitionWhatsAppUrl(
+  'Assalam-o-Alaikum, I am interested in online Inter tuition (Class 11 or 12). Please share the details.'
+);
+const interClasses = classesForStage('intermediate');
+const interStage = TUITION_STAGES.find((stage) => stage.slug === 'intermediate')!;
+const class11 = TUITION_CLASSES.find((cls) => cls.number === 11)!;
+const class12 = TUITION_CLASSES.find((cls) => cls.number === 12)!;
+const subjectRows = interStage.subjects.map((subject) => ({
+  subject,
+  scheme11: tuitionPairingSchemeUrl(class11, subject),
+  scheme12: tuitionPairingSchemeUrl(class12, subject)
+}));
+
+const streamDetails = [
+  { name: TUITION_INTER_STREAMS[0], note: 'Common subjects: Biology, Chemistry, Physics, English, Urdu and compulsory subjects.' },
+  { name: TUITION_INTER_STREAMS[1], note: 'Common subjects: Mathematics, Physics, Chemistry, English, Urdu and compulsory subjects.' },
+  { name: TUITION_INTER_STREAMS[2], note: 'Common subjects: Computer Science, Mathematics, Physics, English, Urdu and compulsory subjects.' },
+  { name: TUITION_INTER_STREAMS[3], note: 'Common subjects: Principles of Accounting, Economics, Statistics, Mathematics, English, Urdu and compulsory subjects.' },
+  { name: TUITION_INTER_STREAMS[4], note: 'Common subjects: English, Urdu, Islamic Studies, Pakistan Studies and chosen elective subjects.' }
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Tuitions', url: '/tuitions/' },
+  { name: 'Inter Tuition', url: '/tuitions/inter/' }
+];
+
+const title = 'Online Inter Tuition in Pakistan – Class 11 & 12, PKR 5,000';
+const description =
+  'Online Inter tuition for Class 11 and Class 12 in Pakistan. FSc Pre-Medical, Pre-Engineering, ICS, ICom and FA subjects. PKR 5,000 per subject per month. Free demo class.';
+
+const faqs = [
+  {
+    q: 'How much does online Inter tuition cost?',
+    a: 'Inter tuition at TaleemMarkaz costs PKR 5,000 per subject per month for Class 11 and Class 12. You can take one subject or more. Each student gets 3 to 4 classes per week in a batch of 4 to 5 students at most.'
+  },
+  {
+    q: 'Which classes are included in Inter?',
+    a: 'Inter covers Class 11 (1st Year, HSSC Part I) and Class 12 (2nd Year, HSSC Part II). We teach both classes online.'
+  },
+  {
+    q: 'Which Inter streams do you teach?',
+    a: `We teach students from ${TUITION_INTER_STREAMS.join(', ')}. Tell us your stream and subjects when you book, and we will match a teacher for each subject.`
+  },
+  {
+    q: 'Which boards does Inter tuition cover?',
+    a: TUITION_BOARDS_NOTE
+  },
+  {
+    q: 'Which subjects are taught in Inter tuition?',
+    a: `Inter tuition covers ${interStage.subjects.join(', ')}. Tell us the subject list when you book, and we will match a teacher for each subject.`
+  },
+  {
+    q: 'Is Inter tuition online or at home?',
+    a: 'All Inter classes are live online classes. Students can join from any city in Pakistan with a phone or computer and an internet connection. We do not offer home tuition.'
+  },
+  {
+    q: 'Do you help with FSc and Inter board exam preparation?',
+    a: 'Yes. Class 11 and 12 lessons follow the board syllabus. Students practise numericals, short questions, long questions and MCQs, review pairing schemes, solve past papers and take timed tests before the annual exam.'
+  },
+  {
+    q: 'Is there a free demo class for Inter?',
+    a: `Yes. Book a free demo class for Class 11 or Class 12 on WhatsApp at ${TUITION_PHONE_DISPLAY} or call the same number. Meet the teacher before you pay.`
+  }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: 'en-PK',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      publisher: { '@id': `${siteUrl}/#organization` },
+      about: { '@id': `${pageUrl}#service` },
+      mainEntity: { '@id': `${pageUrl}#service` },
+      dateModified: '2026-12-24',
+      breadcrumb: { '@id': `${pageUrl}#breadcrumbs` }
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Online Inter Tuition (Class 11 and Class 12)',
+      serviceType: 'Live online Intermediate (HSSC) tuition for FSc, ICS, ICom and FA students in Pakistan',
+      description,
+      url: pageUrl,
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Pakistan' },
+      availableLanguage: ['English', 'Urdu'],
+      audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+      offers: {
+        '@type': 'Offer',
+        price: '5000',
+        priceCurrency: 'PKR',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: 5000,
+          priceCurrency: 'PKR',
+          unitText: 'per subject per month'
+        },
+        availability: 'https://schema.org/InStock',
+        url: pageUrl
+      }
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#classes`,
+      name: 'Online Inter tuition classes',
+      numberOfItems: interClasses.length,
+      itemListElement: interClasses.map((cls, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: `${cls.label} Online Tuition (${cls.alternate})`,
+        url: `${siteUrl}${tuitionUrl(cls.slug)}`
+      }))
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumbs`,
+      itemListElement: breadcrumbs.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: `${siteUrl}${item.url}`
+      }))
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonical={pageUrl} schema={schema}>
+  <Breadcrumbs emitSchema={false} items={breadcrumbs} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-white px-4 py-12 md:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
+        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+        Intermediate (HSSC) · Class 11 &amp; 12 · Live Online Classes
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+        Online Inter Tuition for Class 11 and 12 in Pakistan
+        <span class="mt-2 block text-blue-700">FSc Pre-Medical, Pre-Engineering, ICS, ICom &amp; FA</span>
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
+        Live online Inter classes for FSc, ICS, ICom and FA students. Learn each topic, solve numericals, practise
+        past papers and take timed tests before the annual board exam.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-800"
+        >
+          Book a Free Demo Class
+        </a>
+        <a
+          href={`tel:${TUITION_PHONE}`}
+          class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800"
+        >
+          Call {TUITION_PHONE_DISPLAY}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-10">
+    <AuthorBox publishedDate={updatedLabel} updatedDate={updatedLabel} authorUrl="/authors/" />
+
+    <section class="mb-12 mt-10 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 md:p-6" aria-labelledby="quick-answer">
+      <h2 id="quick-answer" class="text-base font-extrabold text-slate-950">Quick answer: online Inter tuition</h2>
+      <p class="mt-2 text-sm leading-7 text-slate-700 md:text-base">
+        TaleemMarkaz offers live online Inter tuition for Class 11 (1st Year, HSSC Part I) and Class 12 (2nd Year,
+        HSSC Part II) in Pakistan. We teach students from FSc Pre-Medical, FSc Pre-Engineering, ICS, ICom and FA. The
+        fee is {TUITION_PRICE_LABEL} per subject per month. Students get {TUITION_CLASSES_PER_WEEK} in a batch of
+        {TUITION_BATCH_SIZE}. The first demo class is free. Classes are online only. We do not offer home tuition.
+      </p>
+    </section>
+
+    <!-- Classes -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Inter classes</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Pick your Inter class</h2>
+      </div>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {interClasses.map((cls) => (
+          <li>
+            <a
+              href={tuitionUrl(cls.slug)}
+              class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-base font-extrabold text-blue-700 ring-1 ring-blue-100">
+                  {cls.number}
+                </span>
+                <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-600">
+                  {tuitionFeeForClass(cls.number).short}
+                </span>
+              </div>
+              <h3 class="mt-3 text-base font-extrabold text-slate-950 group-hover:text-blue-700">{cls.label} Online Tuition</h3>
+              <p class="mt-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{cls.alternate}</p>
+              <p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{cls.focus}</p>
+              <span class="mt-4 text-xs font-bold uppercase tracking-wider text-blue-700">View Class {cls.number} →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Streams -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Inter streams</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Streams we support in Class 11 and 12</h2>
+      </div>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {streamDetails.map((stream) => (
+          <li class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="text-base font-extrabold text-slate-950">{stream.name}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-slate-600">{stream.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Subjects table -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Subjects</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Inter subjects and free pairing schemes</h2>
+        <p class="mt-2 text-sm text-slate-600 md:text-base">
+          Take one subject or more. The fee is {TUITION_PRICE_LABEL} per subject per month.
+        </p>
+      </div>
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table class="w-full min-w-[620px] text-left text-sm">
+          <caption class="sr-only">Inter subjects and Class 11 and Class 12 pairing schemes on TaleemMarkaz</caption>
+          <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
+            <tr>
+              <th scope="col" class="px-4 py-3">Subject</th>
+              <th scope="col" class="px-4 py-3">Class 11 pairing scheme</th>
+              <th scope="col" class="px-4 py-3">Class 12 pairing scheme</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            {subjectRows.map((row) => (
+              <tr class="hover:bg-blue-50/40">
+                <th scope="row" class="px-4 py-3 font-bold text-slate-950">{row.subject}</th>
+                <td class="px-4 py-3">
+                  {row.scheme11 ? (
+                    <a href={row.scheme11} class="font-bold text-blue-700 hover:underline">Class 11 {row.subject}</a>
+                  ) : (
+                    <a href="/pairing-schemes/" class="font-semibold text-blue-700 hover:underline">Pairing schemes hub</a>
+                  )}
+                </td>
+                <td class="px-4 py-3">
+                  {row.scheme12 ? (
+                    <a href={row.scheme12} class="font-bold text-blue-700 hover:underline">Class 12 {row.subject}</a>
+                  ) : (
+                    <a href="/pairing-schemes/" class="font-semibold text-blue-700 hover:underline">Pairing schemes hub</a>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- How it helps -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Board exam preparation</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">How Inter online tuition prepares you for the board</h2>
+      </div>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {[
+          'Concept-first lessons for Physics, Chemistry, Biology and Mathematics',
+          'Step-by-step numerical practice and exercise solutions',
+          'English, Urdu and Islamic Studies answer writing',
+          'Pairing scheme review to see which chapters carry more marks',
+          'Past paper practice and full book tests under exam timing',
+          'Short tests after each topic with clear feedback'
+        ].map((point) => (
+          <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold leading-6 text-slate-800">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
+              <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Fee -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Fee</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Inter tuition fee: {TUITION_PRICE_LABEL} per subject per month</h2>
+      </div>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 md:p-6">
+          <p class="text-4xl font-extrabold tracking-tight text-slate-950">{TUITION_PRICE_LABEL}</p>
+          <p class="mt-1 text-base font-bold text-slate-700">per subject per month</p>
+          <p class="mt-3 text-sm leading-7 text-slate-700">
+            Take one subject or more. For example, two subjects cost PKR 10,000 per month and three subjects cost
+            PKR 15,000 per month. The first demo class is free.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-800"
+            >
+              Book a Free Demo
+            </a>
+            <a
+              href={TUITION_FEES_URL}
+              class="inline-flex items-center justify-center rounded-xl border border-blue-300 bg-white px-5 py-2.5 text-sm font-bold text-blue-800 transition-colors hover:border-blue-500"
+            >
+              Full fee table
+            </a>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6">
+          <h3 class="text-base font-extrabold text-slate-950">Every Inter plan includes</h3>
+          <ul class="mt-3 space-y-2 text-sm leading-6 text-slate-700">
+            {TUITION_INCLUDED.map((item) => (
+              <li class="flex gap-2"><span class="font-bold text-blue-700">✓</span> {item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free resources -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Free study help</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Free Inter past papers, notes and pairing schemes</h2>
+      </div>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { title: 'Past Papers', href: '/past-papers/', desc: 'Intermediate past papers for Classes 11 and 12.' },
+          { title: 'Pairing Schemes', href: '/pairing-schemes/', desc: 'Chapter-wise marks distribution for Inter subjects.' },
+          { title: 'Textbooks', href: '/textbooks/', desc: 'Prescribed textbooks for FSc, ICS, ICom and FA subjects.' },
+          { title: 'Chapter Notes', href: '/notes/', desc: 'Solved exercises and key points for revision.' }
+        ].map((link) => (
+          <li>
+            <a href={link.href} class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-400 hover:bg-blue-50/30">
+              <h3 class="text-base font-extrabold text-slate-950 group-hover:text-blue-700">{link.title}</h3>
+              <p class="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{link.desc}</p>
+              <span class="mt-4 text-xs font-bold uppercase tracking-wider text-blue-700">Open →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Boards -->
+    <section class="mb-14">
+      <div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 md:p-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Boards we cover</p>
+        <h2 class="mt-1 text-xl font-extrabold text-slate-950">Inter online tuition for all Pakistani boards</h2>
+        <p class="mt-2 text-sm leading-7 text-slate-700">{TUITION_BOARDS_NOTE}</p>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {TUITION_BOARDS.map((board) => (
+            <li>
+              <a href={board.href} class="flex h-full flex-col rounded-xl border border-blue-200 bg-white p-3 transition-colors hover:border-blue-400">
+                <span class="text-sm font-bold text-slate-900">{board.name}</span>
+                <span class="mt-0.5 text-xs leading-5 text-slate-600">{board.boards}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-14">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">How it works</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Start Inter classes and book a free demo</h2>
+      </div>
+      <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {TUITION_STEPS.map((step, index) => (
+          <li class="rounded-2xl border border-slate-200 bg-white p-5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-extrabold text-white">{index + 1}</span>
+            <h3 class="mt-3 text-base font-extrabold text-slate-950">{step.title}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-slate-600">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mb-14 scroll-mt-24">
+      <div class="border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Inter tuition FAQ</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950 md:text-3xl">Common questions about online Inter tuition</h2>
+      </div>
+      <div class="mt-6 space-y-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-200 bg-white">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-bold text-slate-900 hover:bg-slate-50">
+              <span>{faq.q}</span>
+              <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="border-t border-slate-100 px-5 pb-5 pt-4 text-sm leading-6 text-slate-600">{faq.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="overflow-hidden rounded-2xl bg-slate-900 p-8 text-center text-white md:p-12">
+      <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">Book a free Inter demo class</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
+        Send your class, stream and subjects on WhatsApp or call {TUITION_PHONE_DISPLAY}. We will reply with available
+        times and a free demo class slot.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-500">
+          WhatsApp Us
+        </a>
+        <a href={`tel:${TUITION_PHONE}`} class="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white/40 hover:bg-white/10">
+          Call {TUITION_PHONE_DISPLAY}
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-slate-400">
+        <a href="/tuitions/" class="font-bold text-blue-300 hover:underline">See all online tuition classes</a>
+      </p>
+    </section>
+  </div>
+</Layout>

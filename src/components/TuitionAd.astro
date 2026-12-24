@@ -16,6 +16,8 @@ const feeLabel = isJunior ? 'PKR 5,000 / month · any 3 subjects' : 'PKR 5,000 /
 const feeSentence = isJunior
   ? 'Class 3–8: PKR 5,000 per month for any 3 subjects.'
   : 'Class 9–12: PKR 5,000 per subject per month.';
+const classHref = classNumber !== null ? `/tuitions/class-${classNumber}/` : '/tuitions/';
+const classLinkLabel = classNumber !== null ? `Class ${classNumber}` : 'all classes';
 ---
 
 <div class={compact
@@ -30,7 +32,7 @@ const feeSentence = isJunior
     <div>
       <span class="text-xs font-bold !text-blue-400 uppercase tracking-wider mb-1 block">Live Online Tuition · {feeLabel}</span>
       <h3 class={compact ? "text-base font-extrabold !text-white" : "text-xl md:text-2xl font-extrabold !text-white mb-2"}>Need a Tutor for {classLevel} {subject}?</h3>
-      {!compact && <p class="!text-slate-300 text-sm max-w-md">Join our small-batch classes. We offer chapter-wise guidance, past paper practice and regular tests. {feeSentence} 3 to 4 classes per week. Batch of 4 to 5 students max. First class is free! <a href="/tuitions/" class="font-bold !text-blue-300 underline">See all tuition plans</a>.</p>}
+      {!compact && <p class="!text-slate-300 text-sm max-w-md">Join our small-batch classes. We offer chapter-wise guidance, past paper practice and regular tests. {feeSentence} 3 to 4 classes per week. Batch of 4 to 5 students max. The first demo class is free. <a href={classHref} class="font-bold !text-blue-300 underline">See {classLinkLabel} tuition details</a> or <a href="/tuitions/" class="font-bold !text-blue-300 underline">all tuition plans</a>.</p>}
     </div>
   </div>
 

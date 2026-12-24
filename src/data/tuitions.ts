@@ -20,6 +20,77 @@ export const TUITION_FEE_SUMMARY =
   'Class 3 to 8: PKR 5,000 per month for any 3 subjects. Class 9 to 12 (Matric and Inter): PKR 5,000 per subject per month.';
 
 export const tuitionUrl = (slug: string) => `/tuitions/${slug}/`;
+export const TUITION_FEES_URL = '/tuitions/fees/';
+
+export const TUITION_STAGE_URLS: Record<TuitionStageSlug, string> = {
+  primary: '/tuitions/#primary',
+  middle: '/tuitions/#middle',
+  matric: '/tuitions/matric/',
+  intermediate: '/tuitions/inter/'
+};
+
+export const TUITION_INTER_STREAMS = [
+  'FSc Pre-Medical',
+  'FSc Pre-Engineering',
+  'ICS (Computer Science)',
+  'ICom (Commerce)',
+  'FA (Arts)'
+];
+
+export const TUITION_BOARDS: { name: string; boards: string; href: string }[] = [
+  {
+    name: 'Punjab Board',
+    boards: 'Lahore, Rawalpindi, Gujranwala, Faisalabad, Multan, Sargodha, Bahawalpur, D.G. Khan and Sahiwal',
+    href: '/boards/punjab-board/'
+  },
+  {
+    name: 'Federal Board (FBISE)',
+    boards: 'Islamabad and federal schools',
+    href: '/boards/fbise/'
+  },
+  { name: 'Sindh Board', boards: 'Karachi and other Sindh boards', href: '/boards/sindh-board/' },
+  {
+    name: 'KPK Board',
+    boards: 'Peshawar, Mardan, Swat, Abbottabad and other KPK boards',
+    href: '/boards/kpk-board/'
+  },
+  {
+    name: 'Balochistan Board',
+    boards: 'Quetta and other Balochistan boards',
+    href: '/boards/balochistan-board/'
+  },
+  { name: 'AJK Board', boards: 'Mirpur and other AJK boards', href: '/boards/ajk-board/' }
+];
+
+export const TUITION_INCLUDED = [
+  '3 to 4 live online classes every week',
+  'Small batch of 4 to 5 students at most',
+  'Chapter-wise teaching of the prescribed board syllabus',
+  'Practice questions, short tests and feedback',
+  'Free first demo class before you pay',
+  'Free TaleemMarkaz past papers, notes, textbooks and pairing schemes'
+];
+
+const TUITION_SUBJECT_SLUGS: Record<string, string> = {
+  English: 'english',
+  Urdu: 'urdu',
+  Islamiat: 'islamic-studies',
+  'Islamic Studies': 'islamic-studies',
+  'Pakistan Studies': 'pakistan-studies',
+  Mathematics: 'mathematics',
+  Physics: 'physics',
+  Chemistry: 'chemistry',
+  Biology: 'biology',
+  'Computer Science': 'computer-science'
+};
+
+/** Pairing scheme page for a Matric or Inter subject, when the page exists. */
+export function tuitionPairingSchemeUrl(cls: TuitionClass, subject: string): string | null {
+  if (cls.stage !== 'matric' && cls.stage !== 'intermediate') return null;
+  const subjectSlug = TUITION_SUBJECT_SLUGS[subject];
+  if (!subjectSlug) return null;
+  return `/pairing-schemes/class-${cls.number}-${subjectSlug}/`;
+}
 
 export interface TuitionFee {
   price: number;
@@ -160,7 +231,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'primary',
     level: 'Primary School',
     focus: 'Reading, writing and basic maths habits.',
-    seoTitle: 'Class 3 Online Tuition – All Subjects | PKR 5,000',
+    seoTitle: 'Class 3 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
       'Class 3 online tuition in Pakistan for English, Urdu, Maths, Science and Islamiat. PKR 5,000 per month for any 3 subjects. 3 to 4 classes a week.',
     intro:
@@ -177,7 +248,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'primary',
     level: 'Primary School',
     focus: 'Grammar, comprehension and problem solving.',
-    seoTitle: 'Class 4 Online Tuition – All Subjects | PKR 5,000',
+    seoTitle: 'Class 4 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
       'Class 4 online tuition in Pakistan for English, Urdu, Maths, Science and Islamiat. Step-by-step lessons, PKR 5,000 per month for any 3 subjects.',
     intro:
@@ -194,7 +265,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'primary',
     level: 'Primary School',
     focus: 'Readiness for middle school and Matric.',
-    seoTitle: 'Class 5 Online Tuition – All Subjects | PKR 5,000',
+    seoTitle: 'Class 5 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
       'Class 5 online tuition in Pakistan for English, Urdu, Maths, Science and Islamiat. Clear lessons and tests, PKR 5,000 per month for any 3 subjects.',
     intro:
@@ -211,7 +282,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'middle',
     level: 'Middle School',
     focus: 'Strong concepts in Maths, Science and languages.',
-    seoTitle: 'Class 6 Online Tuition – All Subjects | PKR 5,000',
+    seoTitle: 'Class 6 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
       'Class 6 online tuition in Pakistan for English, Urdu, Maths, Science, Islamiat, Pakistan Studies and Computer Science. PKR 5,000 per month for any 3 subjects.',
     intro:
@@ -228,7 +299,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'middle',
     level: 'Middle School',
     focus: 'Consistent study habits and chapter tests.',
-    seoTitle: 'Class 7 Online Tuition – All Subjects | PKR 5,000',
+    seoTitle: 'Class 7 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
       'Class 7 online tuition in Pakistan for English, Urdu, Maths, Science, Islamiat, Pakistan Studies and Computer Science. PKR 5,000 per month for any 3 subjects.',
     intro:
@@ -245,7 +316,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'middle',
     level: 'Middle School',
     focus: 'Complete preparation for Matric in Class 9.',
-    seoTitle: 'Class 8 Online Tuition – All Subjects | PKR 5,000',
+    seoTitle: 'Class 8 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
       'Class 8 online tuition in Pakistan for English, Urdu, Maths, Science, Islamiat, Pakistan Studies and Computer Science. PKR 5,000 per month for any 3 subjects.',
     intro:
@@ -262,7 +333,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'matric',
     level: 'Matriculation (SSC Part I)',
     focus: 'Matric Part I chapters, pairing schemes and past papers.',
-    seoTitle: 'Class 9 Online Tuition (Matric Part I) | PKR 5,000',
+    seoTitle: 'Class 9 Online Tuition in Pakistan (Matric Part I) | PKR 5,000',
     seoDescription:
       'Class 9 online tuition in Pakistan for all Matric subjects. Chapter-wise lessons, pairing scheme guidance and past papers. PKR 5,000 per subject per month.',
     intro:
@@ -279,7 +350,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'matric',
     level: 'Matriculation (SSC Part II)',
     focus: 'Final Matric board exam training and revision.',
-    seoTitle: 'Class 10 Online Tuition (Matric Part II) | PKR 5,000',
+    seoTitle: 'Class 10 Online Tuition in Pakistan (Matric Part II) | PKR 5,000',
     seoDescription:
       'Class 10 online tuition in Pakistan for all Matric subjects. Board exam preparation, pairing schemes and past papers. PKR 5,000 per subject per month.',
     intro:
@@ -296,7 +367,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'intermediate',
     level: 'Intermediate (HSSC Part I)',
     focus: 'Inter Part I concepts for FSc, ICS, ICom and FA.',
-    seoTitle: 'Class 11 Online Tuition (1st Year Inter) | PKR 5,000',
+    seoTitle: 'Class 11 Online Tuition in Pakistan (1st Year Inter) | PKR 5,000',
     seoDescription:
       'Class 11 online tuition in Pakistan for FSc, ICS, ICom and FA subjects. Concept-based lessons, numericals and past papers. PKR 5,000 per subject per month.',
     intro:
@@ -313,7 +384,7 @@ const CLASS_OVERRIDES: Record<
     stage: 'intermediate',
     level: 'Intermediate (HSSC Part II)',
     focus: 'Inter Part II board exam preparation.',
-    seoTitle: 'Class 12 Online Tuition (2nd Year Inter) | PKR 5,000',
+    seoTitle: 'Class 12 Online Tuition in Pakistan (2nd Year Inter) | PKR 5,000',
     seoDescription:
       'Class 12 online tuition in Pakistan for FSc, ICS, ICom and FA subjects. Complete syllabus revision, past papers and timed tests. PKR 5,000 per subject per month.',
     intro:
@@ -445,6 +516,22 @@ export const TUITION_FAQS = [
   {
     q: 'Do you help with board exam preparation for Matric and Inter?',
     a: 'Yes. Matric and Inter classes cover the full syllabus, important questions, pairing schemes, past papers and timed practice. We also share free notes and past papers on TaleemMarkaz.'
+  },
+  {
+    q: 'Do you offer home tuition?',
+    a: 'No. TaleemMarkaz offers live online tuition only. We do not offer home tuition. Students join from any city in Pakistan with a phone or computer and an internet connection.'
+  },
+  {
+    q: 'Which cities can students join from?',
+    a: 'Students from Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Mirpur and every other city in Pakistan can join our live online classes.'
+  },
+  {
+    q: 'What is included in the monthly fee?',
+    a: 'Every plan includes 3 to 4 live online classes each week, a small batch of 4 to 5 students at most, chapter-wise teaching of the board syllabus, practice questions, short tests and feedback. The first demo class is free.'
+  },
+  {
+    q: 'Can my child take more than 3 subjects in Class 3 to 8?',
+    a: 'The PKR 5,000 monthly package covers any 3 subjects of your choice for Class 3 to 8. Tell us on WhatsApp if your child needs more subjects and we will share the options.'
   }
 ];
 
@@ -485,6 +572,18 @@ export function classFaqs(cls: TuitionClass): { q: string; a: string }[] {
     {
       q: `How many classes per week are there in ${cls.label} tuition?`,
       a: `Each student gets 3 to 4 classes per week. A batch has 4 to 5 students at most. The fee is ${fee.summary}.`
+    },
+    {
+      q: `Do you offer home tuition for ${cls.label}?`,
+      a: `No. ${cls.label} tuition is online only. All classes are live online classes, so your child can join from any city in Pakistan. We do not offer home tuition.`
+    },
+    {
+      q: `Which boards does ${cls.label} tuition cover?`,
+      a: `We teach the prescribed syllabus for Punjab BISEs, Federal Board (FBISE), Sindh, KPK, Balochistan and AJK boards. Tell us your board when you book the demo class.`
+    },
+    {
+      q: `Can we try a free demo class for ${cls.label}?`,
+      a: `Yes. Book a free demo class for ${cls.label} on WhatsApp at ${TUITION_PHONE_DISPLAY} or call the same number. Meet the teacher and see how the class works before you pay.`
     },
     ...TUITION_FAQS.filter((faq) =>
       ['Is there a free demo class?', 'How do I book a class?'].includes(faq.q)
