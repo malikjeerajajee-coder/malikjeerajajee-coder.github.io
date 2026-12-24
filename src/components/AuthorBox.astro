@@ -1,25 +1,54 @@
 ---
-const { 
-  name = "Malik Muhammad Ahsan Jahangir", 
-  role = "Lead Academic Author", 
-  qualifications = "MPhil Biotechnology",
-  university = "",
-  initials = "MA",
-  theme = "blue", // Options: blue, teal, emerald, green, purple, orange
+import { getReviewer, type ReviewerTheme } from '../data/reviewers';
+
+interface Props {
+  /** Subject slug or name. When set and no name is passed, the subject specialist is used. */
+  subject?: string | null;
+  name?: string;
+  role?: string;
+  qualifications?: string;
+  university?: string;
+  initials?: string;
+  theme?: ReviewerTheme;
+  publishedDate?: string | null;
+  updatedDate?: string;
+  authorUrl?: string;
+}
+
+const {
+  subject = null,
+  name,
+  role,
+  qualifications,
+  university,
+  initials,
+  theme,
   publishedDate = null,
-  updatedDate = "Nov 8, 2026",
-  authorUrl = "/authors/"
-} = Astro.props;
+  updatedDate = 'Nov 8, 2026',
+  authorUrl
+} = Astro.props as Props;
+
+// Only resolve the subject specialist when the caller did not set a name.
+const resolved = subject && !name ? getReviewer(subject) : null;
+
+const finalName = name ?? resolved?.name ?? 'Malik Muhammad Ahsan Jahangir';
+const finalRole = role ?? resolved?.role ?? 'Lead Academic Author';
+const finalQualifications = qualifications ?? resolved?.qualifications ?? 'MPhil Biotechnology';
+const finalUniversity = university ?? resolved?.university ?? '';
+const finalInitials = initials ?? resolved?.initials ?? 'MA';
+const finalTheme = (theme ?? resolved?.theme ?? 'blue') as ReviewerTheme;
+const finalUrl = authorUrl ?? resolved?.profileUrl ?? '/authors/';
 
 const themeClasses = {
-  blue: { bg: "bg-blue-600", border: "border-blue-100", icon: "text-blue-600" },
-  teal: { bg: "bg-teal-600", border: "border-teal-100", icon: "text-teal-600" },
-  emerald: { bg: "bg-emerald-600", border: "border-emerald-100", icon: "text-emerald-600" },
-  green: { bg: "bg-green-600", border: "border-green-100", icon: "text-green-600" },
-  purple: { bg: "bg-purple-600", border: "border-purple-100", icon: "text-purple-600" },
-  orange: { bg: "bg-orange-600", border: "border-orange-100", icon: "text-orange-600" },
+  blue: { bg: 'bg-blue-600', border: 'border-blue-100', icon: 'text-blue-600' },
+  teal: { bg: 'bg-teal-600', border: 'border-teal-100', icon: 'text-teal-600' },
+  emerald: { bg: 'bg-emerald-600', border: 'border-emerald-100', icon: 'text-emerald-600' },
+  orange: { bg: 'bg-orange-600', border: 'border-orange-100', icon: 'text-orange-600' },
+  purple: { bg: 'bg-purple-600', border: 'border-purple-100', icon: 'text-purple-600' },
+  pink: { bg: 'bg-pink-600', border: 'border-pink-100', icon: 'text-pink-600' },
+  cyan: { bg: 'bg-cyan-600', border: 'border-cyan-100', icon: 'text-cyan-600' },
 };
-const currentTheme = themeClasses[theme] || themeClasses.blue;
+const currentTheme = themeClasses[finalTheme] || themeClasses.blue;
 ---
 
 <!-- Slimmer, more compact card -->
@@ -29,18 +58,18 @@ const currentTheme = themeClasses[theme] || themeClasses.blue;
     <div class="flex items-center gap-3">
       <!-- Smaller Avatar -->
       <div class={`w-10 h-10 md:w-12 md:h-12 ${currentTheme.bg} text-white rounded-full flex items-center justify-center font-bold text-sm md:text-base shrink-0 border-2 ${currentTheme.border}`}>
-        {initials}
+        {finalInitials}
       </div>
       <div>
         <div class="flex items-center gap-1 mb-0.5">
           <svg class={`w-3.5 h-3.5 ${currentTheme.icon}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Academically Reviewed By</span>
         </div>
-        <a href={authorUrl} class="block text-base font-extrabold text-slate-900 hover:text-blue-600 transition-colors leading-tight">
-          {name}
+        <a href={finalUrl} class="block text-base font-extrabold text-slate-900 hover:text-blue-600 transition-colors leading-tight">
+          {finalName}
         </a>
         <p class="text-xs text-slate-600 mt-0.5">
-          {role} {university ? `| ${university}` : ""} <br class="sm:hidden" /> {qualifications}
+          {finalRole} {finalUniversity ? `| ${finalUniversity}` : ""} <br class="sm:hidden" /> {finalQualifications}
         </p>
       </div>
     </div>

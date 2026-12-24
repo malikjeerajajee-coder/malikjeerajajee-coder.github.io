@@ -18,6 +18,7 @@ import { TEXTBOOK_BOARDS, TEXTBOOK_GRADES } from '@/data/textbooks';
 import { VERIFIED_BOOKS, getVerifiedBooksForBoard } from '@/data/textbooks/registry';
 import { assertValidBooks } from '@/data/textbooks/validation';
 import type { TextbookBook } from '@/data/textbooks/types';
+import { getReviewer } from '@/data/reviewers';
 
 assertValidBooks(VERIFIED_BOOKS);
 
@@ -44,6 +45,7 @@ const hasReader = !!book.pdfUrl;
 const authorityShort = board.authorityAcronym.split('/')[0].trim();
 
 const pageUrl = `${siteUrl}/textbooks/${board.slug}/${book.slug}/`;
+const reviewer = getReviewer(book.subjectSlug);
 
 const quickAnswer =
   `${book.title} is the ${book.publisher} textbook prescribed for ${grade.title} (${grade.level}) ` +
@@ -110,6 +112,7 @@ const schema = {
       datePublished: book.publishedDate,
       dateModified: book.updatedDate,
       author: { '@type': 'Person', name: book.author.name },
+      reviewedBy: { '@type': 'Person', '@id': `https://taleemmarkaz.com/authors/#${reviewer.id}`, name: reviewer.name, jobTitle: reviewer.role, url: `https://taleemmarkaz.com${reviewer.profileUrl}` },
       publisher: { '@id': `${siteUrl}/#organization` },
       mainEntityOfPage: pageUrl
     },
@@ -212,14 +215,9 @@ const schema = {
       <div class="min-w-0">
         <section class="mb-10">
           <AuthorBox
-            name={book.author.name}
-            role={book.author.role}
-            qualifications={book.author.qualifications}
-            initials={book.author.initials}
-            theme="blue"
+            subject={book.subjectSlug}
             publishedDate={new Date(book.publishedDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })}
             updatedDate={new Date(book.updatedDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })}
-            authorUrl={book.author.profileUrl}
           />
         </section>
 

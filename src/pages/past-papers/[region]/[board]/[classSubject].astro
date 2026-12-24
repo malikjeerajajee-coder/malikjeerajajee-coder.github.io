@@ -10,6 +10,7 @@ import { VERIFIED_PAST_PAPERS } from '@/data/past-papers/registry';
 import { assertValid } from '@/data/past-papers/validation';
 import type { PastPaperSubject } from '@/data/past-papers/types';
 import { resolveInternalUrl } from '@/lib/links';
+import { getReviewer, reviewerSchema } from '@/data/reviewers';
 
 assertValid(VERIFIED_PAST_PAPERS);
 
@@ -49,7 +50,20 @@ const breadcrumbSchema = {
   }))
 };
 
-const combinedSchema = { '@context': 'https://schema.org', '@graph': [breadcrumbSchema, faqSchema] };
+const reviewer = getReviewer(paper.subjectSlug);
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: paper.seo.title,
+  description: paper.seo.description,
+  inLanguage: 'en-PK',
+  isPartOf: { '@id': `${siteUrl}/#website` },
+  publisher: { '@id': `${siteUrl}/#organization` },
+  reviewedBy: reviewerSchema(paper.subjectSlug)
+};
+const combinedSchema = { '@context': 'https://schema.org', '@graph': [webPageSchema, breadcrumbSchema, faqSchema] };
 
 const quickAnswerQuestion = `What is the ${paper.boardShort} ${paper.className} ${paper.subjectName} paper?`;
 
@@ -541,11 +555,7 @@ const heroHref = (href: string) => resolveInternalUrl(href);
   <!-- AUTHOR -->
   <div class="mt-12">
     <AuthorBox
-      name={paper.author.name}
-      role={paper.author.role}
-      qualifications={paper.author.qualifications}
-      initials={paper.author.initials}
-      profileUrl={resolveInternalUrl(paper.author.profileUrl)}
+      subject={paper.subjectSlug}
       publishedDate={paper.publishedDate}
       updatedDate={paper.modifiedDate}
     />

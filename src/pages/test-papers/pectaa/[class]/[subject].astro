@@ -9,6 +9,7 @@ import CTASection from '@/components/CTASection.astro';
 import RelatedLinks from '@/components/RelatedLinks.astro';
 import SourcesList from '@/components/SourcesList.astro';
 import PlatformNotice from '@/components/PlatformNotice.astro';
+import { reviewerSchema } from '@/data/reviewers';
 import {
   MOCK_ROUNDS,
   MOCK_SOURCES,
@@ -130,7 +131,8 @@ const schema = {
       description: `Class ${classNumber} ${name} mock exam for 2026–27: January 2027 paper date, PECTAA Student Preparation Item Bank details and preparation steps for Punjab board.`,
       inLanguage: 'en-PK',
       isPartOf: { '@id': `${siteUrl}/#website` },
-      publisher: { '@id': `${siteUrl}/#organization` }
+      publisher: { '@id': `${siteUrl}/#organization` },
+      reviewedBy: reviewerSchema(slug)
     },
     {
       '@type': 'BreadcrumbList',
@@ -197,14 +199,9 @@ const schema = {
   <div class="mx-auto max-w-5xl px-4 py-12">
     <section class="mb-10">
       <AuthorBox
-        name="Malik Muhammad Ahsan Jahangir"
-        role="Lead Academic Author"
-        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
-        initials="MA"
-        theme="blue"
+        subject={slug}
         publishedDate="20 December 2026"
         updatedDate={MOCK_UPDATED_LABEL}
-        authorUrl="/authors/"
       />
     </section>
 

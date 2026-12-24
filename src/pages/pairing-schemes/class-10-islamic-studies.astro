@@ -32,7 +32,7 @@ const relatedSchemes = [
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', headline: 'Class 10 Islamic Studies 2027 Punjab Board – Official PECTAA Reference', description: 'Official Class 10 Islamic Studies reference 2027 for Punjab Board. No separate pairing scheme is published by PECTAA. Download the official notification PDF.', mainEntityOfPage: pageUrl, datePublished: '2026-11-19', dateModified: '2026-11-19', author: { '@type': 'Organization', name: 'TaleemMarkaz Academic Team', url: 'https://taleemmarkaz.com/' }, publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' }, about: { '@type': 'Thing', name: 'Class 10 Islamic Studies 2027' } },
+    { '@type': 'Article', headline: 'Class 10 Islamic Studies 2027 Punjab Board – Official PECTAA Reference', description: 'Official Class 10 Islamic Studies reference 2027 for Punjab Board. No separate pairing scheme is published by PECTAA. Download the official notification PDF.', mainEntityOfPage: pageUrl, datePublished: '2026-11-19', dateModified: '2026-11-19', author: { '@type': 'Person', name: 'Dr. Asrar Khan Janjua', jobTitle: 'Islamic Studies Specialist', url: 'https://taleemmarkaz.com/authors/#asrar-khan-janjua' }, publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' }, about: { '@type': 'Thing', name: 'Class 10 Islamic Studies 2027' } },
     { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' }, { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' }, { '@type': 'ListItem', position: 3, name: 'Class 10 Islamic Studies', item: pageUrl } ] },
     { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })) }
   ]
@@ -67,7 +67,11 @@ const schema = {
         <a href="#official-pdf" class="inline-flex items-center justify-center rounded-xl bg-blue-700 hover:bg-blue-800 !text-white px-5 py-3 font-bold transition-colors">View Official PDF</a>
       </div>
       <div class="mt-8">
-        <AuthorBox name="TaleemMarkaz Academic Team" role="Academic Research & Review" qualifications="Checked against the official PECTAA notification" initials="TM" theme="blue" publishedDate="November 2026" updatedDate="November 2026" />
+        <AuthorBox
+          subject="islamic-studies"
+          publishedDate="November 2026"
+          updatedDate="November 2026"
+        />
       </div>
     </div>
   </section>

@@ -12,13 +12,13 @@ const schema = {
       "name": "TaleemMarkaz",
       "url": "https://taleemmarkaz.com/",
       "employee": [
-        { "@type": "Person", "name": "Malik Muhammad Ahsan Jahangir", "jobTitle": "Lead Academic Author", "alumniOf": "PMAS-Arid Agriculture University" },
-        { "@type": "Person", "name": "Ms. Sobiya Kanwal", "jobTitle": "Chemistry Specialist", "alumniOf": "Quaid-i-Azam University" },
-        { "@type": "Person", "name": "Sir Naeem Khan", "jobTitle": "Mathematics Specialist", "alumniOf": "COMSATS University Islamabad" },
-        { "@type": "Person", "name": "Sir Ikhlaq Qureshi", "jobTitle": "English Specialist", "alumniOf": "University of the Punjab" },
-        { "@type": "Person", "name": "Ms. Ayesha Rehman", "jobTitle": "Urdu Specialist", "alumniOf": "Quaid-i-Azam University" },
-        { "@type": "Person", "name": "Ms. Naima Batool", "jobTitle": "Pakistan Studies Specialist", "alumniOf": "University of Agriculture, Faisalabad" },
-        { "@type": "Person", "name": "Dr. Asrar Khan Janjua", "jobTitle": "Islamic Studies Specialist", "alumniOf": "Quaid-i-Azam University" }
+        { "@type": "Person", "@id": "https://taleemmarkaz.com/authors/#malik-muhammad-ahsan-jahangir", "name": "Malik Muhammad Ahsan Jahangir", "jobTitle": "Lead Academic Author & Science Reviewer", "url": "https://taleemmarkaz.com/authors/malik-muhammad-ahsan-jahangir/", "alumniOf": "PMAS-Arid Agriculture University", "knowsAbout": ["Biology", "Physics", "General Science"] },
+        { "@type": "Person", "@id": "https://taleemmarkaz.com/authors/#sobiya-kanwal", "name": "Ms. Sobiya Kanwal", "jobTitle": "Chemistry Specialist", "url": "https://taleemmarkaz.com/authors/#sobiya-kanwal", "alumniOf": "Quaid-i-Azam University", "knowsAbout": ["Chemistry"] },
+        { "@type": "Person", "@id": "https://taleemmarkaz.com/authors/#naeem-khan", "name": "Sir Naeem Khan", "jobTitle": "Mathematics Specialist", "url": "https://taleemmarkaz.com/authors/#naeem-khan", "alumniOf": "COMSATS University Islamabad", "knowsAbout": ["Mathematics", "Statistics"] },
+        { "@type": "Person", "@id": "https://taleemmarkaz.com/authors/#ikhlaq-qureshi", "name": "Sir Ikhlaq Qureshi", "jobTitle": "English Language Specialist", "url": "https://taleemmarkaz.com/authors/#ikhlaq-qureshi", "alumniOf": "University of the Punjab", "knowsAbout": ["English language", "English literature"] },
+        { "@type": "Person", "@id": "https://taleemmarkaz.com/authors/#ayesha-rehman", "name": "Ms. Ayesha Rehman", "jobTitle": "Urdu Language Specialist", "url": "https://taleemmarkaz.com/authors/#ayesha-rehman", "alumniOf": "Quaid-i-Azam University", "knowsAbout": ["Urdu language", "Urdu literature"] },
+        { "@type": "Person", "@id": "https://taleemmarkaz.com/authors/#naima-batool", "name": "Ms. Naima Batool", "jobTitle": "Pakistan Studies Specialist", "url": "https://taleemmarkaz.com/authors/#naima-batool", "alumniOf": "University of Agriculture, Faisalabad", "knowsAbout": ["Pakistan Studies", "History", "Civics"] },
+        { "@type": "Person", "@id": "https://taleemmarkaz.com/authors/#asrar-khan-janjua", "name": "Dr. Asrar Khan Janjua", "jobTitle": "Islamic Studies Specialist", "url": "https://taleemmarkaz.com/authors/#asrar-khan-janjua", "alumniOf": "Quaid-i-Azam University", "knowsAbout": ["Islamic Studies", "Islamiat", "Tarjama-tul-Quran"] }
       ]
     },
     {
@@ -38,6 +38,11 @@ const schema = {
           "@type": "Question",
           "name": "Which subjects are covered by the academic team?",
           "acceptedAnswer": { "@type": "Answer", "text": "The listed subject areas include Biology, Chemistry, Physics, Mathematics, English, Urdu, History, Pakistan Studies and Islamic Studies." }
+        },
+        {
+          "@type": "Question",
+          "name": "Who reviews the study resources on TaleemMarkaz?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Each subject resource is reviewed by the specialist for that subject. Sir Ikhlaq Qureshi reviews English resources, Ms. Ayesha Rehman reviews Urdu resources, Ms. Sobiya Kanwal reviews Chemistry, Sir Naeem Khan reviews Mathematics, Ms. Naima Batool reviews Pakistan Studies and History, Dr. Asrar Khan Janjua reviews Islamic Studies, and Malik Muhammad Ahsan Jahangir reviews Biology, Physics and General Science." }
         }
       ]
     }
@@ -70,7 +75,7 @@ const schema = {
   </section>
 
   <!-- Lead Author Spotlight -->
-  <section class="max-w-6xl mx-auto px-4 pt-16 pb-8">
+  <section id="malik-muhammad-ahsan-jahangir" class="max-w-6xl mx-auto px-4 pt-16 pb-8 scroll-mt-24">
     <h2 class="text-2xl font-extrabold text-slate-900 mb-6 border-b border-slate-200 pb-2">Lead Academic Author</h2>
     
     <div class="bg-slate-900 rounded-3xl p-8 md:p-12 border border-slate-800">
@@ -102,12 +107,13 @@ const schema = {
 
   <!-- Subject Specialists Grid -->
   <section class="max-w-6xl mx-auto px-4 py-12">
-    <h2 class="text-2xl font-extrabold text-slate-900 mb-6 border-b border-slate-200 pb-2">Subject Specialists</h2>
+    <h2 class="text-2xl font-extrabold text-slate-900 mb-3 border-b border-slate-200 pb-2">Subject Specialists</h2>
+    <p class="text-sm text-slate-600 mb-6">Each subject resource on TaleemMarkaz is reviewed by the specialist for that subject.</p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       
       <!-- Chemistry -->
-      <article class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-emerald-500 transition-colors group flex flex-col">
+      <article id="sobiya-kanwal" class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-emerald-500 transition-colors group flex flex-col scroll-mt-24">
         <div class="flex items-center gap-4 mb-4">
           <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-colors">SK</div>
           <div>
@@ -125,7 +131,7 @@ const schema = {
       </article>
 
       <!-- Mathematics -->
-      <article class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-orange-500 transition-colors group flex flex-col">
+      <article id="naeem-khan" class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-orange-500 transition-colors group flex flex-col scroll-mt-24">
         <div class="flex items-center gap-4 mb-4">
           <div class="w-14 h-14 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0 border border-orange-100 group-hover:bg-orange-600 group-hover:text-white transition-colors">NK</div>
           <div>
@@ -143,7 +149,7 @@ const schema = {
       </article>
 
       <!-- English -->
-      <article class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-purple-500 transition-colors group flex flex-col">
+      <article id="ikhlaq-qureshi" class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-purple-500 transition-colors group flex flex-col scroll-mt-24">
         <div class="flex items-center gap-4 mb-4">
           <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0 border border-purple-100 group-hover:bg-purple-600 group-hover:text-white transition-colors">IQ</div>
           <div>
@@ -161,7 +167,7 @@ const schema = {
       </article>
 
       <!-- Urdu -->
-      <article class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-pink-500 transition-colors group flex flex-col">
+      <article id="ayesha-rehman" class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-pink-500 transition-colors group flex flex-col scroll-mt-24">
         <div class="flex items-center gap-4 mb-4">
           <div class="w-14 h-14 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0 border border-pink-100 group-hover:bg-pink-600 group-hover:text-white transition-colors">AR</div>
           <div>
@@ -179,7 +185,7 @@ const schema = {
       </article>
 
       <!-- Pakistan Studies -->
-      <article class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-cyan-500 transition-colors group flex flex-col">
+      <article id="naima-batool" class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-cyan-500 transition-colors group flex flex-col scroll-mt-24">
         <div class="flex items-center gap-4 mb-4">
           <div class="w-14 h-14 bg-cyan-50 text-cyan-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0 border border-cyan-100 group-hover:bg-cyan-600 group-hover:text-white transition-colors">NB</div>
           <div>
@@ -197,7 +203,7 @@ const schema = {
       </article>
 
       <!-- Islamic Studies -->
-      <article class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-teal-500 transition-colors group flex flex-col">
+      <article id="asrar-khan-janjua" class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-teal-500 transition-colors group flex flex-col scroll-mt-24">
         <div class="flex items-center gap-4 mb-4">
           <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-xl flex items-center justify-center text-xl font-bold shrink-0 border border-teal-100 group-hover:bg-teal-600 group-hover:text-white transition-colors">AJ</div>
           <div>
@@ -214,6 +220,29 @@ const schema = {
         </div>
       </article>
 
+    </div>
+
+    <!-- Who Reviews What -->
+    <div class="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+      <table class="w-full min-w-[560px] text-left text-sm">
+        <caption class="sr-only">Subject reviewers at TaleemMarkaz</caption>
+        <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
+          <tr>
+            <th scope="col" class="px-4 py-3">Subject</th>
+            <th scope="col" class="px-4 py-3">Reviewer</th>
+            <th scope="col" class="px-4 py-3">Role</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr><td class="px-4 py-3 font-semibold text-slate-900">English</td><td class="px-4 py-3"><a href="#ikhlaq-qureshi" class="font-bold text-blue-700 hover:underline">Sir Ikhlaq Qureshi</a></td><td class="px-4 py-3 text-slate-600">English Language Specialist</td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-slate-900">Urdu</td><td class="px-4 py-3"><a href="#ayesha-rehman" class="font-bold text-blue-700 hover:underline">Ms. Ayesha Rehman</a></td><td class="px-4 py-3 text-slate-600">Urdu Language Specialist</td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-slate-900">Chemistry</td><td class="px-4 py-3"><a href="#sobiya-kanwal" class="font-bold text-blue-700 hover:underline">Ms. Sobiya Kanwal</a></td><td class="px-4 py-3 text-slate-600">Chemistry Specialist</td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-slate-900">Mathematics</td><td class="px-4 py-3"><a href="#naeem-khan" class="font-bold text-blue-700 hover:underline">Sir Naeem Khan</a></td><td class="px-4 py-3 text-slate-600">Mathematics Specialist</td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-slate-900">Pakistan Studies and History</td><td class="px-4 py-3"><a href="#naima-batool" class="font-bold text-blue-700 hover:underline">Ms. Naima Batool</a></td><td class="px-4 py-3 text-slate-600">Pakistan Studies Specialist</td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-slate-900">Islamic Studies</td><td class="px-4 py-3"><a href="#asrar-khan-janjua" class="font-bold text-blue-700 hover:underline">Dr. Asrar Khan Janjua</a></td><td class="px-4 py-3 text-slate-600">Islamic Studies Specialist</td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-slate-900">Biology, Physics and General Science</td><td class="px-4 py-3"><a href="/authors/malik-muhammad-ahsan-jahangir/" class="font-bold text-blue-700 hover:underline">Malik Muhammad Ahsan Jahangir</a></td><td class="px-4 py-3 text-slate-600">Lead Academic Author &amp; Science Reviewer</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -268,6 +297,10 @@ const schema = {
         <div class="bg-white border border-slate-200 p-5 rounded-lg">
           <h4 class="font-bold text-slate-900 mb-2">Which subjects are covered by the academic team?</h4>
           <p class="text-slate-600 text-sm">The listed subject areas include Biology, Chemistry, Physics, Mathematics, English, Urdu, History, Pakistan Studies, and Islamic Studies.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-lg">
+          <h4 class="font-bold text-slate-900 mb-2">Who reviews the study resources on TaleemMarkaz?</h4>
+          <p class="text-slate-600 text-sm">Each subject resource is reviewed by the specialist for that subject. Sir Ikhlaq Qureshi reviews English resources, Ms. Ayesha Rehman reviews Urdu resources, Ms. Sobiya Kanwal reviews Chemistry, Sir Naeem Khan reviews Mathematics, Ms. Naima Batool reviews Pakistan Studies and History, Dr. Asrar Khan Janjua reviews Islamic Studies, and Malik Muhammad Ahsan Jahangir reviews Biology, Physics and General Science.</p>
         </div>
         <div class="bg-white border border-slate-200 p-5 rounded-lg">
           <h4 class="font-bold text-slate-900 mb-2">How does TaleemMarkaz approach educational content quality?</h4>

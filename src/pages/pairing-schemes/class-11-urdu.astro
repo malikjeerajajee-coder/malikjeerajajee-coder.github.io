@@ -32,7 +32,7 @@ const relatedSchemes = [
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', headline: 'Class 11 Urdu Pairing Scheme 2027 Punjab Board', description: 'Download Class 11 Urdu Pairing Scheme 2027 Punjab Board. Check the official 100-mark paper pattern, MCQs, short questions, model paper and PECTAA PDF.', mainEntityOfPage: pageUrl, datePublished: '2026-11-19', dateModified: '2026-11-19', author: { '@type': 'Organization', name: 'TaleemMarkaz Academic Team', url: 'https://taleemmarkaz.com/' }, publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' }, about: { '@type': 'Thing', name: 'Class 11 Urdu Pairing Scheme 2027' } },
+    { '@type': 'Article', headline: 'Class 11 Urdu Pairing Scheme 2027 Punjab Board', description: 'Download Class 11 Urdu Pairing Scheme 2027 Punjab Board. Check the official 100-mark paper pattern, MCQs, short questions, model paper and PECTAA PDF.', mainEntityOfPage: pageUrl, datePublished: '2026-11-19', dateModified: '2026-11-19', author: { '@type': 'Person', name: 'Ms. Ayesha Rehman', jobTitle: 'Urdu Language Specialist', url: 'https://taleemmarkaz.com/authors/#ayesha-rehman' }, publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' }, about: { '@type': 'Thing', name: 'Class 11 Urdu Pairing Scheme 2027' } },
     { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://taleemmarkaz.com/' }, { '@type': 'ListItem', position: 2, name: 'Pairing Schemes', item: 'https://taleemmarkaz.com/pairing-schemes/' }, { '@type': 'ListItem', position: 3, name: 'Class 11 Urdu', item: pageUrl } ] },
     { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })) }
   ]
@@ -75,7 +75,11 @@ const schema = {
         <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><div class="text-xs text-slate-500 font-semibold mb-1">Duration</div><div class="text-2xl font-extrabold text-slate-900">3 hrs</div></div>
       </div>
       <div class="mt-8">
-        <AuthorBox name="TaleemMarkaz Academic Team" role="Academic Research & Review" qualifications="Checked against the official PECTAA notification" initials="TM" theme="blue" publishedDate="November 2026" updatedDate="November 2026" />
+        <AuthorBox
+          subject="urdu"
+          publishedDate="November 2026"
+          updatedDate="November 2026"
+        />
       </div>
     </div>
   </section>

@@ -7,6 +7,7 @@ import TuitionAd from './TuitionAd.astro';
 import FAQSection from './FAQSection.astro';
 import CTASection from './CTASection.astro';
 import RelatedLinks from './RelatedLinks.astro';
+import { getReviewer } from '../data/reviewers';
 
 const {
   title,
@@ -22,11 +23,11 @@ const {
   examYear = '2027',
   pectaaUrl = 'https://pectaa.edu.pk/curriculum-compliance/',
   pdfUrl = null,
-  authorName = 'TaleemMarkaz Academic Team',
-  authorRole = 'Academic Research & Review',
-  authorQualifications = 'Checked against the PECTAA notification',
-  authorUniversity = '',
-  authorInitials = 'TM',
+  authorName,
+  authorRole,
+  authorQualifications,
+  authorUniversity,
+  authorInitials,
   publishedDate = 'November 2026',
   updatedDate = 'November 19, 2026',
   totalMarks,
@@ -39,6 +40,12 @@ const {
   relatedSchemes = [],
 } = Astro.props;
 
+const reviewer = getReviewer(subject);
+const finalAuthorName = authorName ?? reviewer.name;
+const finalAuthorRole = authorRole ?? reviewer.role;
+const finalAuthorQualifications = authorQualifications ?? reviewer.qualifications;
+const finalAuthorUniversity = authorUniversity ?? reviewer.university;
+const finalAuthorInitials = authorInitials ?? reviewer.initials;
 const base = import.meta.env.BASE_URL;
 const pagePath = new URL(pageUrl).pathname;
 const h1 = heading || `${className} ${subject} Pairing Scheme ${examYear} – Punjab Board`;
@@ -64,7 +71,7 @@ const schema = {
       mainEntityOfPage: pageUrl,
       datePublished: '2026-11-19',
       dateModified: '2026-11-19',
-      author: { '@type': 'Person', name: authorName, jobTitle: authorRole },
+      author: { '@type': 'Person', name: finalAuthorName, jobTitle: finalAuthorRole, url: `https://taleemmarkaz.com${reviewer.profileUrl}` },
       publisher: { '@type': 'Organization', name: 'TaleemMarkaz', url: 'https://taleemmarkaz.com/' },
       about: { '@type': 'Thing', name: `${className} ${subject} Pairing Scheme ${examYear}` },
     },
@@ -162,11 +169,11 @@ const schema = {
     <!-- 2. PAGE AUTHOR / REVIEWER -->
     <section id="page-author" class="mb-12">
       <AuthorBox
-        name={authorName}
-        role={authorRole}
-        qualifications={authorQualifications}
-        university={authorUniversity}
-        initials={authorInitials}
+        name={finalAuthorName}
+        role={finalAuthorRole}
+        qualifications={finalAuthorQualifications}
+        university={finalAuthorUniversity}
+        initials={finalAuthorInitials}
         theme="blue"
         publishedDate={publishedDate}
         updatedDate={updatedDate}

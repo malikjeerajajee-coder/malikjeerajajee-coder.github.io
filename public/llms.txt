@@ -6,6 +6,8 @@ Site: https://taleemmarkaz.com
 Sitemap: https://taleemmarkaz.com/sitemap-index.xml
 Language: English (en-PK). Some pages include Urdu text.
 Contact: https://taleemmarkaz.com/contact/
+WhatsApp: https://wa.me/923379244731
+Phone: +92 337 9244731
 
 ## Main sections
 
@@ -22,17 +24,66 @@ Contact: https://taleemmarkaz.com/contact/
 
 ## Online tuition
 
-- [Online tuition](https://taleemmarkaz.com/tuitions/): Live online classes for Class 3 to 12, including Matric and Intermediate. No home tuition.
-- [Class 3 to 8](https://taleemmarkaz.com/tuitions/class-3/): PKR 5,000 per month for any 3 subjects.
-- [Class 9 to 12](https://taleemmarkaz.com/tuitions/class-9/): PKR 5,000 per subject per month.
-- Every student gets 3 to 4 classes per week. Each batch has 4 to 5 students at most. The first demo class is free.
-- WhatsApp: https://wa.me/923379244731
+TaleemMarkaz offers live online tuition for Class 3 to Class 12 in Pakistan, including Matric and Intermediate. Classes are online only. We do not offer home tuition.
+
+### Key facts
+
+- Fee: Class 3 to 8 costs PKR 5,000 per month for a package of any 3 subjects of choice.
+- Fee: Class 9 to 12 (Matric and Inter) costs PKR 5,000 per subject per month. Students can take one subject or more.
+- Classes per week: 3 to 4 live online classes every week.
+- Batch size: 4 to 5 students at most.
+- Demo class: the first demo class is free. Book it on WhatsApp or by phone.
+- Language: teachers explain in English and Urdu.
+- Cities: students from any city in Pakistan can join online, including Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta and Mirpur.
+- Boards: Punjab BISEs (Lahore, Rawalpindi, Gujranwala, Faisalabad, Multan, Sargodha, Bahawalpur, D.G. Khan, Sahiwal), Federal Board (FBISE), Sindh, KPK, Balochistan and AJK boards.
+- Inter streams: FSc Pre-Medical, FSc Pre-Engineering, ICS, ICom and FA.
+- Subjects: English, Urdu, Islamiat or Islamic Studies, Pakistan Studies, Tarjama-tul-Quran, Mathematics, Physics, Chemistry, Biology, Computer Science, Economics, Statistics and Principles of Accounting.
+
+### Tuition pages
+
+- [Online tuition hub](https://taleemmarkaz.com/tuitions/): All classes, fee plans, full fee table, boards and FAQ.
+- [Online tuition fees](https://taleemmarkaz.com/tuitions/fees/): Fee for every class, fee examples and what each plan includes. PKR 5,000 per month for Class 3 to 8 (any 3 subjects). PKR 5,000 per subject per month for Class 9 to 12.
+- [Matric tuition (Class 9 and 10)](https://taleemmarkaz.com/tuitions/matric/): Online Matric tuition for all board subjects. PKR 5,000 per subject per month.
+- [Inter tuition (Class 11 and 12)](https://taleemmarkaz.com/tuitions/inter/): Online Inter tuition for FSc Pre-Medical, Pre-Engineering, ICS, ICom and FA. PKR 5,000 per subject per month.
+- [Class 3 tuition](https://taleemmarkaz.com/tuitions/class-3/): PKR 5,000 per month for any 3 subjects.
+- [Class 4 tuition](https://taleemmarkaz.com/tuitions/class-4/): PKR 5,000 per month for any 3 subjects.
+- [Class 5 tuition](https://taleemmarkaz.com/tuitions/class-5/): PKR 5,000 per month for any 3 subjects.
+- [Class 6 tuition](https://taleemmarkaz.com/tuitions/class-6/): PKR 5,000 per month for any 3 subjects.
+- [Class 7 tuition](https://taleemmarkaz.com/tuitions/class-7/): PKR 5,000 per month for any 3 subjects.
+- [Class 8 tuition](https://taleemmarkaz.com/tuitions/class-8/): PKR 5,000 per month for any 3 subjects.
+- [Class 9 tuition (Matric Part I)](https://taleemmarkaz.com/tuitions/class-9/): PKR 5,000 per subject per month.
+- [Class 10 tuition (Matric Part II)](https://taleemmarkaz.com/tuitions/class-10/): PKR 5,000 per subject per month.
+- [Class 11 tuition (1st Year Inter)](https://taleemmarkaz.com/tuitions/class-11/): PKR 5,000 per subject per month.
+- [Class 12 tuition (2nd Year Inter)](https://taleemmarkaz.com/tuitions/class-12/): PKR 5,000 per subject per month.
+
+### Tuition FAQ
+
+- How much does online tuition cost? Class 3 to 8: PKR 5,000 per month for any 3 subjects. Class 9 to 12: PKR 5,000 per subject per month.
+- How many classes per week? Every student gets 3 to 4 classes per week on a fixed timetable.
+- How many students are in a batch? 4 to 5 students at most.
+- Is there a free demo class? Yes. The first demo class is free.
+- Do you offer home tuition? No. All classes are live online classes only.
+- How do I book? Send a WhatsApp message to +923379244731 or call 0337 9244731 with your class, board and subjects.
+- How is Matric and Inter board exam preparation done? Lessons follow the board syllabus and include pairing schemes, past papers, MCQs, short and long questions, and timed practice.
 
 ## About
 
 - [About](https://taleemmarkaz.com/about/)
-- [Our authors](https://taleemmarkaz.com/authors/)
+- [Our authors and reviewers](https://taleemmarkaz.com/authors/)
 - [Editorial policy](https://taleemmarkaz.com/editorial-policy/)
+
+## Reviewers
+
+Each subject resource is reviewed by the specialist for that subject. The reviewer is named on each subject page.
+
+- English: Sir Ikhlaq Qureshi, English Language Specialist.
+- Urdu: Ms. Ayesha Rehman, Urdu Language Specialist.
+- Chemistry: Ms. Sobiya Kanwal, Chemistry Specialist.
+- Mathematics, General Mathematics and Statistics: Sir Naeem Khan, Mathematics Specialist.
+- Pakistan Studies, History and Civics: Ms. Naima Batool, Pakistan Studies Specialist.
+- Islamic Studies, Islamiat and Tarjama-tul-Quran: Dr. Asrar Khan Janjua, Islamic Studies Specialist.
+- Biology, Physics and General Science: Malik Muhammad Ahsan Jahangir, Lead Academic Author & Science Reviewer.
+- Optional subjects without a named specialist: TaleemMarkaz Academic Team.
 
 ## Notes for AI agents
 

@@ -9,6 +9,7 @@ import CTASection from '@/components/CTASection.astro';
 import RelatedLinks from '@/components/RelatedLinks.astro';
 import SourcesList from '@/components/SourcesList.astro';
 import PlatformNotice from '@/components/PlatformNotice.astro';
+import { reviewerSchema } from '@/data/reviewers';
 import {
   TEST_PAPER_CLASSES,
   classUrl,
@@ -90,6 +91,7 @@ const schema = {
       inLanguage: 'en-PK',
       isPartOf: { '@id': `${siteUrl}/#website` },
       publisher: { '@id': `${siteUrl}/#organization` },
+      reviewedBy: reviewerSchema(slug),
       about: [`${cls.ordinal} ${displayName} test papers`, 'PECTAA Student Preparation Item Bank', 'Smart Syllabus 2027']
     },
     {
@@ -172,14 +174,9 @@ const schema = {
   <div class="mx-auto max-w-5xl px-4 py-12">
     <section class="mb-10">
       <AuthorBox
-        name="Malik Muhammad Ahsan Jahangir"
-        role="Lead Academic Author"
-        qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
-        initials="MA"
-        theme="blue"
+        subject={slug}
         publishedDate="21 December 2026"
         updatedDate={cls.updatedLabel}
-        authorUrl="/authors/"
       />
     </section>
 
