@@ -110,24 +110,72 @@ const matchesClean = (href: string, clean: string) => {
   return clean === h || clean.startsWith(h + '/');
 };
 
+const emptyNavData = (): NavData => ({
+  classes: [],
+  pairing: [],
+  testSeries: [],
+  regions: [],
+  textbookBoards: [],
+  textbooks: [],
+  tools: [],
+  quickLinks: [],
+  pastPaperTree: [],
+  toolGroups: []
+});
+
+/** Keep only the fields the page can read, even if the file is old or partial. */
+function normalizeNavData(raw: Partial<NavData> | null): NavData {
+  const base = emptyNavData();
+  if (!raw || typeof raw !== 'object') return base;
+  const list = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : []);
+  return {
+    classes: list(raw.classes).filter((c) => c && Array.isArray(c.subjects)).map((c) => ({
+      ...c,
+      subjects: c.subjects.map((s) => ({
+        ...s,
+        resources: list(s.resources),
+        pastPapers: list(s.pastPapers)
+      }))
+    })),
+    pairing: list(raw.pairing),
+    testSeries: list(raw.testSeries),
+    regions: list(raw.regions),
+    textbookBoards: list(raw.textbookBoards),
+    textbooks: list(raw.textbooks),
+    tools: list(raw.tools),
+    quickLinks: list(raw.quickLinks),
+    pastPaperTree: list(raw.pastPaperTree),
+    toolGroups: list(raw.toolGroups)
+  };
+}
+
+async function fetchNavData(): Promise<NavData> {
+  let lastError: unknown = new Error('Could not load navigation');
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(`${BASE}nav-data.json`, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`Navigation file returned ${res.status}`);
+      const raw = (await res.json()) as Partial<NavData> | null;
+      const data = normalizeNavData(raw);
+      if (data.classes.length === 0) throw new Error('Navigation file has no classes');
+      return data;
+    } catch (error) {
+      lastError = error;
+      if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 700));
+    }
+  }
+  throw lastError;
+}
+
 let dataPromise: Promise<NavData> | null = null;
 
 function loadNavData(): Promise<NavData> {
   if (!dataPromise) {
-    dataPromise = fetch(`${BASE}nav-data.json`)
-      .then((res) => res.json() as Promise<NavData>)
-      .catch(() => ({
-        classes: [],
-        pairing: [],
-        testSeries: [],
-        regions: [],
-        textbookBoards: [],
-        textbooks: [],
-        tools: [],
-        quickLinks: [],
-        pastPaperTree: [],
-        toolGroups: []
-      }));
+    dataPromise = fetchNavData().catch((error) => {
+      // Do not remember a failure. The next page load can try again.
+      dataPromise = null;
+      throw error;
+    });
   }
   return dataPromise;
 }
@@ -804,10 +852,15 @@ async function initNavigation() {
   if (root.dataset.navReady === 'true') return;
   root.dataset.navReady = 'true';
 
-  const data = await loadNavData();
-  renderHeaderPanels(data);
-  renderSidebarTree(data, cleanPath(window.location.pathname));
-  initSearch(data);
+  try {
+    const data = await loadNavData();
+    renderHeaderPanels(data);
+    renderSidebarTree(data, cleanPath(window.location.pathname));
+    initSearch(data);
+  } catch {
+    // Keep the plain HTML quick links in the sidebar. Allow a later retry.
+    root.dataset.navReady = '';
+  }
 }
 
 initNavigation();

@@ -96,6 +96,19 @@ const globalOutput = { ...globalSchema, '@graph': globalGraph };
   <meta name="twitter:image" content={ogImage}>
   <meta name="twitter:image:alt" content={ogImageAlt}>
 
+  <!-- If an old cached page asks for a script file from a past deploy, reload once to get the new files. -->
+  <script is:inline>
+    addEventListener('error', function (event) {
+      var target = event.target;
+      if (!target || target.tagName !== 'SCRIPT' || !target.src || target.src.indexOf('/_astro/') === -1) return;
+      try {
+        if (sessionStorage.getItem('tm-reloaded-for') === target.src) return;
+        sessionStorage.setItem('tm-reloaded-for', target.src);
+        location.reload();
+      } catch (error) {}
+    }, true);
+  </script>
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
