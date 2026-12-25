@@ -847,6 +847,9 @@ function initSearch(data: NavData) {
 
 /* ───────────────────────── Start ───────────────────────── */
 
+let navRetryTimer: number | undefined;
+let navRetryCount = 0;
+
 async function initNavigation() {
   const root = document.documentElement;
   if (root.dataset.navReady === 'true') return;
@@ -857,13 +860,26 @@ async function initNavigation() {
     renderHeaderPanels(data);
     renderSidebarTree(data, cleanPath(window.location.pathname));
     initSearch(data);
+    navRetryCount = 0;
   } catch {
-    // Keep the plain HTML quick links in the sidebar. Allow a later retry.
+    // Keep the plain HTML quick links in the sidebar and try again shortly.
     root.dataset.navReady = '';
+    if (navRetryCount < 4) {
+      navRetryCount += 1;
+      window.clearTimeout(navRetryTimer);
+      navRetryTimer = window.setTimeout(() => {
+        if (document.visibilityState === 'visible') void initNavigation();
+      }, 1200 * navRetryCount);
+    }
   }
 }
 
 initNavigation();
+window.addEventListener('online', () => {
+  navRetryCount = 0;
+  document.documentElement.dataset.navReady = '';
+  void initNavigation();
+});
 document.addEventListener('astro:page-load', () => {
   document.documentElement.dataset.navReady = '';
   initNavigation();

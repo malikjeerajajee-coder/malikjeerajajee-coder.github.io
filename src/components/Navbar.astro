@@ -16,6 +16,11 @@
  * fetches that file only when it opens, so each page stays very light.
  */
 import { MEGA_MENU } from '@/data/navigation';
+import { buildCompactMenu, serializeCompactMenu } from '@/data/menu-flow';
+
+// The menu data is written into the page at build time. The menu never waits
+// for a network request, so it cannot show an error or fail to move steps.
+const menuDataJson = serializeCompactMenu(buildCompactMenu());
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const href = (path: string) => `${base}${path.replace(/^\/+/, '')}`;
@@ -92,6 +97,9 @@ const QUICK_LINKS = [
     </div>
   </div>
 </header>
+
+<!-- Build-time menu data for the Browse menu. -->
+<script type="application/json" id="tm-menu-data" set:html={menuDataJson}></script>
 
 <!-- Full-screen step menu -->
 <div
@@ -387,6 +395,8 @@ const QUICK_LINKS = [
 </style>
 
 <script>
+  import type { CompactMenuData } from '@/data/menu-flow';
+
   interface MenuResource {
     title: string;
     href: string;
@@ -429,7 +439,7 @@ const QUICK_LINKS = [
     const dynamicHost = overlay.querySelector<HTMLElement>('[data-menu-dynamic]');
 
     let screens = Array.from(overlay.querySelectorAll<HTMLElement>('[data-screen]'));
-    let menuPromise: Promise<MenuClass[]> | null = null;
+    let menuClasses: MenuClass[] | null = null;
     let menuBuilt = false;
 
     const state = {
@@ -443,13 +453,57 @@ const QUICK_LINKS = [
 
     const isOpen = () => overlay.getAttribute('data-open') === 'true';
 
-    const loadMenu = () => {
-      if (!menuPromise) {
-        menuPromise = fetch(`${BASE}menu-data.json`)
-          .then((res) => (res.ok ? (res.json() as Promise<MenuClass[]>) : []))
-          .catch(() => [] as MenuClass[]);
+    /** Read the compact menu data that was written into this page at build time. */
+    const decodeMenu = (data: CompactMenuData | null): MenuClass[] => {
+      if (!data || data.v !== 1 || !Array.isArray(data.classes)) return [];
+      const titles = Array.isArray(data.titles) ? data.titles : [];
+      const hrefs = Array.isArray(data.hrefs) ? data.hrefs : [];
+      const boards = Array.isArray(data.boards) ? data.boards : [];
+      const subjects = Array.isArray(data.subjects) ? data.subjects : [];
+      const text = (value: unknown) => (typeof value === 'string' ? value : '');
+
+      const classes: MenuClass[] = [];
+      for (const cls of data.classes) {
+        if (!cls || !Array.isArray(cls.boards)) continue;
+        const boardList: MenuBoard[] = [];
+        for (const [boardId, subjectRows] of cls.boards) {
+          const board = boards[boardId];
+          if (!board || !Array.isArray(subjectRows)) continue;
+          const subjectList: MenuSubject[] = [];
+          for (const [subjectId, resourceRows] of subjectRows) {
+            const subject = subjects[subjectId];
+            if (!subject || !Array.isArray(resourceRows)) continue;
+            const resources: MenuResource[] = [];
+            for (const [titleId, hrefId] of resourceRows) {
+              const href = hrefs[hrefId];
+              if (typeof href !== 'string') continue;
+              resources.push({ title: text(titles[titleId]), href });
+            }
+            subjectList.push({ title: text(subject[1]), slug: text(subject[0]), resources });
+          }
+          boardList.push({
+            title: text(board[0]),
+            slug: text(board[1]),
+            href: text(board[2]),
+            regionName: text(board[3]),
+            subjects: subjectList
+          });
+        }
+        classes.push({ title: text(cls.title), slug: text(cls.slug), boards: boardList });
       }
-      return menuPromise;
+      return classes;
+    };
+
+    const readMenuData = (): MenuClass[] => {
+      if (menuClasses) return menuClasses;
+      try {
+        const node = document.getElementById('tm-menu-data');
+        const raw = node?.textContent ? (JSON.parse(node.textContent) as CompactMenuData) : null;
+        menuClasses = decodeMenu(raw);
+      } catch (error) {
+        menuClasses = [];
+      }
+      return menuClasses;
     };
 
     const groupBoardsByRegion = (boards: MenuBoard[]) => {
@@ -464,7 +518,6 @@ const QUICK_LINKS = [
 
     const buildScreens = (classes: MenuClass[]) => {
       if (menuBuilt || !dynamicHost) return;
-      menuBuilt = true;
       const html: string[] = [];
 
       // Step 2: Board
@@ -555,24 +608,19 @@ const QUICK_LINKS = [
 
       dynamicHost.innerHTML = html.join('');
       screens = Array.from(overlay.querySelectorAll<HTMLElement>('[data-screen]'));
+      menuBuilt = true;
     };
 
-    const ensureMenu = async () => {
+    const ensureMenu = () => {
       if (menuBuilt) return;
-      const classes = await loadMenu();
-      if (!classes || classes.length === 0) {
-        if (dynamicHost && !menuBuilt) {
-          menuBuilt = true;
-          dynamicHost.innerHTML =
-            '<p class="mt-8 text-sm text-slate-600">The full menu could not load. Open the <a class="font-semibold text-blue-700 underline" href="' +
-            link('/past-papers/') +
-            '">past papers directory</a> or the <a class="font-semibold text-blue-700 underline" href="' +
-            link('/textbooks/') +
-            '">textbooks page</a>.</p>';
-        }
-        return;
+      const classes = readMenuData();
+      if (classes.length === 0) return;
+      try {
+        buildScreens(classes);
+      } catch (error) {
+        // Keep the static class links working.
+        menuBuilt = false;
       }
-      buildScreens(classes);
     };
 
     const activeScreen = () => {
@@ -674,11 +722,9 @@ const QUICK_LINKS = [
         state.classSlug = '';
         state.classTitle = '';
         clearBelowClass();
+        ensureMenu();
         render(false);
         closeBtn?.focus();
-        void ensureMenu().then(() => {
-          if (isOpen()) render(false);
-        });
       } else {
         openBtn?.focus();
       }
@@ -687,25 +733,36 @@ const QUICK_LINKS = [
     openBtn?.addEventListener('click', () => setOpen(true));
     closeBtn?.addEventListener('click', () => setOpen(false));
 
-    overlay.addEventListener('click', async (event) => {
+    overlay.addEventListener('click', (event) => {
       const target = event.target as HTMLElement | null;
       if (!target) return;
 
       const pickClass = target.closest<HTMLElement>('[data-pick-class]');
       if (pickClass) {
+        const classSlug = pickClass.dataset.class ?? '';
+        ensureMenu();
+        if (!overlay.querySelector(`[data-screen="board"][data-class="${classSlug}"]`)) {
+          // Menu data is not usable. Follow the card link to the class page.
+          return;
+        }
         event.preventDefault();
-        state.classSlug = pickClass.dataset.class ?? '';
+        state.classSlug = classSlug;
         state.classTitle = pickClass.dataset.title ?? '';
         clearBelowClass();
-        await ensureMenu();
         render();
         return;
       }
 
       const pickBoard = target.closest<HTMLElement>('[data-pick-board]');
       if (pickBoard) {
+        const boardSlug = pickBoard.dataset.board ?? '';
+        const screen = pickBoard.closest<HTMLElement>('[data-screen]');
+        const classSlug = screen?.dataset.class ?? state.classSlug;
+        if (!overlay.querySelector(`[data-screen="subject"][data-class="${classSlug}"][data-board="${boardSlug}"]`)) {
+          return;
+        }
         event.preventDefault();
-        state.boardSlug = pickBoard.dataset.board ?? '';
+        state.boardSlug = boardSlug;
         state.boardTitle = pickBoard.dataset.title ?? '';
         state.subjectSlug = '';
         state.subjectTitle = '';
@@ -715,8 +772,15 @@ const QUICK_LINKS = [
 
       const pickSubject = target.closest<HTMLElement>('[data-pick-subject]');
       if (pickSubject) {
+        const subjectSlug = pickSubject.dataset.subject ?? '';
+        const screen = pickSubject.closest<HTMLElement>('[data-screen]');
+        const classSlug = screen?.dataset.class ?? state.classSlug;
+        const boardSlug = screen?.dataset.board ?? state.boardSlug;
+        if (!overlay.querySelector(`[data-screen="resource"][data-class="${classSlug}"][data-board="${boardSlug}"][data-subject="${subjectSlug}"]`)) {
+          return;
+        }
         event.preventDefault();
-        state.subjectSlug = pickSubject.dataset.subject ?? '';
+        state.subjectSlug = subjectSlug;
         state.subjectTitle = pickSubject.dataset.title ?? '';
         render();
         return;
