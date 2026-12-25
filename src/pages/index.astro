@@ -58,6 +58,20 @@ const schema = {
       "@id": "https://taleemmarkaz.com/#website",
       "url": "https://taleemmarkaz.com/",
       "name": "TaleemMarkaz",
+      "alternateName": ["Taleem Markaz", "taleemmarkaz.com"],
+      "dateModified": latestUpdate,
+      "publisher": { "@id": "https://taleemmarkaz.com/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://taleemmarkaz.com/#webpage",
+      "url": "https://taleemmarkaz.com/",
+      "name": "TaleemMarkaz – Matric & Intermediate Notes, Past Papers & Books 2027",
+      "description": "Official site of TaleemMarkaz (taleemmarkaz.com). Free notes, past papers, textbooks, mock exams and pairing schemes for Pakistani Class 9–12 board students.",
+      "isPartOf": { "@id": "https://taleemmarkaz.com/#website" },
+      "about": { "@id": "https://taleemmarkaz.com/#organization" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://taleemmarkaz.com/og-default.jpg", "width": 1200, "height": 630 },
+      "inLanguage": "en-PK",
       "dateModified": latestUpdate
     },
     {
@@ -181,8 +195,8 @@ const accentStyles: Record<string, { bg: string; text: string; hover: string }> 
 ---
 
 <Layout
-  title="Matric & Intermediate Notes, Past Papers & Books 2027"
-  description="Free study resources for Pakistani board students: notes, past papers, textbooks, mock exams and pairing schemes for Class 9–12."
+  title="TaleemMarkaz – Matric & Intermediate Notes, Past Papers & Books 2027"
+  description="Official site of TaleemMarkaz (taleemmarkaz.com). Free notes, past papers, textbooks, mock exams and pairing schemes for Pakistani Class 9–12 board students."
   schema={schema}
 >
 
@@ -255,7 +269,7 @@ const accentStyles: Record<string, { bg: string; text: string; hover: string }> 
 
       <p class="mt-6 text-xs text-slate-500 inline-flex items-center gap-1.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        Independent educational resource · not affiliated with any board
+        Official site: taleemmarkaz.com · Independent educational resource, not affiliated with any board or any other website
       </p>
     </div>
   </section>

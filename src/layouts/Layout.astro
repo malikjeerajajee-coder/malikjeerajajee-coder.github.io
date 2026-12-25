@@ -6,6 +6,8 @@ import Footer from '../components/Footer.astro';
 import Sidebar from '../components/Sidebar.astro';
 
 const siteUrl = 'https://taleemmarkaz.com';
+// Official TaleemMarkaz profiles only. Do not add other domains or similar names here.
+const officialSameAs = ['https://wa.me/923379244731'];
 const defaultCanonical = new URL(
   Astro.url.pathname,
   Astro.site ?? siteUrl
@@ -33,9 +35,18 @@ const globalSchema = {
       '@type': 'EducationalOrganization',
       '@id': `${siteUrl}/#organization`,
       name: 'TaleemMarkaz',
-      alternateName: 'Taleem Markaz',
+      alternateName: ['Taleem Markaz', 'TaleemMarkaz.com'],
       url: `${siteUrl}/`,
-      logo: { '@type': 'ImageObject', url: `${siteUrl}/favicon.svg` },
+      logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.png`, width: 512, height: 512, caption: 'TaleemMarkaz logo' },
+      sameAs: officialSameAs,
+      knowsAbout: [
+        'Matric notes and past papers',
+        'Intermediate notes and past papers',
+        'Pakistan board exams (Punjab, Federal, Sindh, KPK, Balochistan, AJK)',
+        'Pairing schemes and date sheets',
+        'Online tuition for Class 3 to 12 in Pakistan'
+      ],
+      publishingPrinciples: `${siteUrl}/editorial-policy/`,
       image: `${siteUrl}/og-default.jpg`,
       description:
         'Independent education platform for Pakistani students. TaleemMarkaz provides free notes, past papers, textbooks and exam guides for Matric and Intermediate, and live online tuition for Class 3 to 12.',
@@ -66,7 +77,10 @@ const globalSchema = {
       '@id': `${siteUrl}/#website`,
       url: `${siteUrl}/`,
       name: 'TaleemMarkaz',
-      inLanguage: 'en-PK',
+      alternateName: ['Taleem Markaz', 'taleemmarkaz.com'],
+      description:
+        'Official website of TaleemMarkaz. Free notes, past papers, textbooks, date sheets and exam guides for Pakistani Matric and Intermediate students.',
+      inLanguage: ['en-PK', 'ur-PK'],
       publisher: { '@id': `${siteUrl}/#organization` }
     },
     {
@@ -130,13 +144,18 @@ const globalOutput = { ...globalSchema, '@graph': globalGraph };
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2563eb">
+  <meta name="application-name" content="TaleemMarkaz">
+  <meta name="apple-mobile-web-app-title" content="TaleemMarkaz">
   <title>{title}</title>
   <meta name="description" content={description}>
   <meta name="robots" content={robotsContent}>
   <link rel="canonical" href={canonical}>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="author" content="TaleemMarkaz">
 
   <!-- RSS Feed Auto-Discovery -->
   <link rel="alternate" type="application/rss+xml" title="TaleemMarkaz Updates" href="/updates/rss.xml" />
@@ -149,6 +168,7 @@ const globalOutput = { ...globalSchema, '@graph': globalGraph };
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
+  <meta property="og:image:type" content={ogImage.match(/\.png(\?|$)/i) ? 'image/png' : 'image/jpeg'}>
   <meta property="og:image:alt" content={ogImageAlt}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
