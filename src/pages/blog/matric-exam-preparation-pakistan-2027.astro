@@ -2,6 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import AuthorBox from '@/components/AuthorBox.astro';
+import FAQSection from '@/components/FAQSection.astro';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/blog/matric-exam-preparation-pakistan-2027/`;
@@ -10,6 +11,49 @@ const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Blog', url: '/blog/' },
   { name: 'Matric Exam Preparation in Pakistan 2027', url: '/blog/matric-exam-preparation-pakistan-2027/' },
+];
+
+const faqs = [
+  {
+    q: 'How can I prepare for Matric exams at home?',
+    a: 'You can prepare at home by following your prescribed syllabus, studying textbooks, practising chapter-wise questions, solving past papers, and revising regularly. Use a realistic timetable and assess your progress every week.',
+  },
+  {
+    q: 'Which website is best for Matric preparation in Pakistan?',
+    a: 'Several educational platforms offer useful resources. TaleemMarkaz provides board-organised study resources, Ilmkidunya offers educational information and past papers, Taleem360 provides downloadable books and materials, and Ustad360 offers notes, pairing schemes, and other examination resources. The right choice depends on your board, subject, and preparation needs.',
+  },
+  {
+    q: 'Where can I download Class 9 and Class 10 notes for free?',
+    a: 'You can explore TaleemMarkaz, Taleem360, and Ustad360 for available study notes and other educational materials. Check whether the material matches your board and current syllabus.',
+  },
+  {
+    q: 'Are past papers enough to prepare for Matric exams?',
+    a: 'No. Past papers are useful for understanding examination patterns and practising questions, but students should also study their prescribed textbooks, syllabus, and relevant assessment requirements.',
+  },
+  {
+    q: 'Should I study guess papers or textbooks first?',
+    a: 'Start with your prescribed textbooks and syllabus. Once you understand the chapters, use guess papers and other supplementary resources for additional practice. Guess papers are not guaranteed predictions.',
+  },
+  {
+    q: 'How many hours should a Matric student study daily?',
+    a: 'There is no universal number of hours that works for everyone. Your study schedule should account for school, tuition, existing understanding, and remaining syllabus. Consistent, focused study is generally more useful than unnecessarily long sessions without proper concentration.',
+  },
+  {
+    q: 'How should I prepare for Class 10 board examinations in 2027?',
+    a: 'First, check your board\'s official 2026–27 syllabus and examination requirements. Complete the prescribed textbooks, practise exercises, revise chapter-wise notes, and solve relevant past papers and model papers. Punjab Board students should particularly check the latest PECTAA notifications, while Federal Board students should consult FBISE assessment frameworks.',
+  },
+  {
+    q: 'Can I prepare for Matric exams without joining an academy?',
+    a: 'Yes. Students can prepare independently using textbooks, school guidance, online educational resources, past papers, and regular self-assessment. However, if you consistently struggle with a subject, additional guidance from a qualified teacher can be helpful.',
+  },
+  {
+    q: 'What is the best way to prepare for Mathematics in Matric?',
+    a: 'Practise Mathematics regularly. Understand formulas, study solved examples, complete textbook exercises, and solve numerical questions independently. Regular practice is more effective than simply reading solutions.',
+  },
+  {
+    q: 'Are online educational websites useful for Matric students?',
+    a: 'Yes. Educational websites can make textbooks, notes, past papers, and supplementary learning resources easier to access. However, always verify the accuracy and relevance of the material before relying on it.',
+  },
 ];
 
 const schema = {
@@ -71,8 +115,12 @@ const schema = {
       <nav id="blog-toc-mobile-nav" class="blog-toc-nav"></nav>
     </details>
 
-    <div class="blog-layout">
-      <div class="blog-content" id="blog-content">
+    <div class="hidden lg:block bg-white border border-slate-200 rounded-2xl p-6 mb-8">
+      <p class="blog-toc-title">On this page</p>
+      <nav id="blog-toc-desktop-nav" class="blog-toc-nav"></nav>
+    </div>
+
+    <div class="blog-content" id="blog-content">
       <p>
         Preparing for Matric examinations in Pakistan? Whether you are studying in Class 9 or Class 10, securing excellent marks requires more than memorising textbook chapters. You need a clear study timetable, a thorough understanding of your board's syllabus, regular practice, effective revision, and familiarity with the examination pattern.
       </p>
@@ -480,40 +528,6 @@ const schema = {
       </ul>
       <p>Most importantly, practise writing answers instead of depending entirely on reading and memorisation.</p>
 
-      <h2>Frequently Asked Questions About Matric Exam Preparation</h2>
-
-      <h3>1. How can I prepare for Matric exams at home?</h3>
-      <p>You can prepare at home by following your prescribed syllabus, studying textbooks, practising chapter-wise questions, solving past papers, and revising regularly. Use a realistic timetable and assess your progress every week.</p>
-
-      <h3>2. Which website is best for Matric preparation in Pakistan?</h3>
-      <p>Several educational platforms offer useful resources. TaleemMarkaz provides board-organised study resources, Ilmkidunya offers educational information and past papers, Taleem360 provides downloadable books and materials, and Ustad360 offers notes, pairing schemes, and other examination resources.</p>
-      <p>The right choice depends on your board, subject, and preparation needs.</p>
-
-      <h3>3. Where can I download Class 9 and Class 10 notes for free?</h3>
-      <p>You can explore TaleemMarkaz, Taleem360, and Ustad360 for available study notes and other educational materials. Check whether the material matches your board and current syllabus.</p>
-
-      <h3>4. Are past papers enough to prepare for Matric exams?</h3>
-      <p>No. Past papers are useful for understanding examination patterns and practising questions, but students should also study their prescribed textbooks, syllabus, and relevant assessment requirements.</p>
-
-      <h3>5. Should I study guess papers or textbooks first?</h3>
-      <p>Start with your prescribed textbooks and syllabus. Once you understand the chapters, use guess papers and other supplementary resources for additional practice. Guess papers are not guaranteed predictions.</p>
-
-      <h3>6. How many hours should a Matric student study daily?</h3>
-      <p>There is no universal number of hours that works for everyone. Your study schedule should account for school, tuition, existing understanding, and remaining syllabus. Consistent, focused study is generally more useful than unnecessarily long sessions without proper concentration.</p>
-
-      <h3>7. How should I prepare for Class 10 board examinations in 2027?</h3>
-      <p>First, check your board's official 2026–27 syllabus and examination requirements. Complete the prescribed textbooks, practise exercises, revise chapter-wise notes, and solve relevant past papers and model papers.</p>
-      <p>Punjab Board students should particularly check the latest PECTAA notifications, while Federal Board students should consult FBISE assessment frameworks.</p>
-
-      <h3>8. Can I prepare for Matric exams without joining an academy?</h3>
-      <p>Yes. Students can prepare independently using textbooks, school guidance, online educational resources, past papers, and regular self-assessment. However, if you consistently struggle with a subject, additional guidance from a qualified teacher can be helpful.</p>
-
-      <h3>9. What is the best way to prepare for Mathematics in Matric?</h3>
-      <p>Practise Mathematics regularly. Understand formulas, study solved examples, complete textbook exercises, and solve numerical questions independently. Regular practice is more effective than simply reading solutions.</p>
-
-      <h3>10. Are online educational websites useful for Matric students?</h3>
-      <p>Yes. Educational websites can make textbooks, notes, past papers, and supplementary learning resources easier to access. However, always verify the accuracy and relevance of the material before relying on it.</p>
-
       <h2>Final Words: Prepare Smartly and Make Every Study Session Count</h2>
       <p>Preparing for Matric examinations is an important stage in a student's academic journey. Whether you are studying in Class 9 or Class 10, your success depends on understanding your syllabus, developing strong subject knowledge, practising regularly, and revising consistently.</p>
       <p>You do not need dozens of guidebooks or expensive resources to begin preparing effectively. Start with your prescribed textbooks, use reliable educational materials, and assess your progress through regular practice.</p>
@@ -524,14 +538,6 @@ const schema = {
       <p>Combine these resources with official board notifications and a consistent study routine to make your Matric preparation more organised and effective.</p>
       <p>Your goal should not simply be to complete the syllabus. It should be to understand it well enough to answer confidently in the examination.</p>
       </div>
-
-      <aside class="blog-toc-desktop hidden lg:block" aria-label="Table of contents">
-        <div class="blog-toc-sticky">
-          <p class="blog-toc-title">On this page</p>
-          <nav id="blog-toc-desktop-nav" class="blog-toc-nav"></nav>
-        </div>
-      </aside>
-    </div>
 
     <AuthorBox
       name="Malik Muhammad Ahsan Jahangir"
@@ -555,6 +561,12 @@ const schema = {
       </div>
     </section>
   </article>
+
+  <FAQSection
+    faqs={faqs}
+    title="Matric Exam Preparation – FAQs"
+    subtitle="Answers about study plans, notes, past papers and exam preparation for Class 9 and 10."
+  />
 
   <script>
     (function () {
@@ -632,7 +644,7 @@ const schema = {
     .blog-toc-mobile { border: 1px solid #e2e8f0; border-radius: 1rem; background: #f8fafc; padding: .9rem 1.1rem; }
     .blog-toc-summary { font-weight: 700; color: #0f172a; cursor: pointer; list-style: none; }
     .blog-toc-summary::-webkit-details-marker { display: none; }
-    .blog-toc-sticky { position: sticky; top: 6rem; }
+    .blog-toc-sticky { position: static; }
     .blog-toc-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #64748b; margin-bottom: .6rem; }
     .blog-toc-nav ul { list-style: none; padding: 0; margin: 0; }
     .blog-toc-nav li { margin: 0; }
