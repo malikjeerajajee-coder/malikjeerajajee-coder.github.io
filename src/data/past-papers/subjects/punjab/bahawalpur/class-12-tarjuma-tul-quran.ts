@@ -455,7 +455,7 @@ export const bahawalpurClass12TarjumaTulQuran: PastPaperSubject = {
   },
   "seo": {
     "title": "Class 12 Tarjuma Tul Quran Past Papers BISE BWP PDF",
-    "description": "Find BISE Bahawalpur Class 12 Tarjuma Tul Quran past papers, including the listed 2024 PDF, syllabus details, historical paper pattern and exam preparation guidance.",
+    "description": "BISE Bahawalpur Class 12 Tarjuma Tul Quran past papers: the listed 2024 PDF, syllabus, paper pattern and exam preparation guidance for students.",
     "primaryKeyword": "class 12 tarjuma tul quran past papers bahawalpur board",
     "secondaryKeywords": [
       "2nd year tarjuma tul quran past papers",

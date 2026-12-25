@@ -8,34 +8,54 @@ import robotsTxt from 'astro-robots-txt';
 import tailwindcss from '@tailwindcss/vite';
 
 
-function getBoardsWithVerifiedPapers() {
+function getVerifiedPastPaperPaths() {
   const dir = join(process.cwd(), 'src', 'data', 'past-papers', 'subjects');
-  const boards = new Set();
-  if (!existsSync(dir)) return boards;
-  for (const region of readdirSync(dir)) {
-    const rpath = join(dir, region);
-    try {
-      for (const board of readdirSync(rpath)) {
-        const bpath = join(rpath, board);
-        let files;
-        try { files = readdirSync(bpath); } catch { continue; }
-        for (const file of files) {
-          if (!file.endsWith('.ts') || file.startsWith('_')) continue;
-          try {
-            const content = readFileSync(join(bpath, file), 'utf8');
-            if (content.includes('status: "verified"') || content.includes("status: 'verified'")) {
-              boards.add(`/${region}/${board}/`);
-              break;
-            }
-          } catch {}
-        }
+  const paths = new Set();
+  if (!existsSync(dir)) return paths;
+  const walk = (folder) => {
+    for (const entry of readdirSync(folder, { withFileTypes: true })) {
+      const full = join(folder, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+        continue;
       }
-    } catch {}
-  }
-  return boards;
+      if (!entry.name.endsWith('.ts') || entry.name.startsWith('_')) continue;
+      try {
+        const content = readFileSync(full, 'utf8');
+        if (!/status["']?\s*:\s*["']verified["']/.test(content)) continue;
+        for (const match of content.matchAll(/["']?pagePath["']?\s*:\s*["'](\/past-papers\/[^"']+)["']/g)) {
+          paths.add(match[1]);
+        }
+      } catch {}
+    }
+  };
+  try { walk(dir); } catch {}
+  return paths;
 }
 
-const boardsWithPapers = getBoardsWithVerifiedPapers();
+const verifiedPastPaperPaths = getVerifiedPastPaperPaths();
+
+// Pages that carry noindex (or are utility pages) must stay out of the sitemap.
+function getNoindexToolPaths() {
+  const paths = new Set();
+  try {
+    const src = readFileSync(join(process.cwd(), 'src', 'data', 'tools.ts'), 'utf8');
+    const blocks = src.split(/\n  \{\n    slug: '/).slice(1);
+    for (const block of blocks) {
+      const slug = block.slice(0, block.indexOf("'"));
+      if (!slug) continue;
+      if (/noindex:\s*true/.test(block)) paths.add(`/tools/${slug}/`);
+    }
+  } catch {}
+  return paths;
+}
+
+const noindexPaths = new Set([
+  '/404/',
+  '/past-papers/kpk/malakand/',
+  '/past-papers/private/zueb/',
+  ...getNoindexToolPaths()
+]);
 
 export default defineConfig({
   site: "https://taleemmarkaz.com",
@@ -45,11 +65,9 @@ export default defineConfig({
         try {
           if (page.includes('/404/')) return false;
           const path = new URL(page).pathname;
-          const match = path.match(/^\/past-papers\/([^/]+)\/([^/]+)\//);
-          if (match) {
-            const boardKey = '/' + match[1] + '/' + match[2] + '/';
-            return boardsWithPapers.has(boardKey);
-          }
+          if (noindexPaths.has(path)) return false;
+          const match = path.match(/^\/past-papers\/[^/]+\/[^/]+\/class-[^/]+\/$/);
+          if (match) return verifiedPastPaperPaths.has(path);
           return true;
         } catch {
           return true;

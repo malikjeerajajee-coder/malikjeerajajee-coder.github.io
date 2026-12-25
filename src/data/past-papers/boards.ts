@@ -24,6 +24,7 @@ export interface RegionEntry {
   slug: RegionSlug;
   name: string;
   description: string;
+  guide?: string;
   boards: BoardLink[];
 }
 
@@ -32,6 +33,8 @@ export const REGIONS: RegionEntry[] = [
     slug: 'punjab',
     name: 'Punjab',
     description: 'Browse the nine Boards of Intermediate and Secondary Education serving Punjab.',
+    guide:
+      "The nine Punjab boards share one curriculum and one pairing scheme. Open the Punjab directory to compare Lahore, Rawalpindi, Multan and other boards, then pick your class and subject.",
     boards: [
       { name: 'Lahore Board', short: 'BISE Lahore', slug: 'punjab/lahore' },
       { name: 'Gujranwala Board', short: 'BISE Gujranwala', slug: 'punjab/gujranwala' },
@@ -48,6 +51,8 @@ export const REGIONS: RegionEntry[] = [
     slug: 'kpk',
     name: 'Khyber Pakhtunkhwa',
     description: 'Find the regional examination boards serving students across Khyber Pakhtunkhwa.',
+    guide:
+      "Khyber Pakhtunkhwa has eight BISE boards. Each board sets its own date sheet and paper timing, but the textbooks follow the KPK textbook board. Start with your own board directory.",
     boards: [
       { name: 'Peshawar Board', short: 'BISE Peshawar', slug: 'kpk/peshawar' },
       { name: 'Mardan Board', short: 'BISE Mardan', slug: 'kpk/mardan' },
@@ -63,6 +68,8 @@ export const REGIONS: RegionEntry[] = [
     slug: 'sindh',
     name: 'Sindh',
     description: 'Select the relevant secondary or intermediate examination authority in Sindh.',
+    guide:
+      "Sindh students sit Matric exams under BSEK Karachi or a regional board, and Intermediate exams under BIEK Karachi. Choose the board printed on your roll number slip, then open your class.",
     boards: [
       { name: 'Karachi Board – Matric', short: 'BSEK', slug: 'sindh/karachi-matric' },
       { name: 'Karachi Board – Intermediate', short: 'BIEK', slug: 'sindh/karachi-intermediate' },
@@ -77,6 +84,8 @@ export const REGIONS: RegionEntry[] = [
     slug: 'federal',
     name: 'Federal',
     description: 'Examination resources for students registered with the Federal Board.',
+    guide:
+      "The Federal Board (FBISE) serves Islamabad, cantonment and garrison schools across Pakistan, plus Gilgit-Baltistan and overseas centres. Its papers follow SLOs from the National Curriculum.",
     boards: [
       { name: 'Federal Board Islamabad', short: 'FBISE', slug: 'federal/fbise' },
     ],
@@ -85,6 +94,8 @@ export const REGIONS: RegionEntry[] = [
     slug: 'balochistan',
     name: 'Balochistan',
     description: 'Find examination resources for students under the Balochistan Board.',
+    guide:
+      "BBISE Quetta covers Balochistan with winter and summer zone examinations. Check your zone on the official notice before you plan revision with these papers.",
     boards: [
       { name: 'Quetta Board', short: 'BBISE Quetta', slug: 'balochistan/quetta' },
     ],
@@ -93,6 +104,8 @@ export const REGIONS: RegionEntry[] = [
     slug: 'ajk',
     name: 'Azad Jammu and Kashmir',
     description: 'Examination resources for students registered with AJK BISE Mirpur.',
+    guide:
+      "BISE AJK Mirpur serves Azad Jammu and Kashmir and follows the Punjab curriculum. Its past papers work well with the Punjab pairing schemes for the same class and subject.",
     boards: [
       { name: 'AJK Board Mirpur', short: 'AJK BISE', slug: 'ajk/mirpur' },
     ],
@@ -101,6 +114,8 @@ export const REGIONS: RegionEntry[] = [
     slug: 'gilgit-baltistan',
     name: 'Gilgit-Baltistan',
     description: 'University examination system listed separately from provincial BISE boards.',
+    guide:
+      "This section lists Karakoram International University external examinations, separate from the provincial BISE boards. Open the KIU page for the classes and subjects it covers.",
     boards: [
       {
         name: 'Karakoram International University',
@@ -114,6 +129,8 @@ export const REGIONS: RegionEntry[] = [
     slug: 'private',
     name: 'Separate Examination Boards',
     description: 'Boards that run their own examination programmes outside the regional BISE system.',
+    guide:
+      "AKU-EB and ZUEB are separate examination boards with their own assessment systems. Their papers differ from the provincial BISE pattern, so read each board page before you practise.",
     boards: [
       {
         name: 'Aga Khan University Examination Board',
@@ -154,6 +171,7 @@ export interface BoardHubEntry {
   textbooksPath: string | null;
   officialUrl: string;
   description: string;
+  guide?: string;
 }
 
 export const BOARD_HUBS: BoardHubEntry[] = [
@@ -167,6 +185,8 @@ export const BOARD_HUBS: BoardHubEntry[] = [
     officialUrl: 'https://hed.punjab.gov.pk/boards',
     description:
       'Resources for all nine Punjab Boards of Intermediate and Secondary Education — Lahore, Rawalpindi, Faisalabad, Multan, Gujranwala, Sargodha, Bahawalpur, D.G. Khan and Sahiwal.',
+    guide:
+      "The nine Punjab BISE boards share one curriculum and one pairing scheme. Open the Punjab directory to compare Lahore, Rawalpindi, Multan and other boards, then pick your class and subject.",
   },
   {
     slug: 'sindh-board',
@@ -178,6 +198,8 @@ export const BOARD_HUBS: BoardHubEntry[] = [
     officialUrl: 'https://rsusindh.gov.pk/important-links.php',
     description:
       'STBB textbooks and past-paper directories for BSEK Karachi, BIEK Karachi and the regional Sindh boards in Hyderabad, Sukkur, Larkana, Mirpurkhas and Shaheed Benazirabad.',
+    guide:
+      "Sindh has separate boards for Matric and Intermediate in Karachi, plus regional boards. Check your board name on your roll number slip before you open the past papers.",
   },
   {
     slug: 'fbise',
@@ -189,6 +211,8 @@ export const BOARD_HUBS: BoardHubEntry[] = [
     officialUrl: 'https://fbise.edu.pk/',
     description:
       'NBF textbooks, solved past papers and study guides for FBISE Islamabad, Cantonment and Garrison schools, Gilgit-Baltistan and overseas centres.',
+    guide:
+      "FBISE follows the National Curriculum of Pakistan and sets SLO-based papers for Islamabad, cantonment schools and overseas centres. Read the FBISE guide before you start.",
   },
   {
     slug: 'kpk-board',
@@ -200,6 +224,8 @@ export const BOARD_HUBS: BoardHubEntry[] = [
     officialUrl: 'https://kpese.gov.pk/',
     description:
       'KPTBB textbooks and past-paper directories for Peshawar, Mardan, Abbottabad, Swat, Malakand, Kohat, Bannu and Dera Ismail Khan boards.',
+    guide:
+      "Eight KPK boards cover the province from Peshawar to Dera Ismail Khan. Each board publishes its own date sheet and result, so open your own board page first.",
   },
   {
     slug: 'balochistan-board',
@@ -211,6 +237,8 @@ export const BOARD_HUBS: BoardHubEntry[] = [
     officialUrl: 'https://bbiseqta.edu.pk/',
     description:
       'BTBB textbooks and past papers for BBISE Quetta, covering both winter and summer zone examinations.',
+    guide:
+      "BBISE Quetta runs both winter and summer zone examinations in Balochistan. Confirm your zone on the board notice, then use the Class 9–12 past papers.",
   },
   {
     slug: 'ajk-board',
@@ -222,5 +250,7 @@ export const BOARD_HUBS: BoardHubEntry[] = [
     officialUrl: 'https://ajkbise.net/',
     description:
       'Resources for students under BISE AJK Mirpur across all ten districts of Azad Jammu and Kashmir.',
+    guide:
+      "BISE AJK Mirpur serves students across ten districts of Azad Jammu and Kashmir. The board follows the Punjab curriculum, so pairing schemes also help.",
   },
 ];

@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 // Comprehensive Person & Profile Schema
 const schema = {
   "@context": "https://schema.org",
+  "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taleemmarkaz.com/" }, { "@type": "ListItem", "position": 2, "name": "Authors", "item": "https://taleemmarkaz.com/authors/" } ] },
   "@type": "Person",
   "name": "Malik Muhammad Ahsan Jahangir",
   "jobTitle": "Lead Academic Author & Educational Content Reviewer",
@@ -37,8 +38,8 @@ const schema = {
 ---
 
 <Layout 
-  title="Malik Muhammad Ahsan Jahangir – Academic Author & Biology Reviewer | TaleemMarkaz"
-  description="Meet Malik Muhammad Ahsan Jahangir, TaleemMarkaz's Lead Academic Author. Explore his Microbiology and Biotechnology background and role in educational content review."
+  title="Malik Muhammad Ahsan Jahangir – Author & Reviewer"
+  description="Meet Malik Muhammad Ahsan Jahangir, Lead Academic Author at TaleemMarkaz, with a background in Microbiology and Biotechnology."
   canonical="https://taleemmarkaz.com/authors/malik-muhammad-ahsan-jahangir/"
   schema={schema}
 >

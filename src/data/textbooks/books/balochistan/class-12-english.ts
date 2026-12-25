@@ -279,8 +279,8 @@ export const class12EnglishBalochistan: TextbookBook = {
 
   // ─── SEO ─────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Class 12 English Textbook Balochistan Board PDF | TaleemMarkaz',
-    description: 'Explore the Balochistan Board Class 12 English textbook with all 17 units, prose, poems, grammar topics, writing skills and exam preparation guidance.',
+    title: 'Class 12 English Textbook Balochistan Board',
+    description: 'Explore the Balochistan Board Class 12 English textbook with 17 units, prose, poems, grammar and writing skills for exam preparation.',
     primaryKeyword: 'class 12 english textbook balochistan board',
     secondaryKeywords: [
       '12th class English book Balochistan Board',

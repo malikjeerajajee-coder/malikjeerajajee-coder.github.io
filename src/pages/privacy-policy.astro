@@ -6,11 +6,12 @@ const siteUrl = "https://taleemmarkaz.com";
 const pageUrl = `${siteUrl}/privacy-policy/`;
 
 const title = "Privacy Policy | TaleemMarkaz";
-const description = "Read the Privacy Policy of TaleemMarkaz. Learn how we handle data, protect children's privacy, and ensure a safe, ad-free educational environment for Pakistani students.";
+const description = "Read the TaleemMarkaz Privacy Policy: how we handle data, protect children's privacy and keep the site safe and ad-free.";
 
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taleemmarkaz.com/" }, { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://taleemmarkaz.com/privacy-policy/" } ] },
     {
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,

@@ -150,7 +150,7 @@ export const class11History: TextbookBook = {
   seo: {
     title: 'Class 11 History Textbook Punjab Board — Tarikh-e-Islam',
     description:
-      'Complete guide to the Class 11 Punjab Board History (Tarikh-e-Islam) textbook for 1st Year FA students, covering syllabus overview, chapters, study tips, and FAQs.',
+      'Guide to the Class 11 Punjab Board History (Tarikh-e-Islam) textbook for 1st Year FA students: chapters, study tips and FAQs.',
     primaryKeyword: 'class 11 history textbook punjab board',
     secondaryKeywords: [
       '1st year history book punjab board urdu medium',

@@ -178,7 +178,7 @@ This textbook is listed for Federal Board Class 11 students in the 2026–2027 t
   seo: {
     title: 'Federal Board Class 11 Islamiat Book | NBF',
     description:
-      'Explore the Federal Board Class 11 Islamiat textbook with seven Urdu-medium chapters on Quran, faith, Seerat, ethics, society and contemporary Islamic teachings.',
+      'Explore the Federal Board Class 11 Islamiat textbook with seven Urdu-medium chapters on Quran, faith, Seerat, ethics and society.',
     primaryKeyword: 'federal board class 11 islamiat book',
     secondaryKeywords: [
       'FBISE 11th class Islamiat textbook',

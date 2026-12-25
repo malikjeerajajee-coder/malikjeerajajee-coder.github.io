@@ -238,8 +238,8 @@ export const class12ChemistryBalochistan: TextbookBook = {
 
   // ─── SEO ─────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Class 12 Chemistry Textbook Balochistan Board PDF | TaleemMarkaz',
-    description: 'Explore the Balochistan Board Class 12 Chemistry textbook with all 12 chapters, organic chemistry topics, biochemistry, industrial chemistry and study guidance.',
+    title: 'Class 12 Chemistry Textbook Balochistan Board',
+    description: 'Explore the Balochistan Board Class 12 Chemistry textbook with 12 chapters, organic chemistry, biochemistry and industrial chemistry.',
     primaryKeyword: 'class 12 chemistry textbook balochistan board',
     secondaryKeywords: [
       '12th class Chemistry book Balochistan Board',

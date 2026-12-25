@@ -187,7 +187,7 @@ export const class11PhysicalGeography: TextbookBook = {
 
   // ─── SEO ─────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Class 11 Physical Geography Textbook Punjab Board — 8 Chapters',
+    title: 'Class 11 Physical Geography Textbook Punjab Board',
     description:
       'Complete guide to the Class 11 Punjab Board Physical Geography textbook for 1st Year FA students, covering all 8 chapters, study tips, and FAQs.',
     primaryKeyword: 'class 11 physical geography textbook punjab board',

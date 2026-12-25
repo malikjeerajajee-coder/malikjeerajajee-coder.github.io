@@ -148,9 +148,9 @@ export const class11Geography: TextbookBook = {
 
   // ─── SEO ─────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Class 11 Geography Textbook Punjab Board — Physical Geography',
+    title: 'Class 11 Geography Textbook Punjab Board',
     description:
-      'Complete guide to the Class 11 Punjab Board Geography (Jughrafia) textbook for 1st Year students, covering physical geography chapters, study tips, and FAQs.',
+      'Guide to the Class 11 Punjab Board Geography (Jughrafia) textbook for 1st Year students: physical geography chapters and study tips.',
     primaryKeyword: 'class 11 geography textbook punjab board',
     secondaryKeywords: [
       '1st year geography book punjab board urdu medium',

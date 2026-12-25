@@ -313,7 +313,7 @@ export const class12MathematicsSindh: TextbookBook = {
   seo: {
     title: 'Sindh Board Class 12 Mathematics Textbook',
     description:
-      'Explore the Sindh Board Class 12 Mathematics textbook, with calculus, analytical geometry, differential equations, partial differentiation and numerical methods.',
+      'Explore the Sindh Board Class 12 Mathematics textbook, with calculus, analytical geometry, differential equations and numerical methods.',
     primaryKeyword: 'class 12 mathematics textbook sindh board',
     secondaryKeywords: [
       'Sindh Board Mathematics XII',

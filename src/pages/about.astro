@@ -8,6 +8,7 @@ const pageUrl = `${siteUrl}about/`;
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taleemmarkaz.com/" }, { "@type": "ListItem", "position": 2, "name": "About", "item": "https://taleemmarkaz.com/about/" } ] },
     {
       "@type": "WebSite",
       "@id": `${siteUrl}#website`,
@@ -73,8 +74,8 @@ const schema = {
 ---
 
 <Layout
-  title="About TaleemMarkaz | Free Education & Learning Resources in Pakistan"
-  description="Discover TaleemMarkaz, a free educational platform for Pakistani students. Explore our mission, Class 1–12 study resources, past papers, teaching contributors and editorial standards."
+  title="About TaleemMarkaz – Free Learning Resources"
+  description="Learn about TaleemMarkaz: our mission, Class 1–12 study resources, teaching contributors and editorial standards."
   canonical={pageUrl}
   schema={schema}
 >

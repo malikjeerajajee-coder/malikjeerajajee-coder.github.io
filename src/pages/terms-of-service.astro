@@ -6,11 +6,12 @@ const siteUrl = "https://taleemmarkaz.com";
 const pageUrl = `${siteUrl}/terms-of-service/`;
 
 const title = "Terms of Service | TaleemMarkaz";
-const description = "Read the Terms of Service for TaleemMarkaz. Understand the rules, copyright policies, AI accessibility guidelines, and acceptable use for our free educational platform.";
+const description = "Read the TaleemMarkaz Terms of Service: rules, copyright, AI accessibility and acceptable use of our free platform.";
 
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taleemmarkaz.com/" }, { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://taleemmarkaz.com/terms-of-service/" } ] },
     {
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,

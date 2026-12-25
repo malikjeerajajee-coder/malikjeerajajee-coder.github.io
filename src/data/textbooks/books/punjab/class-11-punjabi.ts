@@ -578,7 +578,7 @@ export const class11Punjabi: TextbookBook = {
   seo: {
     title: 'Class 11 Punjabi Textbook Punjab Board — Guide',
     description:
-      'Complete guide to the Class 11 Punjab Board Punjabi (Punjabi Ikhtiari) textbook for 1st Year students, covering prose and poetry selections, study tips, and FAQs.',
+      'Guide to the Class 11 Punjab Board Punjabi (Punjabi Ikhtiari) textbook for 1st Year students: prose, poetry and study tips.',
     primaryKeyword: 'class 11 punjabi textbook punjab board',
     secondaryKeywords: [
       '1st year punjabi book punjab board',

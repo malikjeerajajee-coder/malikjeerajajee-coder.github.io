@@ -31,9 +31,28 @@ const subjectUrl = (classNumber, subject) =>
 
 // Only link to subject archives that really exist. Other subjects stay visible
 // in the directory but are marked "Coming soon" instead of sending users to a 404.
-const verifiedSubjectPaths = new Set(VERIFIED_PAST_PAPERS.map((p) => p.pagePath));
-const hasSubjectPage = (classNumber, subject) =>
-  verifiedSubjectPaths.has(`/${board.pagePath.replace(/^\/+|\/+$/g, '')}/class-${classNumber}-${slugify(subject)}/`);
+// Match by class and subject name, so file slugs that differ from the hub label
+// (for example computerscience vs computer-science) still link correctly.
+const normSubject = (value) =>
+  String(value)
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '');
+const verifiedSubjectKeys = new Map();
+for (const p of VERIFIED_PAST_PAPERS) {
+  const m = p.pagePath.match(/^(.*\/)class-\d+-[^/]+\/$/);
+  if (!m) continue;
+  const baseKey = `${m[1]}|${p.classNumber}|`;
+  verifiedSubjectKeys.set(`${baseKey}${normSubject(p.subjectName)}`, p.pagePath);
+  if (p.subjectSlug) verifiedSubjectKeys.set(`${baseKey}${normSubject(p.subjectSlug)}`, p.pagePath);
+}
+const subjectPagePath = (classNumber, subject) => {
+  const baseKey = `/${board.pagePath.replace(/^\/+|\/+$/g, '')}/|${classNumber}|`;
+  const norm = normSubject(subject);
+  const alias = norm === 'islamiyat' ? 'islamiat' : norm;
+  return verifiedSubjectKeys.get(`${baseKey}${norm}`) || verifiedSubjectKeys.get(`${baseKey}${alias}`);
+};
+const hasSubjectPage = (classNumber, subject) => Boolean(subjectPagePath(classNumber, subject));
 
 const classes = board.classes || [];
 const totalSubjectLinks = classes.reduce(
@@ -262,7 +281,7 @@ const schema = {
               const exists = hasSubjectPage(item.class, item.subject);
               return exists ? (
                 <a
-                  href={subjectUrl(item.class, item.subject)}
+                  href={subjectPagePath(item.class, item.subject)}
                   class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                 >
                   {item.label}
@@ -391,7 +410,7 @@ const schema = {
                 <li>
                   {hasSubjectPage(item.number, subject) ? (
                     <a
-                                        href={subjectUrl(item.number, subject)}
+                                        href={subjectPagePath(item.number, subject)}
                                         data-subject-link
                                         data-name={subject}
                                         class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
@@ -459,7 +478,7 @@ const schema = {
                 <li>
                   {hasSubjectPage(item.number, subject) ? (
                     <a
-                                        href={subjectUrl(item.number, subject)}
+                                        href={subjectPagePath(item.number, subject)}
                                         data-subject-link
                                         data-name={subject}
                                         class="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50/40 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"

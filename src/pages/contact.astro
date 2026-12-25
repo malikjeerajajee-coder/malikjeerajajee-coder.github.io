@@ -5,8 +5,8 @@ import Layout from "../layouts/Layout.astro";
 const siteUrl = "https://taleemmarkaz.com";
 const pageUrl = `${siteUrl}/contact/`;
 
-const title = "Contact TaleemMarkaz | WhatsApp, Email & Support";
-const description = "Contact TaleemMarkaz for educational questions, past paper corrections, study material feedback, technical support, and general inquiries. Reach us through WhatsApp or email.";
+const title = "Contact TaleemMarkaz – WhatsApp & Email Support";
+const description = "Contact TaleemMarkaz for study material feedback, past paper corrections and technical support by WhatsApp or email.";
 
 const phone = "+923379244731";
 const displayPhone = "+92 337 9244731";
@@ -16,6 +16,7 @@ const whatsappUrl = `https://wa.me/${phone.replace("+", "")}?text=${encodeURICom
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taleemmarkaz.com/" }, { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://taleemmarkaz.com/contact/" } ] },
     {
       "@type": "ContactPage",
       "@id": `${pageUrl}#webpage`,

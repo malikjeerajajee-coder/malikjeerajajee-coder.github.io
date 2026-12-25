@@ -160,7 +160,7 @@ export const class11Civics: TextbookBook = {
   seo: {
     title: 'Class 11 Civics Textbook Punjab Board — Ilm-e-Shehriyat',
     description:
-      'Complete guide to the Class 11 Punjab Board Civics (Ilm-e-Shehriyat) textbook for 1st Year FA students, covering syllabus overview, chapters, study tips, and FAQs.',
+      'Guide to the Class 11 Punjab Board Civics (Ilm-e-Shehriyat) textbook for 1st Year FA students: chapters, study tips and FAQs.',
     primaryKeyword: 'class 11 civics textbook punjab board',
     secondaryKeywords: [
       '1st year civics book punjab board urdu medium',

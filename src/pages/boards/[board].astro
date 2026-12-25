@@ -78,8 +78,8 @@ const schema = {
 ---
 
 <Layout
-  title={`${board.shortName} Past Papers, Textbooks & Pairing Schemes | TaleemMarkaz`}
-  description={`${board.description} Free past papers, textbooks and pairing schemes for Class 9–12.`}
+  title={`${board.shortName} Past Papers, Textbooks & Schemes`}
+  description={`Free past papers, textbooks and pairing schemes for ${board.shortName} Class 9–12 students.`}
   canonical={pageUrl}
   schema={schema}
 >
@@ -116,6 +116,11 @@ const schema = {
   </section>
 
   <div class="mx-auto max-w-5xl px-4 py-12">
+    <section class="mb-10 rounded-2xl border border-blue-200 bg-blue-50/70 p-5 md:p-6">
+      <h2 class="text-lg font-extrabold text-slate-950">How to Use This {board.shortName} Hub</h2>
+      <p class="mt-2 text-sm leading-7 text-slate-700">{board.guide}</p>
+    </section>
+
     <section class="mb-10">
       <AuthorBox
         name="Malik Muhammad Ahsan Jahangir"

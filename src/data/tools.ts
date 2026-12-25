@@ -19,6 +19,7 @@ export interface Tool {
   name: string;
   shortName?: string;
   category: ToolCategory;
+  noindex?: boolean;
   icon: string;
   tagline: string;
   seoTitle: string;
@@ -119,7 +120,7 @@ export const TOOLS: Tool[] = [
     icon: 'percent',
     popular: true,
     tagline: 'Marks to percentage, BISE grade and division.',
-    seoTitle: 'Exam Percentage Calculator – Marks to Percentage & Grade (BISE)',
+    seoTitle: 'Exam Percentage Calculator – Percentage & Grade (BISE)',
     seoDescription:
       'Convert obtained marks into a percentage, BISE Punjab grade and division. Free marks calculator for Class 9, Class 10, 1st year and 2nd year. No signup.',
     heroTitle: 'Exam Percentage Calculator',
@@ -194,7 +195,7 @@ export const TOOLS: Tool[] = [
     icon: 'target',
     popular: true,
     tagline: 'Marks you need in the remaining papers for your target.',
-    seoTitle: 'Required Marks Calculator – How Many Marks Do I Need to Pass?',
+    seoTitle: 'Required Marks Calculator – Marks to Pass',
     seoDescription:
       'Find out how many marks you need in your remaining papers to reach a target percentage or grade. Also shows the pass marks for any total. Free, no signup.',
     heroTitle: 'Required Marks Calculator',
@@ -262,7 +263,7 @@ export const TOOLS: Tool[] = [
     tagline: 'Semester GPA on the 4.0 scale with credit hours.',
     seoTitle: 'GPA Calculator – 4.0 Scale with Credit Hours (Free)',
     seoDescription:
-      'Calculate your semester GPA on Pakistani university scales (HEC, FAST, NUST, LUMS, COMSATS, UET, PU, QAU, NED, GIKI, IBA and more). Add courses, grades and credit hours.',
+      'Calculate your semester GPA on Pakistani university scales (HEC, FAST, NUST, LUMS, COMSATS and more). Add courses, grades and credit hours.',
     heroTitle: 'GPA Calculator',
     heroAccent: 'Semester GPA with Credit Hours (4.0 Scale)',
     intro:
@@ -482,7 +483,7 @@ export const TOOLS: Tool[] = [
     tagline: 'Sin, cos, tan, log, powers, roots and more.',
     seoTitle: 'Scientific Calculator Online – Free with Sin, Cos, Tan & Log',
     seoDescription:
-      'Free online scientific calculator with sin, cos, tan, log, ln, square root, powers, π and brackets. Switch between degree and radian mode. Works on phone and PC.',
+      'Free online scientific calculator with sin, cos, tan, log, ln, square root, powers and brackets. Switch between degree and radian mode.',
     heroTitle: 'Scientific Calculator',
     heroAccent: 'Free Online Scientific Calculator',
     intro:
@@ -547,7 +548,7 @@ export const TOOLS: Tool[] = [
     icon: 'percent',
     popular: true,
     tagline: 'Percent of a number, increase, decrease and change.',
-    seoTitle: 'Percentage Calculator – Percent Of, Increase, Decrease & Change',
+    seoTitle: 'Percentage Calculator – Percent Of, Increase & Change',
     seoDescription:
       'Free percentage calculator with steps. Find X% of a number, what percent one number is of another, percentage increase, decrease, change and difference.',
     heroTitle: 'Percentage Calculator',
@@ -608,7 +609,7 @@ export const TOOLS: Tool[] = [
     category: 'math',
     icon: 'fraction',
     tagline: 'Add, subtract, multiply and divide fractions with steps.',
-    seoTitle: 'Fraction Calculator – Add, Subtract, Multiply & Divide Fractions',
+    seoTitle: 'Fraction Calculator – Add, Subtract, Multiply & Divide',
     seoDescription:
       'Free fraction calculator with step-by-step working. Add, subtract, multiply or divide two fractions. Get the simplified answer, mixed number and decimal.',
     heroTitle: 'Fraction Calculator',
@@ -979,7 +980,7 @@ export const TOOLS: Tool[] = [
     tagline: 'Length, mass, temperature, area, volume, speed and time.',
     seoTitle: 'Unit Converter – Length, Weight, Temperature, Area & Speed',
     seoDescription:
-      'Free unit converter for length, mass, temperature, area, volume, speed and time. Convert metres to feet, kg to pounds, Celsius to Fahrenheit and more with steps.',
+      'Free unit converter for length, mass, temperature, area, volume, speed and time. Convert metres to feet, kg to pounds and more with steps.',
     heroTitle: 'Unit Converter',
     heroAccent: 'Length, Mass, Temperature, Area, Volume, Speed and Time',
     intro:
@@ -1046,7 +1047,7 @@ export const TOOLS: Tool[] = [
     tagline: 'Resize a photo to 130×130 px JPG for board forms.',
     seoTitle: 'BISE Photo Resizer – 130×130 JPG Photo for Board Forms',
     seoDescription:
-      'Resize and compress your photo to 130×130 pixels JPG for BISE Punjab registration and admission forms. Free, works in your browser, your photo is never uploaded.',
+      'Resize and compress your photo to 130×130 pixels JPG for BISE Punjab registration and admission forms. Free, works in your browser.',
     heroTitle: 'BISE Photo Resizer',
     heroAccent: 'Resize Your Photo for Board Registration Forms',
     intro:
@@ -1113,7 +1114,7 @@ export const TOOLS: Tool[] = [
     tagline: 'Words, characters, sentences, paragraphs and reading time.',
     seoTitle: 'Word & Character Counter – Words, Sentences & Reading Time',
     seoDescription:
-      'Free word counter and character counter. Count words, characters with and without spaces, sentences, paragraphs and reading time. Useful for essays and English papers.',
+      'Free word and character counter. Count words, characters, sentences, paragraphs and reading time for essays and English papers.',
     heroTitle: 'Word Counter',
     heroAccent: 'Words, Characters, Sentences and Reading Time',
     intro:
@@ -1168,9 +1169,10 @@ export const TOOLS: Tool[] = [
     slug: 'mortgage-calculator',
     name: 'Mortgage & Amortization Calculator',
     category: 'finance',
+    noindex: true,
     icon: 'calculator',
     tagline: 'Monthly payment, total interest and full amortization schedule.',
-    seoTitle: 'Mortgage Calculator – Monthly Payment & Amortization Schedule',
+    seoTitle: 'Mortgage Calculator – Monthly Payment & Schedule',
     seoDescription: 'Free mortgage calculator. Enter loan amount, interest rate and term to get monthly payment, total interest and a full amortization schedule. No signup.',
     heroTitle: 'Mortgage & Amortization Calculator',
     heroAccent: 'Monthly Payment and Full Amortization Schedule',
@@ -1196,6 +1198,7 @@ export const TOOLS: Tool[] = [
     slug: 'compound-interest-calculator',
     name: 'Compound Interest & Savings Calculator',
     category: 'finance',
+    noindex: true,
     icon: 'chart',
     tagline: 'Future value with regular deposits and compounding.',
     seoTitle: 'Compound Interest Calculator – Savings Growth Over Time',
@@ -1224,6 +1227,7 @@ export const TOOLS: Tool[] = [
     slug: 'auto-loan-calculator',
     name: 'Auto Loan & Monthly Payment Calculator',
     category: 'finance',
+    noindex: true,
     icon: 'calculator',
     tagline: 'Car loan monthly payment, total cost and interest.',
     seoTitle: 'Auto Loan Calculator – Car Loan Monthly Payment',
@@ -1252,6 +1256,7 @@ export const TOOLS: Tool[] = [
     slug: 'credit-card-payoff-calculator',
     name: 'Credit Card Payoff Calculator',
     category: 'finance',
+    noindex: true,
     icon: 'target',
     tagline: 'Months to payoff and total interest for a credit card balance.',
     seoTitle: 'Credit Card Payoff Calculator – Months to Debt Free',
@@ -1280,6 +1285,7 @@ export const TOOLS: Tool[] = [
     slug: 'salary-hourly-calculator',
     name: 'Salary to Hourly Wage Calculator',
     category: 'finance',
+    noindex: true,
     icon: 'clock',
     tagline: 'Convert annual salary to hourly, daily, weekly and monthly pay.',
     seoTitle: 'Salary to Hourly Wage Calculator – Annual to Hourly',
@@ -1307,6 +1313,7 @@ export const TOOLS: Tool[] = [
     slug: 'percentage-tip-calculator',
     name: 'Percentage & Tip Calculator',
     category: 'finance',
+    noindex: true,
     icon: 'percent',
     tagline: 'Tip, total bill and split per person.',
     seoTitle: 'Tip Calculator – Tip, Total and Split Per Person',
@@ -1335,6 +1342,7 @@ export const TOOLS: Tool[] = [
     slug: 'sales-tax-calculator',
     name: 'Sales Tax & VAT Calculator',
     category: 'finance',
+    noindex: true,
     icon: 'percent',
     tagline: 'Add or remove sales tax or VAT from a price.',
     seoTitle: 'Sales Tax Calculator – Add or Remove VAT',
@@ -1363,6 +1371,7 @@ export const TOOLS: Tool[] = [
     slug: 'profit-margin-calculator',
     name: 'Profit Margin & Markup Calculator',
     category: 'finance',
+    noindex: true,
     icon: 'chart',
     tagline: 'Margin, markup, profit and selling price.',
     seoTitle: 'Profit Margin Calculator – Markup and Selling Price',
@@ -1860,6 +1869,7 @@ export const TOOLS: Tool[] = [
     slug: 'bmi-calculator',
     name: 'BMI Calculator',
     category: 'health',
+    noindex: true,
     icon: 'stats',
     popular: true,
     tagline: 'Body mass index with category.',
@@ -1888,6 +1898,7 @@ export const TOOLS: Tool[] = [
     slug: 'calorie-tdee-calculator',
     name: 'Calorie & TDEE Calculator',
     category: 'health',
+    noindex: true,
     icon: 'chart',
     tagline: 'Daily calorie needs and TDEE.',
     seoTitle: 'Calorie Calculator – TDEE and Daily Calories',
@@ -1915,6 +1926,7 @@ export const TOOLS: Tool[] = [
     slug: 'pregnancy-due-date',
     name: 'Pregnancy Due Date Calculator',
     category: 'health',
+    noindex: true,
     icon: 'calendar',
     tagline: 'Estimated due date from last period.',
     seoTitle: 'Pregnancy Due Date Calculator – EDD from LMP',
@@ -2054,6 +2066,7 @@ export const TOOLS: Tool[] = [
     slug: 'webcam-mic-tester',
     name: 'Online Webcam and Microphone Tester',
     category: 'media',
+    noindex: true,
     icon: 'image',
     tagline: 'Test your webcam and microphone.',
     seoTitle: 'Webcam and Microphone Tester – Test Camera and Mic',
@@ -2081,6 +2094,7 @@ export const TOOLS: Tool[] = [
     slug: 'screen-recorder',
     name: 'Online Screen Recorder',
     category: 'media',
+    noindex: true,
     icon: 'image',
     tagline: 'Record your screen in the browser.',
     seoTitle: 'Screen Recorder – Record Screen Online',
@@ -2114,7 +2128,7 @@ export const TOOLS: Tool[] = [
     popular: true,
     tagline: 'Pomodoro timer and stopwatch.',
     seoTitle: 'Pomodoro Timer – Online Stopwatch and Timer',
-    seoDescription: 'Free Pomodoro timer and online stopwatch. Focus sessions with breaks.',
+    seoDescription: 'Free Pomodoro timer and online stopwatch. Focus sessions with short breaks to keep your study on track.',
     heroTitle: 'Pomodoro Timer and Online Stopwatch',
     heroAccent: 'Focus Timer with Breaks',
     intro: 'Use the Pomodoro timer for focus sessions, or the stopwatch for timing tasks.',
@@ -2168,7 +2182,7 @@ export const TOOLS: Tool[] = [
     icon: 'text',
     tagline: 'Measure your typing speed in WPM.',
     seoTitle: 'Typing Speed Test – Measure WPM',
-    seoDescription: 'Free typing speed test. Measure your words per minute and accuracy.',
+    seoDescription: 'Free typing speed test. Measure your words per minute and accuracy for school and computer exams.',
     heroTitle: 'Typing Speed Test',
     heroAccent: 'Measure Your Typing Speed in WPM',
     intro: 'Type the given passage as fast and accurately as you can. Get your WPM and accuracy.',
@@ -2192,6 +2206,7 @@ export const TOOLS: Tool[] = [
     slug: 'internet-speed-test',
     name: 'Internet Speed Test',
     category: 'productivity',
+    noindex: true,
     icon: 'chart',
     tagline: 'Test your download and upload speed.',
     seoTitle: 'Internet Speed Test – Download and Upload',

@@ -47,8 +47,8 @@ const onlineCount = safeBooks.filter((b) => !!b.pdfUrl).length;
 const subjectCount = new Set(safeBooks.map((b) => b.subjectSlug)).size;
 
 const pageUrl = `${siteUrl}/textbooks/${board.slug}/`;
-const title = `${board.shortName} Textbooks (2026–27) — Class 9, 10, 11 & 12 | TaleemMarkaz`;
-const description = `Browse all ${board.authorityAcronym} textbooks for Class 9–12, published by ${board.authorityName}. Free chapter lists, study guidance, and online reading.`;
+const title = `${board.shortName} Textbooks 2026–27 – Class 9–12`;
+const description = `Free ${board.authorityAcronym} textbooks for Class 9–12 with chapter lists, editions and study guides.`;
 
 const schema = {
   '@context': 'https://schema.org',

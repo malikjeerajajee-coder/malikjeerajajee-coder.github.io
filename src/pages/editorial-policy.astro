@@ -7,12 +7,13 @@ const pageUrl = `${siteUrl}/editorial-policy/`;
 
 const title = "Editorial Policy | TaleemMarkaz";
 const description =
-  "Discover how TaleemMarkaz prepares, organizes, reviews, and updates educational resources, past papers, notes, and exam preparation materials for Pakistani students.";
+  "How TaleemMarkaz prepares, reviews and updates study resources, past papers and notes for Pakistani students.";
 
 const lastUpdated = "2026-11-08";
 
 const schema = {
   "@context": "https://schema.org",
+  "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taleemmarkaz.com/" }, { "@type": "ListItem", "position": 2, "name": "Editorial Policy", "item": "https://taleemmarkaz.com/editorial-policy/" } ] },
   "@type": "WebPage",
   "@id": `${pageUrl}#webpage`,
   name: title,

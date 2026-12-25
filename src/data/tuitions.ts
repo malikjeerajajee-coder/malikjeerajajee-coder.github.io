@@ -333,9 +333,9 @@ const CLASS_OVERRIDES: Record<
     stage: 'matric',
     level: 'Matriculation (SSC Part I)',
     focus: 'Matric Part I chapters, pairing schemes and past papers.',
-    seoTitle: 'Class 9 Online Tuition in Pakistan (Matric Part I) | PKR 5,000',
+    seoTitle: 'Class 9 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
-      'Class 9 online tuition in Pakistan for all Matric subjects. Chapter-wise lessons, pairing scheme guidance and past papers. PKR 5,000 per subject per month.',
+      'Class 9 online tuition in Pakistan for all Matric subjects: chapter lessons, pairing scheme guidance and past papers. PKR 5,000 per subject per month.',
     intro:
       'Class 9 is the first year of Matric. Our Class 9 tuition covers every subject chapter by chapter, explains the board paper pattern and starts past-paper practice early, so students enter the exam year with confidence.',
     helpPoints: [
@@ -350,9 +350,9 @@ const CLASS_OVERRIDES: Record<
     stage: 'matric',
     level: 'Matriculation (SSC Part II)',
     focus: 'Final Matric board exam training and revision.',
-    seoTitle: 'Class 10 Online Tuition in Pakistan (Matric Part II) | PKR 5,000',
+    seoTitle: 'Class 10 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
-      'Class 10 online tuition in Pakistan for all Matric subjects. Board exam preparation, pairing schemes and past papers. PKR 5,000 per subject per month.',
+      'Class 10 online tuition in Pakistan for all Matric subjects: board exam preparation, pairing schemes and past papers. PKR 5,000 per subject per month.',
     intro:
       'Class 10 is the final Matric year. Our Class 10 tuition focuses on the board exam: completing the syllabus on time, revising high-weight chapters, practising past papers and improving answer presentation and speed.',
     helpPoints: [
@@ -367,9 +367,9 @@ const CLASS_OVERRIDES: Record<
     stage: 'intermediate',
     level: 'Intermediate (HSSC Part I)',
     focus: 'Inter Part I concepts for FSc, ICS, ICom and FA.',
-    seoTitle: 'Class 11 Online Tuition in Pakistan (1st Year Inter) | PKR 5,000',
+    seoTitle: 'Class 11 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
-      'Class 11 online tuition in Pakistan for FSc, ICS, ICom and FA subjects. Concept-based lessons, numericals and past papers. PKR 5,000 per subject per month.',
+      'Class 11 online tuition in Pakistan for FSc, ICS, ICom and FA subjects: concept lessons, numericals and past papers. PKR 5,000 per subject per month.',
     intro:
       'Class 11 is the first year of Intermediate. Our Class 11 tuition builds strong subject foundations for FSc, ICS, ICom and FA students, with clear explanations, worked numericals and regular topic tests.',
     helpPoints: [
@@ -384,9 +384,9 @@ const CLASS_OVERRIDES: Record<
     stage: 'intermediate',
     level: 'Intermediate (HSSC Part II)',
     focus: 'Inter Part II board exam preparation.',
-    seoTitle: 'Class 12 Online Tuition in Pakistan (2nd Year Inter) | PKR 5,000',
+    seoTitle: 'Class 12 Online Tuition in Pakistan – PKR 5,000/Month',
     seoDescription:
-      'Class 12 online tuition in Pakistan for FSc, ICS, ICom and FA subjects. Complete syllabus revision, past papers and timed tests. PKR 5,000 per subject per month.',
+      'Class 12 online tuition in Pakistan for FSc, ICS, ICom and FA subjects: syllabus revision, past papers and timed tests. PKR 5,000 per subject per month.',
     intro:
       'Class 12 is the final Intermediate year. Our Class 12 tuition completes the syllabus, revises key chapters and gives regular practice with past papers and timed tests so students walk into the board exam ready.',
     helpPoints: [

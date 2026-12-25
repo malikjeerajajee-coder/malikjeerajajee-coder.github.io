@@ -164,7 +164,7 @@ export const balochistanClass10UpakistanUstudies: TextbookBook = {
 
   seo: {
     title: 'Class 10 Pakistan Studies Book Balochistan Board PDF',
-    description: 'Explore the Balochistan Board Class 10 Pakistan Studies English-medium textbook, its five chapters, Pakistan history, foreign affairs, economic development, society and culture.',
+    description: 'Explore the Balochistan Board Class 10 Pakistan Studies English-medium textbook, its five chapters, history, foreign affairs and economy.',
     primaryKeyword: 'class 10 pakistan studies textbook balochistan board',
     secondaryKeywords: [
       'Balochistan Board 10th class Pakistan Studies book',

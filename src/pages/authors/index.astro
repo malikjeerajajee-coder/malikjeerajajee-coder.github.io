@@ -6,6 +6,7 @@ import Layout from '../../layouts/Layout.astro';
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taleemmarkaz.com/" }, { "@type": "ListItem", "position": 2, "name": "Authors", "item": "https://taleemmarkaz.com/authors/" } ] },
     {
       "@type": "EducationalOrganization",
       "@id": "https://taleemmarkaz.com/#organization",
@@ -51,8 +52,8 @@ const schema = {
 ---
 
 <Layout 
-  title="TaleemMarkaz Faculty – Academic Team & Subject Specialists in Pakistan"
-  description="Meet the TaleemMarkaz academic team, including Biology, Chemistry, Mathematics, English, Urdu, History and Islamic Studies specialists supporting Matric and Intermediate students."
+  title="TaleemMarkaz Authors – Academic Team & Reviewers"
+  description="Meet the TaleemMarkaz academic team: subject specialists in Biology, Chemistry, Maths, English, Urdu and Islamic Studies."
   canonical="https://taleemmarkaz.com/authors/"
   schema={schema}
 >

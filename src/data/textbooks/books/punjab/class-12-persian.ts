@@ -191,7 +191,7 @@ export const class12PhysicalEducation: TextbookBook = {
 
   // ─── SEO ─────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Class 12 Physical Education Textbook Punjab Board — 8 Chapters',
+    title: 'Class 12 Physical Education Textbook Punjab Board',
     description:
       'Complete guide to the Class 12 Punjab Board Physical Education textbook for 2nd Year students, covering sports rules, health systems, first aid, and FAQs.',
     primaryKeyword: 'class 12 physical education textbook punjab board',

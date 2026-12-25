@@ -245,8 +245,8 @@ export const class12BiologyBalochistan: TextbookBook = {
 
   // ─── SEO ─────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Class 12 Biology Textbook Balochistan Board PDF | TaleemMarkaz',
-    description: 'Explore the Balochistan Board Class 12 Biology textbook with all 14 units, chapter summaries, learning objectives and study guidance for FSc Part 2 students.',
+    title: 'Class 12 Biology Textbook Balochistan Board',
+    description: 'Explore the Balochistan Board Class 12 Biology textbook with all 14 units, chapter summaries and study guidance for FSc Part 2 students.',
     primaryKeyword: 'class 12 biology textbook balochistan board',
     secondaryKeywords: [
       '12th class Biology book Balochistan Board',

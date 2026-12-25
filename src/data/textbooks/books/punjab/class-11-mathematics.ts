@@ -244,7 +244,7 @@ export const class11Mathematics: TextbookBook = {
   seo: {
     title: 'Class 11 Mathematics Textbook Punjab Board — 12 Chapters',
     description:
-      'Complete guide to the Class 11 Punjab Board Mathematics textbook by PECTAA, covering all 12 chapters, learning outcomes, study tips, and FAQs for 1st Year students.',
+      'Guide to the Class 11 Punjab Board Mathematics textbook by PECTAA: all 12 chapters, learning outcomes and study tips for 1st Year.',
     primaryKeyword: 'class 11 mathematics textbook punjab board',
     secondaryKeywords: [
       '1st year math book punjab board pectaa',

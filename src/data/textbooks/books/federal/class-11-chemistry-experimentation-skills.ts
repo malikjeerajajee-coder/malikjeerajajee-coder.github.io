@@ -291,7 +291,7 @@ This record represents the supplementary Chemistry Experimentation Skills bookle
 
   seo: {
     title: 'Class 11 Chemistry Experimentation Skills FBISE',
-    description: 'Explore the Federal Board Class 11 Chemistry Experimentation Skills booklet, featuring 20 activities on chemical analysis, data presentation and practical concepts.',
+    description: 'Explore the Federal Board Class 11 Chemistry Experimentation Skills booklet, with 20 activities on chemical analysis and practical concepts.',
     primaryKeyword: 'class 11 chemistry experimentation skills',
     secondaryKeywords: [
       'FBISE chemistry practical book',

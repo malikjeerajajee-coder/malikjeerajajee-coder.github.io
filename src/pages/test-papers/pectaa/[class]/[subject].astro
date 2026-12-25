@@ -10,6 +10,7 @@ import RelatedLinks from '@/components/RelatedLinks.astro';
 import SourcesList from '@/components/SourcesList.astro';
 import PlatformNotice from '@/components/PlatformNotice.astro';
 import { reviewerSchema } from '@/data/reviewers';
+import { getMockSubjectDetail, MOCK_PRACTICE } from '@/data/mock-exams-detail';
 import {
   MOCK_ROUNDS,
   MOCK_SOURCES,
@@ -37,6 +38,8 @@ const classSubjects = getClassSubjects(classNumber);
 const otherSubjects = classSubjects.filter((s) => s.slug !== slug);
 const otherClass = isClass9 ? 10 : 9;
 const displayItemBankName = subject.itemBankName ?? name;
+const detail = getMockSubjectDetail(classNumber, slug)!;
+const practice = MOCK_PRACTICE[`${classNumber}-${slug}`] ?? [];
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pagePath = subjectUrl(classNumber, slug);
@@ -97,27 +100,10 @@ const faqs = [
   {
     q: `When is the Class ${classNumber} ${name} mock exam?`,
     a: jan
-      ? `The January 2027 mock paper is on ${jan.dateLabel} from ${jan.time}. The paper is ${jan.paperName}. This date comes from the BISE Lahore date sheet (letter No. 187-CE/P dated 16 December 2026) and applies to all nine Punjab boards. The February 2027 date is not announced yet.`
-      : 'The date for this subject is not announced yet.'
+      ? `The January 2027 ${name} mock paper is on ${jan.dateLabel} from ${jan.time}. The paper is ${jan.paperName}. This date comes from the BISE Lahore date sheet (letter No. 187-CE/P dated 16 December 2026) and applies to all nine Punjab boards.`
+      : `The date for the Class ${classNumber} ${name} mock is not announced yet.`
   },
-  {
-    q: `Is there a PECTAA item bank for Class ${classNumber} ${displayItemBankName}?`,
-    a: `Yes. ${itemBankText} Ask your school for the PDF shared with your class, or open the PECTAA Digital Item Bank through the SED Dashboard or SIS Portal (available from 20 December 2026, as stated in the SED notice).`
-  },
-  {
-    q: `Has PECTAA published the paper pattern or marks for the ${name} mock?`,
-    a: 'No. PECTAA has not published a mock-specific paper pattern or marks. The full syllabus is examinable. For the official board paper pattern and marks, use the pairing scheme on TaleemMarkaz.'
-  },
-  {
-    q: `Does the ${name} item bank include answer keys?`,
-    a: 'No. The item bank files are question banks without answer keys, as reported. Check your answers with your teacher or textbook.'
-  },
-  {
-    q: `How many mock exams does Class ${classNumber} have in 2026–27?`,
-    a: isClass9
-      ? 'Three: January 2027, February 2027 and March 2027. Only the January date sheet is issued so far.'
-      : 'Two rounds are left for Class 10: the January 2027 mock and the February 2027 mock. The Phase-I round ran from 14 to 23 December 2026 and the result is due on 31 December 2026.'
-  }
+  ...detail.faqs
 ];
 
 const schema = {
@@ -127,8 +113,8 @@ const schema = {
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
-      name: `Class ${classNumber} ${name} Mock Exam 2026–27 – Date Sheet & PECTAA Item Bank`,
-      description: `Class ${classNumber} ${name} mock exam for 2026–27: January 2027 paper date, PECTAA Student Preparation Item Bank details and preparation steps for Punjab board.`,
+      name: `Class ${classNumber} ${name} Mock Exam 2026–27 – Date & Item Bank`,
+      description: `Class ${classNumber} ${name} mock exam for 2026–27: January 2027 paper date, PECTAA item bank details, syllabus and preparation steps for Punjab board.`,
       inLanguage: 'en-PK',
       isPartOf: { '@id': `${siteUrl}/#website` },
       publisher: { '@id': `${siteUrl}/#organization` },
@@ -157,8 +143,8 @@ const schema = {
 ---
 
 <Layout
-  title={`Class ${classNumber} ${name} Mock Exam 2026–27 – Date Sheet & PECTAA Item Bank`}
-  description={`Class ${classNumber} ${name} mock exam 2026–27: January 2027 paper date, PECTAA Student Preparation Item Bank details, paper pattern link and preparation steps.`}
+  title={`Class ${classNumber} ${name} Mock Exam 2026–27 – Date Sheet`}
+  description={`Class ${classNumber} ${name} mock exam 2026–27: January 2027 paper date, PECTAA item bank details, syllabus and preparation steps for Punjab board.`}
   canonical={pageUrl}
   schema={schema}
 >
@@ -211,18 +197,12 @@ const schema = {
       <h2 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">Exam Details</h2>
       <MetaGrid
         items={[
-          { label: 'Exam Name', value: 'Punjab Mock Examination 2026–27' },
+          { label: 'Exam', value: 'Punjab Mock Examination 2026–27' },
           { label: 'Class', value: `Class ${classNumber}` },
           { label: 'Subject', value: displayItemBankName },
-          { label: 'Board', value: 'All 9 Punjab BISE boards' },
-          { label: 'January 2027 Paper', value: jan ? jan.dateLabel : 'Not announced yet' },
-          { label: 'Paper Start', value: jan ? jan.time.split(' – ')[0] : 'Not announced yet' },
-          { label: 'PECTAA Item Bank', value: 'Prepared' },
-          { label: 'Answer Key', value: 'Not included' },
-          { label: 'Mock Paper Pattern', value: 'Not published; see pairing scheme' },
-          { label: 'Mock Rounds', value: isClass9 ? '3 (Jan, Feb, Mar 2027)' : '3 (Dec 2026, Jan & Feb 2027)' },
-          { label: 'Phase-I (Class 10 only)', value: subject.phaseOneDate ?? 'Not applicable' },
-          { label: 'Intermediate Mock', value: 'Not announced' }
+          { label: 'January 2027 Paper', value: jan ? `${jan.dateLabel}, ${jan.time}` : 'Not announced yet' },
+          { label: 'PECTAA Item Bank', value: `${itemBank.count}, ${itemBank.pages} pages` },
+          { label: 'Phase-I (Class 10 only)', value: subject.phaseOneDate ?? 'Not applicable' }
         ]}
       />
     </section>
@@ -232,7 +212,7 @@ const schema = {
       <div class="mb-6 border-b border-slate-200 pb-4">
         <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Date Sheet Issued</p>
         <h2 class="mt-1 text-2xl font-extrabold text-slate-950">Class {classNumber} {name} Mock Schedule</h2>
-        <p class="mt-2 text-sm text-slate-600">The January 2027 date sheet comes from BISE Lahore and applies to all nine Punjab boards: {PUNJAB_BOARDS.join(', ')}.</p>
+        <p class="mt-2 text-sm text-slate-600">The {name} paper date is from the BISE Lahore January 2027 date sheet for all nine Punjab boards.</p>
       </div>
 
       {jan && (
@@ -276,9 +256,6 @@ const schema = {
           </tbody>
         </table>
       </div>
-      <p class="mt-3 text-xs text-slate-500">
-        Every paper starts at 10:00 AM. Papers are uploaded to the school portal at 7:00 AM on the exam day, as reported from the BISE Lahore notice. The notice says answer sheets are common for Physics, Chemistry, Biology and Computer Science, and separate for Mathematics.
-      </p>
     </section>
 
     <!-- Item bank -->
@@ -307,12 +284,44 @@ const schema = {
       </dl>
 
       <p class="mt-4 text-sm leading-6 text-slate-700">
-        PECTAA's website does not host these files. Schools share them through the SED Dashboard and SIS Portal. The SED notice says the PECTAA Digital Item Bank is available from 20 December 2026. The files are question banks without answer keys.
+        The {itemBank.label} file has no answer key. Schools share it through the SED Dashboard and SIS Portal.
       </p>
       {(subject.pairingUrl === '/pairing-schemes/' || !subject.textbookUrl) && (
         <p class="mt-3 text-xs text-blue-900">
           TaleemMarkaz has no separate pairing scheme page for this subject. Open the full pairing scheme list or the Punjab textbook list for your class.
         </p>
+      )}
+    </section>
+
+    <!-- Subject content -->
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Syllabus &amp; Content</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-slate-950">Class {classNumber} {name}: What the Item Bank Covers</h2>
+        <p class="mt-2 text-sm text-slate-600">Topics in the PECTAA {displayItemBankName} file ({itemBank.coverage}).</p>
+      </div>
+      <ul class="grid gap-2 sm:grid-cols-2">
+        {detail.syllabus.map((item) => (
+          <li class="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm leading-6 text-slate-700">{item}</li>
+        ))}
+      </ul>
+
+      <h3 class="mt-8 text-lg font-extrabold text-slate-950">What the Class {classNumber} {name} Questions Ask</h3>
+      <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
+        {detail.tested.map((line) => <li>{line}</li>)}
+      </ul>
+      <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+        <strong>Exam focus:</strong> {detail.watch}
+      </div>
+
+      {practice.length > 0 && (
+        <>
+          <h3 class="mt-8 text-lg font-extrabold text-slate-950">Practice Questions for Class {classNumber} {name}</h3>
+          <p class="mt-1 text-sm text-slate-600">Try these five questions with the book closed before you open the {name} item bank.</p>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-700">
+            {practice.map((q) => <li>{q}</li>)}
+          </ol>
+        </>
       )}
     </section>
 
@@ -323,14 +332,6 @@ const schema = {
         <h2 class="mt-1 text-2xl font-extrabold text-slate-950">What Pattern Will the Mock Paper Follow?</h2>
       </div>
       <p class="text-sm leading-6 text-slate-700">{patternText}</p>
-      <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
-        <p>
-          <strong>What is published:</strong> the full syllabus is examinable. As reported from the PECTAA meeting on 26 November 2026, the mock paper design is 50% easy, 30% medium and 20% difficult questions. Boards provide model papers and marking schemes.
-        </p>
-        <p class="mt-2">
-          <strong>What is not published:</strong> a subject-wise question breakdown or marks table for the mock. Use the official pairing scheme for the Annual Examination 2027 as your guide for question types and marks.
-        </p>
-      </div>
       <div class="mt-5 flex flex-wrap gap-3">
         <a href={subject.pairingUrl} class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
           {subject.pairingUrl === '/pairing-schemes/' ? 'All Pairing Schemes' : `${name} Pairing Scheme`}
@@ -345,16 +346,14 @@ const schema = {
 
     <!-- Next steps -->
     <section class="mb-14 rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
-      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Next Steps</p>
-      <h2 class="mt-1 text-2xl font-extrabold text-slate-950">How to Prepare for This Paper</h2>
-      <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-700">
-        <li><strong>Mark your paper date.</strong> Write {jan ? `${jan.dateLabel}, ${jan.time}` : 'the paper date once it is announced'} in your study plan.</li>
-        <li><strong>Open the pairing scheme.</strong> Check the question types, chapter weightage and marks for {name}. Choose the chapters that carry the most marks first.</li>
-        <li><strong>Work through the item bank step by step.</strong> Sit chapter tests the week you finish each chapter. Use combined-chapter tests for weekend revision. Then write a half-book paper and one full-book paper in a single sitting with a timer.</li>
-        <li><strong>Write under exam conditions.</strong> Start at 10:00 AM, keep the paper's time limit and do not use notes. The January paper starts at 10:00 AM.</li>
-        <li><strong>Check your answers and revise weak chapters.</strong> The item bank has no answer keys. Ask your teacher or check your textbook. Then revise every weak chapter from the verified textbook.</li>
-        <li><strong>Watch for the next date sheet.</strong> {isClass9 ? 'The February 2027 and March 2027 date sheets are not issued yet.' : 'The February 2027 date sheet is not issued yet.'} Check your school notice for updates.</li>
-      </ol>
+      <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Revision Plan</p>
+      <h2 class="mt-1 text-2xl font-extrabold text-slate-950">How to Revise Class {classNumber} {name}</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-700">{detail.revision}</p>
+      <p class="mt-4 text-sm leading-7 text-slate-700">
+        {jan
+          ? `Write ${jan.dateLabel} in your plan and sit the paper at ${jan.time.split(' – ')[0]} without notes.`
+          : 'Sit each test at 10:00 AM without notes.'}
+      </p>
       <div class="mt-5 flex flex-wrap gap-3">
         <a href={subject.pairingUrl} class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
           Start with the Pairing Scheme
@@ -365,24 +364,6 @@ const schema = {
       </div>
     </section>
 
-    <!-- Not announced -->
-    <section class="mb-12 rounded-2xl border border-slate-300 border-dashed bg-white p-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Not Announced Yet</p>
-      <h2 class="mt-1 text-xl font-extrabold text-slate-950">What Is Missing for This Subject?</h2>
-      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
-        <li>Mock-specific paper pattern and marks from PECTAA. Use the pairing scheme for the board pattern.</li>
-        <li>February 2027 date sheet (Classes 9 and 10).</li>
-        {isClass9 && <li>March 2027 date sheet (Class 9 only).</li>}
-        {!isClass9 && <li>Phase-I result details. The result is due on 31 December 2026.</li>}
-        <li>Official PECTAA-hosted link for the item bank PDF.</li>
-      </ul>
-    </section>
-
-    <PlatformNotice
-      orgName="PECTAA, SED Punjab or any Punjab board"
-      verifyUrl="https://pectaa.edu.pk/"
-      extraText="Dates and item bank details come from notices by SED Punjab, BISE Lahore and PECTAA."
-    />
   </div>
 
   <SourcesList sources={MOCK_SOURCES} heading="Sources for This Page" />
@@ -405,25 +386,4 @@ const schema = {
     </div>
   </section>
 
-  <div class="mx-auto max-w-5xl px-4">
-  <RelatedLinks
-    title="More Resources for This Subject"
-    links={[
-      { title: `${name} Pairing Scheme`, description: 'Official paper pattern and marks for the board exam.', url: subject.pairingUrl },
-      ...(subject.textbookUrl ? [{ title: `Class ${classNumber} ${name} Textbook`, description: 'Verified Punjab textbook with chapter list.', url: subject.textbookUrl }] : []),
-      { title: 'Punjab Board Past Papers', description: 'Past paper directories for Punjab boards.', url: '/past-papers/punjab/' },
-      { title: 'Date Sheets', description: 'Board exam date sheets for Punjab and other boards.', url: '/date-sheets/' },
-      { title: 'Mock Exams Hub', description: 'All Class 9 and Class 10 mock exam subjects and dates.', url: '/test-papers/pectaa/' }
-    ]}
-  />
-  </div>
-
-  <CTASection
-    title={`Ready to Practise Class ${classNumber} ${name}?`}
-    description="Open the pairing scheme for the paper pattern, then sit a timed paper from the PECTAA item bank."
-    primaryText="Open Pairing Scheme"
-    primaryUrl={subject.pairingUrl}
-    secondaryText="All Mock Exams"
-    secondaryUrl="/test-papers/pectaa/"
-  />
 </Layout>
