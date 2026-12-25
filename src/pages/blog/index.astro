@@ -20,7 +20,24 @@ const posts = [
     readTime: '15 min read',
     tag: 'Study Guide',
   },
+  {
+    title: 'OSM System Punjab Boards 2027: E-Sheet Rules, Confirmed Subjects, Exam Dates & Board-Wise Status',
+    slug: 'osm-system-punjab-boards-2027',
+    description:
+      'OSM (On-Screen Marking) for Punjab boards 2027: confirmed subjects, e-sheet page counts, mock exam status, filling rules and board-wise updates, checked on 25 December 2026.',
+    date: '2026-12-25',
+    readTime: '14 min read',
+    tag: 'Exam Policy',
+  },
 ];
+
+// Newest posts always come first, whatever the order above.
+const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const featured = sortedPosts[0];
+const olderPosts = sortedPosts.slice(1);
+
+const formatDate = (date: string) =>
+  new Date(date + 'T00:00:00').toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
 
 const schema = {
   '@context': 'https://schema.org',
@@ -28,7 +45,7 @@ const schema = {
   name: 'TaleemMarkaz Blog',
   description: 'Study guides, exam preparation tips, and educational resources for Pakistani board students.',
   url: pageUrl,
-  blogPost: posts.map((p) => ({
+  blogPost: sortedPosts.map((p) => ({
     '@type': 'BlogPosting',
     headline: p.title,
     description: p.description,
@@ -57,27 +74,48 @@ const schema = {
     </div>
   </section>
 
-  <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pb-16">
-    <div class="grid gap-6 sm:grid-cols-2">
-      {posts.map((p) => (
-        <article class="blog-post-card group">
-          <div class="blog-post-card-top">
-            <span class="blog-post-tag">{p.tag}</span>
-            <span class="blog-post-read">{p.readTime}</span>
-          </div>
-          <h2 class="blog-post-title">
-            <a href={`/blog/${p.slug}/`}>{p.title}</a>
-          </h2>
-          <p class="blog-post-desc">{p.description}</p>
-          <div class="blog-post-footer">
-            <time datetime={p.date} class="blog-post-date">
-              {new Date(p.date).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })}
-            </time>
-            <a href={`/blog/${p.slug}/`} class="blog-post-link">Read article →</a>
-          </div>
-        </article>
-      ))}
-    </div>
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+    <article class="blog-featured-card">
+      <div class="blog-featured-body">
+        <div class="blog-post-card-top">
+          <span class="blog-post-tag">{featured.tag}</span>
+          <span class="blog-featured-label">Latest article</span>
+        </div>
+        <h2 class="blog-featured-title">
+          <a href={`/blog/${featured.slug}/`}>{featured.title}</a>
+        </h2>
+        <p class="blog-featured-desc">{featured.description}</p>
+        <div class="blog-featured-meta">
+          <time datetime={featured.date} class="blog-post-date">{formatDate(featured.date)}</time>
+          <span class="blog-post-dot" aria-hidden="true">·</span>
+          <span class="blog-post-date">{featured.readTime}</span>
+        </div>
+      </div>
+      <div class="blog-featured-side">
+        <a href={`/blog/${featured.slug}/`} class="blog-featured-link">Read article <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    {olderPosts.length > 0 && (
+      <div class="blog-grid">
+        {olderPosts.map((p) => (
+          <article class="blog-post-card group">
+            <div class="blog-post-card-top">
+              <span class="blog-post-tag">{p.tag}</span>
+              <span class="blog-post-read">{p.readTime}</span>
+            </div>
+            <h2 class="blog-post-title">
+              <a href={`/blog/${p.slug}/`}>{p.title}</a>
+            </h2>
+            <p class="blog-post-desc">{p.description}</p>
+            <div class="blog-post-footer">
+              <time datetime={p.date} class="blog-post-date">{formatDate(p.date)}</time>
+              <a href={`/blog/${p.slug}/`} class="blog-post-link">Read article →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
   </section>
 
   <style is:global>
@@ -101,16 +139,60 @@ const schema = {
       font-size: 1.15rem; line-height: 1.6; color: #475569;
       max-width: 40rem; margin: 0 auto;
     }
+
+    .blog-featured-card {
+      display: flex; flex-direction: column; gap: 1.25rem;
+      background: #fff; border: 1px solid #dbeafe; border-radius: 1.25rem;
+      padding: 1.75rem;
+      box-shadow: 0 10px 30px -18px rgba(37, 99, 235, .35);
+      margin-bottom: 1.5rem;
+      overflow-wrap: anywhere;
+    }
+    .blog-featured-card .blog-post-tag { align-self: flex-start; }
+    .blog-featured-label {
+      color: #1d4ed8; background: #eff6ff; border: 1px solid #dbeafe;
+      padding: .25rem .6rem; border-radius: 999px;
+    }
+    .blog-featured-title {
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 800; line-height: 1.3;
+      color: #0f172a; margin: .75rem 0 .6rem;
+    }
+    .blog-featured-title a { color: inherit; text-decoration: none; }
+    .blog-featured-title a:hover { color: #2563eb; }
+    .blog-featured-desc { color: #475569; font-size: 1rem; line-height: 1.65; margin-bottom: 1rem; }
+    .blog-featured-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font-size: .875rem; }
+    .blog-post-dot { color: #94a3b8; }
+    .blog-featured-side { display: flex; }
+    .blog-featured-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+      width: 100%; padding: .75rem 1.4rem; border-radius: .8rem;
+      background: #2563eb; color: #fff; font-weight: 700; font-size: .95rem;
+      text-decoration: none; transition: background .15s;
+    }
+    .blog-featured-link:hover { background: #1d4ed8; }
+    @media (min-width: 768px) {
+      .blog-featured-card { flex-direction: row; align-items: center; gap: 2rem; padding: 2rem 2.25rem; }
+      .blog-featured-body { flex: 1; min-width: 0; }
+      .blog-featured-side { flex: 0 0 auto; }
+      .blog-featured-link { width: auto; white-space: nowrap; }
+    }
+
+    .blog-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 640px) {
+      .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .blog-post-card {
       background: #fff; border: 1px solid #e2e8f0; border-radius: 1.25rem;
       padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem;
-      transition: border-color .15s;
+      min-width: 0; overflow-wrap: anywhere;
+      transition: border-color .15s, box-shadow .15s;
     }
     .blog-post-card:hover {
       border-color: #93c5fd;
+      box-shadow: 0 10px 24px -18px rgba(37, 99, 235, .35);
     }
     .blog-post-card-top {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
       font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
     }
     .blog-post-tag { color: #1d4ed8; background: #eff6ff; padding: .25rem .6rem; border-radius: 999px; }
@@ -120,13 +202,12 @@ const schema = {
     .blog-post-title a:hover { color: #2563eb; }
     .blog-post-desc { color: #475569; font-size: .95rem; line-height: 1.6; flex: 1; }
     .blog-post-footer {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
       padding-top: .75rem; border-top: 1px solid #f1f5f9;
       font-size: .85rem;
     }
     .blog-post-date { color: #64748b; font-weight: 600; }
-    .blog-post-link { color: #2563eb; font-weight: 700; text-decoration: none; }
+    .blog-post-link { color: #2563eb; font-weight: 700; text-decoration: none; white-space: nowrap; }
     .blog-post-link:hover { text-decoration: underline; }
   </style>
 </Layout>
----

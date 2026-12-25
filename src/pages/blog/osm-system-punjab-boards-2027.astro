@@ -1,0 +1,680 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/blog/osm-system-punjab-boards-2027/`;
+
+const title = 'OSM System Punjab Boards 2027: E-Sheet Rules, Confirmed Subjects, Exam Dates & Board-Wise Status';
+const description =
+  'OSM (On-Screen Marking) for Punjab boards 2027: confirmed subjects, e-sheet page counts, mock exam status, filling rules and board-wise updates, checked on 25 December 2026.';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+  { name: 'OSM System Punjab Boards 2027', url: '/blog/osm-system-punjab-boards-2027/' },
+];
+
+const faqs = [
+  {
+    q: 'What is the OSM system in Punjab board exams?',
+    a: 'OSM stands for On-Screen Marking. In this system, students write their answers on a printed answer book called an e-sheet. After the exam, the board scans every page. Examiners then check the scanned pages on a computer screen and enter marks. The examiner is still a human teacher; the difference is that the paper is checked on screen, not by hand.',
+  },
+  {
+    q: 'Is an OSM exam an online exam?',
+    a: 'No. Students still sit the paper at their normal examination centre and write with a pen. OSM changes only the checking stage. The answer book is scanned after the exam, and examiners mark the scan on screen.',
+  },
+  {
+    q: 'Is OSM confirmed for all Punjab boards in 2027?',
+    a: 'Partly confirmed. BISE Multan (press release dated 30 November 2026) and BISE Sargodha (press release dated 12 December 2026) have officially announced OSM for five subjects in the 2027 annual exams for Classes 9 to 12. BISE Lahore, Gujranwala and Rawalpindi have posted mock exam material and practice e-sheets. The Punjab task force says about 11 million answer sheets will be marked on screen in 2027. A single notification that covers every board and every subject was not found.',
+  },
+  {
+    q: 'Which subjects will be checked on screen in 2027?',
+    a: 'Official notices name five subjects: Physics, Mathematics, Chemistry, Biology, and Computer Science and Entrepreneurship. They cover Classes 9, 10, 11 and 12. Other subjects are not named in the Multan and Sargodha notices. Always check the notice from your own board.',
+  },
+  {
+    q: 'How many pages does a Punjab board e-sheet have?',
+    a: 'Sample answer books posted by BISE Lahore and BISE Sargodha show 34 pages for Mathematics and 26 pages for Physics, Chemistry, Biology and Computer Science. The exact copy you get in the exam hall will be printed by your board, so follow the instructions on that copy.',
+  },
+  {
+    q: 'When will the Punjab board 2027 annual exams start?',
+    a: 'The PBCC schedule places Class 10 (SSC Part-II) exams from 16 March 2027 on all nine Punjab boards. Class 9 exams are shown from 5 April 2027, and Class 12 exams from May 2027. Get your paper dates from your own board date sheet.',
+  },
+  {
+    q: 'Will AI check my paper in 2027?',
+    a: 'No official notice says that AI will replace examiners. The task force chairman said AI is being added to help reduce human error, but teachers will still assess the answers. The exact role of AI is not yet public, so do not expect a computer to mark your paper alone.',
+  },
+  {
+    q: 'What happens if I write outside the answer space on an e-sheet?',
+    a: 'Under OSM, the board scans only the area printed for each answer. Text written outside that area can be cut off or missed. Keep every answer, diagram and rough working inside its own space, and do not write on or near the barcode.',
+  },
+  {
+    q: 'Can I get extra sheets in an OSM exam?',
+    a: 'Punjab board student instructions say no extra or supplementary sheet will be given. Plan each answer so it fits in the space provided. Write to the point and do not add extra lines just to fill pages.',
+  },
+  {
+    q: 'Where can I download a sample e-sheet for practice?',
+    a: 'Use the mock exam portal or e-sheet page of your own board. BISE Lahore has an OSM mock portal for Matric, BISE Gujranwala has e-sheets and rubrics for its mock test, and BISE Sargodha has posted Matric sample e-sheets. Print the sample, solve questions from past papers in it, and check the sample rubrics to see how marks are given.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${pageUrl}#article`,
+    headline: title,
+    description,
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    author: { '@type': 'Person', name: 'Malik Muhammad Ahsan Jahangir', jobTitle: 'Lead Academic Author', url: 'https://taleemmarkaz.com/authors/' },
+    publisher: { '@id': `${siteUrl}/#organization` },
+    url: pageUrl,
+    inLanguage: 'en-PK',
+    wordCount: 3200,
+    keywords: ['OSM system Punjab boards 2027', 'On-Screen Marking', 'e-sheet', 'Punjab board exam 2027', 'BISE Multan OSM', 'BISE Sargodha OSM', 'BISE Lahore mock test', 'Matric Inter 2027'],
+    about: [
+      { '@type': 'Thing', name: 'On-Screen Marking (OSM)' },
+      { '@type': 'Thing', name: 'Punjab Board 2027 Annual Examinations' },
+    ],
+    image: `${siteUrl}/og-default.jpg`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="OSM System Punjab Boards 2027 – E-Sheet Guide & Board Status"
+  description={description}
+  canonical={pageUrl}
+  schema={schema}
+  type="article"
+  ogImageAlt="OSM system and e-sheet guide for Punjab board Matric and Intermediate exams 2027"
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <article class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
+    <header class="blog-hero mb-10">
+      <span class="blog-badge">Blog · Exam Policy Guide</span>
+      <h1 class="blog-title">{title}</h1>
+      <p class="blog-dek">
+        {description}
+      </p>
+      <div class="blog-meta">
+        <span class="blog-meta-item">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          TaleemMarkaz Editorial Team
+        </span>
+        <span class="blog-meta-item">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          25 December 2026
+        </span>
+        <span class="blog-meta-item">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          14 min read
+        </span>
+      </div>
+    </header>
+
+    <details class="blog-toc-mobile lg:hidden mb-8">
+      <summary class="blog-toc-summary">On this page</summary>
+      <nav id="blog-toc-mobile-nav" class="blog-toc-nav"></nav>
+    </details>
+
+    <div class="blog-layout">
+      <div class="blog-content" id="blog-content">
+      <p>
+        <strong>On-Screen Marking (OSM)</strong> is now part of the Punjab board examination system. In the <strong>2027 annual exams</strong>, five science and computer subjects will be marked on screen at some boards, and all nine boards are running mock tests and practice papers. This guide explains what is confirmed, what is still a plan, and how you should write your paper so you do not lose marks.
+      </p>
+      <p>
+        We checked official board websites, board mock portals and press reports on <strong>25 December 2026</strong>. Each claim below is marked as <strong>Official</strong> (found on a board website), <strong>Announced</strong> (said by a Punjab task force or minister), or <strong>Not confirmed</strong>. Where sources disagree, we say so.
+      </p>
+
+      <div class="blog-key">
+        <p><strong>Quick answer:</strong> OSM is not an online exam. You still write with a pen on a paper answer book called an <strong>e-sheet</strong>. After the exam, your board scans every page. A teacher then marks the scan on a computer screen. For 2027, official board notices confirm OSM for <strong>Physics, Mathematics, Chemistry, Biology and Computer Science and Entrepreneurship</strong> in Classes 9 to 12 at BISE Multan and BISE Sargodha. Other boards have posted mock papers and sample e-sheets. Check your own board's notice before your exam.</p>
+      </div>
+
+      <h2>OSM System Punjab Boards 2027: Latest News (25 December 2026)</h2>
+      <ul class="blog-news">
+        <li><strong>Official:</strong> BISE Sargodha, in a press release dated 12 December 2026, announced OSM for five subjects in the 2027 annual exams for Classes 9, 10, 11 and 12. It also posted Matric sample e-sheets.</li>
+        <li><strong>Official:</strong> BISE Multan, in revised press release No. 104/ACS dated 30 November 2026, named the same five subjects: Physics, Mathematics, Chemistry, Biology, and Computer Science and Entrepreneurship. The release covers both years of Matric and both years of Intermediate.</li>
+        <li><strong>Official:</strong> BISE Lahore opened an OSM mock test portal for Matric. It gives answer sheets, question papers and marking rubrics. Phase I ran from 14 to 23 December 2026, and a Phase II date sheet for January 2027 has been shared.</li>
+        <li><strong>Official:</strong> BISE Rawalpindi held a mock exercise on 4 December 2026 with more than 100 students. BISE Gujranwala also posted e-sheets, mock papers and rubrics for Class 10.</li>
+        <li><strong>Announced:</strong> Mian Muzammil Mahmood, chairman of the Chief Minister's Task Force on Examination Reforms, said about <strong>11 million answer sheets</strong> across Punjab will be marked digitally in 2027. He also said AI is being added to support assessment, while teachers will still check answers.</li>
+        <li><strong>Announced:</strong> On 22 November 2026, Punjab announced OSM for board exams. Examiners will verify their identity with facial recognition before marking. The system locks if it sees more than one face or a second person.</li>
+      </ul>
+
+      <h2>What Is the OSM System?</h2>
+      <p><strong>OSM stands for On-Screen Marking.</strong> It is a way to check answer sheets digitally. The student writes on paper. The board scans each page and sends the images to a secure online marking platform. An examiner opens the images on a screen and gives marks question by question.</p>
+      <p>The teacher is still in charge of the marks. The computer only stores, sorts and shows the pages. This is why clear handwriting and a neat layout matter more now than before.</p>
+
+      <h3>Old checking method vs OSM</h3>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>Old method</th><th>OSM method</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Where you write</td><td data-label="Old method">Plain answer book</td><td data-label="OSM method">Printed e-sheet with a fixed space for each answer</td></tr>
+          <tr><td>After the exam</td><td data-label="Old method">Copies packed and sent to marking centres</td><td data-label="OSM method">Every page scanned and uploaded to a secure platform</td></tr>
+          <tr><td>Who checks</td><td data-label="Old method">One examiner often checks the full copy</td><td data-label="OSM method">Examiners check one question across many copies, using a rubric</td></tr>
+          <tr><td>Where marks go</td><td data-label="Old method">Written on the copy and totalled by hand</td><td data-label="OSM method">Entered on screen and totalled by the system</td></tr>
+        </tbody>
+      </table>
+
+      <h3>OSM vs online exam: do not mix them up</h3>
+      <table>
+        <thead>
+          <tr><th>Point</th><th>Online exam</th><th>OSM exam</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>How you answer</td><td data-label="Online exam">On a computer or phone</td><td data-label="OSM exam">With a pen on paper</td></tr>
+          <tr><td>Where you sit</td><td data-label="Online exam">At a computer lab or at home</td><td data-label="OSM exam">At your normal exam centre</td></tr>
+          <tr><td>What changes</td><td data-label="Online exam">You do not write on paper</td><td data-label="OSM exam">Your paper is checked on a screen</td></tr>
+          <tr><td>Who gives marks</td><td data-label="Online exam">Often software</td><td data-label="OSM exam">A human examiner</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How On-Screen Marking Works Step by Step</h2>
+      <ol>
+        <li><strong>Printing.</strong> The board prints the e-sheet with a barcode or QR code on each page and a fixed area for each question.</li>
+        <li><strong>Writing.</strong> You write your answers with a pen inside the given spaces. You fill your roll number only on the title page.</li>
+        <li><strong>Scanning.</strong> After the exam, the board scans every page at high quality.</li>
+        <li><strong>Splitting.</strong> The platform can cut the copy into single answers. One examiner may check Question 2 from hundreds of copies instead of checking one whole copy.</li>
+        <li><strong>Marking.</strong> Examiners log in after facial verification. They see the scan, follow a marking rubric, and enter marks for each part.</li>
+        <li><strong>Totals and checks.</strong> The system adds the marks. Staff review unusual cases before the result is issued.</li>
+      </ol>
+      <p>
+        This question-by-question checking is a big change. One examiner checks the same question again and again, so the marking is more even across students. The <a href="https://www.dawn.com/news/2046551" target="_blank" rel="noopener noreferrer">facial recognition and question-splitting details were reported by Dawn</a> in November 2026.
+      </p>
+
+      <h2>OSM Confirmed Subjects and Classes for 2027</h2>
+      <p>The following table lists only what official board notices name. If your subject is not in the table, it does not mean OSM is cancelled. It means no public notice was found for that subject.</p>
+      <table>
+        <thead>
+          <tr><th>Subject</th><th>Classes</th><th>Status</th><th>Where it is confirmed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Physics</td><td data-label="Classes">9, 10, 11, 12</td><td data-label="Status">Official</td><td data-label="Where it is confirmed">BISE Multan, BISE Sargodha</td></tr>
+          <tr><td>Mathematics</td><td data-label="Classes">9, 10, 11, 12</td><td data-label="Status">Official</td><td data-label="Where it is confirmed">BISE Multan, BISE Sargodha</td></tr>
+          <tr><td>Chemistry</td><td data-label="Classes">9, 10, 11, 12</td><td data-label="Status">Official</td><td data-label="Where it is confirmed">BISE Multan, BISE Sargodha</td></tr>
+          <tr><td>Biology</td><td data-label="Classes">9, 10, 11, 12</td><td data-label="Status">Official</td><td data-label="Where it is confirmed">BISE Multan, BISE Sargodha</td></tr>
+          <tr><td>Computer Science and Entrepreneurship</td><td data-label="Classes">9, 10, 11, 12</td><td data-label="Status">Official</td><td data-label="Where it is confirmed">BISE Multan, BISE Sargodha</td></tr>
+          <tr><td>Other subjects</td><td data-label="Classes">—</td><td data-label="Status">Not confirmed</td><td data-label="Where it is confirmed">No 2027 subject list found for annual exams</td></tr>
+        </tbody>
+      </table>
+      <p>
+        For BISE Lahore, Gujranwala and Rawalpindi, the 2027 annual exam subject list was not published in a single public notice that we could verify. Their mock portals already use e-sheets, and their sample answer books are useful for practice. The 2026 second annual exams at Lahore, Multan, DG Khan, Rawalpindi and Sargodha used OSM for Computer Science at Intermediate level.
+      </p>
+
+      <h2>Punjab Boards OSM Status for 2027 (All Nine Boards)</h2>
+      <p>Status checked on 25 December 2026. One board's notice does not apply to another board.</p>
+      <table>
+        <thead>
+          <tr><th>Board</th><th>Official 2027 status</th><th>Practice material</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>BISE Multan</td><td data-label="Official 2027 status">OSM for five subjects, Classes 9–12, 2027 annual exams (30 Nov 2026)</td><td data-label="Practice material">Press release and specimen sheets on board website</td></tr>
+          <tr><td>BISE Sargodha</td><td data-label="Official 2027 status">OSM for five subjects, Classes 9–12, 2027 annual exams (12 Dec 2026)</td><td data-label="Practice material">Matric sample e-sheets: 34 pages for Maths, 26 pages for science</td></tr>
+          <tr><td>BISE Lahore</td><td data-label="Official 2027 status">No single 2027 annual subject notice verified</td><td data-label="Practice material">OSM mock portal for Matric: e-sheets, papers, rubrics; Phase II in January 2027</td></tr>
+          <tr><td>BISE Gujranwala</td><td data-label="Official 2027 status">No 2027 annual subject notice verified</td><td data-label="Practice material">Matric mock papers, e-sheets and rubrics; Computer Science e-sheet template</td></tr>
+          <tr><td>BISE Rawalpindi</td><td data-label="Official 2027 status">No 2027 annual subject notice verified</td><td data-label="Practice material">Mock exam Phase I; OSM portal; trial with 100+ students on 4 Dec 2026</td></tr>
+          <tr><td>BISE Faisalabad</td><td data-label="Official 2027 status">Not verified in sources checked</td><td data-label="Practice material">Mock exercise on OSM reported on board website</td></tr>
+          <tr><td>BISE DG Khan</td><td data-label="Official 2027 status">Not verified for 2027 annual exams</td><td data-label="Practice material">Earlier Computer Science OSM specimen and student instructions</td></tr>
+          <tr><td>BISE Bahawalpur</td><td data-label="Official 2027 status">Not verified in sources checked</td><td data-label="Practice material">OSM demonstration reported in November 2026</td></tr>
+          <tr><td>BISE Sahiwal</td><td data-label="Official 2027 status">Not verified in sources checked</td><td data-label="Practice material">No public material found</td></tr>
+        </tbody>
+      </table>
+      <p>
+        If your board is in the last four rows, do not wait. Download a sample e-sheet from your board or from BISE Lahore, and start practising in it now.
+      </p>
+
+      <h2>E-Sheet Page Count and Layout</h2>
+      <p>Two page sizes are in use in the official samples:</p>
+      <ul>
+        <li><strong>Mathematics: 34 pages.</strong> Maths needs more room for steps, figures and rough work.</li>
+        <li><strong>Physics, Chemistry, Biology, Computer Science: 26 pages.</strong> Each question has its own box with a set height.</li>
+      </ul>
+      <p>
+        Every page carries a barcode or QR code and marks to help the scanner align the page. The <a href="https://osm-mock.biselahore.com/PrivateMockTest.aspx" target="_blank" rel="noopener noreferrer">BISE Lahore OSM mock portal</a> lists both page counts and gives the answer sheet for download. BISE Sargodha posted the same two formats for Matric.
+      </p>
+
+      <h2>E-Sheet Filling Rules: 12 Rules That Protect Your Marks</h2>
+      <p>These rules come from Punjab board student instructions and mock portals. Your own copy may carry small changes, so read the first page before you start writing.</p>
+      <ol>
+        <li><strong>Check the copy first.</strong> Count the pages and check the barcodes. If a page is missing, torn or badly printed, ask the invigilator to replace the copy before you write.</li>
+        <li><strong>Fill the title page only.</strong> Write your roll number and other details in the boxes on the title page. Do not write your name anywhere else.</li>
+        <li><strong>Keep the barcode clean.</strong> Do not write, underline, tick or draw on any barcode or QR code. Do not cover it with whitener, tape or a sticker.</li>
+        <li><strong>Use a blue or black ink pen.</strong> Do not use red or green ink, markers, highlighters or gel pens that smudge.</li>
+        <li><strong>Stay inside each answer box.</strong> The scanner crops each box. Writing in the margin or outside the box can be lost.</li>
+        <li><strong>No extra sheet.</strong> No supplementary sheet will be attached. Keep answers short, clear and to the point so they fit.</li>
+        <li><strong>Start a new answer in its own space.</strong> Do not write two answers in one box or continue an answer in another part of the copy.</li>
+        <li><strong>Fill MCQ bubbles fully.</strong> Fill one bubble completely and darkly. Ticks, crosses, circles and half-filled bubbles may not be read. A filled bubble cannot be changed.</li>
+        <li><strong>Use the rough work area.</strong> Do rough work only in the space given for it in the e-sheet. Do not use the title page or the margins.</li>
+        <li><strong>Draw diagrams with a pencil.</strong> Label them neatly with a pen, and keep each diagram inside the answer space.</li>
+        <li><strong>Write neatly.</strong> The examiner reads a scan, not the original paper. Light ink, crowded lines and over-writing make the scan hard to read.</li>
+        <li><strong>Number every answer.</strong> Write the question number clearly at the start of each answer.</li>
+      </ol>
+
+      <h2>Subject-Wise Tips for Writing on an E-Sheet</h2>
+
+      <h3>Mathematics (34-page e-sheet)</h3>
+      <ul>
+        <li>Write one step per line. Do not join steps with arrows across the page.</li>
+        <li>Keep each question inside its own box. If the space is small, use the side for rough work only when the box allows it.</li>
+        <li>Draw graphs and figures to the size of the given space. Mark axes and labels clearly.</li>
+        <li>Write the final answer in a box or underline it so the examiner can find it in the scan.</li>
+      </ul>
+
+      <h3>Physics (26-page e-sheet)</h3>
+      <ul>
+        <li>Give the formula first, then put numbers in the next line, then the answer with a unit.</li>
+        <li>Keep circuit diagrams and ray diagrams inside the answer space, with labels in pen.</li>
+        <li>For short questions, write 3 to 4 clear points instead of a long paragraph.</li>
+      </ul>
+
+      <h3>Chemistry (26-page e-sheet)</h3>
+      <ul>
+        <li>Balance equations before you copy them into the final answer. Keep symbols and arrows clear.</li>
+        <li>Keep large structural formulas compact. Do not let them cross the box line.</li>
+        <li>Draw apparatus diagrams with labels in a straight column beside the diagram.</li>
+      </ul>
+
+      <h3>Biology (26-page e-sheet)</h3>
+      <ul>
+        <li>Draw diagrams with a pencil, keep them simple, and label them in pen.</li>
+        <li>Write definitions in one or two exact sentences, using the textbook terms.</li>
+        <li>Use headings for long answers so the examiner can see each part in a small scan.</li>
+      </ul>
+
+      <h3>Computer Science and Entrepreneurship (26-page e-sheet)</h3>
+      <ul>
+        <li>Write code in short lines. Keep the indentation clear and do not run lines across the page edge.</li>
+        <li>Draw flowcharts and tables neatly within the space.</li>
+        <li>For entrepreneurship questions, give points under headings and keep examples brief.</li>
+      </ul>
+
+      <h2>How to Practise on a Sample E-Sheet</h2>
+      <p>Practice is the main difference between students who feel ready and students who panic in the exam hall.</p>
+      <ol>
+        <li><strong>Download the right sheet.</strong> Use the 34-page Maths sheet or the 26-page science sheet from your board portal.</li>
+        <li><strong>Print a few copies.</strong> Write on paper, not on a screen, so you feel the real space for each answer.</li>
+        <li><strong>Solve real questions.</strong> Use <a href="/past-papers/">past papers</a>, <a href="/test-papers/">test papers</a> or PECTAA model papers. Follow the <a href="/pairing-schemes/">pairing scheme</a> to see which chapters carry the most marks.</li>
+        <li><strong>Use a timer.</strong> Practise with the real paper time. Stop when time is up, even if the paper is incomplete.</li>
+        <li><strong>Check with the rubric.</strong> Boards have posted marking rubrics for mock papers. Read one to see how marks are split between steps, points and the final answer.</li>
+        <li><strong>Fix the layout.</strong> If an answer did not fit, rewrite it shorter next time. Train yourself to plan the box before you write.</li>
+      </ol>
+      <p>
+        Schools and teachers can also use the Class 10 mock papers from the BISE Lahore and BISE Gujranwala portals for weekly tests. The <a href="/blog/matric-exam-preparation-pakistan-2027/">Matric exam preparation guide</a> has a full revision plan for March.
+      </p>
+
+      <h2>Punjab Board Exam Dates 2027 and OSM Mock Schedule</h2>
+      <table>
+        <thead>
+          <tr><th>Event</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mock exam Phase I (Class 10)</td><td data-label="Date">14 to 23 December 2026</td><td data-label="Status">Official (board portals)</td></tr>
+          <tr><td>Mock exam Phase II</td><td data-label="Date">January 2027</td><td data-label="Status">Date sheet shared by BISE Lahore</td></tr>
+          <tr><td>Class 10 annual exams begin</td><td data-label="Date">16 March 2027</td><td data-label="Status">PBCC schedule, all nine boards</td></tr>
+          <tr><td>Class 9 annual exams begin</td><td data-label="Date">5 April 2027</td><td data-label="Status">Reported schedule</td></tr>
+          <tr><td>Class 12 annual exams begin</td><td data-label="Date">May 2027</td><td data-label="Status">Reported schedule</td></tr>
+          <tr><td>Class 10 result</td><td data-label="Date">20 July 2027</td><td data-label="Status">PBCC schedule</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Check the <a href="/date-sheets/punjab/">Punjab date sheet page</a> for your paper dates and reporting times. Dates can change, so trust your own board's final date sheet.
+      </p>
+
+      <h2>What Is Not Confirmed Yet</h2>
+      <p>Do not trust social media posts that go beyond these points:</p>
+      <ul>
+        <li><strong>OSM for all subjects:</strong> No 2027 notice found. Official notices name five subjects.</li>
+        <li><strong>OSM for all nine boards in one order:</strong> No single public order found. Multan and Sargodha have their own notices; other boards have mock material.</li>
+        <li><strong>AI giving marks alone:</strong> No official notice found. The task force says AI will help and teachers will still assess.</li>
+        <li><strong>Changes to rechecking:</strong> No board notice found that changes rechecking rules for OSM papers.</li>
+        <li><strong>Scanned copies shown to students:</strong> No notice found that promises this.</li>
+      </ul>
+
+      <h2>Common Mistakes That Cost Marks on an E-Sheet</h2>
+      <ul>
+        <li>Writing the roll number or name outside the title page.</li>
+        <li>Writing an answer outside its box because the space felt too small.</li>
+        <li>Using a gel pen that smudges or a red or green pen.</li>
+        <li>Tick-marking or circling an MCQ bubble instead of filling it.</li>
+        <li>Writing a long introduction before the main points.</li>
+        <li>Forgetting to write the question number.</li>
+        <li>Not checking that the copy has all its pages and clear barcodes.</li>
+      </ul>
+
+      <h2>Timeline of OSM in Punjab Boards</h2>
+      <ul>
+        <li><strong>18 December 2025:</strong> Media reports say Punjab plans to start on-screen marking with Computer Science.</li>
+        <li><strong>13 June 2026:</strong> PBCC decides to pilot OSM for Computer Science (HSSC Part-I) in the 2026 second annual exams.</li>
+        <li><strong>October to November 2026:</strong> Boards post Computer Science OSM specimens and instructions for the 2026 second annual exams.</li>
+        <li><strong>22 November 2026:</strong> Punjab announces wide OSM use with facial recognition for examiners.</li>
+        <li><strong>30 November 2026:</strong> BISE Multan names five subjects for OSM in the 2027 annual exams, Classes 9 to 12.</li>
+        <li><strong>4 December 2026:</strong> BISE Rawalpindi runs a mock exercise with more than 100 students; task force announces about 11 million sheets will be marked digitally in 2027.</li>
+        <li><strong>12 December 2026:</strong> BISE Sargodha names the same five subjects for 2027 and posts Matric sample e-sheets.</li>
+        <li><strong>14 to 23 December 2026:</strong> Phase I Matric mock exams run through board portals, with rubrics.</li>
+        <li><strong>January 2027:</strong> Phase II mock exams planned.</li>
+        <li><strong>16 March 2027:</strong> Class 10 annual exams begin on all nine Punjab boards.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div class="blog-faq">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+
+      <h2>Sources (Checked 25 December 2026)</h2>
+      <ul>
+        <li><a href="https://web.bisemultan.edu.pk/press-release-regarding-implementation-of-on-screen-marking-osm-in-annual-examinations-2027/" target="_blank" rel="noopener noreferrer">BISE Multan: Press release on OSM in annual examinations 2027 (30 November 2026)</a></li>
+        <li><a href="https://bisesargodha.edu.pk/" target="_blank" rel="noopener noreferrer">BISE Sargodha: press release and Matric sample e-sheets (12 December 2026)</a></li>
+        <li><a href="https://osm-mock.biselahore.com/PrivateMockTest.aspx" target="_blank" rel="noopener noreferrer">BISE Lahore: OSM mock test portal for Matric</a></li>
+        <li><a href="https://bisegrw.edu.pk/" target="_blank" rel="noopener noreferrer">BISE Gujranwala: mock examination notices, e-sheets and rubrics</a></li>
+        <li><a href="https://biserawalpindi.edu.pk/" target="_blank" rel="noopener noreferrer">BISE Rawalpindi: mock examination plan and OSM portal</a></li>
+        <li><a href="https://pectaa.edu.pk/curriculum-compliance" target="_blank" rel="noopener noreferrer">PECTAA: Smart Syllabus, pairing schemes and model papers for 2026-27</a></li>
+        <li><a href="https://www.dawn.com/news/2046551" target="_blank" rel="noopener noreferrer">Dawn: Punjab introduces on-screen marking with facial recognition (23 November 2026)</a></li>
+        <li><a href="https://www.nation.com.pk/05-Dec-2026/11m-exam-papers-across-punjab-marked-digitally-2027" target="_blank" rel="noopener noreferrer">The Nation: 11m exam papers across Punjab to be marked digitally in 2027 (5 December 2026)</a></li>
+      </ul>
+      <p>
+        <em>This guide is for information only. If a board notice and this page disagree, follow the notice from your own board.</em>
+      </p>
+      </div>
+
+      <aside class="blog-toc-desktop hidden lg:block" aria-label="Table of contents">
+        <div class="blog-toc-sticky">
+          <p class="blog-toc-title">On this page</p>
+          <nav id="blog-toc-desktop-nav" class="blog-toc-nav"></nav>
+        </div>
+      </aside>
+    </div>
+
+    <AuthorBox
+      name="Malik Muhammad Ahsan Jahangir"
+      role="Lead Academic Author"
+      qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+      initials="MA"
+      theme="blue"
+      publishedDate="25 December 2026"
+      updatedDate="25 December 2026"
+      authorUrl="/authors/"
+    />
+
+    <section class="blog-cta">
+      <h2>Practise for your 2027 paper</h2>
+      <p>Use past papers, pairing schemes and model papers with a sample e-sheet before March.</p>
+      <div class="blog-cta-links">
+        <a href="/past-papers/">Past Papers</a>
+        <a href="/pairing-schemes/">Pairing Schemes</a>
+        <a href="/test-papers/">Test Papers</a>
+        <a href="/date-sheets/punjab/">Punjab Date Sheet</a>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    (function () {
+      function slugify(text) {
+        return (text || '').toLowerCase().trim()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '');
+      }
+      function buildToc(containerId, includeH3) {
+        const content = document.getElementById('blog-content');
+        const nav = document.getElementById(containerId);
+        if (!content || !nav) return null;
+        const headings = [...content.querySelectorAll('h2, h3')].filter((h) => {
+          if (h.closest('.blog-faq')) return false;
+          if (!includeH3 && h.tagName === 'H3') return false;
+          return true;
+        });
+        if (!headings.length) return null;
+        const ul = document.createElement('ul');
+        headings.forEach((h, i) => {
+          if (!h.id) h.id = slugify(h.textContent) || ('section-' + i);
+          let unique = h.id;
+          let n = 1;
+          while (document.querySelectorAll('#' + CSS.escape(unique)).length > 1) {
+            unique = h.id + '-' + n++;
+          }
+          h.id = unique;
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent;
+          if (h.tagName === 'H3') li.className = 'toc-h3';
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        nav.appendChild(ul);
+        nav.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              history.replaceState(null, '', a.getAttribute('href'));
+            }
+          });
+        });
+        return nav;
+      }
+      buildToc('blog-toc-mobile-nav', false);
+      const desktopNav = buildToc('blog-toc-desktop-nav', true);
+      if (desktopNav) {
+        const links = [...desktopNav.querySelectorAll('a')];
+        const targets = links
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+        let ticking = false;
+        const updateActive = () => {
+          ticking = false;
+          const line = window.scrollY + 130;
+          let current = targets[0];
+          for (const t of targets) {
+            if (t.getBoundingClientRect().top + window.scrollY <= line) current = t;
+          }
+          links.forEach((a) => {
+            a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+          });
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateActive);
+          }
+        }, { passive: true });
+        updateActive();
+      }
+    })();
+  </script>
+
+  <style is:global>
+    .blog-hero { text-align: left; }
+    .blog-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .3rem .85rem; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8;
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: .9rem;
+    }
+    .blog-title {
+      font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+      font-weight: 800; line-height: 1.2; letter-spacing: -.02em;
+      color: #0f172a; margin-bottom: .9rem; overflow-wrap: break-word;
+    }
+    .blog-dek {
+      font-size: 1.075rem; line-height: 1.65; color: #475569;
+      max-width: 46rem; margin-bottom: 1.25rem;
+    }
+    .blog-meta {
+      display: flex; flex-wrap: wrap; gap: .6rem 1.25rem;
+      font-size: .875rem; color: #64748b;
+    }
+    .blog-meta-item { display: inline-flex; align-items: center; gap: .4rem; }
+    .blog-meta-item svg { color: #2563eb; flex-shrink: 0; }
+
+    .blog-toc-mobile {
+      border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff;
+      padding: .85rem 1.1rem; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    }
+    .blog-toc-summary {
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+      font-weight: 700; font-size: .95rem; color: #0f172a; cursor: pointer; list-style: none;
+    }
+    .blog-toc-summary::-webkit-details-marker { display: none; }
+    .blog-toc-summary::after {
+      content: ''; width: .5rem; height: .5rem; flex-shrink: 0;
+      border-right: 2px solid #64748b; border-bottom: 2px solid #64748b;
+      transform: rotate(45deg); transition: transform .15s; margin-right: .2rem;
+    }
+    .blog-toc-mobile[open] .blog-toc-summary::after { transform: rotate(-135deg); }
+    .blog-toc-mobile .blog-toc-nav { margin-top: .7rem; max-height: 55vh; overflow-y: auto; }
+    .blog-toc-sticky {
+      position: sticky; top: 6rem;
+      max-height: calc(100vh - 8rem); overflow-y: auto;
+      padding-right: .35rem; scrollbar-width: thin;
+    }
+    .blog-toc-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #64748b; margin-bottom: .6rem; }
+    .blog-toc-nav ul { list-style: none; padding: 0; margin: 0; }
+    .blog-toc-nav li { margin: 0; }
+    .blog-toc-nav a {
+      display: block; font-size: .85rem; line-height: 1.4; color: #475569;
+      padding: .45rem .65rem; border-left: 2px solid #e2e8f0;
+      border-radius: 0 .45rem .45rem 0; transition: color .15s, background .15s, border-color .15s;
+    }
+    .blog-toc-nav a:hover { color: #2563eb; border-left-color: #2563eb; background: #eff6ff; }
+    .blog-toc-nav a.active { color: #1d4ed8; border-left-color: #1d4ed8; background: #eff6ff; font-weight: 600; }
+    .blog-toc-nav .toc-h3 a { padding-left: 1.4rem; font-size: .8rem; color: #64748b; }
+
+    .blog-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    @media (min-width: 1024px) {
+      .blog-layout { grid-template-columns: minmax(0, 1fr) 250px; }
+    }
+    .blog-content {
+      font-size: 1.0625rem; line-height: 1.85; color: #334155;
+      max-width: 46rem; min-width: 0; width: 100%; overflow-wrap: break-word;
+    }
+    .blog-content > p:first-child { font-size: 1.1rem; color: #334155; }
+    .blog-content h2 {
+      font-size: 1.6rem; font-weight: 800; color: #0f172a;
+      line-height: 1.25; margin-top: 2.75rem; margin-bottom: .85rem;
+      padding-bottom: .6rem; border-bottom: 1px solid #e2e8f0;
+      scroll-margin-top: 6rem;
+    }
+    .blog-content h3 {
+      font-size: 1.2rem; font-weight: 700; color: #1e293b;
+      line-height: 1.35; margin-top: 1.85rem; margin-bottom: .55rem;
+      scroll-margin-top: 6rem;
+    }
+    .blog-content p { margin-bottom: 1.15rem; }
+    .blog-content a { color: #2563eb; font-weight: 600; }
+    .blog-content a:hover { text-decoration: underline; }
+    .blog-content ul, .blog-content ol {
+      padding-left: 1.4rem; margin: .85rem 0 1.35rem;
+    }
+    .blog-content li { margin-bottom: .55rem; line-height: 1.75; }
+    .blog-content li::marker { color: #2563eb; font-weight: 600; }
+    .blog-content strong { color: #0f172a; font-weight: 700; }
+
+    .blog-content ul.blog-news {
+      list-style: none; padding: 0; margin: 1.25rem 0 1.5rem;
+      border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; overflow: hidden;
+    }
+    .blog-content ul.blog-news li {
+      margin: 0; padding: .9rem 1.15rem; font-size: 1rem; line-height: 1.7;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .blog-content ul.blog-news li:last-child { border-bottom: 0; }
+    .blog-content ul.blog-news li > strong:first-child {
+      display: inline-block; padding: .05rem .55rem; margin-right: .3rem;
+      border-radius: 999px; background: #eff6ff; color: #1d4ed8;
+      font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+      vertical-align: .05em;
+    }
+
+    .blog-key {
+      background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #0284c7;
+      border-radius: .85rem; padding: 1.1rem 1.25rem; margin: 1.5rem 0;
+    }
+    .blog-key p { margin-bottom: 0; }
+
+    .blog-content table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      border: 1px solid #e2e8f0; border-radius: .85rem; overflow: hidden;
+      margin: 1.5rem 0; font-size: .93rem; line-height: 1.6;
+    }
+    .blog-content th {
+      background: #f1f5f9; color: #0f172a; font-weight: 700;
+      padding: .8rem 1rem; text-align: left; vertical-align: top;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .blog-content td {
+      padding: .8rem 1rem; vertical-align: top;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .blog-content tr:last-child td { border-bottom: 0; }
+    .blog-content tr:hover td { background: #f8fafc; }
+
+    .blog-faq {
+      background: #fff; border: 1px solid #e2e8f0; border-left: 3px solid #93c5fd;
+      border-radius: .9rem; padding: 1rem 1.2rem; margin-bottom: .8rem;
+    }
+    .blog-content .blog-faq h3 { margin: 0 0 .4rem; font-size: 1.05rem; color: #0f172a; line-height: 1.45; }
+    .blog-faq p { margin-bottom: 0; font-size: .98rem; line-height: 1.75; }
+
+    .blog-cta {
+      margin-top: 3rem; padding: 2rem; border-radius: 1.25rem;
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #dbeafe; text-align: center;
+    }
+    .blog-cta h2 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: .5rem; border: 0; padding: 0; }
+    .blog-cta p { color: #475569; margin-bottom: 1.25rem; }
+    .blog-cta-links { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+    .blog-cta-links a {
+      padding: .6rem 1.2rem; border-radius: .7rem; background: #2563eb; color: #fff;
+      font-weight: 700; font-size: .9rem; transition: background .15s;
+    }
+    .blog-cta-links a:hover { background: #1d4ed8; text-decoration: none; }
+
+    @media (max-width: 640px) {
+      .blog-content { font-size: 1rem; line-height: 1.8; }
+      .blog-content > p:first-child { font-size: 1.04rem; }
+      .blog-content h2 { font-size: 1.4rem; margin-top: 2.25rem; }
+      .blog-content h3 { font-size: 1.12rem; }
+      .blog-content ul, .blog-content ol { padding-left: 1.2rem; }
+
+      /* Tables turn into stacked cards so no column is cut off. */
+      .blog-content table, .blog-content tbody, .blog-content tr, .blog-content td { display: block; width: 100%; }
+      .blog-content table { border: 0; border-radius: 0; margin: 1.25rem 0; background: transparent; font-size: .97rem; }
+      .blog-content thead { display: none; }
+      .blog-content tr {
+        background: #fff; border: 1px solid #e2e8f0; border-radius: .9rem;
+        margin-bottom: .75rem; overflow: hidden; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+      }
+      .blog-content tr:hover td { background: transparent; }
+      .blog-content td { border: 0; padding: .45rem 1rem 0; }
+      .blog-content td:first-child {
+        background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+        padding: .65rem 1rem; font-weight: 700; color: #0f172a; font-size: 1rem;
+      }
+      .blog-content td:last-child { padding-bottom: .8rem; }
+      .blog-content td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; color: #64748b; }
+    }
+  </style>
+</Layout>
