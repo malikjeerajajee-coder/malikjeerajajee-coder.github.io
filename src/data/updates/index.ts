@@ -2,6 +2,16 @@ import type { Update, UpdateCategory } from './types';
 
 export const UPDATES: Update[] = [
   {
+    slug: 'pakistan-falling-behind-in-science',
+    date: '2026-12-25',
+    category: 'blog',
+    title: 'New article: Why Pakistan Is Falling Behind in Science',
+    description: 'Five reasons our education system fails young minds: fame over knowledge, weak basics, memorisation-based exams, low teacher pay and tiny research funding. Includes 7 practical fixes.',
+    link: '/blog/pakistan-falling-behind-in-science/',
+    tags: ['Science', 'Education', 'Research', 'Blog'],
+    important: true,
+  },
+  {
     slug: 'tuitions-launched',
     date: '2026-12-23',
     category: 'site',

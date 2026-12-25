@@ -1,0 +1,763 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import FAQSection from '@/components/FAQSection.astro';
+
+const siteUrl = 'https://taleemmarkaz.com';
+const pageUrl = `${siteUrl}/blog/pakistan-falling-behind-in-science/`;
+
+const title = 'Why Pakistan Is Falling Behind in Science: 5 Reasons Our Education System Is Failing Young Minds';
+const description =
+  'Pakistan spends just 0.16% of GDP on research and many Class 5 students cannot read a Grade 2 story. See 5 reasons science education is failing and 7 fixes.';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+  { name: 'Why Pakistan Is Falling Behind in Science', url: '/blog/pakistan-falling-behind-in-science/' },
+];
+
+const faqs = [
+  {
+    q: 'Why is Pakistan falling behind in science?',
+    a: 'The article names five connected reasons: fame is more attractive than knowledge, students move to higher classes without learning the basics, exams reward memorisation over understanding, teachers and researchers lack financial reasons to stay, and Pakistan invests very little in research and development. Poor funding for the wider education system makes each problem worse.',
+  },
+  {
+    q: 'How much does Pakistan spend on research and development?',
+    a: 'World Bank data, sourced from UNESCO, shows that Pakistan spent about 0.16% of its GDP on research and development in 2023. In the same year, China spent 2.58% and the United States spent 3.45%.',
+  },
+  {
+    q: 'What does ASER Pakistan 2023 say about learning in Pakistan?',
+    a: 'ASER Pakistan 2023 found that only 50% of Grade 5 children could read a story written at a Grade 2 level in Urdu or Sindhi. Only 46% could do basic two-digit division, and 54% could read simple English sentences at Grade 2 level.',
+  },
+  {
+    q: 'How many children are out of school in Pakistan?',
+    a: 'A World Bank report estimated that 26.09 million Pakistani children were out of school in 2022-23.',
+  },
+  {
+    q: 'What is Pakistan\'s education budget?',
+    a: 'According to the Pakistan Economic Survey 2025-26, education expenditure was about Rs. 962 billion in FY2025. This is equal to about 0.8% of GDP.',
+  },
+  {
+    q: 'How does GCSE Science test understanding?',
+    a: 'England\'s GCSE Science assessment objectives give 40% of marks to knowledge and understanding, 40% to application of knowledge, and 20% to analysis and evaluation. Knowledge matters, but students must also use it to explain ideas, read evidence and reach conclusions.',
+  },
+  {
+    q: 'What changes can improve science education in Pakistan?',
+    a: 'The article suggests seven changes: fix foundational learning before secondary school, make science practical, reform exams to reward understanding, improve teacher pay and quality, increase research and development funding, connect universities with industry, and give children better scientific role models.',
+  },
+  {
+    q: 'Are Pakistani students less intelligent than students in other countries?',
+    a: 'No. The article argues that Pakistani students are not less capable than students in China, the United States or the United Kingdom. The gap comes from the opportunities, institutions, resources and learning environments available to them.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${pageUrl}#article`,
+    headline: title,
+    description,
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    author: { '@type': 'Person', name: 'Malik Muhammad Ahsan Jahangir', jobTitle: 'Lead Academic Author', url: 'https://taleemmarkaz.com/authors/' },
+    publisher: { '@id': `${siteUrl}/#organization` },
+    url: pageUrl,
+    inLanguage: 'en-PK',
+    wordCount: 4216,
+    keywords: ['Pakistan falling behind in science', 'Pakistan education system', 'science education in Pakistan', 'research and development in Pakistan', 'ASER Pakistan 2023', 'education budget of Pakistan', 'out of school children Pakistan', 'STEM education Pakistan'],
+    about: [
+      { '@type': 'Thing', name: 'Science Education in Pakistan' },
+      { '@type': 'Thing', name: 'Education Reform in Pakistan' },
+    ],
+    image: `${siteUrl}/og-default.jpg`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Why Pakistan Is Falling Behind in Science: 5 Reasons"
+  description={description}
+  canonical={pageUrl}
+  schema={schema}
+  type="article"
+  ogImageAlt="Why Pakistan is falling behind in science: five reasons the education system fails young minds"
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <article class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
+    <header class="blog-hero mb-10">
+      <span class="blog-badge">Blog · Education Analysis</span>
+      <h1 class="blog-title">{title}</h1>
+      <p class="blog-dek">
+        {description}
+      </p>
+      <div class="blog-meta">
+        <span class="blog-meta-item">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          Malik Muhammad Ahsan Jahangir
+        </span>
+        <span class="blog-meta-item">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          25 December 2026
+        </span>
+        <span class="blog-meta-item">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          20 min read
+        </span>
+      </div>
+    </header>
+
+    <details class="blog-toc-mobile lg:hidden mb-8">
+      <summary class="blog-toc-summary">On this page</summary>
+      <nav id="blog-toc-mobile-nav" class="blog-toc-nav"></nav>
+    </details>
+
+    <div class="hidden lg:block bg-white border border-slate-200 rounded-2xl p-6 mb-8">
+      <p class="blog-toc-title">On this page</p>
+      <nav id="blog-toc-desktop-nav" class="blog-toc-nav"></nav>
+    </div>
+
+    <div class="blog-content" id="blog-content">
+      <p>
+        Pakistan is home to millions of young people, yet our scientific and technological progress remains far behind countries such as China and the United States. Is it because Pakistani students lack intelligence, or have we built an education system that fails to develop their potential? My experience as a biotechnology graduate, former university researcher and online tutor has led me to a rather uncomfortable conclusion: our problem begins long before a student enters a university laboratory.
+      </p>
+
+      <div class="blog-key">
+        <p><strong>Quick answer:</strong> Pakistan is falling behind in science because of five linked problems: fame is more attractive than knowledge, students reach higher classes without basic reading and maths skills, exams reward memorisation, teachers and researchers are poorly paid, and research gets very little funding. In 2023, Pakistan spent about <strong>0.16% of GDP</strong> on research and development, compared with 2.58% in China and 3.45% in the United States. Fixing these problems needs changes in classrooms, exams, teacher pay and research funding.</p>
+      </div>
+
+      <h2>The Dream of Becoming a Scientist</h2>
+      <p>
+        When I was in Class 9, I was asked in an interview what I wanted to become. My answer was that I wanted to become a scientist and make groundbreaking contributions that could help my country.
+      </p>
+      <p>
+        I genuinely believed that science could change Pakistan. I still do.
+      </p>
+      <p>
+        Years later, I found myself studying at PMAS-Arid Agriculture University, Rawalpindi, where I developed an interest in biotechnology, including stem cells and other research areas. But my journey was not limited to university laboratories.
+      </p>
+      <p>
+        At the beginning of 2024, while actively pursuing my academic interests, I started working as an online tutor to support my family. I began teaching Mathematics and Science to students from countries including the United Kingdom and the United States.
+      </p>
+      <p>
+        It was an entirely new experience. I initially struggled to understand the British education system. What exactly were Key Stages? How were different year groups organised? What was the 11 Plus examination? How did the GCSE system work? I had studied in Pakistan, so these terms were unfamiliar to me.
+      </p>
+      <p>
+        I started researching. Within a week, I had developed a reasonably clear understanding of the system and its academic structure. That week taught me something important: when you are willing to learn, research and explore unfamiliar concepts, you can understand an entirely new academic system in a surprisingly short time.
+      </p>
+      <p>
+        I continued tutoring, completed my degree and eventually started teaching at a local school and college in Pakistan. I expected to find an environment where students were curious, teachers were passionate and classrooms were full of questions. What I encountered made me question the very foundation of our education system.
+      </p>
+
+      <h2>What I Saw Inside a Pakistani Classroom</h2>
+      <p>
+        I discovered students who struggled with basic reading and writing despite spending years in school. I saw how little interest some had in their studies. I also began noticing how differently education and professional careers were valued.
+      </p>
+      <p>
+        One particular classroom incident has stayed with me. I asked a student in Class 9 or 10 to write a simple English word: "student". The answer? "Sir g, spelling bata dein."
+      </p>
+      <p>
+        I was not expecting a perfect essay. I was asking for a basic word. That experience left me with a question that eventually became much bigger than one classroom: how can we expect Pakistan to produce world-class scientists when some of our students are leaving school without mastering the foundations of learning?
+      </p>
+      <p>
+        This is not a criticism of students. They are the product of an environment created by families, schools, teachers, institutions and government policies.
+      </p>
+
+      <h2>What the Numbers Say About Learning in Pakistan</h2>
+      <p>
+        According to <a href="https://aserpakistan.org/blog/ASER-2023-What-did-we-learn-about-learning" target="_blank" rel="noopener noreferrer">ASER Pakistan 2023</a>, only 50% of Grade 5 children could read a story written at a Grade 2 level in Urdu or Sindhi. Only 46% could perform basic two-digit division. English reading proficiency was also concerning: just 54% could read simple sentences at the Grade 2 level.
+      </p>
+      <p>
+        A separate <a href="https://documents1.worldbank.org/curated/en/099041725063525674/pdf/P173399-9fbda750-7482-4ddd-a8db-970941185d70.pdf" target="_blank" rel="noopener noreferrer">World Bank report</a> estimated that 26.09 million Pakistani children were out of school in 2022-23. These figures should concern every Pakistani who wants to see the country progress.
+      </p>
+      <p>
+        So, why are we falling behind? I believe five interconnected problems explain a significant part of the situation.
+      </p>
+
+      <h2>1. We Have Made Fame More Attractive Than Knowledge</h2>
+      <p>
+        Let me ask you something. If you ask a group of schoolchildren what they want to become, how many will tell you they want to become scientists, researchers or inventors?
+      </p>
+      <p>
+        Some certainly will. But in my experience, a growing number of students are more interested in becoming YouTubers, TikTok creators, vloggers or social media personalities. There is nothing wrong with creating content. Digital entrepreneurship, entertainment and social media are legitimate professions. In fact, the digital economy has created opportunities that previous generations never had.
+      </p>
+      <p>
+        The problem is not that a child wants to become a YouTuber. The problem is when becoming famous becomes more attractive than becoming knowledgeable.
+      </p>
+      <p>
+        Look at what young people see every day. They see influencers receiving millions of views, celebrities attracting enormous attention and social media personalities displaying lifestyles that appear financially rewarding. Now compare that with what they see when they look at teachers, researchers and scientists.
+      </p>
+      <p>
+        A university graduate may spend years studying Biology, Chemistry or Physics, complete a demanding degree and still struggle to secure a well-paying job. A teacher may dedicate their life to educating children and earn a salary that barely covers basic expenses. Naturally, students begin questioning whether education is worth the effort.
+      </p>
+      <p>
+        I experienced this directly. When I started teaching at a local institution, my monthly salary was approximately Rs. 20,000. I had spent years studying and developing my academic knowledge, yet the financial reward for teaching was extremely limited. Students sometimes asked how much I earned from the school. I found it difficult to explain why someone who had worked so hard to acquire knowledge was being paid so little to pass that knowledge on to the next generation.
+      </p>
+      <p>
+        Think about the message this sends to a young student. We tell children to study hard, earn degrees and build careers. But when they observe the professional lives of teachers and researchers, they may see very little financial security or social recognition. This creates a serious contradiction. We want students to value education, but do we consistently demonstrate that education is valuable?
+      </p>
+
+      <h3>Who are the scientific heroes of our children?</h3>
+      <p>
+        I recently watched a video showing public displays of scientists in China, intended to introduce children to people who contributed to scientific and national development. It made me think about our own schools.
+      </p>
+      <p>
+        How many Pakistani children can name five Pakistani scientists and explain their contributions? How many schools invite researchers to speak to students? How many organise science exhibitions, innovation competitions or practical research activities?
+      </p>
+      <p>
+        We need to make scientists visible. Children should know about Dr Abdus Salam, Dr Atta-ur-Rahman and other Pakistani scientists and researchers. They should learn what these individuals contributed, what problems they worked on and how their work influenced scientific knowledge.
+      </p>
+      <p>
+        We should celebrate the student who builds something useful, the researcher who solves an agricultural problem and the teacher who inspires hundreds of children. A society teaches its priorities not only through textbooks but also through the people it chooses to celebrate. If we want children to dream of becoming scientists, we must make scientific achievement something they can see, understand and admire.
+      </p>
+
+      <h2>2. We Are Sending Students to Higher Classes Without Ensuring They Have Learned the Basics</h2>
+      <p>
+        This is arguably the most serious problem in Pakistan's education system. We have become accustomed to measuring educational progress through enrolment, examinations, marks and certificates. But there is a fundamental question we often overlook: are students actually learning?
+      </p>
+      <p>
+        The ASER 2023 findings provide an uncomfortable answer. Only half of Grade 5 children assessed could read a Grade 2-level story in Urdu or Sindhi. Less than half could solve basic two-digit division problems.
+      </p>
+      <p>
+        Now imagine what happens when these students reach secondary school. They encounter subjects such as Physics, Chemistry, Biology and Mathematics. Their textbooks introduce more complicated concepts, unfamiliar terminology, equations and scientific explanations. But they may not have developed the reading comprehension and mathematical skills needed to understand those subjects.
+      </p>
+      <p>
+        The problem is not that science is inherently difficult. The problem is that students are being asked to build advanced knowledge on foundations that may never have been properly developed.
+      </p>
+
+      <h3>The English problem is real, but English is not intelligence</h3>
+      <p>
+        During my online tutoring experience, I realised how important language is in education. When I started teaching British students, I first had to understand their curriculum and the terminology they used. Once I understood their academic structure, I could teach more effectively.
+      </p>
+      <p>
+        In Pakistan, however, many students struggle to understand English questions, instructions and scientific explanations. Consider a student who has memorised a definition in Biology. In an examination, they are asked to explain the same concept using a slightly different sentence structure. They may know the answer but fail to understand what the question is asking. This is a learning problem, not simply an English problem.
+      </p>
+      <p>
+        We must also avoid the misconception that English proficiency determines intelligence. A child can understand complex scientific concepts in Urdu, Punjabi, Sindhi, Pashto or another language. The goal should be to develop strong foundational literacy in the languages students learn through, while gradually developing English proficiency so they can access international academic resources and communicate scientific ideas globally.
+      </p>
+
+      <h3>The real cost of poor foundational learning</h3>
+      <p>
+        Weak reading and mathematical skills do not disappear when students enter university. They follow students into higher education. A student who struggles to interpret a scientific question may also struggle to understand a research paper, write a laboratory report, interpret experimental data or communicate their findings.
+      </p>
+      <p>
+        That is why foundational education deserves far more attention than it receives. We cannot expect a child to become a capable researcher at the age of 22 if we have not ensured that they learned to read, calculate and understand concepts properly at the age of 10. The journey towards becoming a scientist begins in primary school, not in a university laboratory.
+      </p>
+
+      <h2>3. Our Examination System Teaches Students to Remember Answers Instead of Understanding Problems</h2>
+      <p>
+        Imagine two students. The first memorises the entire chapter on photosynthesis. They can reproduce its definition, write the equation and list the factors affecting it. The second understands the process. They can explain why a plant behaves differently under different light conditions, interpret experimental observations and predict what might happen if one of the variables changes.
+      </p>
+      <p>
+        Both may know the textbook. But which student is better prepared to study science? The answer is obvious. Unfortunately, our traditional examination culture has often rewarded the first student more consistently.
+      </p>
+      <p>
+        For years, many students have prepared for examinations by memorising textbook paragraphs, solved examples, definitions and expected questions. They learn how to reproduce answers rather than how to use knowledge. This creates a dangerous cycle:
+      </p>
+      <ol>
+        <li>Students memorise expected questions.</li>
+        <li>Examinations reward the reproduction of those answers.</li>
+        <li>Teachers focus on completing the syllabus and preparing students for predictable questions.</li>
+        <li>Students receive marks without necessarily developing strong conceptual understanding.</li>
+        <li>The same students struggle when confronted with unfamiliar problems.</li>
+      </ol>
+      <p>
+        This is one reason why examination performance alone cannot tell us whether a student has developed scientific understanding.
+      </p>
+
+      <h3>What does real science education look like?</h3>
+      <p>
+        Science is not simply a collection of definitions and equations. It is a way of understanding the world. Why does a disease spread? How can crop productivity be improved? Why do certain materials conduct electricity? How can we produce cleaner energy? What causes a particular chemical reaction?
+      </p>
+      <p>
+        These questions require observation, evidence, experimentation and reasoning. Memorisation still has a role. Students need to remember scientific terminology, important formulae, fundamental facts and established principles. But remembering information is only the beginning. The real test is whether students can use that information to explain something, solve a problem or reach a conclusion.
+      </p>
+
+      <h3>What can we learn from England's GCSE Science examinations?</h3>
+      <p>
+        My experience teaching students following the British curriculum helped me appreciate the importance of assessing different levels of understanding. For example, England's official GCSE Science assessment objectives allocate marks across three areas:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Assessment objective</th><th>Weight</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Knowledge and understanding</td><td data-label="Weight">40%</td></tr>
+          <tr><td>Application of knowledge</td><td data-label="Weight">40%</td></tr>
+          <tr><td>Analysis and evaluation</td><td data-label="Weight">20%</td></tr>
+        </tbody>
+      </table>
+      <p>
+        This means that knowledge remains important, but students must also demonstrate that they can apply scientific ideas, interpret information, evaluate evidence and draw conclusions. It is not a system in which students are expected to conduct original scientific research for every examination. Rather, it tests whether they can use what they have learned. Source: <a href="https://www.gov.uk/government/publications/assessment-objectives-ancient-languages-geography-and-mfl/gcse-as-and-a-level-assessment-objectives" target="_blank" rel="noopener noreferrer">UK Government - GCSE Science Assessment Objectives</a>.
+      </p>
+      <p>
+        This is a valuable lesson for Pakistan. We should not simply ask students what they remember from a chapter. We should also ask what they can do with that knowledge.
+      </p>
+
+      <h3>Are Pakistan's examination reforms moving in the right direction?</h3>
+      <p>
+        There are encouraging developments. Pakistan's revised grading framework has introduced a 40% passing threshold instead of the previous 33% threshold, with phased implementation across examination levels. The Federal Board and other examination authorities have also been moving towards more application-oriented assessment.
+      </p>
+      <p>
+        These are positive directions, but a higher passing threshold alone does not guarantee better education. If students are not taught properly, raising the passing threshold may simply increase the number of students who fail. Similarly, introducing scenario-based questions will only work if teachers prepare students to understand unfamiliar situations and apply their knowledge throughout the academic year.
+      </p>
+      <p>
+        The real reform must happen inside the classroom. A student should be able to explain a concept in their own words, solve an unfamiliar problem, interpret a graph and understand why an answer is correct. Our objective should not be to produce students who know how to pass examinations. It should be to produce students who know how to use knowledge. For paper patterns and mark distribution, see our <a href="/pairing-schemes/">pairing schemes 2027</a>.
+      </p>
+
+      <h2>4. We Do Not Give Teachers and Researchers Enough Reasons to Stay in Education</h2>
+      <p>
+        There is something we need to discuss honestly. Who will inspire the next generation of scientists if talented graduates do not want to become teachers? And who will conduct research if research careers cannot provide reasonable financial stability?
+      </p>
+      <p>
+        Teaching is not an easy profession. It requires subject knowledge, patience, preparation and the ability to explain difficult concepts to students with different learning needs. Yet, in many parts of Pakistan, teachers are paid salaries that do not adequately reflect their responsibilities.
+      </p>
+      <p>
+        I experienced this personally when I earned approximately Rs. 20,000 per month at a local educational institution. Now compare that with the amount of time and money required to complete a university degree. A student may spend years pursuing higher education, invest a substantial amount in tuition and other expenses, and then discover that the local job market offers limited financial opportunities in their chosen field.
+      </p>
+      <p>
+        I also discovered a different opportunity through online tutoring. By teaching Mathematics and Science to international students, I could offer competitive academic services to families abroad while accessing opportunities that were not readily available in my local teaching environment.
+      </p>
+      <p>
+        That experience made me realise how much potential Pakistan has in education services. Our graduates can teach international students, contribute to academic work and participate in the global knowledge economy. But why should a talented graduate have to look outside the local education market to find a financially sustainable teaching opportunity?
+      </p>
+
+      <h3>The teacher shortage is also a quality problem</h3>
+      <p>
+        It is not enough to recruit more teachers. We need teachers who understand their subjects, know how to explain them and can encourage students to think independently. That requires:
+      </p>
+      <ul>
+        <li>Competitive salaries and reasonable working conditions.</li>
+        <li>Regular professional development.</li>
+        <li>Training in modern teaching and assessment methods.</li>
+        <li>Opportunities for subject specialisation.</li>
+        <li>Respect for teachers as skilled professionals.</li>
+      </ul>
+      <p>
+        A teacher who is constantly worried about financial survival will find it difficult to focus entirely on improving classroom learning.
+      </p>
+      <p>
+        We should also remember that a scientist's journey often begins with an inspiring schoolteacher. A child may develop an interest in Physics because a teacher explains an experiment beautifully. Another may become interested in Biology after learning how cells work. Someone else may discover a passion for Mathematics because a teacher makes a difficult concept understandable.
+      </p>
+      <p>
+        We cannot separate the quality of future scientists from the quality of today's teachers. If we want better scientists tomorrow, we must start by supporting better teachers today.
+      </p>
+
+      <h2>5. Pakistan Invests Far Too Little in Research and Development</h2>
+      <p>
+        Now we reach a problem that affects the entire scientific ecosystem. Even if we improve schools, examinations and university education, Pakistan will struggle to become a scientific leader without investing in research.
+      </p>
+      <p>
+        Science requires infrastructure. Researchers need laboratories, equipment, funding, trained teams, scientific journals, collaboration and the freedom to investigate important questions. During my time at PMAS-Arid Agriculture University, my interest in biotechnology and stem-cell-related research gave me an opportunity to appreciate how much scientific work depends on resources. An idea alone is not enough. You need the facilities and financial support to investigate whether that idea actually works.
+      </p>
+
+      <h3>The research investment gap is enormous</h3>
+      <p>
+        According to <a href="https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS" target="_blank" rel="noopener noreferrer">World Bank data sourced from UNESCO's Institute for Statistics</a>, Pakistan spent approximately 0.16% of its GDP on research and development in 2023. Compare this with China and the United States:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Country</th><th>R&amp;D expenditure as % of GDP (2023)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pakistan</td><td data-label="R&amp;D expenditure">0.16%</td></tr>
+          <tr><td>China</td><td data-label="R&amp;D expenditure">2.58%</td></tr>
+          <tr><td>United States</td><td data-label="R&amp;D expenditure">3.45%</td></tr>
+        </tbody>
+      </table>
+      <p>
+        The difference is striking. China devoted approximately 16 times the share of its GDP to research and development that Pakistan did. The US devoted approximately 22 times the share.
+      </p>
+      <p>
+        These figures do not mean that spending alone determines scientific success. The quality of institutions, research priorities, private-sector participation and the ability to turn discoveries into useful products also matter. But the financial gap is too significant to ignore. Research is not an expense. It is an investment in the future.
+      </p>
+      <p>
+        Consider biotechnology. A country that invests in biotechnology can potentially develop better diagnostic methods, improve agricultural production, investigate diseases, develop new industrial processes and create valuable technologies. Similarly, investment in physics and engineering can contribute to energy, manufacturing, electronics and advanced materials.
+      </p>
+      <p>
+        Research can also help solve Pakistan's own problems. We face challenges involving water scarcity, crop diseases, declining agricultural productivity, energy shortages, environmental pollution and public health. These are not problems that can be solved simply by importing every available technology. Pakistan needs researchers who understand local conditions and can develop solutions suited to the country's needs.
+      </p>
+
+      <h3>But Pakistan is not starting from zero</h3>
+      <p>
+        It would be unfair to suggest that no research is taking place in Pakistan. The <a href="https://rfi.hec.gov.pk/" target="_blank" rel="noopener noreferrer">Higher Education Commission</a> reports that it has funded more than 4,000 multidisciplinary research and joint academia-industry grants. It has also established research and innovation support structures, including Offices of Research Innovation and Commercialization and business incubation centres.
+      </p>
+      <p>
+        The <a href="https://www.pastic.gov.pk/scientists-analytics" target="_blank" rel="noopener noreferrer">Pakistan Scientific and Technological Information Centre's National Scientists Directory</a> currently displays approximately 14,984 registered scientists and more than 123,000 recorded research outputs, publications, books, projects and patents.
+      </p>
+      <p>
+        These figures are encouraging. They show that Pakistan has a scientific community and existing research infrastructure. However, having scientists and research projects is not the same as having a sufficiently funded, competitive and commercially connected research ecosystem.
+      </p>
+      <p>
+        We need more consistent funding, stronger university-industry partnerships, better-equipped laboratories and opportunities for researchers to turn their discoveries into practical solutions. We must also make research careers financially sustainable so talented people do not feel compelled to leave the country simply to continue their scientific work.
+      </p>
+      <p>
+        A country cannot become a global scientific leader if it treats research as an optional expense rather than a national investment.
+      </p>
+
+      <h2>What About Pakistan's Education Budget?</h2>
+      <p>
+        Research investment is only one part of the financial picture. The broader education system also needs adequate funding.
+      </p>
+      <p>
+        According to the <a href="https://www.finance.gov.pk/survey/chapter_26/Complete_PES2025_26.pdf" target="_blank" rel="noopener noreferrer">Pakistan Economic Survey 2025-26</a>, education expenditure stood at approximately Rs. 962 billion in FY2025, equivalent to 0.8% of GDP.
+      </p>
+      <p>
+        This is particularly concerning when we consider the scale of Pakistan's educational challenges. We need to educate children who are out of school, improve existing schools, train teachers, provide learning materials, develop laboratories and improve higher education. These responsibilities require sustained investment.
+      </p>
+      <p>
+        The <a href="https://blogs.worldbank.org/en/endpovertyinsouthasia/pakistan-quality-education-requires-different-approach-and-more-investment" target="_blank" rel="noopener noreferrer">World Bank's Pakistan Human Capital Review</a> has also highlighted the scale of the challenge, estimating that achieving quality education for all children would require a substantial increase in investment.
+      </p>
+      <p>
+        Education spending should not be judged only by how much money is allocated. We must also examine how effectively that money is spent. A well-equipped classroom, a trained teacher and a student who can actually read and understand a textbook are more meaningful outcomes than simply announcing another education programme.
+      </p>
+
+      <h2>How Can Pakistan Become Better at Science? Seven Changes We Need</h2>
+      <p>
+        Identifying problems is important, but we should not finish this discussion without talking about solutions. Pakistan does not need another motivational slogan about becoming a developed nation. It needs practical changes that can improve the educational experience of millions of students.
+      </p>
+
+      <h3>1. Fix foundational learning before students reach secondary school</h3>
+      <p>
+        Reading comprehension, writing, mathematics and basic scientific understanding must be priorities in primary education. Students should not progress through grades without receiving support for serious learning gaps.
+      </p>
+
+      <h3>2. Make science practical and interesting</h3>
+      <p>
+        Schools should introduce more demonstrations, laboratory activities, scientific investigations and project-based learning. Even low-cost experiments can help students understand scientific principles.
+      </p>
+
+      <h3>3. Reform examinations to reward understanding</h3>
+      <p>
+        Students should face questions that test application, reasoning, interpretation and problem-solving. Memorisation should support learning rather than define it. Practising with <a href="/past-papers/">past papers</a> and <a href="/test-papers/">test papers</a> can help students get used to questions that ask them to think.
+      </p>
+
+      <h3>4. Improve the quality and financial security of teachers</h3>
+      <p>
+        We must attract capable graduates to teaching, provide continuous professional development and offer salaries that reflect the importance of the profession.
+      </p>
+
+      <h3>5. Increase research and development investment</h3>
+      <p>
+        Pakistan needs stronger funding for universities, research institutions, laboratories and scientific projects. Research grants should be competitive, transparent and focused on meaningful outcomes.
+      </p>
+
+      <h3>6. Connect universities with industry</h3>
+      <p>
+        Universities should work more closely with businesses, hospitals, agricultural organisations and technology companies. Students and researchers need opportunities to solve real problems and develop useful products.
+      </p>
+
+      <h3>7. Give children better scientific role models</h3>
+      <p>
+        Schools should celebrate Pakistani scientists, organise science fairs, invite researchers and encourage students to explore careers in science, engineering and technology.
+      </p>
+
+      <h2>Final Thoughts: We Cannot Build a Scientific Nation With an Examination-Only Education System</h2>
+      <p>
+        When I look back at my journey, from wanting to become a scientist in Class 9 to studying biotechnology, researching scientific subjects, teaching international students and eventually working in a Pakistani classroom, I see two very different sides of education.
+      </p>
+      <p>
+        I have seen how students can learn unfamiliar concepts when they are given proper guidance and resources. I have also seen how students can spend years in school without developing some of the basic skills they need. I have seen the opportunities available to skilled teachers internationally, and I have experienced how financially challenging local teaching can be.
+      </p>
+      <p>
+        These experiences have convinced me that Pakistan's scientific challenges cannot be solved through curriculum changes alone. We need to change the entire environment in which children learn and professionals work.
+      </p>
+      <p>
+        A student should not have to choose between an education and a financially secure future. A teacher should not have to struggle to make a living while being responsible for educating an entire generation. A researcher should not have to abandon an important scientific idea simply because the necessary resources are unavailable. And a child who dreams of becoming a scientist should be able to see a realistic path towards that dream.
+      </p>
+      <p>
+        I do not believe Pakistani students are inherently less intelligent or less capable than students in China, the United States or the United Kingdom. The difference is in the opportunities, institutions, resources and educational environments available to them.
+      </p>
+      <p>
+        Pakistan has scientists. It has talented graduates. It has universities, research institutions and millions of young people who could contribute to scientific progress. What we need is a system that brings these pieces together.
+      </p>
+      <p>
+        Perhaps we should start by changing one simple thing: instead of asking children only what marks they obtained in an examination, we should also ask them what they learned, what they discovered and what problem they would like to solve.
+      </p>
+      <p>
+        Because science does not advance when students simply repeat what previous generations have written. It advances when someone becomes curious enough to ask a new question.
+      </p>
+      <p>
+        I still want to see Pakistani children grow up dreaming of becoming scientists, researchers and innovators. But for that to happen, we must build a Pakistan where knowledge is valued, teachers are respected, research is funded and curiosity is encouraged.
+      </p>
+      <p>
+        That is how scientific nations are built. And that is where Pakistan's journey must begin.
+      </p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://aserpakistan.org/blog/ASER-2023-What-did-we-learn-about-learning" target="_blank" rel="noopener noreferrer">ASER Pakistan 2023: What did we learn about learning?</a></li>
+        <li><a href="https://documents1.worldbank.org/curated/en/099041725063525674/pdf/P173399-9fbda750-7482-4ddd-a8db-970941185d70.pdf" target="_blank" rel="noopener noreferrer">World Bank education report (out-of-school children in Pakistan)</a></li>
+        <li><a href="https://www.gov.uk/government/publications/assessment-objectives-ancient-languages-geography-and-mfl/gcse-as-and-a-level-assessment-objectives" target="_blank" rel="noopener noreferrer">UK Government: GCSE Science assessment objectives</a></li>
+        <li><a href="https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS" target="_blank" rel="noopener noreferrer">World Bank: Research and development expenditure (% of GDP)</a></li>
+        <li><a href="https://rfi.hec.gov.pk/" target="_blank" rel="noopener noreferrer">HEC: Research, Innovation and Commercialization</a></li>
+        <li><a href="https://www.pastic.gov.pk/scientists-analytics" target="_blank" rel="noopener noreferrer">PASTIC: National Scientists Directory</a></li>
+        <li><a href="https://www.finance.gov.pk/survey/chapter_26/Complete_PES2025_26.pdf" target="_blank" rel="noopener noreferrer">Pakistan Economic Survey 2025-26</a></li>
+        <li><a href="https://blogs.worldbank.org/en/endpovertyinsouthasia/pakistan-quality-education-requires-different-approach-and-more-investment" target="_blank" rel="noopener noreferrer">World Bank: Pakistan quality education requires a different approach and more investment</a></li>
+      </ul>
+      <p>
+        <em>Views in this article are the author's own, based on his teaching and research experience in Pakistan and his online tutoring work with international students.</em>
+      </p>
+      </div>
+
+    <AuthorBox
+      name="Malik Muhammad Ahsan Jahangir"
+      role="Lead Academic Author"
+      qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
+      initials="MA"
+      theme="blue"
+      publishedDate="25 December 2026"
+      updatedDate="25 December 2026"
+      authorUrl="/authors/"
+    />
+
+    <section class="blog-cta">
+      <h2>Build strong basics for science</h2>
+      <p>Use free past papers, pairing schemes and test papers to practise understanding, not just memorising.</p>
+      <div class="blog-cta-links">
+        <a href="/past-papers/">Past Papers</a>
+        <a href="/pairing-schemes/">Pairing Schemes</a>
+        <a href="/test-papers/">Test Papers</a>
+        <a href="/blog/matric-exam-preparation-pakistan-2027/">Matric Study Plan</a>
+      </div>
+    </section>
+  </article>
+
+  <FAQSection
+    faqs={faqs}
+    title="Science Education in Pakistan – FAQs"
+    subtitle="Answers about learning levels, education spending and research funding in Pakistan."
+  />
+
+  <script>
+    (function () {
+      function slugify(text) {
+        return (text || '').toLowerCase().trim()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '');
+      }
+      function buildToc(containerId, includeH3) {
+        const content = document.getElementById('blog-content');
+        const nav = document.getElementById(containerId);
+        if (!content || !nav) return null;
+        const headings = [...content.querySelectorAll('h2, h3')].filter((h) => {
+          if (!includeH3 && h.tagName === 'H3') return false;
+          return true;
+        });
+        if (!headings.length) return null;
+        const ul = document.createElement('ul');
+        headings.forEach((h, i) => {
+          if (!h.id) h.id = slugify(h.textContent) || ('section-' + i);
+          let unique = h.id;
+          let n = 1;
+          while (document.querySelectorAll('#' + CSS.escape(unique)).length > 1) {
+            unique = h.id + '-' + n++;
+          }
+          h.id = unique;
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent;
+          if (h.tagName === 'H3') li.className = 'toc-h3';
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        nav.appendChild(ul);
+        nav.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              history.replaceState(null, '', a.getAttribute('href'));
+            }
+          });
+        });
+        return nav;
+      }
+      buildToc('blog-toc-mobile-nav', false);
+      const desktopNav = buildToc('blog-toc-desktop-nav', true);
+      if (desktopNav) {
+        const links = [...desktopNav.querySelectorAll('a')];
+        const targets = links
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+        let ticking = false;
+        const updateActive = () => {
+          ticking = false;
+          const line = window.scrollY + 130;
+          let current = targets[0];
+          for (const t of targets) {
+            if (t.getBoundingClientRect().top + window.scrollY <= line) current = t;
+          }
+          links.forEach((a) => {
+            a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+          });
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateActive);
+          }
+        }, { passive: true });
+        updateActive();
+      }
+    })();
+  </script>
+
+  <style is:global>
+    .blog-hero { text-align: left; }
+    .blog-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .3rem .85rem; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8;
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: .9rem;
+    }
+    .blog-title {
+      font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+      font-weight: 800; line-height: 1.2; letter-spacing: -.02em;
+      color: #0f172a; margin-bottom: .9rem; overflow-wrap: break-word;
+    }
+    .blog-dek {
+      font-size: 1.075rem; line-height: 1.65; color: #475569;
+      max-width: 46rem; margin-bottom: 1.25rem;
+    }
+    .blog-meta {
+      display: flex; flex-wrap: wrap; gap: .6rem 1.25rem;
+      font-size: .875rem; color: #64748b;
+    }
+    .blog-meta-item { display: inline-flex; align-items: center; gap: .4rem; }
+    .blog-meta-item svg { color: #2563eb; flex-shrink: 0; }
+
+    .blog-toc-mobile {
+      border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff;
+      padding: .85rem 1.1rem;
+    }
+    .blog-toc-summary {
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+      font-weight: 700; font-size: .95rem; color: #0f172a; cursor: pointer; list-style: none;
+    }
+    .blog-toc-summary::-webkit-details-marker { display: none; }
+    .blog-toc-summary::after {
+      content: ''; width: .5rem; height: .5rem; flex-shrink: 0;
+      border-right: 2px solid #64748b; border-bottom: 2px solid #64748b;
+      transform: rotate(45deg); transition: transform .15s; margin-right: .2rem;
+    }
+    .blog-toc-mobile[open] .blog-toc-summary::after { transform: rotate(-135deg); }
+    .blog-toc-mobile .blog-toc-nav { margin-top: .7rem; max-height: 55vh; overflow-y: auto; }
+    .blog-toc-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #64748b; margin-bottom: .6rem; }
+    .blog-toc-nav ul { list-style: none; padding: 0; margin: 0; }
+    .blog-toc-nav li { margin: 0; }
+    .blog-toc-nav a {
+      display: block; font-size: .85rem; line-height: 1.4; color: #475569;
+      padding: .45rem .65rem; border-left: 2px solid #e2e8f0;
+      border-radius: 0 .45rem .45rem 0; transition: color .15s, background .15s, border-color .15s;
+    }
+    .blog-toc-nav a:hover { color: #2563eb; border-left-color: #2563eb; background: #eff6ff; }
+    .blog-toc-nav a.active { color: #1d4ed8; border-left-color: #1d4ed8; background: #eff6ff; font-weight: 600; }
+    .blog-toc-nav .toc-h3 a { padding-left: 1.4rem; font-size: .8rem; color: #64748b; }
+
+    .blog-content {
+      font-size: 1.0625rem; line-height: 1.85; color: #334155;
+      max-width: 46rem; min-width: 0; width: 100%; overflow-wrap: break-word;
+    }
+    .blog-content > p:first-child { font-size: 1.1rem; color: #334155; }
+    .blog-content h2 {
+      font-size: 1.6rem; font-weight: 800; color: #0f172a;
+      line-height: 1.25; margin-top: 2.75rem; margin-bottom: .85rem;
+      padding-bottom: .6rem; border-bottom: 1px solid #e2e8f0;
+      scroll-margin-top: 6rem;
+    }
+    .blog-content h3 {
+      font-size: 1.2rem; font-weight: 700; color: #1e293b;
+      line-height: 1.35; margin-top: 1.85rem; margin-bottom: .55rem;
+      scroll-margin-top: 6rem;
+    }
+    .blog-content p { margin-bottom: 1.15rem; }
+    .blog-content a { color: #2563eb; font-weight: 600; }
+    .blog-content a:hover { text-decoration: underline; }
+    .blog-content ul, .blog-content ol {
+      padding-left: 1.4rem; margin: .85rem 0 1.35rem;
+    }
+    .blog-content li { margin-bottom: .55rem; line-height: 1.75; }
+    .blog-content li::marker { color: #2563eb; font-weight: 600; }
+    .blog-content strong { color: #0f172a; font-weight: 700; }
+
+    .blog-key {
+      background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #0284c7;
+      border-radius: .85rem; padding: 1.1rem 1.25rem; margin: 1.5rem 0;
+    }
+    .blog-key p { margin-bottom: 0; }
+
+    .blog-content table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      border: 1px solid #e2e8f0; border-radius: .85rem; overflow: hidden;
+      margin: 1.5rem 0; font-size: .93rem; line-height: 1.6;
+    }
+    .blog-content th {
+      background: #f1f5f9; color: #0f172a; font-weight: 700;
+      padding: .8rem 1rem; text-align: left; vertical-align: top;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .blog-content td {
+      padding: .8rem 1rem; vertical-align: top;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .blog-content tr:last-child td { border-bottom: 0; }
+    .blog-content tr:hover td { background: #f8fafc; }
+
+    .blog-cta {
+      margin-top: 3rem; padding: 2rem; border-radius: 1.25rem;
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #dbeafe; text-align: center;
+    }
+    .blog-cta h2 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: .5rem; border: 0; padding: 0; }
+    .blog-cta p { color: #475569; margin-bottom: 1.25rem; }
+    .blog-cta-links { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+    .blog-cta-links a {
+      padding: .6rem 1.2rem; border-radius: .7rem; background: #2563eb; color: #fff;
+      font-weight: 700; font-size: .9rem; transition: background .15s;
+    }
+    .blog-cta-links a:hover { background: #1d4ed8; text-decoration: none; }
+
+    @media (max-width: 640px) {
+      .blog-content { font-size: 1rem; line-height: 1.8; }
+      .blog-content > p:first-child { font-size: 1.04rem; }
+      .blog-content h2 { font-size: 1.4rem; margin-top: 2.25rem; }
+      .blog-content h3 { font-size: 1.12rem; }
+      .blog-content ul, .blog-content ol { padding-left: 1.2rem; }
+
+      /* Tables turn into stacked cards so no column is cut off. */
+      .blog-content table, .blog-content tbody, .blog-content tr, .blog-content td { display: block; width: 100%; }
+      .blog-content table { border: 0; border-radius: 0; margin: 1.25rem 0; background: transparent; font-size: .97rem; }
+      .blog-content thead { display: none; }
+      .blog-content tr {
+        background: #fff; border: 1px solid #e2e8f0; border-radius: .9rem;
+        margin-bottom: .75rem; overflow: hidden;
+      }
+      .blog-content tr:hover td { background: transparent; }
+      .blog-content td { border: 0; padding: .45rem 1rem 0; }
+      .blog-content td:first-child {
+        background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+        padding: .65rem 1rem; font-weight: 700; color: #0f172a; font-size: 1rem;
+      }
+      .blog-content td:last-child { padding-bottom: .8rem; }
+      .blog-content td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; color: #64748b; }
+    }
+  </style>
+</Layout>
