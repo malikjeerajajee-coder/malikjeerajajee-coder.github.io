@@ -2,6 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import AuthorBox from '@/components/AuthorBox.astro';
+import FAQSection from '@/components/FAQSection.astro';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/blog/osm-system-punjab-boards-2027/`;
@@ -131,8 +132,12 @@ const schema = [
       <nav id="blog-toc-mobile-nav" class="blog-toc-nav"></nav>
     </details>
 
-    <div class="blog-layout">
-      <div class="blog-content" id="blog-content">
+    <div class="hidden lg:block bg-white border border-slate-200 rounded-2xl p-6 mb-8">
+      <p class="blog-toc-title">On this page</p>
+      <nav id="blog-toc-desktop-nav" class="blog-toc-nav"></nav>
+    </div>
+
+    <div class="blog-content" id="blog-content">
       <p>
         <strong>On-Screen Marking (OSM)</strong> is now part of the Punjab board examination system. In the <strong>2027 annual exams</strong>, five science and computer subjects will be marked on screen at some boards, and all nine boards are running mock tests and practice papers. This guide explains what is confirmed, what is still a plan, and how you should write your paper so you do not lose marks.
       </p>
@@ -370,14 +375,6 @@ const schema = [
         <li><strong>16 March 2027:</strong> Class 10 annual exams begin on all nine Punjab boards.</li>
       </ul>
 
-      <h2>Frequently Asked Questions</h2>
-      {faqs.map((f) => (
-        <div class="blog-faq">
-          <h3>{f.q}</h3>
-          <p>{f.a}</p>
-        </div>
-      ))}
-
       <h2>Sources (Checked 25 December 2026)</h2>
       <ul>
         <li><a href="https://web.bisemultan.edu.pk/press-release-regarding-implementation-of-on-screen-marking-osm-in-annual-examinations-2027/" target="_blank" rel="noopener noreferrer">BISE Multan: Press release on OSM in annual examinations 2027 (30 November 2026)</a></li>
@@ -393,14 +390,6 @@ const schema = [
         <em>This guide is for information only. If a board notice and this page disagree, follow the notice from your own board.</em>
       </p>
       </div>
-
-      <aside class="blog-toc-desktop hidden lg:block" aria-label="Table of contents">
-        <div class="blog-toc-sticky">
-          <p class="blog-toc-title">On this page</p>
-          <nav id="blog-toc-desktop-nav" class="blog-toc-nav"></nav>
-        </div>
-      </aside>
-    </div>
 
     <AuthorBox
       name="Malik Muhammad Ahsan Jahangir"
@@ -425,6 +414,12 @@ const schema = [
     </section>
   </article>
 
+  <FAQSection
+    faqs={faqs}
+    title="OSM System Punjab Boards 2027 – FAQs"
+    subtitle="Answers about e-sheets, marking, subjects and board status for the 2027 exams."
+  />
+
   <script>
     (function () {
       function slugify(text) {
@@ -439,7 +434,6 @@ const schema = [
         const nav = document.getElementById(containerId);
         if (!content || !nav) return null;
         const headings = [...content.querySelectorAll('h2, h3')].filter((h) => {
-          if (h.closest('.blog-faq')) return false;
           if (!includeH3 && h.tagName === 'H3') return false;
           return true;
         });
@@ -531,7 +525,7 @@ const schema = [
 
     .blog-toc-mobile {
       border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff;
-      padding: .85rem 1.1rem; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+      padding: .85rem 1.1rem;
     }
     .blog-toc-summary {
       display: flex; align-items: center; justify-content: space-between; gap: .75rem;
@@ -546,9 +540,7 @@ const schema = [
     .blog-toc-mobile[open] .blog-toc-summary::after { transform: rotate(-135deg); }
     .blog-toc-mobile .blog-toc-nav { margin-top: .7rem; max-height: 55vh; overflow-y: auto; }
     .blog-toc-sticky {
-      position: sticky; top: 6rem;
-      max-height: calc(100vh - 8rem); overflow-y: auto;
-      padding-right: .35rem; scrollbar-width: thin;
+      position: static;
     }
     .blog-toc-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #64748b; margin-bottom: .6rem; }
     .blog-toc-nav ul { list-style: none; padding: 0; margin: 0; }
@@ -631,13 +623,6 @@ const schema = [
     .blog-content tr:last-child td { border-bottom: 0; }
     .blog-content tr:hover td { background: #f8fafc; }
 
-    .blog-faq {
-      background: #fff; border: 1px solid #e2e8f0; border-left: 3px solid #93c5fd;
-      border-radius: .9rem; padding: 1rem 1.2rem; margin-bottom: .8rem;
-    }
-    .blog-content .blog-faq h3 { margin: 0 0 .4rem; font-size: 1.05rem; color: #0f172a; line-height: 1.45; }
-    .blog-faq p { margin-bottom: 0; font-size: .98rem; line-height: 1.75; }
-
     .blog-cta {
       margin-top: 3rem; padding: 2rem; border-radius: 1.25rem;
       background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
@@ -665,7 +650,7 @@ const schema = [
       .blog-content thead { display: none; }
       .blog-content tr {
         background: #fff; border: 1px solid #e2e8f0; border-radius: .9rem;
-        margin-bottom: .75rem; overflow: hidden; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+        margin-bottom: .75rem; overflow: hidden;
       }
       .blog-content tr:hover td { background: transparent; }
       .blog-content td { border: 0; padding: .45rem 1rem 0; }
