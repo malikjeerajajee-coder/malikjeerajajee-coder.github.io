@@ -1,1 +1,6 @@
 https://www.taleemmarkaz.com/* https://taleemmarkaz.com/:splat 301
+/books /textbooks/ 301
+/books/ /textbooks/ 301
+/books/* /textbooks/ 301
+/boards /past-papers/ 301
+/boards/ /past-papers/ 301

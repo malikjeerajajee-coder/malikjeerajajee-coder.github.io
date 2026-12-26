@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": [
+    "/board",
+    "/board/*",
+    "/class",
+    "/class/*",
+    "/results",
+    "/results/*",
+    "/gazettes",
+    "/gazettes/*",
+    "/textbook",
+    "/textbook/*",
+    "/past-papers/*"
+  ],
+  "exclude": []
+}
