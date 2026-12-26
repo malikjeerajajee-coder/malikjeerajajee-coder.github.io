@@ -8,6 +8,7 @@ import TuitionAd from '@/components/TuitionAd.astro';
 import { TEXTBOOK_BOARDS, TEXTBOOK_GRADES } from '@/data/textbooks';
 import { getVerifiedBooksForBoard } from '@/data/textbooks/registry';
 import type { TextbookBook } from '@/data/textbooks/types';
+import BoardLogo from '@/components/BoardLogo.astro';
 
 const siteUrl = 'https://taleemmarkaz.com';
 
@@ -31,6 +32,16 @@ const { board, books = [] } = Astro.props as {
 };
 
 const safeBooks = Array.isArray(books) ? books : [];
+
+const boardLogoMap: Record<string, { src: string; alt: string }> = {
+  punjab: { src: '/board-logos/punjab-lahore.png', alt: 'BISE Lahore logo' },
+  federal: { src: '/board-logos/federal-fbise.png', alt: 'FBISE logo' },
+  sindh: { src: '/board-logos/sindh-karachi-matric.png', alt: 'BSEK Karachi logo' },
+  kpk: { src: '/board-logos/kpk-peshawar.png', alt: 'BISE Peshawar logo' },
+  balochistan: { src: '/board-logos/balochistan-quetta.png', alt: 'BBISE Quetta logo' },
+  ajk: { src: '/board-logos/ajk-mirpur.png', alt: 'BISE AJK Mirpur logo' },
+};
+const boardLogo = boardLogoMap[board.slug];
 
 const byGrade = TEXTBOOK_GRADES
   .map((g) => ({
@@ -94,10 +105,13 @@ const schema = {
         </span>
       </div>
 
-      <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
-        {board.shortName} Textbooks
-        <span class="mt-2 block text-blue-700">Class 9, 10, 1st Year &amp; 2nd Year</span>
-      </h1>
+      <div class="mt-4 flex items-center gap-4">
+        {boardLogo && <BoardLogo src={boardLogo.src} alt={boardLogo.alt} size="lg" />}
+        <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+          {board.shortName} Textbooks
+          <span class="mt-2 block text-blue-700">Class 9, 10, 1st Year &amp; 2nd Year</span>
+        </h1>
+      </div>
 
       <p class="mt-4 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
         {board.description} Pick your class and subject below. Each book page has the chapter list,

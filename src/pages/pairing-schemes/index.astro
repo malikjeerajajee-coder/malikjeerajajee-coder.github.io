@@ -6,6 +6,7 @@ import HeroSection from '../../components/HeroSection.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import CTASection from '../../components/CTASection.astro';
+import BoardLogo from '../../components/BoardLogo.astro';
 
 const siteUrl = "https://taleemmarkaz.com";
 const pageUrl = `${siteUrl}/pairing-schemes/`;
@@ -178,9 +179,12 @@ const faqs = [
           </div>
         ))}
       </div>
-      <p class="text-xs text-slate-500 text-center mt-6 max-w-2xl mx-auto">
-        <em>Note: Pairing schemes are published only by the Punjab Board (PECTAA). Other boards do not announce pairing schemes. Each page links to the official PECTAA notification PDF.</em>
-      </p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <BoardLogo src="/board-logos/punjab-lahore.png" alt="BISE Lahore logo" size="sm" />
+        <p class="text-xs text-slate-500 max-w-2xl">
+          <em>Note: Pairing schemes are published only by the Punjab Board (PECTAA). Other boards do not announce pairing schemes. Each page links to the official PECTAA notification PDF.</em>
+        </p>
+      </div>
     </section>
 
     <!-- SEO Content Sections -->

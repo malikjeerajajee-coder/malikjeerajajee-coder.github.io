@@ -5,6 +5,7 @@ import AuthorBox from '../../components/AuthorBox.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import CTASection from '../../components/CTASection.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
+import BoardLogo from '../../components/BoardLogo.astro';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/date-sheets/punjab/`;
@@ -25,21 +26,28 @@ const pending = [
 ];
 
 const boards = [
-  'BISE Lahore', 'BISE Gujranwala', 'BISE Rawalpindi', 'BISE Faisalabad',
-  'BISE Multan', 'BISE Sargodha', 'BISE Bahawalpur', 'BISE Dera Ghazi Khan', 'BISE Sahiwal',
+  { name: 'BISE Lahore', logo: '/board-logos/punjab-lahore.png' },
+  { name: 'BISE Gujranwala', logo: '/board-logos/punjab-gujranwala.png' },
+  { name: 'BISE Rawalpindi', logo: '/board-logos/punjab-rawalpindi.png' },
+  { name: 'BISE Faisalabad', logo: '/board-logos/punjab-faisalabad.png' },
+  { name: 'BISE Multan', logo: '/board-logos/punjab-multan.png' },
+  { name: 'BISE Sargodha', logo: '/board-logos/punjab-sargodha.png' },
+  { name: 'BISE Bahawalpur', logo: '/board-logos/punjab-bahawalpur.png' },
+  { name: 'BISE Dera Ghazi Khan', logo: '/board-logos/punjab-dg-khan.png' },
+  { name: 'BISE Sahiwal', logo: '/board-logos/punjab-sahiwal.png' },
 ];
 
 const officialSources = [
-  { name: 'Punjab Boards Committee of Chairpersons (PBCC)', url: 'https://hed.punjab.gov.pk/boards', note: 'Official notification dated 10 November 2026' },
-  { name: 'BISE Lahore', url: 'https://biselahore.com/', note: 'Admission schedule PDF published' },
-  { name: 'BISE Gujranwala', url: 'https://bisegrw.edu.pk/', note: 'Official board portal' },
-  { name: 'BISE Rawalpindi', url: 'https://biserwp.edu.pk/', note: 'Official board portal' },
-  { name: 'BISE Faisalabad', url: 'https://bisefsd.edu.pk/', note: 'Official board portal' },
-  { name: 'BISE Multan', url: 'https://bisemultan.edu.pk/', note: 'Official board portal' },
-  { name: 'BISE Sargodha', url: 'https://bisesargodha.edu.pk/', note: 'Official board portal' },
-  { name: 'BISE Bahawalpur', url: 'https://bisebwp.edu.pk/', note: 'Official board portal' },
-  { name: 'BISE Dera Ghazi Khan', url: 'https://bisedgk.edu.pk/', note: 'Official board portal' },
-  { name: 'BISE Sahiwal', url: 'https://biseshw.edu.pk/', note: 'Official board portal' },
+  { name: 'Punjab Boards Committee of Chairpersons (PBCC)', url: 'https://hed.punjab.gov.pk/boards', note: 'Official notification dated 10 November 2026', logo: '/board-logos/punjab-lahore.png' },
+  { name: 'BISE Lahore', url: 'https://biselahore.com/', note: 'Admission schedule PDF published', logo: '/board-logos/punjab-lahore.png' },
+  { name: 'BISE Gujranwala', url: 'https://bisegrw.edu.pk/', note: 'Official board portal', logo: '/board-logos/punjab-gujranwala.png' },
+  { name: 'BISE Rawalpindi', url: 'https://biserwp.edu.pk/', note: 'Official board portal', logo: '/board-logos/punjab-rawalpindi.png' },
+  { name: 'BISE Faisalabad', url: 'https://bisefsd.edu.pk/', note: 'Official board portal', logo: '/board-logos/punjab-faisalabad.png' },
+  { name: 'BISE Multan', url: 'https://bisemultan.edu.pk/', note: 'Official board portal', logo: '/board-logos/punjab-multan.png' },
+  { name: 'BISE Sargodha', url: 'https://bisesargodha.edu.pk/', note: 'Official board portal', logo: '/board-logos/punjab-sargodha.png' },
+  { name: 'BISE Bahawalpur', url: 'https://bisebwp.edu.pk/', note: 'Official board portal', logo: '/board-logos/punjab-bahawalpur.png' },
+  { name: 'BISE Dera Ghazi Khan', url: 'https://bisedgk.edu.pk/', note: 'Official board portal', logo: '/board-logos/punjab-dg-khan.png' },
+  { name: 'BISE Sahiwal', url: 'https://biseshw.edu.pk/', note: 'Official board portal', logo: '/board-logos/punjab-sahiwal.png' },
 ];
 
 const faqs = [
@@ -204,7 +212,10 @@ const schema = {
       </div>
       <div class="flex flex-wrap gap-2">
         {boards.map((b) => (
-          <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700">{b}</span>
+          <span class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-700">
+            <BoardLogo src={b.logo} alt={`${b.name} logo`} size="sm" />
+            {b.name}
+          </span>
         ))}
       </div>
     </section>
@@ -222,9 +233,12 @@ const schema = {
             rel="noopener noreferrer"
             class="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800"
           >
-            <span>
-              {s.name}
-              <span class="block text-xs font-normal text-slate-500">{s.note}</span>
+            <span class="flex items-center gap-3">
+              <BoardLogo src={s.logo} alt={`${s.name} logo`} size="sm" />
+              <span>
+                {s.name}
+                <span class="block text-xs font-normal text-slate-500">{s.note}</span>
+              </span>
             </span>
             <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7v7m-1-6L10 14m-7-1v8h8" />

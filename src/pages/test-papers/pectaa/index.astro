@@ -8,6 +8,7 @@ import CTASection from '@/components/CTASection.astro';
 import RelatedLinks from '@/components/RelatedLinks.astro';
 import SourcesList from '@/components/SourcesList.astro';
 import PlatformNotice from '@/components/PlatformNotice.astro';
+import BoardLogo from '@/components/BoardLogo.astro';
 import {
   MOCK_ROUNDS,
   MOCK_SOURCES,
@@ -113,10 +114,13 @@ const schema = {
 
   <section class="border-b border-slate-200 bg-gradient-to-b from-indigo-50 via-white to-white px-4 py-12 md:py-16">
     <div class="mx-auto max-w-5xl">
-      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-800">
-        <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
-        Punjab Board · Class 9 &amp; 10 · Updated {MOCK_UPDATED_LABEL}
-      </p>
+      <div class="mb-4 flex flex-wrap items-center gap-3">
+        <BoardLogo src="/board-logos/punjab-lahore.png" alt="BISE Lahore logo" size="sm" />
+        <span class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-800">
+          <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
+          Punjab Board · Class 9 &amp; 10 · Updated {MOCK_UPDATED_LABEL}
+        </span>
+      </div>
       <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
         Punjab Board Mock Exams
         <span class="mt-2 block text-blue-700">2026–27: Every Subject, Class 9 &amp; 10</span>

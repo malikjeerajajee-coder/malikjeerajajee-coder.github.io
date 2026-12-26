@@ -12,6 +12,7 @@ import {
   textbooks
 } from '@/data/textbooks';
 import { VERIFIED_BOOKS } from '@/data/textbooks/registry';
+import BoardLogo from '@/components/BoardLogo.astro';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/textbooks/`;
@@ -22,8 +23,19 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
 const localUrl = (path = '') => `${base}${String(path).replace(/^\/+/, '')}`;
 
+const boardLogos: Record<string, { src: string; alt: string }> = {
+  punjab: { src: '/board-logos/punjab-lahore.png', alt: 'BISE Lahore logo' },
+  federal: { src: '/board-logos/federal-fbise.png', alt: 'FBISE logo' },
+  sindh: { src: '/board-logos/sindh-karachi-matric.png', alt: 'BSEK Karachi logo' },
+  kpk: { src: '/board-logos/kpk-peshawar.png', alt: 'BISE Peshawar logo' },
+  balochistan: { src: '/board-logos/balochistan-quetta.png', alt: 'BBISE Quetta logo' },
+  ajk: { src: '/board-logos/ajk-mirpur.png', alt: 'BISE AJK Mirpur logo' },
+};
+
 const boardStats = TEXTBOOK_BOARDS.map((board) => ({
   ...board,
+  logo: boardLogos[board.slug]?.src,
+  logoAlt: boardLogos[board.slug]?.alt ?? `${board.shortName} logo`,
   bookCount: VERIFIED_BOOKS.filter((b) => b.boardSlug === board.slug).length,
   href: VERIFIED_BOOKS.some((b) => b.boardSlug === board.slug)
     ? `textbooks/${board.slug}/`
@@ -208,9 +220,13 @@ const schema = {
           >
             <div class="flex-1 p-5">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex h-11 min-w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 px-2 text-[10px] font-extrabold tracking-wider text-white">
-                  {board.authorityAcronym.split('/')[0].trim()}
-                </div>
+                {board.logo ? (
+                  <BoardLogo src={board.logo} alt={board.logoAlt} />
+                ) : (
+                  <div class="flex h-11 min-w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 px-2 text-[10px] font-extrabold tracking-wider text-white">
+                    {board.authorityAcronym.split('/')[0].trim()}
+                  </div>
+                )}
                 <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">{board.highlightBadge}</span>
               </div>
               <h3 class="mt-4 text-lg font-bold leading-tight text-slate-950">

@@ -286,7 +286,7 @@ const accentStyles: Record<string, { bg: string; text: string; hover: string }> 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {boards.map((b) => (
           <a href={url(`boards/${b.hub}/`)} class="group flex flex-col items-center bg-white border border-slate-200 hover:border-blue-400 rounded-lg p-4 transition-colors text-center">
-            <BoardLogo src={b.logo} alt={b.logoAlt} size="sm" />
+            <BoardLogo src={b.logo} alt={b.logoAlt} size="lg" />
             <p class="mt-2 font-bold text-slate-900 text-sm group-hover:text-blue-700 transition-colors">{b.name}</p>
             <p class="text-xs text-slate-500 mt-1">{b.desc}</p>
           </a>

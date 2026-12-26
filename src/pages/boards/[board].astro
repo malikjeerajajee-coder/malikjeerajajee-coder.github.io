@@ -97,7 +97,7 @@ const schema = {
       </p>
       <div class="flex items-center gap-4">
         {boardsInRegion.length === 1 && boardsInRegion[0].logo && (
-          <BoardLogo src={boardsInRegion[0].logo} alt={`${boardsInRegion[0].short} logo`} />
+          <BoardLogo src={boardsInRegion[0].logo} alt={`${boardsInRegion[0].short} logo`} size="lg" />
         )}
         <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
           {board.shortName}

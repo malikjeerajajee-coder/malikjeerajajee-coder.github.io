@@ -4,6 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import FAQSection from '@/components/FAQSection.astro';
 import CTASection from '@/components/CTASection.astro';
 import RelatedLinks from '@/components/RelatedLinks.astro';
+import BoardLogo from '@/components/BoardLogo.astro';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/notes/`;
@@ -21,12 +22,12 @@ const classes = [
 ];
 
 const boards = [
-  { name: 'Punjab Board', subtitle: 'All 9 Punjab BISEs (Lahore, Rawalpindi, Faisalabad, …)' },
-  { name: 'Federal Board', subtitle: 'FBISE Islamabad — NCP/SLO aligned' },
-  { name: 'Sindh Board', subtitle: 'Karachi (BSEK/BIEK) and 6 other Sindh BISEs' },
-  { name: 'KPK Board', subtitle: 'Peshawar, Mardan, Swat and 5 other KPK BISEs' },
-  { name: 'Balochistan Board', subtitle: 'BBISE Quetta — Winter & Summer zones' },
-  { name: 'AJK Board', subtitle: 'BISE AJK Mirpur — all 10 AJK districts' },
+  { name: 'Punjab Board', subtitle: 'All 9 Punjab BISEs (Lahore, Rawalpindi, Faisalabad, …)', logo: '/board-logos/punjab-lahore.png', logoAlt: 'BISE Lahore logo' },
+  { name: 'Federal Board', subtitle: 'FBISE Islamabad — NCP/SLO aligned', logo: '/board-logos/federal-fbise.png', logoAlt: 'FBISE logo' },
+  { name: 'Sindh Board', subtitle: 'Karachi (BSEK/BIEK) and 6 other Sindh BISEs', logo: '/board-logos/sindh-karachi-matric.png', logoAlt: 'BSEK Karachi logo' },
+  { name: 'KPK Board', subtitle: 'Peshawar, Mardan, Swat and 5 other KPK BISEs', logo: '/board-logos/kpk-peshawar.png', logoAlt: 'BISE Peshawar logo' },
+  { name: 'Balochistan Board', subtitle: 'BBISE Quetta — Winter & Summer zones', logo: '/board-logos/balochistan-quetta.png', logoAlt: 'BBISE Quetta logo' },
+  { name: 'AJK Board', subtitle: 'BISE AJK Mirpur — all 10 AJK districts', logo: '/board-logos/ajk-mirpur.png', logoAlt: 'BISE AJK Mirpur logo' },
 ];
 
 const subjects = [
@@ -200,9 +201,12 @@ const faqSchema = {
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {boards.map((b) => (
         <div class="flex items-start justify-between gap-3 bg-white border border-slate-200 rounded-xl p-5">
-          <div>
-            <p class="font-extrabold text-slate-900">{b.name}</p>
-            <p class="text-xs text-slate-500 mt-1">{b.subtitle}</p>
+          <div class="flex min-w-0 items-start gap-3">
+            <BoardLogo src={b.logo} alt={b.logoAlt} size="sm" />
+            <div>
+              <p class="font-extrabold text-slate-900">{b.name}</p>
+              <p class="text-xs text-slate-500 mt-1">{b.subtitle}</p>
+            </div>
           </div>
           <span class="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Coming soon</span>
         </div>
