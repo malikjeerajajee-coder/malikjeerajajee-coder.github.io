@@ -26,7 +26,7 @@ export const bahawalpurClass11Physics: PastPaperSubject = {
   "hero": {
     "badge": "BISE Bahawalpur • Class 11 Physics • Annual 2027",
     "h1Title": "BISE Bahawalpur Class 11 Physics Past Papers",
-    "h1Highlight": "Past Papers & 2027 Pattern",
+    "h1Highlight": "2018–2024 PDF & 2027 Pattern",
     "leadHtml": "Prepare for the BISE Bahawalpur Class 11 Physics examination with year-wise past papers, examination guidance and the latest available PECTAA instructions for Annual 2027. TaleemMarkaz has identified six Physics PDF records in its TaleemMarkaz archive, covering 2018, 2019, 2021, 2022, 2023 and 2024. Students can use historical papers to practise numerical problems, understand scientific concepts and improve written presentation. The current 2027 paper pattern and smart syllabus are explained separately so that students do not confuse older examination formats with the latest notified requirements.",
     "actions": [
       {
@@ -452,9 +452,9 @@ export const bahawalpurClass11Physics: PastPaperSubject = {
     "qualifications": "MPhil Biotechnology"
   },
   "seo": {
-    "title": "Class 11 Physics Past Papers BISE Bahawalpur Board",
+    "title": "11th Class Physics Past Papers Bahawalpur Board PDF",
     "description": "Download Class 11 Physics past papers for BISE Bahawalpur from 2018 to 2024, with six archived PDFs and the official 2027 PECTAA paper pattern.",
-    "primaryKeyword": "class 11 physics past papers bahawalpur board",
+    "primaryKeyword": "11th class physics past papers bahawalpur board",
     "secondaryKeywords": [
       "1st year physics past papers Bahawalpur",
       "BISE Bahawalpur Physics paper",

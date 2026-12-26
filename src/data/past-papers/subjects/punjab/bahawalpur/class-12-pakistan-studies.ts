@@ -28,7 +28,7 @@ export const bahawalpurClass12PakistanStudies: PastPaperSubject = {
   "hero": {
     "badge": "BISE Bahawalpur • Class 12 Pakistan Studies",
     "h1Title": "Class 12 Pakistan Studies Past Papers Bahawalpur Board",
-    "h1Highlight": "Past Papers Archive",
+    "h1Highlight": "2018–2024 PDF Archive",
     "leadHtml": "Prepare for your BISE Bahawalpur Class 12 Pakistan Studies examination with this organised collection of previous examination papers. The archive currently includes papers labelled 2018, 2019, 2023 and 2024 in the TaleemMarkaz PDF archive. Use these resources to become familiar with question styles, practise written answers and review important themes from the Pakistan Studies textbook. Check the applicable syllabus and examination instructions for your own session before beginning revision.",
     "actions": [
       {
@@ -363,9 +363,9 @@ export const bahawalpurClass12PakistanStudies: PastPaperSubject = {
     "qualifications": "MPhil Biotechnology"
   },
   "seo": {
-    "title": "Class 12 Pakistan Studies Past Papers Bahawalpur Board",
+    "title": "12th Class Pak Study Past Papers Bahawalpur Board PDF",
     "description": "Download Class 12 Pakistan Studies past papers for BISE Bahawalpur. Find PDFs from 2018, 2019, 2023 and 2024, plus exam preparation guidance.",
-    "primaryKeyword": "class 12 pakistan studies past papers bahawalpur board",
+    "primaryKeyword": "12th class pak study past papers bahawalpur board",
     "secondaryKeywords": [
       "Bahawalpur Board 2nd year Pak Studies papers",
       "BISE Bahawalpur Pakistan Studies PDF",

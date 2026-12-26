@@ -506,9 +506,9 @@ export const bahawalpurClass10English: PastPaperSubject = {
     "qualifications": "MPhil Biotechnology"
   },
   "seo": {
-    "title": "Class 10 English Past Papers BISE Bahawalpur | PDFs",
+    "title": "10th Class English Past Papers Bahawalpur Board PDF",
     "description": "Download BISE Bahawalpur Class 10 English past papers from 2018–2024, with PDF links, 2027 pairing scheme, smart syllabus and exam preparation tips.",
-    "primaryKeyword": "class 10 english past papers bahawalpur board",
+    "primaryKeyword": "10th class english past papers bahawalpur board",
     "secondaryKeywords": [
       "BISE Bahawalpur English past papers",
       "10th class English PDF",

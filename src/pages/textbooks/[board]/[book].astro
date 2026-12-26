@@ -165,6 +165,7 @@ const schema = {
           {hasReader
             ? ' Open the book in the reader, check the chapter list, and plan your study with the guide below.'
             : ' Check the full chapter list, book details, and study guidance below.'}
+          {book.chapters.length > 0 && ` It covers ${book.chapters.length} chapters, from ${book.chapters[0].title} to ${book.chapters[book.chapters.length - 1].title}.`}
         </p>
 
         <div class="mt-5 flex flex-wrap gap-2">

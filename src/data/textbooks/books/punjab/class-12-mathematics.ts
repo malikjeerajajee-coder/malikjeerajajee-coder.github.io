@@ -222,11 +222,12 @@ export const class12Mathematics: TextbookBook = {
 
   // ─── SEO ─────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Class 12 Mathematics Textbook Punjab Board — 11 Units',
+    title: 'Class 12 Math Book PDF – Punjab Board PECTAA 2026–27',
     description:
-      'Complete guide to the updated 2026–27 Class 12 Punjab Board Mathematics textbook by PECTAA, covering all 11 units, study tips, and FAQs.',
-    primaryKeyword: 'class 12 mathematics textbook punjab board',
+      'Class 12 Math book PDF for Punjab Board (PECTAA). See the 11 units, what the book covers, and study tips for the 2026–27 session.',
+    primaryKeyword: '12 math book pdf punjab board',
     secondaryKeywords: [
+      '12 math book pdf punjab text board pakistan',
       '2nd year math book punjab board pectaa',
       '12th class mathematics syllabus 2026 2027 punjab',
       'fsc part 2 math 11 units punjab',

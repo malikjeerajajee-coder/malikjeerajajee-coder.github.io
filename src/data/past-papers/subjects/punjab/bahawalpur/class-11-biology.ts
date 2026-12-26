@@ -25,7 +25,7 @@ export const bahawalpurClass11Biology: PastPaperSubject = {
   "hero": {
     "badge": "BISE Bahawalpur • Class 11 Biology • Annual 2027",
     "h1Title": "BISE Bahawalpur Class 11 Biology Past Papers",
-    "h1Highlight": "Free PDF Collection",
+    "h1Highlight": "2018–2024 Free PDF Archive",
     "leadHtml": "Prepare for your BISE Bahawalpur 1st Year Biology examination with previous board papers available through the TaleemMarkaz past paper archive. This collection includes identifiable Biology question papers from 2018, 2019, 2022, 2023 and 2024. Students can use these papers to practise multiple-choice questions, short questions, detailed answers and biological concepts. The page also explains the revised PECTAA 2026–27 Smart Syllabus, chapter-wise paper distribution and the 85-mark HSSC Part I Biology examination pattern for Annual 2027.",
     "actions": [
       {
@@ -444,9 +444,9 @@ export const bahawalpurClass11Biology: PastPaperSubject = {
     "qualifications": "MPhil Biotechnology"
   },
   "seo": {
-    "title": "Class 11 Biology Past Papers BISE Bahawalpur | PDFs",
+    "title": "1st Year Biology Past Papers Bahawalpur Board PDF",
     "description": "Download BISE Bahawalpur Class 11 Biology past papers from 2018–2024. Check the 85-mark PECTAA 2027 paper pattern, syllabus and chapter-wise preparation guide.",
-    "primaryKeyword": "class 11 biology past papers bahawalpur board",
+    "primaryKeyword": "1st year biology past papers bahawalpur board",
     "secondaryKeywords": [
       "BISE Bahawalpur 1st year Biology past papers",
       "Class 11 Biology paper PDF Punjab Board",

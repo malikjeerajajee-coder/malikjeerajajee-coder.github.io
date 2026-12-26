@@ -1,244 +1,724 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import Breadcrumbs from '@/components/Breadcrumbs.astro';
-import AuthorBox from '@/components/AuthorBox.astro';
-import FAQSection from '@/components/FAQSection.astro';
-import CTASection from '@/components/CTASection.astro';
-import RelatedLinks from '@/components/RelatedLinks.astro';
-import { REGIONS } from '@/data/past-papers/boards';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import TuitionAd from '../../components/TuitionAd.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { REGIONS } from '../../data/past-papers/boards';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/result-gazettes/`;
 
-const officialPortals = [
-  { name: 'FBISE – Federal Board Results', url: 'https://fbise.edu.pk/' },
-  { name: 'Punjab HED – Boards Directory', url: 'https://hed.punjab.gov.pk/boards' },
-  { name: 'Sindh Education – Board Links', url: 'https://rsusindh.gov.pk/important-links.php' },
-  { name: 'KPK Education Department', url: 'https://kpese.gov.pk/' },
-  { name: 'BBISE Quetta', url: 'https://bbiseqta.edu.pk/' },
-  { name: 'AJK BISE Mirpur', url: 'https://ajkbise.net/' }
+const pageTitle = 'Result Gazettes 2024–2026 – Matric & Inter BISE Hub';
+const pageDescription =
+  'Find the official result portal for your board and check Matric or Inter 2024–2026 results. Gazette PDFs are not hosted yet on TaleemMarkaz.';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const localUrl = (path) => `${base}${path.replace(/^\/+/, '')}`;
+
+// Official board websites, taken from each board page in this project.
+const officialPortals = {
+  'punjab/lahore': 'https://www.biselahore.com/',
+  'punjab/gujranwala': 'https://bisegrw.edu.pk/',
+  'punjab/rawalpindi': 'https://www.biserawalpindi.edu.pk/',
+  'punjab/faisalabad': 'https://www.bisefsd.edu.pk/',
+  'punjab/multan': 'https://www.bisemultan.edu.pk/',
+  'punjab/sargodha': 'https://www.bisesargodha.edu.pk/',
+  'punjab/bahawalpur': 'https://www.bisebwp.edu.pk/',
+  'punjab/dg-khan': 'https://www.bisedgkhan.edu.pk/',
+  'punjab/sahiwal': 'https://www.bisesahiwal.edu.pk/',
+  'kpk/peshawar': 'https://www.bisep.edu.pk/',
+  'kpk/mardan': 'https://web.bisemdn.edu.pk/',
+  'kpk/abbottabad': 'https://www.biseatd.edu.pk/',
+  'kpk/swat': 'https://www.bisess.edu.pk/',
+  'kpk/malakand': 'https://bisemalakand.edu.pk/',
+  'kpk/kohat': 'https://www.bisekt.edu.pk/',
+  'kpk/bannu': 'https://www.biseb.edu.pk/',
+  'kpk/dera-ismail-khan': 'https://www.bisedik.edu.pk/',
+  'sindh/karachi-matric': 'https://bsek.edu.pk/',
+  'sindh/karachi-intermediate': 'https://www.biek.edu.pk/',
+  'sindh/hyderabad': 'https://www.biseh.edu.pk/',
+  'sindh/sukkur': 'https://www.bisesukkur.edu.pk/',
+  'sindh/larkana': 'https://biselrk.edu.pk/',
+  'sindh/mirpurkhas': 'https://bisempk.edu.pk/',
+  'sindh/shaheed-benazirabad': 'https://bisesba.edu.pk/',
+  'federal/fbise': 'https://www.fbise.edu.pk/',
+  'balochistan/quetta': 'https://bbiseqta.edu.pk/',
+  'ajk/mirpur': 'https://ajkbise.net/',
+  'gilgit-baltistan/kiu': 'https://examinations.kiu.edu.pk/',
+  'private/aku-eb': 'https://examinationboard.aku.edu/',
+  'private/zueb': 'https://zueb.edu.pk/',
+};
+
+const totalBoards = REGIONS.reduce((sum, region) => sum + region.boards.length, 0);
+const totalRegions = REGIONS.length;
+
+const classes = [
+  {
+    name: 'Matric – SSC',
+    levels: ['Class 9 – SSC Part I', 'Class 10 – SSC Part II'],
+    note: 'Class 9 and Class 10 results under the Secondary School Certificate level.',
+  },
+  {
+    name: 'Intermediate – HSSC',
+    levels: ['Class 11 – 1st Year (HSSC Part I)', 'Class 12 – 2nd Year (HSSC Part II)'],
+    note: 'Class 11 and Class 12 results under the Higher Secondary School Certificate level.',
+  },
 ];
 
-const steps = [
-  { title: 'Find your roll number', text: 'Keep your roll number slip ready. You need the roll number and usually your date of birth or student name.' },
-  { title: 'Open your board portal', text: 'Use the official board website or the result link issued in the board notification.' },
-  { title: 'Select class and exam session', text: 'Choose SSC or HSSC, and the correct session — Annual, Supplementary or Second Annual.' },
-  { title: 'Download the gazette PDF', text: 'Board gazettes list result status for all candidates. Save the PDF for your records.' }
+const years = [
+  { year: '2024', status: 'Gazette PDF not uploaded yet. Use the official board portal.' },
+  { year: '2025', status: 'Gazette PDF not uploaded yet. Use the official board portal.' },
+  { year: '2026', status: 'Gazette PDF not uploaded yet. Use the official board portal.' },
+];
+
+const sessions = [
+  { name: 'Annual', text: 'The main examination of the academic session. Most Class 9, 10, 11 and 12 students appear in this session.' },
+  { name: '2nd Annual', text: 'A second examination for students who failed a subject or want to improve their marks. Some boards call it the Supplementary exam.' },
+  { name: 'Supplementary', text: 'A second chance for students who failed one or more subjects. Check your board notice for the subjects, dates and fee.' },
 ];
 
 const faqs = [
   {
-    q: 'Where can I check my Matric or Intermediate result?',
-    a: 'Each board publishes results on its official website. Select your board from the list on this page, open the official portal, and enter your roll number.'
+    q: 'Where can I find my board result gazette for 2024, 2025 or 2026?',
+    a: 'Choose your board from the list on this page and open its official website. Boards publish result gazettes and result notices on their own portals. TaleemMarkaz does not host gazette PDFs yet.',
+  },
+  {
+    q: 'Does TaleemMarkaz have result gazette PDFs for 2026?',
+    a: 'No. No gazette PDF is uploaded on TaleemMarkaz yet for 2024, 2025 or 2026. This hub links you to the official board portals. When a gazette is verified, it will be added to the board page.',
+  },
+  {
+    q: 'Which boards and classes does this gazette hub cover?',
+    a: 'This hub lists 30 examination boards and systems across Punjab, Khyber Pakhtunkhwa, Sindh, Federal, Balochistan, Azad Jammu and Kashmir, Gilgit-Baltistan and separate boards. It covers Class 9, Class 10, Class 11 and Class 12 for the 2024, 2025 and 2026 exam sessions.',
   },
   {
     q: 'What is a result gazette?',
-    a: 'A result gazette is the official board document that lists the result status of candidates for an examination session. Boards usually publish it as a PDF after declaring the result.'
+    a: 'A result gazette is the official board document that lists the result status of candidates for an examination session. Boards usually publish it as a PDF after declaring the result.',
   },
   {
-    q: 'Does TaleemMarkaz host result gazette PDFs?',
-    a: 'No. TaleemMarkaz is an independent study platform. Official results and gazettes are published by the examination boards on their own websites.'
+    q: 'How do I check my Matric or Intermediate result by roll number?',
+    a: 'Open your board official portal from the list on this page. Enter your roll number, then select Class 9 or 10 (SSC) or Class 11 or 12 (HSSC). The portal shows your marks and grade.',
+  },
+  {
+    q: 'Can I check my result by name in the gazette?',
+    a: 'Yes, when your board publishes a gazette. The gazette lists candidates by roll number and name, so you can find your entry. If your board does not put the gazette online, ask your school for the result card.',
+  },
+  {
+    q: 'When will the 2027 result date be announced?',
+    a: 'Your board announces the result date on its official website and in its notification. TaleemMarkaz does not guess result dates. Check your board portal or ask your school for the confirmed date.',
   },
   {
     q: 'What should I do if my result shows an error?',
-    a: 'Contact your examination board directly with your roll number and result details. Only the board can correct official records.'
-  }
+    a: 'Contact your examination board directly with your roll number and result details. Only the board can correct official records.',
+  },
 ];
 
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'WebPage',
+      '@type': 'CollectionPage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
-      name: 'Result Gazettes – Check BISE Results & Gazette PDFs',
-      description: 'Find official board result portals for Matric and Intermediate students in Pakistan. Learn how to check your result and download the gazette PDF.',
+      name: pageTitle,
+      description: pageDescription,
       inLanguage: 'en-PK',
-      isPartOf: { '@id': `${siteUrl}/#website` },
-      publisher: { '@id': `${siteUrl}/#organization` }
+      datePublished: '2026-11-20',
+      dateModified: '2026-12-26',
+      isPartOf: { '@type': 'WebSite', name: 'TaleemMarkaz', url: `${siteUrl}/` },
+      publisher: { '@id': `${siteUrl}/#organization` },
     },
     {
       '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-        { '@type': 'ListItem', position: 2, name: 'Result Gazettes', item: pageUrl }
-      ]
+        { '@type': 'ListItem', position: 2, name: 'Result Gazettes', item: pageUrl },
+      ],
     },
     {
       '@type': 'FAQPage',
-      mainEntity: faqs.map((f) => ({
+      '@id': `${pageUrl}#faqs`,
+      mainEntity: faqs.map((faq) => ({
         '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a }
-      }))
-    }
-  ]
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+  ],
 };
 ---
 
-<Layout
-  title="Result Gazettes – Matric & Inter Board Results"
-  description="Find official BISE result portals for Matric and Intermediate students in Pakistan. Learn how to check your result and download the official gazette PDF."
-  canonical={pageUrl}
-  schema={schema}
->
-  <Breadcrumbs emitSchema={false} items={[
-    { name: 'Home', url: '/' },
-    { name: 'Result Gazettes', url: '/result-gazettes/' }
-  ]} />
+<Layout title={pageTitle} description={pageDescription} canonical={pageUrl} schema={schema}>
+  <Breadcrumbs
+    emitSchema={false}
+    items={[
+      { name: 'Home', url: '/' },
+      { name: 'Result Gazettes', url: '/result-gazettes/' },
+    ]}
+  />
 
-  <section class="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white px-4 py-12 md:py-16">
-    <div class="mx-auto max-w-5xl">
-      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">
-        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
-        Official Result Portals
-      </p>
-      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
-        Result Gazettes
-        <span class="mt-2 block text-blue-700">Matric &amp; Intermediate Board Results</span>
-      </h1>
-      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">
-        Results and gazette PDFs are published by each examination board. Pick your board, open the official portal, and check your result with your roll number.
-      </p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="#portals" class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
-          Official Result Portals
-        </a>
-        <a href="#boards" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-800">
-          Browse Boards
-        </a>
+  <!-- ============================
+       HERO
+       ============================ -->
+  <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-blue-50/70 via-white to-white">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgb(148_163_184_/_0.28)_1px,transparent)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-800">
+            <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+            Pakistan Result Gazette Hub
+          </span>
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600">
+            Classes 9–12
+          </span>
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600">
+            Sessions 2024–2026
+          </span>
+        </div>
+
+        <h1 class="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-950 md:text-5xl">
+          Result Gazettes 2024–2026
+          <span class="mt-2 block bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 bg-clip-text text-transparent">
+            Matric &amp; Inter Board Gazette Hub
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg md:leading-8">
+          Find the result gazette for your board. This hub lists {totalBoards} examination boards and systems across
+          Pakistan and links to each official result portal. It covers Class 9, 10, 11 and 12 for the 2024, 2025 and
+          2026 exam sessions. TaleemMarkaz does not host gazette PDFs yet.
+        </p>
+
+        <!-- Search -->
+        <div role="search" class="relative mt-7 max-w-2xl">
+          <label for="gazette-board-search" class="sr-only">Search examination boards</label>
+          <svg
+            class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+            fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+          </svg>
+
+          <input
+            id="gazette-board-search"
+            type="search"
+            placeholder="Search boards: Lahore, Multan, Karachi, FBISE..."
+            class="w-full rounded-2xl border border-slate-300 bg-white py-4 pl-12 pr-20 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+            autocomplete="off"
+            aria-label="Search examination boards"
+          />
+
+          <button
+            id="clear-gazette-board-search"
+            type="button"
+            class="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-lg px-2.5 py-1 text-xs font-bold text-blue-700 transition-colors hover:bg-blue-50 hover:text-blue-900"
+          >
+            Clear
+          </button>
+        </div>
+
+        <p id="gazette-board-search-count" class="mt-3 text-sm text-slate-500" role="status" aria-live="polite">
+          Showing {totalBoards} listed examination authorities and systems.
+        </p>
       </div>
+
+      <!-- STATS STRIP -->
+      <dl class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Exam authorities</dt>
+          <dd class="mt-1 text-base font-extrabold text-slate-950">{totalBoards} boards &amp; systems</dd>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Regions covered</dt>
+          <dd class="mt-1 text-base font-extrabold text-slate-950">{totalRegions} regions &amp; groups</dd>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Classes &amp; years</dt>
+          <dd class="mt-1 text-base font-extrabold text-slate-950">Class 9–12 · 2024–2026</dd>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
+          <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Gazette PDFs online</dt>
+          <dd class="mt-1 text-base font-extrabold text-slate-950">Not uploaded yet</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <div class="mx-auto max-w-5xl px-4 py-12">
-    <section class="mb-10">
+  <div class="mx-auto max-w-6xl px-4 py-12 md:py-14">
+    <!-- Notice -->
+    <section class="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+      <p class="text-sm font-bold text-amber-900">Independent platform notice</p>
+      <p class="mt-1 text-sm leading-6 text-amber-800">
+        TaleemMarkaz does not publish official results or gazettes. No gazette PDF is uploaded on this site yet for
+        2024, 2025 or 2026. Always use your board's official website or notification for the final result status.
+      </p>
+    </section>
+
+    <!-- ============================
+         BOARD DIRECTORY
+         ============================ -->
+    <section class="mb-14" id="board-directory">
+      <div class="mb-8 border-b border-slate-200 pb-5">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">
+          Browse by examination authority
+        </p>
+
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+          Result Portals and Gazette Links by Board
+        </h2>
+
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
+          Select the authority responsible for your examination. Every card opens the official board portal for
+          results, notices and gazettes, plus the board past-papers directory. Gazette PDFs are not uploaded on
+          TaleemMarkaz yet, so each card says so. Check your roll number slip if you are unsure of your board.
+        </p>
+      </div>
+
+      <div class="space-y-12">
+        {REGIONS.map((region, index) => (
+          <section
+            class="board-region scroll-mt-6"
+            id={`region-${region.slug}`}
+            data-region-section
+            aria-labelledby={`region-${index}`}
+          >
+            <div class="mb-5 flex flex-wrap items-end justify-between gap-3 border-l-4 border-blue-600 pl-4">
+              <div>
+                <h3 id={`region-${index}`} class="text-xl font-extrabold tracking-tight text-slate-900">
+                  {region.name}
+                </h3>
+                <p class="mt-1 max-w-2xl text-sm leading-relaxed text-slate-600">
+                  {region.description}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+                  {region.boards.length} {region.boards.length === 1 ? 'board' : 'boards'}
+                </span>
+                <a
+                  href={localUrl(`past-papers/${region.slug}/`)}
+                  class="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800 transition-colors hover:border-blue-400 hover:bg-blue-100"
+                >
+                  Past papers hub
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {region.boards.map((board) => {
+                const portalUrl = officialPortals[board.slug];
+                return (
+                  <article
+                    class="board-card flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-300"
+                    data-board-card
+                    data-search={`${board.name} ${board.short} ${region.name}`}
+                  >
+                    <div class="mb-4 flex items-start justify-between gap-2">
+                      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/>
+                        </svg>
+                      </div>
+
+                      <span class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                        Portal link
+                      </span>
+                    </div>
+
+                    <h4 class="font-bold leading-snug text-slate-900">
+                      {board.name}
+                    </h4>
+                    <p class="mt-1 text-xs text-slate-500">{board.short}</p>
+                    <p class="mt-3 text-xs font-medium text-slate-500">
+                      Class 9–12 · Gazette PDF not uploaded yet
+                    </p>
+
+                    <div class="mt-auto flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+                      {portalUrl ? (
+                        <a
+                          href={portalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-bold !text-white transition-colors hover:bg-blue-800"
+                        >
+                          Official portal
+                          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7v7m-1-6L10 14m-7-1v8h8" />
+                          </svg>
+                        </a>
+                      ) : (
+                        <span class="text-xs font-semibold text-slate-500">Official link coming soon</span>
+                      )}
+                      <a href={localUrl(`past-papers/${board.slug}/`)} class="text-xs font-bold text-blue-700 hover:underline">
+                        Past papers
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <!-- Empty Search State -->
+      <div
+        id="no-gazette-board-results"
+        class="mt-8 hidden rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center"
+        role="status"
+      >
+        <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-slate-900">No matching examination authority found</h3>
+        <p class="mt-1 text-sm text-slate-600">Try another spelling, city name or board abbreviation.</p>
+      </div>
+    </section>
+
+    <!-- Author / Reviewer -->
+    <section aria-label="Academic reviewer" class="mb-14">
       <AuthorBox
         name="Malik Muhammad Ahsan Jahangir"
-        role="Lead Academic Author"
+        role="Academic Reviewer"
         qualifications="BS (Hons) Microbiology & MPhil Biotechnology"
         initials="MA"
         theme="blue"
         publishedDate="20 November 2026"
-        updatedDate="20 December 2026"
+        updatedDate="26 December 2026"
         authorUrl="/authors/"
       />
     </section>
 
-    <section class="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-      <p class="text-sm font-bold text-amber-900">Independent platform notice</p>
-      <p class="mt-1 text-sm leading-6 text-amber-800">
-        TaleemMarkaz does not publish official results or gazettes. Always use your board's official website or notification for final result status.
+    <!-- ============================
+         GAZETTE STATUS
+         ============================ -->
+    <section class="mb-14 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 md:p-8">
+      <p class="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">Current status</p>
+      <h2 class="text-2xl font-extrabold tracking-tight text-slate-950">
+        Gazette PDFs: Not Uploaded Yet
+      </h2>
+      <p class="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+        TaleemMarkaz has not uploaded a result gazette PDF for any board, class or year yet. This hub does not invent
+        PDF links, result dates or roll number data. Use your board portal to check your result and to download a
+        gazette when your board publishes one. When a gazette is checked and verified, it will be added to the page
+        for that board.
       </p>
     </section>
 
-    <section id="portals" class="mb-14 scroll-mt-24">
+    <!-- ============================
+         HOW TO CHECK RESULT
+         ============================ -->
+    <section class="mb-14" id="check-result">
       <div class="mb-6 border-b border-slate-200 pb-4">
-        <h2 class="text-2xl font-extrabold text-slate-950">Official Result Portals</h2>
-        <p class="mt-2 text-sm text-slate-600">Open the official examination authority website to check your result.</p>
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">Step by step</p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-950">
+          How to Check Your Result or Find Your Gazette
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          The official board portal is the fastest way to check your result. Use the gazette PDF when you need the full
+          candidate list.
+        </p>
       </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        {[
+          {
+            number: '01',
+            title: 'Select your board',
+            description: 'Choose the examination authority printed on your roll number slip. Open its official portal from the directory above.',
+          },
+          {
+            number: '02',
+            title: 'Check the result notice',
+            description: 'The board announces the result date and the result link on its website. TaleemMarkaz does not guess result dates.',
+          },
+          {
+            number: '03',
+            title: 'Choose class and session',
+            description: 'Select Class 9, 10, 11 or 12 and the correct session: Annual, 2nd Annual or Supplementary. Download the gazette if your board provides it.',
+          },
+        ].map((step) => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-300">
+            <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-sm font-extrabold text-white">
+              {step.number}
+            </span>
+            <h3 class="mb-2 font-bold text-slate-900">{step.title}</h3>
+            <p class="text-sm leading-relaxed text-slate-600">{step.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {[
+          {
+            title: 'Check by roll number',
+            text: 'Open your board result portal and enter your roll number. The result card shows your marks, grade and status for each subject.',
+          },
+          {
+            title: 'Check by name in the gazette',
+            text: 'Open the gazette PDF for your class and session when your board publishes it. The gazette lists candidates by roll number and name.',
+          },
+          {
+            title: 'Check by name online',
+            text: 'Some boards offer a name search on the result portal. If your board does not, use the gazette PDF or ask your school for the result card.',
+          },
+        ].map((item) => (
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="text-sm font-extrabold text-slate-950">{item.title}</h3>
+            <p class="mt-1.5 text-sm leading-6 text-slate-600">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============================
+         CLASSES
+         ============================ -->
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">Exam levels</p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-950">
+          Matric and Intermediate Result Gazettes
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          The hub covers Class 9 and Class 10 (SSC) and Class 11 and Class 12 (HSSC). Gazette PDF pages for these
+          classes are not online yet. For now, open your board portal for the class and session you need.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {classes.map((level) => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="text-lg font-bold text-slate-900">{level.name}</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              {level.levels.map((item) => (
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-4 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-500">{level.note}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============================
+         YEARS
+         ============================ -->
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">Exam sessions</p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-950">
+          Result Gazette Years: 2024–2026
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          The hub covers the 2024, 2025 and 2026 exam sessions. No gazette PDF is uploaded yet for these years.
+        </p>
+      </div>
+
+      <dl class="grid gap-3 sm:grid-cols-3">
+        {sessions.map((session) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <dt class="font-bold text-slate-950">{session.name}</dt>
+            <dd class="mt-1 text-sm leading-6 text-slate-600">{session.text}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {years.map((item) => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-slate-950">{item.year}</h3>
+              <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                Not uploaded yet
+              </span>
+            </div>
+            <p class="mt-2 text-sm leading-6 text-slate-600">{item.status}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============================
+         WHAT IS ON A GAZETTE
+         ============================ -->
+    <section class="mb-14">
+      <div class="mb-6 border-b border-slate-200 pb-4">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">Guide</p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-950">
+          What Is on a Result Gazette?
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          A board gazette is the full list of candidates for one exam session. It is longer than a result card.
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h3 class="font-bold text-slate-950">Result card</h3>
+          <p class="mt-1.5 text-sm leading-6 text-slate-600">
+            A result card shows only your own marks, grade and status for each subject. Most students receive it from
+            their school or download it from the board portal.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h3 class="font-bold text-slate-950">Result gazette</h3>
+          <p class="mt-1.5 text-sm leading-6 text-slate-600">
+            A gazette lists every candidate for a class and session in one document. Schools use it to confirm results
+            and to look up roll numbers when a result card is lost.
+          </p>
+        </div>
+      </div>
+
+      <dl class="mt-6 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="font-bold text-slate-950">Grade</dt>
+          <dd class="mt-1 text-sm leading-6 text-slate-600">
+            A letter from A+ down to F. On Punjab board result cards, 80% and above is A+ and below 33% is F.
+          </dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="font-bold text-slate-950">Division</dt>
+          <dd class="mt-1 text-sm leading-6 text-slate-600">
+            A group label based on total marks, such as First Division or Second Division. It is common on Matric and
+            Intermediate results.
+          </dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="font-bold text-slate-950">Reappear</dt>
+          <dd class="mt-1 text-sm leading-6 text-slate-600">
+            You did not pass one or more subjects. The board lets you sit those subjects again in the next
+            supplementary or annual exam.
+          </dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <dt class="font-bold text-slate-950">Supplementary exam</dt>
+          <dd class="mt-1 text-sm leading-6 text-slate-600">
+            A second chance for students who failed a subject or want to improve a grade. Check the board notice for
+            dates and fees.
+          </dd>
+        </div>
+      </dl>
+
+      <p class="mt-4 text-sm leading-6 text-slate-600">
+        If a result card and the gazette show different marks, contact your board with your roll number. Only the board
+        can correct an official record.
+      </p>
+    </section>
+
+    <!-- ============================
+         OFFICIAL REFERENCES
+         ============================ -->
+    <section class="mb-14">
+      <div class="mb-5 border-b border-slate-200 pb-4">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-blue-700">Official sources</p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-950">
+          Official Examination Board Information
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          Confirm result notices, gazettes and examination instructions through the relevant official authority.
+          TaleemMarkaz is an independent educational resource and is not affiliated with the examination boards listed
+          here.
+        </p>
+      </div>
+
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {officialPortals.map((portal) => (
+        {[
+          { name: 'IBCC – Forum Members and Boards', url: 'https://ibcc.edu.pk/ibcc-forum-members/' },
+          { name: 'Punjab Higher Education – Boards', url: 'https://hed.punjab.gov.pk/boards' },
+          { name: 'Khyber Pakhtunkhwa Education Department', url: 'https://kpese.gov.pk/' },
+          { name: 'Sindh School Education – Board Links', url: 'https://rsusindh.gov.pk/important-links.php' },
+          { name: 'Federal Board – FBISE', url: 'https://www.fbise.edu.pk/' },
+          { name: 'Balochistan Board – BBISE', url: 'https://bbiseqta.edu.pk/' },
+          { name: 'AJK Board – Mirpur', url: 'https://ajkbise.net/' },
+          { name: 'KIU External Examinations', url: 'https://examinations.kiu.edu.pk/' },
+          { name: 'Aga Khan University Examination Board', url: 'https://examinationboard.aku.edu/' },
+        ].map((reference) => (
           <a
-            href={portal.url}
+            href={reference.url}
             target="_blank"
             rel="noopener noreferrer"
             class="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-800"
           >
-            <span>{portal.name}</span>
-            <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7v7m-1-6L10 14m-7-1v8h8" />
+            <span>{reference.name}</span>
+            <svg class="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7v7m-1-6L10 14m-7-1v8h8"/>
             </svg>
           </a>
         ))}
       </div>
     </section>
 
-    <section id="boards" class="mb-14 scroll-mt-24">
-      <div class="mb-6 border-b border-slate-200 pb-4">
-        <h2 class="text-2xl font-extrabold text-slate-950">Boards &amp; Study Resources</h2>
-        <p class="mt-2 text-sm text-slate-600">Open a board directory for its past papers, textbooks and official links.</p>
-      </div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {REGIONS.map((region) => (
-          <a
-            href={`/past-papers/${region.slug}/`}
-            class="group rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-400 hover:bg-blue-50/30"
-          >
-            <p class="font-bold text-slate-900 group-hover:text-blue-700">{region.name}</p>
-            <p class="mt-1 text-xs text-slate-500">{region.boards.length} {region.boards.length === 1 ? 'board' : 'boards'}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section class="mb-14">
-      <div class="mb-6 border-b border-slate-200 pb-4">
-        <h2 class="text-2xl font-extrabold text-slate-950">How to Check Your Result</h2>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-2">
-        {steps.map((step, i) => (
-          <div class="rounded-2xl border border-slate-200 bg-white p-5">
-            <span class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-sm font-extrabold text-white">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="font-bold text-slate-950">{step.title}</h3>
-            <p class="mt-1.5 text-sm leading-6 text-slate-600">{step.text}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="mb-14">
-      <div class="mb-6 border-b border-slate-200 pb-4">
-        <h2 class="text-2xl font-extrabold text-slate-950">What Is on a Result Gazette?</h2>
-        <p class="mt-2 text-sm text-slate-600">A board gazette is the full list of candidates for one exam session. It is longer than a result card.</p>
-      </div>
-      <div class="grid gap-4 md:grid-cols-2">
-        <div class="rounded-2xl border border-slate-200 bg-white p-5">
-          <h3 class="font-bold text-slate-950">Result card</h3>
-          <p class="mt-1.5 text-sm leading-6 text-slate-600">A result card shows only your own marks, grade and status for each subject. Most students receive it from their school or download it from the board portal.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-5">
-          <h3 class="font-bold text-slate-950">Result gazette</h3>
-          <p class="mt-1.5 text-sm leading-6 text-slate-600">A gazette lists every candidate for a class and session in one PDF. Schools use it to confirm results and to look up roll numbers when a result card is lost.</p>
-        </div>
-      </div>
-      <dl class="mt-6 grid gap-3 sm:grid-cols-2">
-        <div class="rounded-xl border border-slate-200 bg-white p-4">
-          <dt class="font-bold text-slate-950">Grade</dt>
-          <dd class="mt-1 text-sm leading-6 text-slate-600">A letter from A+ down to F. On Punjab board result cards, 80% and above is A+ and below 33% is F.</dd>
-        </div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4">
-          <dt class="font-bold text-slate-950">Division</dt>
-          <dd class="mt-1 text-sm leading-6 text-slate-600">A group label based on total marks, such as First Division or Second Division. It is common on Matric and Intermediate results.</dd>
-        </div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4">
-          <dt class="font-bold text-slate-950">Reappear</dt>
-          <dd class="mt-1 text-sm leading-6 text-slate-600">You did not pass one or more subjects. The board lets you sit those subjects again in the next supplementary or annual exam.</dd>
-        </div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4">
-          <dt class="font-bold text-slate-950">Supplementary exam</dt>
-          <dd class="mt-1 text-sm leading-6 text-slate-600">A second chance for students who failed a subject or want to improve a grade. Check the board notice for dates and fees.</dd>
-        </div>
-      </dl>
-      <p class="mt-4 text-sm leading-6 text-slate-600">If a result card and the gazette show different marks, contact your board with your roll number. Only the board can correct an official record.</p>
-    </section>
-
+    <!-- Related Resources -->
     <RelatedLinks
-      title="More Study Resources"
+      title="Explore Related Study Resources"
       links={[
-        { title: 'Past Papers', description: 'Practice with previous board papers.', url: '/past-papers/' },
-        { title: 'Date Sheets 2027', description: 'Check official exam schedules.', url: '/date-sheets/' },
-        { title: 'Pairing Schemes 2027', description: 'See chapter-wise marks distribution.', url: '/pairing-schemes/' }
+        {
+          title: 'Past Papers Directory',
+          desc: 'Browse past papers by board, class and subject for Matric and Intermediate.',
+          url: '/past-papers/',
+        },
+        {
+          title: 'Punjab Board Past Papers',
+          desc: 'Open all nine Punjab board directories, from Lahore to Bahawalpur.',
+          url: '/past-papers/punjab/',
+        },
+        {
+          title: 'Textbooks',
+          desc: 'Read the prescribed textbooks for Punjab, Federal and other boards.',
+          url: '/textbooks/',
+        },
+        {
+          title: 'Date Sheets',
+          desc: 'Check official exam schedules for your board.',
+          url: '/date-sheets/',
+        },
+        {
+          title: 'Pairing Schemes 2027',
+          desc: 'See chapter-wise marks distribution for Class 9–12.',
+          url: '/pairing-schemes/',
+        },
+        {
+          title: 'Board Directory',
+          desc: 'Compare boards and find your board profile.',
+          url: '/boards/',
+        },
       ]}
+    />
+
+    <!-- Tuition -->
+    <TuitionAd
+      subject="Matric and Intermediate Board Exam Preparation"
+      classLevel="Class 9–12"
     />
   </div>
 
-  <FAQSection faqs={faqs} title="Result Gazettes – FAQs" subtitle="Common questions about board results and gazettes." />
+  <FAQSection
+    faqs={faqs}
+    title="Result Gazettes – Frequently Asked Questions"
+    subtitle="Answers about board portals, gazette PDFs, classes, years and roll number checks."
+  />
+
   <CTASection
-    title="Plan Your Next Attempt"
+    title="Prepare for Your Board Examinations"
     description="Use past papers, textbooks and pairing schemes to prepare for your next exam."
     primaryText="Browse Past Papers"
     primaryUrl="/past-papers/"
@@ -246,3 +726,49 @@ const schema = {
     secondaryUrl="/textbooks/"
   />
 </Layout>
+
+<script>
+  const searchInput = document.querySelector('#gazette-board-search');
+  const boardCards = Array.from(document.querySelectorAll('[data-board-card]'));
+  const regionSections = Array.from(document.querySelectorAll('[data-region-section]'));
+  const countLabel = document.querySelector('#gazette-board-search-count');
+  const emptyMessage = document.querySelector('#no-gazette-board-results');
+  const clearButton = document.querySelector('#clear-gazette-board-search');
+
+  const updateBoardSearch = () => {
+    if (!searchInput) return;
+
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    let visibleCount = 0;
+
+    boardCards.forEach((card) => {
+      const searchableText = card.getAttribute('data-search')?.toLocaleLowerCase() || '';
+      const matches = !query || searchableText.includes(query);
+      card.classList.toggle('hidden', !matches);
+      if (matches) visibleCount += 1;
+    });
+
+    regionSections.forEach((section) => {
+      const hasVisibleCard = section.querySelector('[data-board-card]:not(.hidden)');
+      section.classList.toggle('hidden', !hasVisibleCard);
+    });
+
+    if (countLabel) {
+      countLabel.textContent = query
+        ? `${visibleCount} matching examination ${visibleCount === 1 ? 'listing' : 'listings'} found.`
+        : `Showing ${boardCards.length} listed examination authorities and systems.`;
+    }
+
+    emptyMessage?.classList.toggle('hidden', visibleCount > 0);
+    clearButton?.classList.toggle('hidden', !query);
+  };
+
+  searchInput?.addEventListener('input', updateBoardSearch);
+
+  clearButton?.addEventListener('click', () => {
+    if (!searchInput) return;
+    searchInput.value = '';
+    updateBoardSearch();
+    searchInput.focus();
+  });
+</script>

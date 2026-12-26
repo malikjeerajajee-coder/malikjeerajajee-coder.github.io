@@ -172,9 +172,9 @@ This book is intended for Federal Board SSC-II students. The identified textbook
 
   // ─── SEO ─────────────────────────────────────────────────────────────────
   seo: {
-    title: 'Federal Board Class 10 Islamiyat Textbook 2026–27',
-    description: 'Explore the FBISE Class 10 Islamiyat textbook, its six listed chapters, Islamic teachings, Seerah topics and study guidance.',
-    primaryKeyword: 'class 10 islamiyat textbook federal',
+    title: 'Class 10 Islamiat Book PDF – Federal Board 2026–27',
+    description: 'Class 10 Islamiat book PDF for Federal Board (FBISE). See the six chapters, what the book covers, and study tips for the 2026–27 session.',
+    primaryKeyword: '10 class islamiat book pdf',
     secondaryKeywords: [
       'FBISE Islamiat book SSC II',
       'Federal Board Islamiyat Grade 10',

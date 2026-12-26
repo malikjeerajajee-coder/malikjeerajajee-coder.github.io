@@ -474,9 +474,9 @@ export const bahawalpurClass10Chemistry: PastPaperSubject = {
     "qualifications": "MPhil Biotechnology"
   },
   "seo": {
-    "title": "Class 10 Chemistry Past Papers BISE Bahawalpur | PDFs",
+    "title": "10th Class Chemistry Past Papers Bahawalpur Board PDF",
     "description": "Download BISE Bahawalpur Class 10 Chemistry past papers 2018-2024, with PDF links, 2027 paper pattern, PECTAA syllabus and exam preparation tips.",
-    "primaryKeyword": "class 10 chemistry past papers bahawalpur board",
+    "primaryKeyword": "10th class chemistry past papers bahawalpur board",
     "secondaryKeywords": [
       "BISE Bahawalpur Chemistry past papers",
       "10th class Chemistry papers PDF",
