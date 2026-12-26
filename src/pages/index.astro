@@ -10,6 +10,7 @@ import { VERIFIED_PAST_PAPERS } from '@/data/past-papers/registry';
 import { REGIONS } from '@/data/past-papers/boards';
 import { VERIFIED_BOOKS } from '@/data/textbooks/registry';
 import { TEST_PAPER_CLASSES } from '@/data/test-papers';
+import BoardLogo from '../components/BoardLogo.astro';
 
 const latestUpdate = SORTED_UPDATES[0]?.date ?? '2026-12-18';
 
@@ -143,12 +144,12 @@ const resources = [
 ];
 
 const boards = [
-  { name: 'Punjab', slug: 'punjab', hub: 'punjab-board', desc: 'All 9 Punjab BISEs' },
-  { name: 'Federal (FBISE)', slug: 'federal', hub: 'fbise', desc: 'Islamabad, Cantts & GB' },
-  { name: 'Sindh', slug: 'sindh', hub: 'sindh-board', desc: 'STBB + 7 BISEs' },
-  { name: 'KPK', slug: 'kpk', hub: 'kpk-board', desc: '8 KPK BISEs' },
-  { name: 'Balochistan', slug: 'balochistan', hub: 'balochistan-board', desc: 'BBISE Quetta' },
-  { name: 'AJK', slug: 'ajk', hub: 'ajk-board', desc: 'BISE Mirpur' }
+  { name: 'Punjab', slug: 'punjab', hub: 'punjab-board', desc: 'All 9 Punjab BISEs', logo: '/board-logos/punjab-lahore.png', logoAlt: 'BISE Lahore logo' },
+  { name: 'Federal (FBISE)', slug: 'federal', hub: 'fbise', desc: 'Islamabad, Cantts & GB', logo: '/board-logos/federal-fbise.png', logoAlt: 'FBISE logo' },
+  { name: 'Sindh', slug: 'sindh', hub: 'sindh-board', desc: 'STBB + 7 BISEs', logo: '/board-logos/sindh-karachi-matric.png', logoAlt: 'BSEK Karachi logo' },
+  { name: 'KPK', slug: 'kpk', hub: 'kpk-board', desc: '8 KPK BISEs', logo: '/board-logos/kpk-peshawar.png', logoAlt: 'BISE Peshawar logo' },
+  { name: 'Balochistan', slug: 'balochistan', hub: 'balochistan-board', desc: 'BBISE Quetta', logo: '/board-logos/balochistan-quetta.png', logoAlt: 'BBISE Quetta logo' },
+  { name: 'AJK', slug: 'ajk', hub: 'ajk-board', desc: 'BISE Mirpur', logo: '/board-logos/ajk-mirpur.png', logoAlt: 'BISE AJK Mirpur logo' }
 ];
 
 const classes = ['9', '10', '11', '12'];
@@ -284,8 +285,9 @@ const accentStyles: Record<string, { bg: string; text: string; hover: string }> 
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {boards.map((b) => (
-          <a href={url(`boards/${b.hub}/`)} class="group bg-white border border-slate-200 hover:border-blue-400 rounded-lg p-4 transition-colors text-center">
-            <p class="font-bold text-slate-900 text-sm group-hover:text-blue-700 transition-colors">{b.name}</p>
+          <a href={url(`boards/${b.hub}/`)} class="group flex flex-col items-center bg-white border border-slate-200 hover:border-blue-400 rounded-lg p-4 transition-colors text-center">
+            <BoardLogo src={b.logo} alt={b.logoAlt} size="sm" />
+            <p class="mt-2 font-bold text-slate-900 text-sm group-hover:text-blue-700 transition-colors">{b.name}</p>
             <p class="text-xs text-slate-500 mt-1">{b.desc}</p>
           </a>
         ))}

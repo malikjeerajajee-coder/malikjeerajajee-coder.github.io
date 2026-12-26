@@ -5,6 +5,7 @@ import AuthorBox from '@/components/AuthorBox.astro';
 import FAQSection from '@/components/FAQSection.astro';
 import CTASection from '@/components/CTASection.astro';
 import RelatedLinks from '@/components/RelatedLinks.astro';
+import BoardLogo from '@/components/BoardLogo.astro';
 import { BOARD_HUBS, REGIONS } from '@/data/past-papers/boards';
 import { VERIFIED_PAST_PAPERS, getPapersForBoard } from '@/data/past-papers/registry';
 
@@ -94,10 +95,15 @@ const schema = {
         <span class="h-2 w-2 rounded-full bg-blue-500"></span>
         Board Resource Hub
       </p>
-      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
-        {board.shortName}
-        <span class="mt-2 block text-blue-700">Past Papers, Textbooks &amp; Pairing Schemes</span>
-      </h1>
+      <div class="flex items-center gap-4">
+        {boardsInRegion.length === 1 && boardsInRegion[0].logo && (
+          <BoardLogo src={boardsInRegion[0].logo} alt={`${boardsInRegion[0].short} logo`} />
+        )}
+        <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl">
+          {board.shortName}
+          <span class="mt-2 block text-blue-700">Past Papers, Textbooks &amp; Pairing Schemes</span>
+        </h1>
+      </div>
       <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 md:text-lg">{board.description}</p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href={board.pastPaperPath} class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold !text-white transition-colors hover:bg-blue-800">
@@ -169,8 +175,9 @@ const schema = {
         </div>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {boardsInRegion.filter((b) => b.slug !== `${board.region}/${board.pastPaperPath.split('/').filter(Boolean).pop()}`).map((b) => (
-            <a href={`/past-papers/${b.slug}/`} class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-700">
-              {b.name}
+            <a href={`/past-papers/${b.slug}/`} class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-700">
+              {b.logo && <BoardLogo src={b.logo} alt={`${b.short} logo`} size="sm" />}
+              <span>{b.name}</span>
             </a>
           ))}
         </div>

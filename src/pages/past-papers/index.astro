@@ -7,6 +7,8 @@ import CTASection from '../../components/CTASection.astro';
 import TuitionAd from '../../components/TuitionAd.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import { VERIFIED_PAST_PAPERS, getPapersForBoard } from '../../data/past-papers/registry';
+import { REGIONS } from '../../data/past-papers/boards';
+import BoardLogo from '../../components/BoardLogo.astro';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/past-papers/`;
@@ -26,101 +28,18 @@ const boardStats = (slug) => {
   };
 };
 
-const regions = [
-  {
-    name: 'Punjab',
-    hub: 'punjab',
-    description: 'Browse the nine Boards of Intermediate and Secondary Education serving Punjab.',
-    boards: [
-      { name: 'Lahore Board', short: 'BISE Lahore', slug: 'punjab/lahore' },
-      { name: 'Gujranwala Board', short: 'BISE Gujranwala', slug: 'punjab/gujranwala' },
-      { name: 'Rawalpindi Board', short: 'BISE Rawalpindi', slug: 'punjab/rawalpindi' },
-      { name: 'Faisalabad Board', short: 'BISE Faisalabad', slug: 'punjab/faisalabad' },
-      { name: 'Multan Board', short: 'BISE Multan', slug: 'punjab/multan' },
-      { name: 'Sargodha Board', short: 'BISE Sargodha', slug: 'punjab/sargodha' },
-      { name: 'Bahawalpur Board', short: 'BISE Bahawalpur', slug: 'punjab/bahawalpur' },
-      { name: 'Dera Ghazi Khan Board', short: 'BISE D.G. Khan', slug: 'punjab/dg-khan' },
-      { name: 'Sahiwal Board', short: 'BISE Sahiwal', slug: 'punjab/sahiwal' },
-    ],
-  },
-  {
-    name: 'Khyber Pakhtunkhwa',
-    hub: 'kpk',
-    description: 'Find the regional examination boards serving students across Khyber Pakhtunkhwa.',
-    boards: [
-      { name: 'Peshawar Board', short: 'BISE Peshawar', slug: 'kpk/peshawar' },
-      { name: 'Mardan Board', short: 'BISE Mardan', slug: 'kpk/mardan' },
-      { name: 'Abbottabad Board', short: 'BISE Abbottabad', slug: 'kpk/abbottabad' },
-      { name: 'Swat Board', short: 'BISE Swat', slug: 'kpk/swat' },
-      { name: 'Malakand Board', short: 'BISE Malakand', slug: 'kpk/malakand' },
-      { name: 'Kohat Board', short: 'BISE Kohat', slug: 'kpk/kohat' },
-      { name: 'Bannu Board', short: 'BISE Bannu', slug: 'kpk/bannu' },
-      { name: 'Dera Ismail Khan Board', short: 'BISE D.I. Khan', slug: 'kpk/dera-ismail-khan' },
-    ],
-  },
-  {
-    name: 'Sindh',
-    hub: 'sindh',
-    description: 'Select the relevant secondary or intermediate examination authority in Sindh.',
-    boards: [
-      { name: 'Karachi Board – Matric', short: 'BSEK', slug: 'sindh/karachi-matric' },
-      { name: 'Karachi Board – Intermediate', short: 'BIEK', slug: 'sindh/karachi-intermediate' },
-      { name: 'Hyderabad Board', short: 'BISE Hyderabad', slug: 'sindh/hyderabad' },
-      { name: 'Sukkur Board', short: 'BISE Sukkur', slug: 'sindh/sukkur' },
-      { name: 'Larkana Board', short: 'BISE Larkana', slug: 'sindh/larkana' },
-      { name: 'Mirpurkhas Board', short: 'BISE Mirpurkhas', slug: 'sindh/mirpurkhas' },
-      { name: 'Shaheed Benazirabad Board', short: 'BISE SBA', slug: 'sindh/shaheed-benazirabad' },
-    ],
-  },
-  {
-    name: 'Federal',
-    hub: 'federal',
-    description: 'Examination resources for students registered with the Federal Board.',
-    boards: [
-      { name: 'Federal Board Islamabad', short: 'FBISE', slug: 'federal/fbise' },
-    ],
-  },
-  {
-    name: 'Balochistan',
-    hub: 'balochistan',
-    description: 'Find examination resources for students under the Balochistan Board.',
-    boards: [
-      { name: 'Quetta Board', short: 'BBISE Quetta', slug: 'balochistan/quetta' },
-    ],
-  },
-  {
-    name: 'Azad Jammu and Kashmir',
-    hub: 'ajk',
-    description: 'Examination resources for students registered with AJK BISE Mirpur.',
-    boards: [
-      { name: 'AJK Board Mirpur', short: 'AJK BISE', slug: 'ajk/mirpur' },
-    ],
-  },
-];
+const regionHubs = REGIONS.filter((region) => region.slug !== 'gilgit-baltistan' && region.slug !== 'private');
 
-const otherSystems = [
-  {
-    name: 'Karakoram International University',
-    short: 'KIU External Examinations',
-    description: 'A university examination system listed separately from provincial BISE boards.',
-    slug: 'gilgit-baltistan/kiu',
-  },
-];
+const regions = regionHubs.map((region) => ({
+  name: region.name,
+  hub: region.slug,
+  description: region.description,
+  boards: region.boards,
+}));
 
-const separateBoards = [
-  {
-    name: 'Aga Khan University Examination Board',
-    short: 'AKU-EB',
-    description: 'A separate examination board with its own assessment and examination system.',
-    slug: 'private/aku-eb',
-  },
-  {
-    name: 'Ziauddin University Examination Board',
-    short: 'ZUEB',
-    description: 'A separate examination board offering SSC and HSSC programmes.',
-    slug: 'private/zueb',
-  },
-];
+const otherSystems = REGIONS.find((region) => region.slug === 'gilgit-baltistan')?.boards ?? [];
+
+const separateBoards = REGIONS.find((region) => region.slug === 'private')?.boards ?? [];
 
 const allBoards = [
   ...regions.flatMap(region =>
@@ -388,11 +307,15 @@ const schema = {
                     aria-label={`Open ${board.name} past papers directory`}
                   >
                     <div class="mb-4 flex items-start justify-between gap-2">
-                      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01M15 13v.01M15 16v.01M15 19v.01"/>
-                        </svg>
-                      </div>
+                      {board.logo ? (
+                        <BoardLogo src={board.logo} alt={`${board.short} logo`} />
+                      ) : (
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01M15 13v.01M15 16v.01M15 19v.01"/>
+                          </svg>
+                        </div>
+                      )}
 
                       {stats.archives > 0 ? (
                         <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
@@ -478,11 +401,15 @@ const schema = {
                   aria-label={`Open ${board.name} past papers directory`}
                 >
                   <div class="mb-4 flex items-start justify-between gap-3">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m12 3 9 5-9 5-9-5 9-5Zm-6 8v5l6 4 6-4v-5"/>
-                      </svg>
-                    </div>
+                    {board.logo ? (
+                      <BoardLogo src={board.logo} alt={`${board.short} logo`} />
+                    ) : (
+                      <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m12 3 9 5-9 5-9-5 9-5Zm-6 8v5l6 4 6-4v-5"/>
+                        </svg>
+                      </div>
+                    )}
 
                     {stats.archives > 0 ? (
                       <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
@@ -559,11 +486,15 @@ const schema = {
                   aria-label={`Open ${board.name} past papers directory`}
                 >
                   <div class="mb-4 flex items-start justify-between gap-3">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/>
-                      </svg>
-                    </div>
+                    {board.logo ? (
+                      <BoardLogo src={board.logo} alt={`${board.short} logo`} />
+                    ) : (
+                      <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/>
+                        </svg>
+                      </div>
+                    )}
 
                     {stats.archives > 0 ? (
                       <span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">

@@ -3,6 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import FAQSection from '../../../components/FAQSection.astro';
 import { getPapersForBoard } from '../../../data/past-papers/registry';
+import BoardLogo from '../../../components/BoardLogo.astro';
 
 const siteUrl = 'https://taleemmarkaz.com';
 const pageUrl = `${siteUrl}/past-papers/punjab/`;
@@ -129,7 +130,7 @@ const boards = [
 
 const punjabBoards = boards.map((board) => {
   const papers = getPapersForBoard('punjab', board.slug);
-  return { ...board, archives: papers.length };
+  return { ...board, archives: papers.length, logo: `/board-logos/punjab-${board.slug}.png` };
 });
 
 const subjects = [
@@ -543,9 +544,13 @@ const schema = {
           >
             <div>
               <div class="flex items-start gap-3">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xs font-extrabold tracking-wider text-blue-700 ring-1 ring-blue-100">
-                  {board.abbreviation}
-                </span>
+                {board.logo ? (
+                  <BoardLogo src={board.logo} alt={`${board.name} logo`} />
+                ) : (
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xs font-extrabold tracking-wider text-blue-700 ring-1 ring-blue-100">
+                    {board.abbreviation}
+                  </span>
+                )}
                 <div class="min-w-0">
                   <h3 class="font-bold leading-snug text-slate-950">
                     {board.name}

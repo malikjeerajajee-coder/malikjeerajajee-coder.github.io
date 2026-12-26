@@ -17,6 +17,7 @@ export interface BoardLink {
   name: string;
   short: string;
   slug: string; // region/board
+  logo?: string;
   description?: string;
 }
 
@@ -36,15 +37,15 @@ export const REGIONS: RegionEntry[] = [
     guide:
       "The nine Punjab boards share one curriculum and one pairing scheme. Open the Punjab directory to compare Lahore, Rawalpindi, Multan and other boards, then pick your class and subject.",
     boards: [
-      { name: 'Lahore Board', short: 'BISE Lahore', slug: 'punjab/lahore' },
-      { name: 'Gujranwala Board', short: 'BISE Gujranwala', slug: 'punjab/gujranwala' },
-      { name: 'Rawalpindi Board', short: 'BISE Rawalpindi', slug: 'punjab/rawalpindi' },
-      { name: 'Faisalabad Board', short: 'BISE Faisalabad', slug: 'punjab/faisalabad' },
-      { name: 'Multan Board', short: 'BISE Multan', slug: 'punjab/multan' },
-      { name: 'Sargodha Board', short: 'BISE Sargodha', slug: 'punjab/sargodha' },
-      { name: 'Bahawalpur Board', short: 'BISE Bahawalpur', slug: 'punjab/bahawalpur' },
-      { name: 'Dera Ghazi Khan Board', short: 'BISE D.G. Khan', slug: 'punjab/dg-khan' },
-      { name: 'Sahiwal Board', short: 'BISE Sahiwal', slug: 'punjab/sahiwal' },
+      { name: 'Lahore Board', short: 'BISE Lahore', slug: 'punjab/lahore', logo: '/board-logos/punjab-lahore.png' },
+      { name: 'Gujranwala Board', short: 'BISE Gujranwala', slug: 'punjab/gujranwala', logo: '/board-logos/punjab-gujranwala.png' },
+      { name: 'Rawalpindi Board', short: 'BISE Rawalpindi', slug: 'punjab/rawalpindi', logo: '/board-logos/punjab-rawalpindi.png' },
+      { name: 'Faisalabad Board', short: 'BISE Faisalabad', slug: 'punjab/faisalabad', logo: '/board-logos/punjab-faisalabad.png' },
+      { name: 'Multan Board', short: 'BISE Multan', slug: 'punjab/multan', logo: '/board-logos/punjab-multan.png' },
+      { name: 'Sargodha Board', short: 'BISE Sargodha', slug: 'punjab/sargodha', logo: '/board-logos/punjab-sargodha.png' },
+      { name: 'Bahawalpur Board', short: 'BISE Bahawalpur', slug: 'punjab/bahawalpur', logo: '/board-logos/punjab-bahawalpur.png' },
+      { name: 'Dera Ghazi Khan Board', short: 'BISE D.G. Khan', slug: 'punjab/dg-khan', logo: '/board-logos/punjab-dg-khan.png' },
+      { name: 'Sahiwal Board', short: 'BISE Sahiwal', slug: 'punjab/sahiwal', logo: '/board-logos/punjab-sahiwal.png' },
     ],
   },
   {
@@ -54,14 +55,14 @@ export const REGIONS: RegionEntry[] = [
     guide:
       "Khyber Pakhtunkhwa has eight BISE boards. Each board sets its own date sheet and paper timing, but the textbooks follow the KPK textbook board. Start with your own board directory.",
     boards: [
-      { name: 'Peshawar Board', short: 'BISE Peshawar', slug: 'kpk/peshawar' },
-      { name: 'Mardan Board', short: 'BISE Mardan', slug: 'kpk/mardan' },
-      { name: 'Abbottabad Board', short: 'BISE Abbottabad', slug: 'kpk/abbottabad' },
-      { name: 'Swat Board', short: 'BISE Swat', slug: 'kpk/swat' },
-      { name: 'Malakand Board', short: 'BISE Malakand', slug: 'kpk/malakand' },
-      { name: 'Kohat Board', short: 'BISE Kohat', slug: 'kpk/kohat' },
-      { name: 'Bannu Board', short: 'BISE Bannu', slug: 'kpk/bannu' },
-      { name: 'Dera Ismail Khan Board', short: 'BISE D.I. Khan', slug: 'kpk/dera-ismail-khan' },
+      { name: 'Peshawar Board', short: 'BISE Peshawar', slug: 'kpk/peshawar', logo: '/board-logos/kpk-peshawar.png' },
+      { name: 'Mardan Board', short: 'BISE Mardan', slug: 'kpk/mardan', logo: '/board-logos/kpk-mardan.png' },
+      { name: 'Abbottabad Board', short: 'BISE Abbottabad', slug: 'kpk/abbottabad', logo: '/board-logos/kpk-abbottabad.png' },
+      { name: 'Swat Board', short: 'BISE Swat', slug: 'kpk/swat', logo: '/board-logos/kpk-swat.png' },
+      { name: 'Malakand Board', short: 'BISE Malakand', slug: 'kpk/malakand', logo: '/board-logos/kpk-malakand.png' },
+      { name: 'Kohat Board', short: 'BISE Kohat', slug: 'kpk/kohat', logo: '/board-logos/kpk-kohat.png' },
+      { name: 'Bannu Board', short: 'BISE Bannu', slug: 'kpk/bannu', logo: '/board-logos/kpk-bannu.png' },
+      { name: 'Dera Ismail Khan Board', short: 'BISE D.I. Khan', slug: 'kpk/dera-ismail-khan', logo: '/board-logos/kpk-dera-ismail-khan.png' },
     ],
   },
   {
@@ -71,13 +72,13 @@ export const REGIONS: RegionEntry[] = [
     guide:
       "Sindh students sit Matric exams under BSEK Karachi or a regional board, and Intermediate exams under BIEK Karachi. Choose the board printed on your roll number slip, then open your class.",
     boards: [
-      { name: 'Karachi Board – Matric', short: 'BSEK', slug: 'sindh/karachi-matric' },
-      { name: 'Karachi Board – Intermediate', short: 'BIEK', slug: 'sindh/karachi-intermediate' },
-      { name: 'Hyderabad Board', short: 'BISE Hyderabad', slug: 'sindh/hyderabad' },
-      { name: 'Sukkur Board', short: 'BISE Sukkur', slug: 'sindh/sukkur' },
-      { name: 'Larkana Board', short: 'BISE Larkana', slug: 'sindh/larkana' },
-      { name: 'Mirpurkhas Board', short: 'BISE Mirpurkhas', slug: 'sindh/mirpurkhas' },
-      { name: 'Shaheed Benazirabad Board', short: 'BISE SBA', slug: 'sindh/shaheed-benazirabad' },
+      { name: 'Karachi Board – Matric', short: 'BSEK', slug: 'sindh/karachi-matric', logo: '/board-logos/sindh-karachi-matric.png' },
+      { name: 'Karachi Board – Intermediate', short: 'BIEK', slug: 'sindh/karachi-intermediate', logo: '/board-logos/sindh-karachi-intermediate.png' },
+      { name: 'Hyderabad Board', short: 'BISE Hyderabad', slug: 'sindh/hyderabad', logo: '/board-logos/sindh-hyderabad.png' },
+      { name: 'Sukkur Board', short: 'BISE Sukkur', slug: 'sindh/sukkur', logo: '/board-logos/sindh-sukkur.png' },
+      { name: 'Larkana Board', short: 'BISE Larkana', slug: 'sindh/larkana', logo: '/board-logos/sindh-larkana.png' },
+      { name: 'Mirpurkhas Board', short: 'BISE Mirpurkhas', slug: 'sindh/mirpurkhas', logo: '/board-logos/sindh-mirpurkhas.png' },
+      { name: 'Shaheed Benazirabad Board', short: 'BISE SBA', slug: 'sindh/shaheed-benazirabad', logo: '/board-logos/sindh-shaheed-benazirabad.png' },
     ],
   },
   {
@@ -87,7 +88,7 @@ export const REGIONS: RegionEntry[] = [
     guide:
       "The Federal Board (FBISE) serves Islamabad, cantonment and garrison schools across Pakistan, plus Gilgit-Baltistan and overseas centres. Its papers follow SLOs from the National Curriculum.",
     boards: [
-      { name: 'Federal Board Islamabad', short: 'FBISE', slug: 'federal/fbise' },
+      { name: 'Federal Board Islamabad', short: 'FBISE', slug: 'federal/fbise', logo: '/board-logos/federal-fbise.png' },
     ],
   },
   {
@@ -97,7 +98,7 @@ export const REGIONS: RegionEntry[] = [
     guide:
       "BBISE Quetta covers Balochistan with winter and summer zone examinations. Check your zone on the official notice before you plan revision with these papers.",
     boards: [
-      { name: 'Quetta Board', short: 'BBISE Quetta', slug: 'balochistan/quetta' },
+      { name: 'Quetta Board', short: 'BBISE Quetta', slug: 'balochistan/quetta', logo: '/board-logos/balochistan-quetta.png' },
     ],
   },
   {
@@ -107,7 +108,7 @@ export const REGIONS: RegionEntry[] = [
     guide:
       "BISE AJK Mirpur serves Azad Jammu and Kashmir and follows the Punjab curriculum. Its past papers work well with the Punjab pairing schemes for the same class and subject.",
     boards: [
-      { name: 'AJK Board Mirpur', short: 'AJK BISE', slug: 'ajk/mirpur' },
+      { name: 'AJK Board Mirpur', short: 'AJK BISE', slug: 'ajk/mirpur', logo: '/board-logos/ajk-mirpur.png' },
     ],
   },
   {
@@ -121,6 +122,7 @@ export const REGIONS: RegionEntry[] = [
         name: 'Karakoram International University',
         short: 'KIU External Examinations',
         slug: 'gilgit-baltistan/kiu',
+        logo: '/board-logos/gilgit-baltistan-kiu.png',
         description: 'A university examination system listed separately from provincial BISE boards.',
       },
     ],
@@ -136,12 +138,14 @@ export const REGIONS: RegionEntry[] = [
         name: 'Aga Khan University Examination Board',
         short: 'AKU-EB',
         slug: 'private/aku-eb',
+        logo: '/board-logos/private-aku-eb.png',
         description: 'A separate examination board with its own assessment and examination system.',
       },
       {
         name: 'Ziauddin University Examination Board',
         short: 'ZUEB',
         slug: 'private/zueb',
+        logo: '/board-logos/private-zueb.png',
         description: 'A separate examination board offering SSC and HSSC programmes.',
       },
     ],
